@@ -1,0 +1,70 @@
+{
+  "setup": {
+    "rainMmH": 140,
+    "site": "D10",
+    "blockagePercent": 82,
+    "noiseSeed": 26
+  },
+  "inspection": [
+    {
+      "purpose": "district",
+      "site": null,
+      "D10Probability": 0.8203390958737746
+    },
+    {
+      "purpose": "locate",
+      "site": "D10",
+      "D10Probability": 1.0
+    },
+    {
+      "purpose": "control",
+      "site": "D11",
+      "D10Probability": 1.0
+    }
+  ],
+  "recommended": "pump",
+  "options": {
+    "wait": {
+      "districtPeakCm": 42.9119,
+      "cost": 0,
+      "clearingDelaySeconds": 0,
+      "pumpDelaySeconds": 0,
+      "completionProbability": null,
+      "eligible": true,
+      "score": 108.8227
+    },
+    "jet": {
+      "districtPeakCm": 31.2081,
+      "cost": 2,
+      "clearingDelaySeconds": 65,
+      "pumpDelaySeconds": 0,
+      "completionProbability": 1.2106851013464746e-15,
+      "eligible": false,
+      "score": 80.4845
+    },
+    "mechanical": {
+      "districtPeakCm": 34.5984,
+      "cost": 5,
+      "clearingDelaySeconds": 115,
+      "pumpDelaySeconds": 0,
+      "completionProbability": 1.0,
+      "eligible": true,
+      "score": 79.6824
+    },
+    "pump": {
+      "districtPeakCm": 31.8326,
+      "cost": 11,
+      "clearingDelaySeconds": 115,
+      "pumpDelaySeconds": 45,
+      "completionProbability": 1.0,
+      "eligible": true,
+      "score": 66.6151
+    }
+  },
+  "districtPeakCmOnReplay": {
+    "wait": 42.9724,
+    "pump": 31.8749
+  },
+  "rechecked": 12,
+  "residualSites": []
+}
