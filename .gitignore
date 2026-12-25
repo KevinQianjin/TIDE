@@ -1,0 +1,21 @@
+# Machine-specific state and extracted Windows runtime
+/.work/
+/.venv/
+/runtime/python/
+/runtime/lib/
+/runtime/.ready-*
+/app/scratch/
+/app/harbour/supply-*.npz
+node_modules/
+__pycache__/
+.pytest_cache/
+*.py[cod]
+.env
+.env.*
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+# The packaged frontend uses the original map files in frontend/public.
+/frontend/dist/static/surface/
+/reports/gallery/

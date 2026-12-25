@@ -1,0 +1,22 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.npz binary
+*.jpg binary
+*.gif binary
+*.png binary
+*.woff2 binary
+*.whl binary
+*.zip binary
+# Captured trials are compared byte-for-byte on Windows.
+reports/*.csv -text
+reports/*.json -text
+app/harbour/*.py -text
+app/docs/RESULTS.md -text
+frontend/src/components/liquid-glass/** -text
+frontend/dist/** -text
+frontend/dist/static/*.js linguist-generated=true
+frontend/dist/static/*.css linguist-generated=true
+app/bbx/ui/three*.js linguist-vendored=true
+frontend/src/components/liquid-glass/** linguist-vendored=true
+runtime/** linguist-vendored=true

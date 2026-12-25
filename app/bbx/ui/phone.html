@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACK BOX · judge phone</title>
+<script defer src="/assets/locale.js"></script>
+<style>
+body{font:16px system-ui,sans-serif;background:#101827;color:#f4f7fb;max-width:36rem;margin:auto;padding:1rem}
+h1{font-size:1.6rem}button{min-height:44px;border:1px solid #9ac7f8;border-radius:.5rem;background:#203753;color:inherit;padding:.6rem;margin:.2rem;cursor:pointer}
+button[aria-pressed=true],button.primary{background:#2578b9}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.2rem}
+.grid button{margin:0;aspect-ratio:1}.grid button:disabled{opacity:.6}.row{display:flex;flex-wrap:wrap;gap:.3rem}
+.card{background:#19283b;border-radius:.6rem;padding:1rem;margin:1rem 0}small{color:#b4c7dc}output{display:block;min-height:1.5rem}
+</style>
+<h1>Judge’s hidden box</h1>
+<p>This phone holds the selected layout. The projector receives probe outcomes only until you reveal it.</p>
+<section id="builder" class="card">
+<h2>Build</h2><div id="tools" class="row"></div><div id="grid" class="grid"></div>
+<div class="row"><button id="preset">Demo layout</button><button id="seal" class="primary" disabled>Seal on this phone</button></div>
+</section>
+<section id="session" class="card" hidden>
+<h2 id="heading">Box sealed</h2><p id="next"></p>
+<div class="row"><button id="answer" class="primary">Send this probe’s outcome</button><button id="reveal">Reveal the box</button></div>
+<small id="sent"></small>
+</section>
+<output id="notice" role="status" aria-live="polite"></output>
+<script>
+const $=id=>document.getElementById(id);
+const kinds=['peg','wall','friction'];
+let catalog, layout={}, selected='peg', worldIndex, session;
+async function request(path,options={}){
+  const response=await fetch(path,{cache:'no-store',...options});
+  if(!response.ok) throw Error('Session changed or reading rejected. Reload both screens.');
+  return response.json();
+}
+function renderBuilder(){
+  $('tools').replaceChildren();
+  for(const kind of kinds){
+    const button=document.createElement('button');
+    button.textContent=kind+' '+(kind in layout?'✓':'');
+    button.setAttribute('aria-pressed',String(selected===kind));
+    button.onclick=()=>{selected=kind;renderBuilder()};
+    $('tools').append(button);
+  }
+  $('grid').replaceChildren();
+  for(let slot=0;slot<catalog.rows*catalog.cols;slot++){
+    const button=document.createElement('button');
+    button.textContent=kinds.find(kind=>layout[kind]===slot)?.toUpperCase()||String(slot+1);
+    button.setAttribute('aria-label','Position '+(slot+1));
+    button.onclick=()=>{
+      const old=kinds.find(kind=>layout[kind]===slot);
+      if(old) selected=old;
+      else {layout[selected]=slot;selected=kinds.find(kind=>!(kind in layout))||selected;}
+      renderBuilder();
+    };
+    $('grid').append(button);
+  }
+  $('seal').disabled=kinds.some(kind=>!(kind in layout));
+}
+function probeIndex(probe){
+  return catalog.probes.findIndex(p=>p.entry===probe.entry&&p.angle===probe.angle&&p.speed===probe.speed);
+}
+function renderSession(){
+  const probe=session.next_probe;
+  $('next').textContent=session.truth?'Box revealed. Start a new case to continue.':probe
+    ? `Next probe: entry ${probe.entry}, angle ${probe.angle}°, speed ${probe.speed}`
+    : 'Probe budget complete. Reveal when ready.';
+  $('answer').disabled=!probe||!!session.truth;
+  $('reveal').disabled=!!session.truth;
+  $('sent').textContent=`Outcomes sent: ${session.steps.length} / ${session.budget}`;
+  $('heading').textContent=session.truth?'Box revealed':'Box sealed';
+}
+$('preset').onclick=()=>{layout={peg:1,wall:9,friction:4};renderBuilder()};
+$('seal').onclick=async()=>{
+  try{
+    worldIndex=catalog.worlds.findIndex(w=>kinds.every(kind=>w[kind]===layout[kind]));
+    if(worldIndex<0) throw Error('Choose three distinct positions.');
+    // No layout or world index crosses the network at seal time.
+    session=await request('/phone/seal',{method:'POST'});
+    $('builder').hidden=true;$('session').hidden=false;renderSession();
+  }catch(error){$('notice').textContent=error.message;}
+};
+$('answer').onclick=async()=>{
+  try{
+    const row=catalog.predictions[worldIndex][probeIndex(session.next_probe)];
+    const reading={exit_x:row[0],exit_speed:row[1],flight_time:row[2],timeout:row[0]<0};
+    session=await request('/phone/reading?expected='+session.revision,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(reading)});
+    renderSession();
+  }catch(error){$('notice').textContent=error.message;}
+};
+$('reveal').onclick=async()=>{
+  try{
+    session=await request('/phone/reveal?expected='+session.revision,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({world_index:worldIndex})});
+    renderSession();
+  }catch(error){$('notice').textContent=error.message;}
+};
+request('/phone/catalog').then(value=>{catalog=value;renderBuilder()}).catch(error=>{$('notice').textContent=error.message});
+</script>
+</html>

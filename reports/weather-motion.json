@@ -1,0 +1,149 @@
+{
+  "umbrellas": {
+    "walkers": 156,
+    "canopies": 156,
+    "ribs": 156,
+    "checkedPositions": 1920,
+    "maxSlip": 0,
+    "tilt": [
+      2,
+      19.695
+    ]
+  },
+  "tyres": [
+    {
+      "speed": 0,
+      "depth": 0.082,
+      "rain": 0,
+      "maxContacts": 0,
+      "peak": 0,
+      "drops": 0
+    },
+    {
+      "speed": 12,
+      "depth": 0,
+      "rain": 0,
+      "maxContacts": 0,
+      "peak": 0,
+      "drops": 0
+    },
+    {
+      "speed": 4,
+      "depth": 0.012,
+      "rain": 0,
+      "maxContacts": 4,
+      "peak": 0.0696,
+      "drops": 516
+    },
+    {
+      "speed": 10,
+      "depth": 0.012,
+      "rain": 0,
+      "maxContacts": 4,
+      "peak": 0.2149,
+      "drops": 1880
+    },
+    {
+      "speed": 10,
+      "depth": 0.068,
+      "rain": 0,
+      "maxContacts": 4,
+      "peak": 0.6546,
+      "drops": 2748
+    },
+    {
+      "speed": 12,
+      "depth": 0,
+      "rain": 0.82,
+      "maxContacts": 4,
+      "peak": 0.0889,
+      "drops": 1595
+    }
+  ],
+  "reopening": [
+    {
+      "site": 0,
+      "held": 10,
+      "largest": 5,
+      "left": 10,
+      "population": 48
+    },
+    {
+      "site": 1,
+      "held": 11,
+      "largest": 5,
+      "left": 11,
+      "population": 48
+    },
+    {
+      "site": 2,
+      "held": 11,
+      "largest": 5,
+      "left": 11,
+      "population": 48
+    },
+    {
+      "site": 3,
+      "held": 10,
+      "largest": 5,
+      "left": 10,
+      "population": 48
+    },
+    {
+      "site": 4,
+      "held": 11,
+      "largest": 6,
+      "left": 11,
+      "population": 48
+    },
+    {
+      "site": 5,
+      "held": 11,
+      "largest": 5,
+      "left": 11,
+      "population": 48
+    },
+    {
+      "site": 6,
+      "held": 11,
+      "largest": 5,
+      "left": 11,
+      "population": 48
+    },
+    {
+      "site": 7,
+      "held": 10,
+      "largest": 5,
+      "left": 10,
+      "population": 48
+    },
+    {
+      "site": 8,
+      "held": 10,
+      "largest": 5,
+      "left": 10,
+      "population": 48
+    },
+    {
+      "site": 9,
+      "held": 11,
+      "largest": 5,
+      "left": 11,
+      "population": 48
+    },
+    {
+      "site": 10,
+      "held": 10,
+      "largest": 5,
+      "left": 10,
+      "population": 48
+    },
+    {
+      "site": 11,
+      "held": 10,
+      "largest": 5,
+      "left": 10,
+      "population": 48
+    }
+  ]
+}

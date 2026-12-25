@@ -1,0 +1,85 @@
+{
+  "supply": {
+    "flow": [
+      [
+        "setup",
+        "start"
+      ],
+      [
+        "checking",
+        "pause"
+      ],
+      [
+        "paused",
+        "resume"
+      ],
+      [
+        "checking",
+        "pause"
+      ],
+      [
+        "located",
+        "repair"
+      ],
+      [
+        "verified",
+        "restart"
+      ],
+      [
+        "setup",
+        "start"
+      ]
+    ],
+    "ops": [
+      "supply",
+      "inspect",
+      "inspect",
+      "repair"
+    ],
+    "checks": 2
+  },
+  "drains": {
+    "flow": [
+      [
+        "setup",
+        "start"
+      ],
+      [
+        "checking",
+        "pause"
+      ],
+      [
+        "paused",
+        "resume"
+      ],
+      [
+        "checking",
+        "pause"
+      ],
+      [
+        "located",
+        "repair"
+      ],
+      [
+        "verified",
+        "restart"
+      ],
+      [
+        "setup",
+        "start"
+      ]
+    ],
+    "ops": [
+      "drains",
+      "inspect",
+      "inspect",
+      "inspect",
+      "inspect",
+      "inspect",
+      "repair"
+    ],
+    "checks": 5
+  },
+  "errors": [],
+  "external": []
+}

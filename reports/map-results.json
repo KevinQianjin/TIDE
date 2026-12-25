@@ -1,0 +1,181 @@
+{
+  "seed": 970412587,
+  "synthetic": true,
+  "supply": {
+    "n": 1024,
+    "exact": 1005,
+    "wrong": 19,
+    "abstain": 0,
+    "accuracy": 0.9814453125,
+    "visits": 5.2919921875,
+    "cost": 10.1453125,
+    "byCount": [
+      {
+        "n": 256,
+        "exact": 253,
+        "wrong": 3,
+        "abstain": 0,
+        "accuracy": 0.98828125,
+        "visits": 4.8046875,
+        "cost": 8.828515625
+      },
+      {
+        "n": 256,
+        "exact": 249,
+        "wrong": 7,
+        "abstain": 0,
+        "accuracy": 0.97265625,
+        "visits": 5.61328125,
+        "cost": 10.765234375
+      },
+      {
+        "n": 256,
+        "exact": 252,
+        "wrong": 4,
+        "abstain": 0,
+        "accuracy": 0.984375,
+        "visits": 5.85546875,
+        "cost": 11.52421875
+      },
+      {
+        "n": 256,
+        "exact": 251,
+        "wrong": 5,
+        "abstain": 0,
+        "accuracy": 0.98046875,
+        "visits": 4.89453125,
+        "cost": 9.46328125
+      }
+    ]
+  },
+  "drain": {
+    "n": 1024,
+    "exact": 1011,
+    "wrong": 1,
+    "abstain": 12,
+    "accuracy": 0.9873046875,
+    "visits": 12.1533203125,
+    "cost": 41.3212890625,
+    "byCount": [
+      {
+        "n": 256,
+        "exact": 256,
+        "wrong": 0,
+        "abstain": 0,
+        "accuracy": 1.0,
+        "visits": 12.15625,
+        "cost": 41.33125
+      },
+      {
+        "n": 256,
+        "exact": 251,
+        "wrong": 1,
+        "abstain": 4,
+        "accuracy": 0.98046875,
+        "visits": 12.15625,
+        "cost": 41.33125
+      },
+      {
+        "n": 256,
+        "exact": 250,
+        "wrong": 0,
+        "abstain": 6,
+        "accuracy": 0.9765625,
+        "visits": 12.2109375,
+        "cost": 41.5171875
+      },
+      {
+        "n": 256,
+        "exact": 254,
+        "wrong": 0,
+        "abstain": 2,
+        "accuracy": 0.9921875,
+        "visits": 12.08984375,
+        "cost": 41.10546875
+      }
+    ],
+    "fixedSweep": {
+      "n": 1024,
+      "exact": 886,
+      "wrong": 1,
+      "abstain": 137,
+      "accuracy": 0.865234375,
+      "visits": 12.0,
+      "cost": 40.8
+    },
+    "repeatHistogram": [
+      887,
+      117,
+      20
+    ]
+  },
+  "weak": {
+    "n": 256,
+    "exact": 53,
+    "wrong": 112,
+    "abstain": 91,
+    "accuracy": 0.20703125,
+    "visits": 13.09765625,
+    "cost": 44.53203125,
+    "byCount": [
+      {
+        "n": 64,
+        "exact": 23,
+        "wrong": 27,
+        "abstain": 14,
+        "accuracy": 0.359375,
+        "visits": 12.65625,
+        "cost": 43.03125
+      },
+      {
+        "n": 64,
+        "exact": 18,
+        "wrong": 32,
+        "abstain": 14,
+        "accuracy": 0.28125,
+        "visits": 12.9375,
+        "cost": 43.9875
+      },
+      {
+        "n": 64,
+        "exact": 11,
+        "wrong": 33,
+        "abstain": 20,
+        "accuracy": 0.171875,
+        "visits": 13.15625,
+        "cost": 44.73125
+      },
+      {
+        "n": 64,
+        "exact": 1,
+        "wrong": 20,
+        "abstain": 43,
+        "accuracy": 0.015625,
+        "visits": 13.640625,
+        "cost": 46.378125000000004
+      }
+    ],
+    "fixedSweep": {
+      "n": 256,
+      "exact": 31,
+      "wrong": 59,
+      "abstain": 166,
+      "accuracy": 0.12109375,
+      "visits": 12.0,
+      "cost": 40.8
+    },
+    "repeatHistogram": [
+      90,
+      51,
+      115
+    ]
+  },
+  "verified": {
+    "n": 32,
+    "peakMaeCm": 0.79125266875,
+    "mass": 9.3305e-15,
+    "benefit": 13,
+    "worse": 0,
+    "same": 19
+  }
+}

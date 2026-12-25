@@ -1,0 +1,136 @@
+/* Meter overlays have no hit targets. A single button on the glass strip
+   pauses the city, the iris and the inspection together. */
+.app .pins[data-surveying]{visibility:hidden!important;pointer-events:none}
+.app .pins[data-surveying] *{visibility:hidden!important;pointer-events:none!important}
+.districtOverlay,.incidentLeader{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden;width:100%;height:100%}
+.districtOverlay{transition:opacity .22s}
+.districtOverlay[data-shot=expand]{opacity:0}
+.meterPair{position:absolute;left:0;top:0;width:105px;height:48px;letter-spacing:.007em;color:#f2fcff;text-align:center;white-space:nowrap;font-variant-numeric:tabular-nums}
+.meterArm,.meterDot{position:absolute;top:50%;left:50%;background:#a1faff}
+.meterArm{transform-origin:0 50%;width:1px;height:1.25px;opacity:.95}
+.meterDot{width:7px;height:7px;margin:-3.5px 0 0 -3.5px;border:1px solid white;border-radius:50%;box-shadow:0 0 0 3px #58f3ff49,0 0 13px 2px #00c8ff}
+.meterPlate{position:absolute;inset:0;display:grid;place-content:center;gap:3px;border:1px solid #aff6ffac;border-radius:14px;background:linear-gradient(125deg,#112839ed,#072a409e);box-shadow:0 3px 13px #06173336,inset 0 1px 0 #dcfbff4f;backdrop-filter:blur(8px) saturate(150%)}
+.meterPlate b{font-size:12px;font-weight:620;letter-spacing:.02em;display:flex;align-items:center;justify-content:center;gap:5px}
+.meterPlate b i{width:9px;height:1px;background:#8cdceb}
+.meterPlate strong{font-size:14px;color:#8dffff;line-height:1.05;font-weight:650}
+.app .meterPlate small{color:inherit;opacity:.96;font-size:.8em;font-weight:550}
+.meterPlate span{display:flex;height:14px;gap:4px;align-items:center;justify-content:center}
+.meterPlate span i{display:block;width:2px;height:13px;transform-origin:center;background:#80f8ff;animation:pulseMeter .66s ease-in-out infinite alternate}
+.meterPlate span i:nth-child(2n){animation-delay:-.21s}
+.meterPlate span i:nth-child(3n){animation-delay:-.48s}
+.meterPlate span i:nth-child(5){animation-delay:-.62s}
+@keyframes pulseMeter{from{transform:scaleY(.23);opacity:.55}to{transform:scaleY(1);opacity:1}}
+.sweepStatus{position:absolute;top:max(20px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;gap:18px;
+ padding:10px 18px;border:1px solid #fff6;border-radius:28px;background:#081e337d;backdrop-filter:blur(15px) saturate(135%);box-shadow:0 4px 15px #00254620,inset 0 1px 1px #ffffff45;
+ color:#fff;font-size:13px;font-weight:580;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sweepStatus b{color:#b7fdff;font-size:14px}
+.app .incidentLeader{z-index:2;filter:drop-shadow(0 1px 2px #00142c99)}
+.incidentLeader path{fill:none;stroke:#dbfbff;stroke-width:1.6}
+.incidentLeader circle{fill:#0ee6ef;stroke:white;stroke-width:1.7}
+.app .pins[data-inset] [data-on-screen] .mapPin{outline:2px solid white;outline-offset:3px}
+.app .pins[data-inset] [data-supply-report]:not(.truth) .mapPin{background:linear-gradient(135deg,#c52345,#9b0b29)!important;color:white!important}
+.app .pins[data-inset] [data-supply-report]:not(.truth) .targetDot{background:#ff2555;box-shadow:0 0 0 4px #fe34585c,0 0 14px #ff2845}
+.app .incidentWindow{position:absolute;z-index:6;right:clamp(14px,2.25vw,38px);top:clamp(86px,13vh,140px);width:clamp(250px,26.4vw,438px);
+ pointer-events:none;overflow:hidden;color:white;border:1px solid #fffb;border-radius:23px;box-shadow:0 17px 46px #00122739,0 2px 9px #00152539;isolation:isolate;font-variant-numeric:tabular-nums}
+.incidentWindow header,.incidentWindow footer{display:flex;align-items:center;gap:9px;padding:0 15px;background:linear-gradient(128deg,#10263ce0,#092b439c);backdrop-filter:blur(18px) saturate(146%);text-shadow:0 1px 4px #04213893}
+.incidentWindow header{min-height:43px;border-bottom:1px solid #f5feff5c;box-shadow:inset 0 1px 0 #efffff4d}
+.incidentWindow header svg{flex:none}
+.incidentWindow header b{font-size:15px;letter-spacing:.01em}
+.incidentWindow header strong{font-weight:570;font-size:13px;color:#cef8ff;white-space:nowrap}
+.incidentWindow header div{margin-left:auto;display:flex;align-items:center;gap:1px;margin-right:-8px}
+.incidentWindow header small{font-weight:630;font-size:12px}
+.incidentWindow button{display:grid;place-items:center;pointer-events:auto;background:none;color:white;border:0;border-radius:50%;cursor:pointer;width:33px;height:33px;position:relative}
+.incidentWindow button:hover{background:#f0ffff26}
+.incidentWindow button:focus-visible{outline:2px solid #8cffff}
+.incidentWindow button svg{width:17px;height:17px}
+.incidentWindow footer{min-height:36px;justify-content:space-between;border-top:1px solid #fff8}
+.incidentWindow footer b{font-size:13px;font-weight:630}
+.incidentWindow footer span{font-size:12px;font-weight:600;color:#acfbff}
+.incidentWindow footer span:is([data-traffic=queued],[data-traffic=closed]){color:#ffd3a2}
+.incidentWindow footer span:not(:empty):before{content:'';display:inline-block;width:6px;height:6px;background:currentColor;border-radius:50%;vertical-align:2px;margin-right:6px}
+.incidentViewport{position:relative;aspect-ratio:1.64;background:transparent}
+.incidentViewport small{position:absolute;top:10px;left:11px;padding:4px 10px;border-radius:16px;font-weight:660;line-height:1.3;font-size:11px;background:#021a2d91;color:white}
+.frameCorner{position:absolute;width:15px;height:15px;opacity:.75}
+.frameCorner:nth-of-type(1){top:11px;right:11px;border-top:2px solid white;border-right:2px solid white}
+.frameCorner:last-of-type{bottom:11px;left:11px;border-bottom:2px solid white;border-left:2px solid white}
+@media(max-width:1010px){
+ .app .incidentWindow{right:14px;top:79px}
+ .incidentWindow header,.incidentWindow footer{padding-inline:10px;gap:6px}
+ .incidentWindow header div{margin-right:-5px}
+ .incidentWindow button{width:28px;height:29px}
+ .incidentWindow header b{font-size:14px}
+ .incidentWindow header strong{font-size:12px}
+ .incidentWindow header svg:not(button svg){display:none}
+ .sweepStatus{top:71px;gap:12px}
+}
+@media(max-width:760px) and (orientation:portrait){
+ .app .incidentWindow{left:50%;top:max(67px,env(safe-area-inset-top));transform:translateX(-50%);width:min(86vw,345px,40vh);min-width:228px;border-radius:17px}
+ .incidentViewport{height:clamp(74px,15vh,157px);aspect-ratio:auto}
+ .incidentWindow header{min-height:32px}
+ .incidentWindow footer{min-height:26px}
+ .incidentWindow footer b,.incidentWindow footer span{font-size:11px}
+ .incidentViewport small{font-size:10px;padding:3px 7px;top:6px;left:7px}
+ .incidentWindow header div{gap:3px}
+ .meterPair{width:80px;height:39px}
+ .meterPlate{border-radius:11px;gap:1px}
+ .meterPlate b{font-size:10px;gap:3px}
+ .meterPlate strong{font-size:12px}
+ .sweepStatus{top:67px;max-width:95%;padding:8px 11px;font-size:11px;display:grid;grid-template-columns:auto auto;gap:4px 10px;border-radius:17px}
+ .sweepStatus b{font-size:11px}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .app .incidentWindow{width:clamp(183px,27vw,279px);border-radius:15px;top:56px;right:10px}
+ .incidentViewport{height:min(23vh,133px);aspect-ratio:auto}
+ .incidentWindow header{min-height:28px;font-size:11px;gap:4px}
+ .incidentWindow header b,.incidentWindow header strong,.incidentWindow header small{font-size:10px}
+ .incidentWindow button{height:25px;width:24px}
+ .incidentWindow footer{min-height:21px;gap:2px}
+ .incidentWindow footer span,.incidentWindow footer b{font-size:10px}
+ .incidentViewport small{font-size:9px;padding:3px 6px;top:5px;left:5px}
+ .incidentWindow .frameCorner{width:9px;height:9px}
+ .meterPair{width:77px;height:32px}
+ .meterPlate{gap:0;border-radius:10px}
+ .meterPlate b{font-size:10px}
+ .meterPlate strong{font-size:11px}
+ .sweepStatus{top:5px;font-size:10px;gap:3px 8px;padding:4px 10px;display:grid;grid-template-columns:auto auto;border-radius:13px}
+ .sweepStatus b{font-size:10px}
+}
+@media(max-height:376px) and (orientation:landscape){
+ .app .incidentWindow{width:185px;top:62px}
+ .app .incidentViewport{height:55px}
+ .app .incidentWindow header{min-height:26px}
+ .app .incidentWindow .vehicleStatus{font-size:9px}
+}
+@media(prefers-reduced-motion:reduce){.meterPlate span i{animation:none}}
+
+/* Keep the street inset and all map targets reachable when many sites share a small screen. */
+@media(max-width:1190px),(max-height:710px){
+ .app .pins[data-fit][data-inset][data-dense] [data-supply-report] .mapPin span{display:none}
+ .app .pins[data-fit][data-inset][data-dense] [data-supply-report][data-on-screen] .mapPin{outline-offset:1px}
+}
+
+.app[data-auto=off] .meterPlate span i{animation-play-state:paused}
+
+.app .incidentWindow .vehicleStatus{position:absolute;clip-path:inset(100%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
+.app .incidentWindow footer .authority{color:#dcf5ff;letter-spacing:.015em;opacity:.95;font-weight:580}
+.app .incidentWindow footer .authority:before{display:none}
+.app .incidentWindow button.expandStreet{position:absolute;inset:0;width:100%;height:100%;padding:0;background:transparent;cursor:zoom-in;border-radius:0;touch-action:manipulation}
+.app .incidentWindow button.expandStreet:focus-visible{outline-offset:-3px}
+.app .incidentWindow button.expandStreet svg{position:absolute;right:9px;top:9px;z-index:2;border-radius:50%;padding:6px;width:29px;height:29px;background:#071b33ab;border:1px solid #ddf7ff45;transition:background .18s}
+.app .incidentWindow .expandStreet:hover svg{background:#165f8de0}
+.app .incidentWindow .frameCorner{border-top:0;border-right:0;top:auto;right:auto}
+.app .incidentWindow[data-enlarged]{width:min(47vw,86vh,920px)}
+.app .incidentWindow[data-enlarged] button.expandStreet{cursor:zoom-out}
+@media(max-width:760px) and (orientation:portrait){
+ .app .incidentWindow[data-enlarged]{width:min(93vw,500px)}
+ .app .incidentWindow[data-enlarged] .incidentViewport{height:min(36vh,59vw)}
+}
+@media(max-height:620px) and (orientation:landscape){
+ .app .incidentWindow[data-enlarged]{width:min(41vw,73vh)}
+ .app .incidentWindow[data-enlarged] .incidentViewport{height:min(29vh,calc(100vh - 242px))}
+ .app .incidentWindow button.expandStreet svg{right:4px;top:4px;width:24px;height:24px;padding:5px}
+}
+@media(max-height:375px) and (orientation:landscape){
+ .app .incidentWindow[data-enlarged]{width:min(41vw,73vh)}
+ .app .incidentWindow[data-enlarged] .incidentViewport{height:clamp(46px,calc(100vh - 243px),87px)}
+}

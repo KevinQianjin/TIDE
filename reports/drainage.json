@@ -1,0 +1,259 @@
+{
+  "worlds": 72,
+  "samples": 64872,
+  "worst": 1.2349232747510541e-11,
+  "crossCheck": {
+    "values": 4670784,
+    "maxDelta": {
+      "depth": 4.070077608275824e-13,
+      "ratio": 1.255662240851052e-13,
+      "flow": 1.176836406102666e-14,
+      "capacity": 0,
+      "spill": 2.8421709430404007e-13,
+      "stored": 5.115907697472721e-13
+    }
+  },
+  "units": "seconds, mm/h, % capacity removed, instantaneous L/s and cumulative m3",
+  "table": [
+    {
+      "rain": 0,
+      "clog": 0,
+      "outL": 0,
+      "spillL": 0,
+      "lost6": 0,
+      "lost15": 0,
+      "retained": 0,
+      "firstSpill": null
+    },
+    {
+      "rain": 0,
+      "clog": 50,
+      "outL": 0,
+      "spillL": 0,
+      "lost6": 0,
+      "lost15": 0,
+      "retained": 0,
+      "firstSpill": null
+    },
+    {
+      "rain": 0,
+      "clog": 75,
+      "outL": 0,
+      "spillL": 0,
+      "lost6": 0,
+      "lost15": 0,
+      "retained": 0,
+      "firstSpill": null
+    },
+    {
+      "rain": 0,
+      "clog": 100,
+      "outL": 0,
+      "spillL": 0,
+      "lost6": 0,
+      "lost15": 0,
+      "retained": 0,
+      "firstSpill": null
+    },
+    {
+      "rain": 15,
+      "clog": 0,
+      "outL": 156,
+      "spillL": 0,
+      "lost6": 0,
+      "lost15": 0,
+      "retained": 4.41,
+      "firstSpill": null
+    },
+    {
+      "rain": 15,
+      "clog": 50,
+      "outL": 153,
+      "spillL": 0,
+      "lost6": 0,
+      "lost15": 0,
+      "retained": 5.21,
+      "firstSpill": null
+    },
+    {
+      "rain": 15,
+      "clog": 75,
+      "outL": 143,
+      "spillL": 0,
+      "lost6": 0,
+      "lost15": 0,
+      "retained": 6.93,
+      "firstSpill": null
+    },
+    {
+      "rain": 15,
+      "clog": 100,
+      "outL": 0,
+      "spillL": 159,
+      "lost6": 4.96,
+      "lost15": 45.83,
+      "retained": 34.07,
+      "firstSpill": 329
+    },
+    {
+      "rain": 35,
+      "clog": 0,
+      "outL": 382,
+      "spillL": 0,
+      "lost6": 0,
+      "lost15": 0,
+      "retained": 5.37,
+      "firstSpill": null
+    },
+    {
+      "rain": 35,
+      "clog": 50,
+      "outL": 378,
+      "spillL": 0,
+      "lost6": 0,
+      "lost15": 0,
+      "retained": 6.38,
+      "firstSpill": null
+    },
+    {
+      "rain": 35,
+      "clog": 75,
+      "outL": 308,
+      "spillL": 76,
+      "lost6": 0.08,
+      "lost15": 9.88,
+      "retained": 8.69,
+      "firstSpill": 359
+    },
+    {
+      "rain": 35,
+      "clog": 100,
+      "outL": 0,
+      "spillL": 384,
+      "lost6": 64.17,
+      "lost15": 151.63,
+      "retained": 34.8,
+      "firstSpill": 183
+    },
+    {
+      "rain": 70,
+      "clog": 0,
+      "outL": 771,
+      "spillL": 0,
+      "lost6": 0,
+      "lost15": 0,
+      "retained": 6.22,
+      "firstSpill": null
+    },
+    {
+      "rain": 70,
+      "clog": 50,
+      "outL": 616,
+      "spillL": 156,
+      "lost6": 16.01,
+      "lost15": 35.82,
+      "retained": 7.42,
+      "firstSpill": 252
+    },
+    {
+      "rain": 70,
+      "clog": 75,
+      "outL": 308,
+      "spillL": 464,
+      "lost6": 88.14,
+      "lost15": 159.46,
+      "retained": 10.24,
+      "firstSpill": 153
+    },
+    {
+      "rain": 70,
+      "clog": 100,
+      "outL": 0,
+      "spillL": 772,
+      "lost6": 173.05,
+      "lost15": 337.41,
+      "retained": 35.44,
+      "firstSpill": 116
+    },
+    {
+      "rain": 110,
+      "clog": 0,
+      "outL": 1068,
+      "spillL": 139,
+      "lost6": 18.29,
+      "lost15": 35.01,
+      "retained": 7.56,
+      "firstSpill": 183
+    },
+    {
+      "rain": 110,
+      "clog": 50,
+      "outL": 616,
+      "spillL": 592,
+      "lost6": 112.05,
+      "lost15": 195.66,
+      "retained": 9.03,
+      "firstSpill": 139
+    },
+    {
+      "rain": 110,
+      "clog": 75,
+      "outL": 308,
+      "spillL": 900,
+      "lost6": 198.73,
+      "lost15": 349.8,
+      "retained": 12.56,
+      "firstSpill": 105
+    },
+    {
+      "rain": 110,
+      "clog": 100,
+      "outL": 0,
+      "spillL": 1208,
+      "lost6": 291.2,
+      "lost15": 549.45,
+      "retained": 36.46,
+      "firstSpill": 86
+    },
+    {
+      "rain": 140,
+      "clog": 0,
+      "outL": 1122,
+      "spillL": 420,
+      "lost6": 82.65,
+      "lost15": 133.04,
+      "retained": 7.62,
+      "firstSpill": 98
+    },
+    {
+      "rain": 140,
+      "clog": 50,
+      "outL": 616,
+      "spillL": 926,
+      "lost6": 205.8,
+      "lost15": 341.06,
+      "retained": 9.12,
+      "firstSpill": 98
+    },
+    {
+      "rain": 140,
+      "clog": 75,
+      "outL": 308,
+      "spillL": 1234,
+      "lost6": 297.16,
+      "lost15": 504.56,
+      "retained": 12.75,
+      "firstSpill": 88
+    },
+    {
+      "rain": 140,
+      "clog": 100,
+      "outL": 0,
+      "spillL": 1542,
+      "lost6": 392.67,
+      "lost15": 709.21,
+      "retained": 36.5,
+      "firstSpill": 74
+    }
+  ]
+}

@@ -1,0 +1,963 @@
+{
+  "width": 1440,
+  "height": 900,
+  "clock": "native",
+  "method": "Mean of rendered frames per second over complete in-scene intervals. Real time, headless Chromium, adaptive drawing buffer. The free run disables browser vsync. Neither profile measures a physical monitor.",
+  "profiles": {
+    "harbour": {
+      "fps": 60,
+      "minIntervalFPS": 59.99,
+      "frames": 454,
+      "elapsedMs": 7567,
+      "quality": 0.9612,
+      "sprays": 0,
+      "size": [
+        1384,
+        865
+      ],
+      "samples": [
+        {
+          "frames": 91,
+          "ms": 1516.7000000000007,
+          "paced": false,
+          "quality": 0.89,
+          "w": 1281,
+          "h": 801,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 48,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 90,
+          "ms": 1500.2999999999993,
+          "paced": false,
+          "quality": 0.89,
+          "w": 1281,
+          "h": 801,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 88,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1516.3999999999996,
+          "paced": false,
+          "quality": 0.89,
+          "w": 1281,
+          "h": 801,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 88,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1516.6000000000004,
+          "paced": false,
+          "quality": 0.9612,
+          "w": 1384,
+          "h": 865,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 88,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 0,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1517,
+          "paced": false,
+          "quality": 0.9612,
+          "w": 1384,
+          "h": 865,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 40,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 48,
+            "street": 88
+          },
+          "streak": 0
+        }
+      ]
+    },
+    "street": {
+      "fps": 60,
+      "minIntervalFPS": 59.99,
+      "frames": 453,
+      "elapsedMs": 7550.4,
+      "quality": 1,
+      "sprays": 0,
+      "size": [
+        1440,
+        900
+      ],
+      "samples": [
+        {
+          "frames": 90,
+          "ms": 1500.2999999999993,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 48,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1516.6000000000022,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 56,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1516.5,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 88,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 90,
+          "ms": 1500.199999999997,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 88,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 0,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1516.800000000003,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 40,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 48,
+            "street": 88
+          },
+          "streak": 0
+        }
+      ]
+    },
+    "rain-bus": {
+      "fps": 60,
+      "minIntervalFPS": 59.99,
+      "frames": 543,
+      "elapsedMs": 9050.1,
+      "quality": 1,
+      "sprays": 1205,
+      "size": [
+        1440,
+        900
+      ],
+      "samples": [
+        {
+          "frames": 91,
+          "ms": 1516.699999999997,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 74,
+            "braking": 48,
+            "drops": 0,
+            "largest": 0.02166321672646377,
+            "wetDepth": 0.022625431427554986,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 90,
+          "ms": 1500.300000000003,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 48,
+            "drops": 1002,
+            "largest": 0.47681814140624496,
+            "wetDepth": 0.02262062098129262,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1516.300000000003,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 48,
+            "drops": 1205,
+            "largest": 0.6429458084484323,
+            "wetDepth": 0.022623126138217153,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 90,
+          "ms": 1500.0999999999985,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 88,
+            "drops": 994,
+            "largest": 0.4702127710296252,
+            "wetDepth": 0.022604234089462816,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1516.5999999999985,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 88,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 0,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 90,
+          "ms": 1500.0999999999985,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 202,
+            "braking": 40,
+            "drops": 480,
+            "largest": 0.20397873999304839,
+            "wetDepth": 0.022619811637798297,
+            "moving": 48,
+            "street": 88
+          },
+          "streak": 0
+        }
+      ]
+    },
+    "rain-walk": {
+      "fps": 60,
+      "minIntervalFPS": 59.99,
+      "frames": 453,
+      "elapsedMs": 7550.3,
+      "quality": 1,
+      "sprays": 1173,
+      "size": [
+        1440,
+        900
+      ],
+      "samples": [
+        {
+          "frames": 91,
+          "ms": 1516.699999999997,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 88,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 0,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 90,
+          "ms": 1500.1000000000058,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 48,
+            "drops": 715,
+            "largest": 0.3642619350833611,
+            "wetDepth": 0.022624590243688708,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1516.5,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 48,
+            "drops": 1173,
+            "largest": 0.6372332532045958,
+            "wetDepth": 0.02261363022429882,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 90,
+          "ms": 1500.0999999999985,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 88,
+            "drops": 1173,
+            "largest": 0.5617513061096336,
+            "wetDepth": 0.022621568192772147,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1516.9000000000015,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 88,
+            "drops": 229,
+            "largest": 0.12550001144803732,
+            "wetDepth": 0.022608651632493645,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        }
+      ]
+    },
+    "rain-boat": {
+      "fps": 60,
+      "minIntervalFPS": 59.99,
+      "frames": 455,
+      "elapsedMs": 7583.7,
+      "quality": 1,
+      "sprays": 1240,
+      "size": [
+        1440,
+        900
+      ],
+      "samples": [
+        {
+          "frames": 91,
+          "ms": 1517,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 88,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 0,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1517,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 48,
+            "drops": 476,
+            "largest": 0.2395199971994233,
+            "wetDepth": 0.022623019476414964,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1516.1000000000058,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 48,
+            "drops": 1213,
+            "largest": 0.6088976342158782,
+            "wetDepth": 0.022620627461219494,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1516.5999999999913,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 88,
+            "drops": 1240,
+            "largest": 0.6235512739599851,
+            "wetDepth": 0.022625392508347913,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 91,
+          "ms": 1517,
+          "paced": false,
+          "quality": 1,
+          "w": 1440,
+          "h": 900,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 88,
+            "drops": 524,
+            "largest": 0.2522708593550534,
+            "wetDepth": 0.022602856676688866,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        }
+      ]
+    }
+  },
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5050 Laptop GPU (0x00002D98) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

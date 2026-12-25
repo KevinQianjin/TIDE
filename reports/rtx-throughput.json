@@ -1,0 +1,337 @@
+{
+  "width": 1440,
+  "height": 900,
+  "clock": "free",
+  "method": "Mean of rendered frames per second over complete in-scene intervals. Real time, headless Chromium, adaptive drawing buffer. The free run disables browser vsync. Neither profile measures a physical monitor.",
+  "profiles": {
+    "harbour": {
+      "fps": 34.81,
+      "minIntervalFPS": 34.51,
+      "frames": 105,
+      "elapsedMs": 3016.6,
+      "quality": 0.89,
+      "sprays": 0,
+      "size": [
+        1281,
+        801
+      ],
+      "samples": [
+        {
+          "frames": 52,
+          "ms": 1506.6000000000004,
+          "paced": false,
+          "quality": 0.89,
+          "w": 1281,
+          "h": 801,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 88,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 48,
+            "street": 88
+          },
+          "streak": 1
+        },
+        {
+          "frames": 53,
+          "ms": 1510,
+          "paced": false,
+          "quality": 0.89,
+          "w": 1281,
+          "h": 801,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 48,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        }
+      ]
+    },
+    "street": {
+      "fps": 42.95,
+      "minIntervalFPS": 42.68,
+      "frames": 136,
+      "elapsedMs": 3166.6,
+      "quality": 0.89,
+      "sprays": 0,
+      "size": [
+        1281,
+        801
+      ],
+      "samples": [
+        {
+          "frames": 67,
+          "ms": 1569.699999999999,
+          "paced": false,
+          "quality": 0.89,
+          "w": 1281,
+          "h": 801,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 88,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 69,
+          "ms": 1596.9000000000015,
+          "paced": false,
+          "quality": 0.89,
+          "w": 1281,
+          "h": 801,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 40,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 48,
+            "street": 88
+          },
+          "streak": 0
+        }
+      ]
+    },
+    "rain-bus": {
+      "fps": 45.32,
+      "minIntervalFPS": 45.2,
+      "frames": 146,
+      "elapsedMs": 3221.6,
+      "quality": 0.89,
+      "sprays": 6027,
+      "size": [
+        1281,
+        801
+      ],
+      "samples": [
+        {
+          "frames": 72,
+          "ms": 1584.4000000000015,
+          "paced": false,
+          "quality": 0.89,
+          "w": 1281,
+          "h": 801,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 202,
+            "braking": 88,
+            "drops": 6027,
+            "largest": 0.4023194595725416,
+            "wetDepth": 0.02262117103384741,
+            "moving": 48,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 74,
+          "ms": 1637.2000000000007,
+          "paced": false,
+          "quality": 0.89,
+          "w": 1281,
+          "h": 801,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 0,
+            "braking": 88,
+            "drops": 0,
+            "largest": 0,
+            "wetDepth": 0,
+            "moving": 0,
+            "street": 88
+          },
+          "streak": 0
+        }
+      ]
+    },
+    "rain-walk": {
+      "fps": 45.55,
+      "minIntervalFPS": 44.93,
+      "frames": 140,
+      "elapsedMs": 3073.8,
+      "quality": 0.89,
+      "sprays": 1233,
+      "size": [
+        1281,
+        801
+      ],
+      "samples": [
+        {
+          "frames": 72,
+          "ms": 1560.199999999997,
+          "paced": false,
+          "quality": 0.89,
+          "w": 1281,
+          "h": 801,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 168,
+            "braking": 88,
+            "drops": 1233,
+            "largest": 0.16078567825387985,
+            "wetDepth": 0.022621142870198143,
+            "moving": 40,
+            "street": 88
+          },
+          "streak": 0
+        },
+        {
+          "frames": 68,
+          "ms": 1513.6000000000022,
+          "paced": false,
+          "quality": 0.89,
+          "w": 1281,
+          "h": 801,
+          "renderCalls": 1,
+          "xray": false,
+          "traffic": {
+            "drivers": 0,
+            "slow": 0,
+            "detours": 0,
+            "held": 0,
+            "moves": 0,
+            "closed": 0,
+            "crossings": 0,
+            "queued": 0,
+            "waiting": 0,
+            "joining": 0,
+            "longest": 0,
+            "released": 0
+          },
+          "tyres": {
+            "contacts": 95,
+            "braking": 40,
+            "drops": 15,
+            "largest": 0.02503752538969161,
+            "wetDepth": 0.02262302237285171,
+            "moving": 48,
+            "street": 88
+          },
+          "streak": 0
+        }
+      ]
+    }
+  },
+  "gpu": "ANGLE (NVIDIA, NVIDIA GeForce RTX 5050 Laptop GPU (0x00002D98) Direct3D11 vs_5_0 ps_5_0, D3D11)"
+}

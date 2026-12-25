@@ -1,0 +1,267 @@
+/* First level: three choices in the city, one changing task strip on the map. */
+.launchStrip{position:absolute;bottom:max(var(--edge),calc(env(safe-area-inset-bottom) + 16px));left:50%;transform:translateX(-50%);z-index:6;max-width:calc(100vw - 20px)}
+.launchStrip .launchGlass,.app .surveyPane .island{position:relative;border-radius:34px!important;isolation:isolate;box-shadow:0 16px 48px #01132435,0 2px 8px #001f321a,inset 0 0 0 1px #fff8,inset 0 1px 0 #fffb!important}
+.launchStrip .launchGlass{padding:6px!important;background:linear-gradient(164deg,#fcfcffca,#e9f2fac2)!important;backdrop-filter:blur(24px) saturate(158%)}
+.launchItems,.launchItems button,.islandRow,.islandKey,.readout,.rainInputs,.rainInputs label>span,.track,.returnStorm,.noteActions,.mapHead,.mapNote button,.pipeEnds,.toolVisit{display:flex;align-items:center}
+.launchItems{position:relative;z-index:1;gap:1px;color:#082943;white-space:nowrap}
+.launchItems button{height:52px;justify-content:center;gap:9px;padding-inline:21px;position:relative;border-radius:30px;font-weight:700;font-size:16px;letter-spacing:-.02em;transition:background .2s,color .15s}
+.launchItems button+button:before{content:'';position:absolute;left:-1px;width:1px;height:17px;background:#44658c40}
+.launchItems button svg{width:21px;height:21px;color:#0362b3;stroke-width:2.1}
+.launchItems button:hover{background:#ffffff94;color:#003a72}
+.launchItems button:active{background:#d0e9ffcb;scale:.98}
+.app[data-compact=on] .surveyPane{left:50%;transform:translateX(-50%);right:auto;top:auto;bottom:max(var(--edge),calc(env(safe-area-inset-bottom) + 10px));width:min(calc(100vw - 22px),477px);max-width:none;height:auto;max-height:none;z-index:6}
+.app[data-compact=on][data-drain=on] .surveyPane{width:min(calc(100vw - 22px),566px)}
+.app[data-compact=on] .surveyPane .floatingInspector{width:100%;max-height:none;display:block;overflow:visible}
+.app .surveyPane .island{width:100%;max-height:none!important;display:block;overflow:hidden;pointer-events:auto;color:#f4fbff;background:linear-gradient(158deg,#113752e8,#04192be8)!important;backdrop-filter:blur(21px) saturate(143%);box-shadow:0 12px 42px #00193550,0 1px 6px #00132624,inset 0 0 0 1px #a4e2ff61,inset 0 1px 0 #ffffff70!important;padding:8px!important}
+.app .island:is(.quickCard,.drainCard):before{display:none}
+.app .island.floodCard{border-radius:27px!important;padding:5px 9px 9px!important}
+.islandRow,.rainInputs,.track{position:relative;z-index:2;min-width:0;gap:6px}
+.islandKey,.mapNote button{justify-content:center}
+.islandKey{flex:none;min-width:40px;height:44px;padding:0 8px;gap:5px;border-radius:24px;font-size:13px;line-height:1.1;font-weight:650;color:#c4eaff;touch-action:manipulation}
+.islandKey svg{width:19px;height:19px}
+.islandKey[data-home]{color:white;padding:0;background:#dbeaff12;margin-right:3px;border-radius:50%;width:42px;height:42px}
+.islandKey[data-home] svg{width:22px;height:22px}
+.island button{cursor:pointer;touch-action:manipulation}
+.island button:disabled{cursor:default}
+.islandKey:hover,.islandKey[data-home]:hover,.returnStorm:hover,.island .readout:hover,.inlineAction:hover{background:#bfecff26;color:#fff}
+.island .readout{min-width:0;flex:1;line-height:1.2;text-align:left;border-radius:14px;padding:4px 5px;gap:7px;color:white;font-variant-numeric:tabular-nums}
+.readout>span{min-width:0;display:block}
+.readout [data-finding]{display:block;font-size:16px;font-weight:710;line-height:1.3;letter-spacing:-.01em}
+.app .island .readout small{display:block;font-size:12.5px;font-weight:550;line-height:1.32;letter-spacing:0;margin-top:3px;color:#bee0f6}
+.app .readout .visitCounter{display:inline;background:none;font:inherit;color:inherit;padding:0;margin:0}
+.readout>svg{color:#b4dbee;flex:none;height:16px;width:16px}
+.app .island .quickActions{margin:0;padding:0;flex:none}
+.app .island .quickActions>button{width:auto;min-width:117px!important;min-height:46px;height:auto!important;font-size:15px!important;padding:0 19px!important;letter-spacing:-.01em;gap:5px!important;line-height:1.24}
+.app .island .quickActions>button svg{height:16px;width:16px}
+.app .island .meterFee{font-size:12px;margin-inline-start:2px}
+.app[data-guided=on] .island .readout svg{opacity:.65}
+.app .rainInputs{gap:22px;margin:0 10px 4px;padding:6px 0 1px;border-bottom:1px solid #bce3ff21;font-size:12.5px;line-height:1.25;color:#c6e6fa}
+.rainInputs label{flex:1;min-width:0;cursor:ew-resize}
+.rainInputs label>span{gap:5px;line-height:18px;white-space:nowrap;font-weight:620}
+.rainInputs b{margin-left:auto;letter-spacing:-.02em;color:#fff;font-variant-numeric:tabular-nums}
+.rainInputs svg{width:16px;height:16px;flex:none}
+.rainInputs .synthetic,.rainInputs .returnStorm{color:#b1cfdf;font-weight:600;font-size:12px}
+.rainInputs .returnStorm{height:39px;padding:0 7px;border-radius:16px;gap:4px;background:#d6f5ff12;color:#cbf1ff}
+.island input[type=range]{display:block;flex:1;appearance:none;outline-offset:0;min-width:0;width:100%;height:25px;cursor:ew-resize;margin:0;padding:0;border:0;background:none;touch-action:pan-y;accent-color:#8eeaff}
+.island input[type=range]::-webkit-slider-runnable-track{height:4px;background:#91cfea70;border-radius:12px}
+.island input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;border:1px solid #f0ffff;margin-top:-5px;width:15px;height:15px;border-radius:50%;background:linear-gradient(140deg,#fff,#c1eaff);box-shadow:0 0 0 1px #00406965,0 2px 7px #0018325e}
+.island input[type=range]:active::-webkit-slider-thumb{scale:1.23}
+.app .island .track{margin:0 9px 5px 6px;border-bottom:1px solid #c8e5fa25;padding:0 0 5px;gap:12px;color:#cde8fc;flex-wrap:nowrap;font-size:12px;line-height:1.28;font-variant-numeric:tabular-nums}
+.track .islandKey{height:40px;background:#bce5ff15;color:#9fe9ff}
+.track span{white-space:nowrap}
+.track span b,.track b{font-size:13px;color:white;display:block}
+.track span b[data-offset]{color:#7beeff}
+.track .inlineAction{color:#8ff4ff;font-weight:710;min-height:38px;padding:0 9px;border-radius:17px}
+.floodTime>div{flex:1;position:relative;padding-bottom:13px;margin:0 12px;min-width:24px}
+.island .floodTime input[type=range]{height:27px}
+.island .floodTime input::-webkit-slider-thumb{background:#88f3ff}
+.app .island .forecastStops{bottom:0;left:8px;right:8px}
+.app .island .forecastStops i{font-size:11px;font-weight:550}
+.app .island .forecastStops i:last-child{transform:translateX(-77%)}
+.app .island button:focus-visible,.launchItems button:focus-visible,.app .mapNote :focus-visible,.app .flagPin:focus-visible{outline:2px solid #fff;outline-offset:-2px;box-shadow:0 0 0 2px #2288dd}
+/* A persistent flag follows each pipe in projected world coordinates. */
+.app .noteAnchor,.app .flagAnchor{position:absolute;z-index:10;visibility:hidden;width:0;height:0;top:0;left:0}
+.app .noteAnchor{z-index:22}
+.app:has(.mapNote) .pins{z-index:7}
+.markedPipe,.pickedPipe{position:absolute;left:0;top:0;height:4px;pointer-events:none;border-radius:10px;background:repeating-linear-gradient(90deg,#fff7de 0 5px,#c51661 5px 12px);box-shadow:0 0 0 1px #590533,0 0 12px #f3358c}
+.pickedPipe{height:2px;background:white;box-shadow:0 0 12px #fff}
+.flagPin{pointer-events:all;position:absolute;left:0;bottom:2px;transform:translate(-50%,0);background:#af1753;color:#fff;border-radius:25px 25px 25px 4px;display:grid;place-items:center;box-shadow:0 0 0 1px #fff,0 2px 7px #0006;width:27px;height:27px}
+.flagPin:after{content:'';position:absolute;inset:-4px}
+.mapNote{width:231px;max-width:calc(100vw - 20px);max-height:calc(100dvh - 90px);overflow:auto;pointer-events:all;position:absolute;top:0;left:0;font-size:13px;border:1px solid #a5e6ff88;color:white;background:linear-gradient(158deg,#103956f7,#05192df2);box-shadow:0 14px 42px #0006,inset 0 1px 0 #ffffff3b;border-radius:22px;padding:8px;backdrop-filter:blur(18px);font-weight:600}
+.mapNote p{font-size:12px;padding:1px 8px 7px;margin:0;color:#c6e2f9}
+.noteActions,.pipeEnds,.toolVisit,.mapNote button{gap:5px}
+.mapHead{justify-content:space-between;padding-bottom:1px}
+.mapNote button{min-height:37px;min-width:34px;padding:0 8px;border-radius:17px}
+.mapHead button:first-child{color:white;font-size:15px;font-weight:720}
+.noteActions button,.pipeEnds button,.toolVisit label{flex:1;background:#d0f2ff12;white-space:nowrap;color:#cef0ff}
+.mapNote button:hover{background:#90e9ff25}
+.noteActions button[aria-pressed=true]{background:#a71850;color:white}
+.pipeEnds{margin-top:5px;background:#020d1c4d;border-radius:17px;padding:3px}
+.pipeEnds button{min-height:32px;background:none}
+.pipeEnds button[aria-pressed=true]{background:#c8ebff35;color:#fff}
+.mapNote .mapAction{margin-top:6px;width:100%;min-height:39px;background:#92ebff;color:#002037;font-weight:720}
+.mapNote .mapAction:hover{background:#fff}
+.toolVisit{flex-direction:column;gap:0;margin-top:6px}
+.toolVisit label{display:flex;position:relative;width:100%;border-radius:17px}
+.toolVisit select{border-radius:17px;appearance:none;border:0;background:none;min-height:38px;padding:0 19px 0 9px;font-size:12px;width:100%;color:white}
+.toolVisit select option{background:#09273a}
+.toolVisit label svg{position:absolute;top:11px;right:6px;pointer-events:none}
+.sealPoint>div{display:flex;gap:4px;align-items:center}
+.sealPoint .mapAction{margin:0;flex:1}
+.app[data-compact=on] .pinSpot[data-priority="1"]:not(:hover,:focus-within) .mapPin,.app[data-compact=on] .pinSpot[data-priority="2"]:not(:hover,:focus-within) .mapPin{background:transparent;box-shadow:none;color:#d1efff;opacity:.84;text-shadow:0 1px 2px #001220,0 0 5px #001220}
+.app[data-guided=on] .pinSpot[data-priority="1"] .mapPin:not(:hover,:focus-visible),.app[data-guided=on] .pinSpot[data-priority="1"] .stem{opacity:0}
+@media(max-width:600px){
+ .launchStrip{width:min(420px,calc(100vw - 22px));bottom:max(20px,calc(env(safe-area-inset-bottom) + 13px))}
+ .launchItems button{padding-inline:8px;flex:1 1 auto;height:49px;font-size:14px;gap:5px}
+ .launchItems button svg{width:17px;height:17px}
+ .app[data-compact=on] .surveyPane{width:min(calc(100vw - 16px),477px)}
+ .app[data-compact=on][data-drain=on] .surveyPane{width:calc(100vw - 16px)}
+ .app .surveyPane .island{padding:6px!important}
+ .app .island.floodCard{padding:4px 7px 7px!important}
+ .islandRow{gap:2px}
+ .islandKey{min-width:34px;padding:0 6px;gap:2px}
+ .islandKey[data-home]{width:36px;min-width:36px;height:36px;margin-right:2px}
+ .readout [data-finding]{font-size:14px}
+ .app .island .readout{gap:4px;padding-inline:3px}
+ .readout>svg{height:14px;width:14px}
+ .app .island .readout small{font-size:11.5px}
+ .app .island .quickActions>button{min-width:89px!important;padding-inline:13px!important;font-size:13.5px!important;min-height:44px}
+ .app .island .quickActions .meterFee{display:none}
+ .app .rainInputs{gap:14px;margin-inline:6px;font-size:12px}
+ .rainInputs .synthetic,.rainInputs .returnStorm{font-size:11px}
+ .rainInputs .returnStorm{padding-inline:3px}
+ .app .island .track{gap:7px;margin-inline:4px}
+ .islandKey.switchGround{flex-direction:column;font-size:10px;line-height:1.13}
+ .app .island .forecastStops i{font-size:10px}
+ .app .island .forecastStops i:nth-child(even){display:none}
+}
+@media(max-width:430px){
+ .rainInputs svg{display:none}
+ .readout>svg{width:13px;height:13px}
+ .app .island .readout{gap:3px}
+ .app .quickPanel .readout>svg{display:none}
+ .app .rainInputs{gap:12px}
+ .app.en .island .quickActions svg{display:none}
+ .app .island .quickActions>button{padding-inline:11px!important}
+ .launchItems button{padding-inline:5px;gap:4px}
+}
+@media(max-width:367px){
+ .launchItems button{padding-inline:7px;gap:2px;font-size:13px}
+ .launchItems button svg{display:none}
+ .app .island .quickActions svg,.app .island .liveFlow{display:none}
+ .app .island .quickActions>button{min-width:74px!important;padding:0 9px!important;font-size:12.5px!important}
+ .app .rainInputs{gap:9px;font-size:11px}
+ .islandKey[data-home]{min-width:31px;width:31px}
+ .islandKey:not([data-home]){padding-inline:4px}
+ .app .rainInputs .returnStorm{font-size:10px}
+ .app .island .track{font-size:11px;gap:4px}
+ .app .forecastStops i:nth-child(3){display:none}
+ .readout [data-finding]{font-size:13px}
+ .app .island .readout small{font-size:11px}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .app[data-compact=on] .surveyPane,.launchStrip{bottom:7px}
+ .app .rainInputs{padding-block:2px;margin-bottom:2px}
+ .app .island.floodCard{padding-block:4px!important}
+ .island .rainInputs input[type=range]{height:21px}
+ .mapNote{max-height:calc(100dvh - 64px)}
+ .app .island .quickActions>button{min-height:40px;font-size:14px!important}
+ .app .island .track{margin-block:0;padding-block:0}
+ .app .island .readout small{margin-top:0}
+}
+
+.mapRain{margin-top:5px}
+.app .rainBoundary{flex:1.16;min-width:0}
+.rainBoundary>span{display:flex;align-items:center;gap:4px;line-height:18px;font-weight:635;white-space:nowrap}
+.rainBoundary select{width:auto;max-width:57%;font-weight:670;background:transparent;color:#ddf2ff;cursor:pointer;font-size:inherit;border:none;padding:0}
+.rainBoundary option{background:#0a293e}
+.app .island .designRow .readout small{overflow-wrap:anywhere;white-space:normal}
+.app .pinSpot[data-configured=true] .mapPin{background:#a71953!important;color:#fff!important;box-shadow:0 0 0 2px #ffdfe9,0 2px 16px #aa0e5599!important;opacity:1!important}
+.app .pinSpot[data-configured=true] .targetDot{width:14px;height:14px;background:#cc1a61;box-shadow:0 0 0 5px #ff247a44}
+.app .pinSpot[data-centre=true] .targetDot{outline:2px dashed #bef3ff;outline-offset:7px}
+.app[data-design=on] .pinSpot .mapPin{padding:10px 13px!important;background:#093b5aef!important;opacity:1!important;box-shadow:0 0 0 1px #a5dbffa3!important;color:white!important}
+.app[data-design=on] .pinSpot[data-configured=true] .mapPin{background:#a71953!important}
+.app[data-design=on] .pinSpot .mapPin:after{inset:-3px}
+.app .riskKey{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;margin:15px 0;color:#d3edff}
+.riskKey i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.app .islandRow .switchGround{flex-direction:column;gap:3px;font-size:11px;min-width:39px;height:47px;justify-content:center}
+.app .islandRow .switchGround svg{height:17px;width:17px}
+.app .islandRow .quickActions{max-width:48%}
+.app .islandRow .readout [data-finding],.app .islandRow .readout small{white-space:normal;overflow-wrap:anywhere}
+.app .islandRow .quickActions button{white-space:normal;text-align:center;text-wrap:balance;flex-basis:auto}
+.app .islandRow .quickActions button [data-glass-letter]{display:inline-block}
+.app .rainBoundary>span{justify-content:space-between}
+@media(max-height:620px) and (orientation:landscape){
+ .app[data-compact=on] .surveyPane{bottom:max(7px,env(safe-area-inset-bottom))}
+ .app .island .islandRow .quickActions button{padding-inline:12px!important}
+ .app .island .readout [data-finding]{font-size:14px}
+ .app .island .readout small{font-size:11.5px}
+ .app .island .islandKey{font-size:11px;min-width:34px}
+ .app .island .meterFee{display:none}
+}
+.app .quickPanel .readout {min-width:80px}
+@media(max-width:480px){
+ .app .islandRow .switchGround{padding-inline:2px;min-width:33px;font-size:10.5px}
+ .rainBoundary select{max-width:62%}
+ .app .rainInputs{gap:9px}
+ .app .rainInputs .synthetic{font-size:10.5px}
+ .app .readout .visitCounter{display:none}
+ .app .island .islandRow .quickActions>button{min-width:0!important;white-space:normal;padding-inline:11px!important;line-height:1.2}
+ .app .quickPanel .islandRow .quickActions{max-width:30%}
+ .app .quickPanel .readout {min-width:60px}
+ .app[data-design=on] .pinSpot .mapPin{padding:6px 7px!important}
+ .app .islandRow .lensKey svg{width:17px}
+}
+@media(max-width:385px){
+ .rainBoundary>span{gap:1px}
+ .app .rainInputs{gap:7px;margin-inline:3px}
+ .app .rainInputs .synthetic{font-size:10px}
+ .rainBoundary select{max-width:55%;font-size:10.5px}
+ .app .island .islandRow .quickActions>button{padding-inline:9px!important}
+ .app .quickPanel .readout{min-width:45px}
+ .app .readout [data-finding]{font-size:12px}
+ .app.en .islandRow .switchGround{font-size:10px}
+ .app.en .quickPanel .lensKey{min-width:26px;padding-inline:4px}
+}
+
+.app .readout .meterFee,.app [data-current-depth]{white-space:nowrap}
+.app .readout small[data-saved]{white-space:normal;text-wrap:balance}
+@media(max-width:430px){
+ .app .floodPanel .island .readout small{font-size:11px;line-height:1.26}
+ .app .floodPanel .island .readout [data-finding]{font-size:13px}
+ .app .floodPanel .island .islandRow .quickActions button{max-width:109px}
+}
+@media(max-width:360px){
+ .app.en .islandRow .quickActions>button{font-size:12px!important;padding-inline:7px!important}
+ .app .floodPanel .island .islandRow .quickActions button{max-width:86px}
+ .app .floodPanel .island .readout small{font-size:10.8px}
+ .app .floodPanel .island .readout [data-finding]{font-size:12px}
+ .app .quickPanel .islandRow .quickActions button{max-width:78px}
+}
+.mapNote .lockPoint{width:100%;color:#a9e8ff;min-height:32px;margin-top:3px;font-size:12px}
+
+/* Rain centres remain distinct from the clog percentage at the same inlet. */
+.app[data-drain=on] .drainPin[data-centre] .mapPin{gap:5px;padding-inline:8px}
+.app[data-drain=on] .drainPin[data-centre]:not(.active,.surge,[data-configured],[data-risk]) .mapPin{background:#343273f7!important;color:#f7f8ff!important;box-shadow:inset 0 0 0 1px #c1c6ff,0 0 17px #5b61fd75}
+.app .drainPin .cellRate{font-size:.91em;font-weight:770;letter-spacing:-.03em;padding-inline:4px;background:#080d4750;color:#f8fcff;border-radius:7px}
+.app .drainPin .cellRate::after{content:' mm/h';font-size:.85em}
+.app .drainPin[data-centre] .targetDot{outline:2px dashed #c2ceff;outline-offset:6px}
+.app .drainPin[data-rain-selected] .targetDot{outline:2px solid #d4e8ff;outline-offset:7px}
+.mapNote .localRate{color:#b9deff;white-space:nowrap}
+@media(max-width:960px){
+ .app .drainPin .cellRate{display:none}
+ .app[data-drain=on] .drainPin[data-centre] .mapPin{gap:3px;padding-inline:6px}
+ .app .drainPin .cellIcon{width:12px;height:12px}
+}
+
+.app .island .rainInputs .returnStorm{flex-direction:column;gap:1px;justify-content:center;height:44px}
+.app .island .returnStorm>span{display:flex;align-items:center;gap:3px}
+.app .island .returnStorm>span svg{width:13px;height:13px}
+.app .island .returnStorm small{display:block;font-size:10.5px;color:#bcd6e8}
+.app .island .staticSummary:hover{background:none}
+.app .island .readout[data-warning] strong,.floodBody .sensorLimit{color:#ffd692}
+@media(max-width:430px){
+ .app .island .returnStorm>span svg{display:none}
+ .app .island .returnStorm small{font-size:9.8px}
+}
+
+/* Keep all editable points reachable even on a small, fully populated map. */
+.pins[data-fit] .pinSpot[data-away]{visibility:hidden}
+.app .pins[data-fit] .pinSpot .mapPin{
+ top:0;translate:var(--site-x,0px) var(--site-y,0px);transform:translate(-50%,-50%);z-index:2;
+}
+.app .pins[data-fit] .pinSpot .mapPin:after{inset:-3px}
+.app .pins[data-fit] .pinSpot .stem{height:var(--stick);transform:rotate(var(--lean));transform-origin:bottom center}
+@media (max-width:1190px),(max-height:710px){
+.app .pins[data-fit][data-dense] .pinSpot .mapPin{
+ padding:5px 7px!important;gap:3px;font-size:10px;min-height:25px;min-width:37px;justify-content:center;
+}
+.app .pins[data-fit][data-dense] .pinSpot:not(.active) .mapPin span{display:none}
+.app .pins[data-fit][data-dense] .pinSpot .mapPin svg{height:11px;width:11px}
+.app .pins[data-fit][data-dense] .pinSpot.active .mapPin{outline:2px solid #d7ffff;outline-offset:1px}
+}
+
+@media (max-height:360px) and (orientation:landscape){
+ /* The active inlet's values remain on the two sliders immediately below. */
+ .app .pins[data-fit][data-dense] .drainPin.active .mapPin span{display:none}
+}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BLACK BOX · observation inbox</title>
+<script defer src="/assets/locale.js"></script>
+<style>
+body{font:18px system-ui,sans-serif;background:#0c1420;color:#f4f8ff;max-width:60rem;margin:auto;padding:2rem}
+h1{font-size:2rem}.card{border:1px solid #486986;border-radius:.6rem;padding:1rem;margin:1rem 0;background:#17263a}
+.muted{color:#b1c6dd}li{margin:.6rem 0}strong{color:#80d7ff}a{color:#80d7ff}
+</style>
+<h1>BLACK BOX · observation inbox</h1>
+<p class="muted">The judge’s phone holds the layout. This screen receives probe outcomes.</p>
+<p id="inbox-rule"><strong>Observation inbox:</strong> probe → outcome only. No hidden layout arrives before reveal.</p>
+<div class="card"><strong id="status">Waiting for the phone to seal a box</strong><p id="next"></p></div>
+<ol id="readings" class="card"></ol>
+<div id="truth" class="card" hidden></div>
+<p class="muted">Same-screen fallback: <a href="/">open the local judge builder</a>.</p>
+<script>
+const $=id=>document.getElementById(id);
+async function refresh(){
+  try{
+    const response=await fetch('/phone/state',{cache:'no-store'});
+    if(!response.ok) throw Error('Phone session unavailable');
+    const state=await response.json();
+    $('status').textContent=state.truth?'Box revealed':state.sealed?'Box sealed · '+state.steps.length+' outcomes received':'Waiting for the phone to seal a box';
+    const probe=state.next_probe;
+    $('next').textContent=probe?`Next probe: entry ${probe.entry}, angle ${probe.angle}°, speed ${probe.speed}`:'';
+    $('readings').replaceChildren();
+    for(const [index,step] of state.steps.entries()){
+      const item=document.createElement('li');
+      const o=step.observation;
+      item.textContent=`Probe ${index+1}: entry ${step.probe.entry}, angle ${step.probe.angle}°, speed ${step.probe.speed} → x ${o.exit_x}, exit speed ${o.exit_speed}, time ${o.flight_time}${o.timeout?' (timeout)':''}`;
+      $('readings').append(item);
+    }
+    $('truth').hidden=!state.truth;
+    if(state.truth) $('truth').textContent='Revealed world: '+state.truth.features.map(f=>f.kind+' at slot '+f.slot).join(', ');
+  }catch(error){$('status').textContent=error.message;}
+}
+refresh();setInterval(refresh,500);
+</script>
+</html>

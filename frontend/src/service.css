@@ -1,0 +1,221 @@
+/* The same bottom bar always follows the current task. */
+.serviceUI .serviceCard{pointer-events:auto}
+.app.serviceUI .serviceCard .quickActions button{font-weight:700!important;padding-inline:18px!important;gap:6px!important}
+.app.serviceUI .island .quickActions button:disabled{opacity:.57;filter:saturate(.65)}
+.app.serviceUI .serviceCard .quickActions button:focus-visible{outline-offset:-3px}
+.app.serviceUI .serviceCard .readout{padding:4px 7px;gap:9px}
+.app.serviceUI .serviceCard .staticSummary{cursor:default}
+.app.serviceUI .island [data-finding]{font-weight:705;letter-spacing:.002em}
+.serviceUI .setupDefaults{display:flex;align-items:center;gap:22px;margin:0 13px 4px;padding:2px 0 7px;border-bottom:1px solid #d4efff29;position:relative}
+.serviceUI .setupDefaults label{display:flex;align-items:center;justify-content:space-between;flex:1;gap:7px;color:#cef0ff;font-size:13px;font-weight:570;white-space:nowrap}
+.serviceUI .setupDefaults select{background:#cdeeff21;border-radius:22px;font-weight:640;padding:7px 12px;cursor:pointer;color:white;border:1px solid #c8fcff1f;min-width:82px;line-height:1.15}
+.serviceUI .setupDefaults option{background:#073047}
+.serviceUI .setupDefaults select:focus-visible,.serviceUI .rainBoundary select:focus-visible{outline:2px solid #acefff}
+.app.serviceUI .island .rainInputs{font-size:13.5px;gap:24px;margin:0 13px 4px;padding-top:3px}
+.app.serviceUI .rainBoundary>span,.app.serviceUI .rainInputs label>span{min-height:28px}
+.serviceUI .rainBoundary select{padding-left:0;min-width:0;font-size:inherit}
+.serviceUI .rainBoundary button{display:grid;place-items:center;color:#caf2ff;background:#d3eeff21;border-radius:50%;width:28px;height:28px;flex:none}
+.app.serviceUI .rainInputs .rainBoundary button svg{display:block;width:14px;height:14px}
+.app.serviceUI .rainInputs .rainBoundary button{position:relative}
+.app.serviceUI .rainInputs .rainBoundary button:after{position:absolute;content:'';inset:-3px;border-radius:50%}
+.app.serviceUI .serviceCard .actionText{display:block;min-width:0;white-space:normal;text-wrap:balance;line-height:1.18;word-spacing:.025em}
+.app.serviceUI .serviceCard .quickActions button>span[data-glass-in]{min-width:0;max-width:100%;justify-content:center}
+.app.serviceUI .serviceCard .switchGround{min-width:46px}
+.app.serviceUI .serviceCard .switchGround:hover{background:#bedfff1f}
+.app.serviceUI .serviceCard .switchGround[aria-pressed=true]{color:#c6feff;background:#abf4ff22}
+.app.serviceUI .island.floodCard,.app.serviceUI .island.quickCard:has(.setupDefaults){border-radius:27px!important}
+.serviceUI .serviceCard .track small{color:#cfdef3;font-weight:540;font-size:11px}
+.app.serviceUI .track.floodTime{padding-top:1px}
+.app.serviceUI .track.floodTime .inlineAction{padding-inline:9px;border:1px solid #d7fdff2b;background:#9adfff12;line-height:1.1;color:white}
+.app.serviceUI .track.floodTime .inlineAction[aria-pressed=true]{background:#8aeeff;color:#051e3a}
+.rainSpot{position:absolute;top:0;left:0;pointer-events:none;z-index:1}
+.rainSpot:after{content:"";pointer-events:none;position:absolute;top:0;left:0;width:var(--distance);border-top:1.4px dashed #d7ddff9e;transform-origin:left;transform:rotate(var(--direction))}
+.rainSpot button{display:grid;place-items:center;border-radius:50%;width:26px;height:26px;position:absolute;top:-13px;left:-13px;z-index:2;pointer-events:auto;cursor:pointer;color:#fbffff;background:#4e34afa8;border:1px solid #e0e2ff;box-shadow:0 0 0 5px #99b4ff32,0 0 19px #818aff70}
+.rainSpot[data-chosen] button{background:#442fe4e0;box-shadow:0 0 0 5px #bcacff55,0 0 0 11px #9495e841,0 0 23px #a9a0ff85}
+.serviceUI .pinSpot{z-index:2}
+.serviceUI .pinSpot[data-missed=true] .mapPin{background:#ce1246!important;color:white!important}
+.serviceUI .pinSpot[data-missed=true] .targetDot{background:#fc476f!important}
+.app.serviceUI .jobSheet .sheetBody{padding:20px 24px 22px}
+.serviceUI .jobSheet .sheetBody>header{align-items:center;gap:12px}
+.serviceUI .jobSheet h2{font-size:21px;line-height:1.22;letter-spacing:-.02em}
+.serviceUI .jobDetails{font-size:14px;line-height:1.55;text-wrap:pretty;overflow-wrap:anywhere;font-variant-numeric:tabular-nums;color:#15334a}
+.serviceUI .jobDetails .finding{background:#106fa209;border:1px solid #106fa21c;padding:12px 15px;border-radius:16px;margin:12px 0}
+.serviceUI .jobDetails h3{font-size:15px;line-height:1.4;font-weight:710;margin:18px 0 5px}
+.serviceUI .jobDetails .finding h3{margin-top:0}
+.serviceUI .jobDetails .finding strong{font-size:17px;color:#005895;line-height:1.34}
+.serviceUI .jobDetails p{margin:6px 0;line-height:1.55;font-weight:510}
+.serviceUI .jobDetails .muted{color:#415d72;font-size:13px;margin:14px 0 0}
+.serviceUI .jobDetails table{border-collapse:collapse;margin:7px 0;width:100%;font-size:13px;table-layout:fixed}
+.serviceUI .jobDetails :is(td,th){border-bottom:1px solid #21456721;padding:7px 4px;text-align:right;font-weight:540}
+.serviceUI .jobDetails th,.serviceUI .jobDetails tr td:first-child{font-weight:730}
+.serviceUI .jobDetails tr :is(th,td):first-child{text-align:left;width:18%}
+.serviceUI .drainMethods{display:grid;gap:7px}
+.serviceUI .drainMethods button{display:flex;flex-direction:column;text-align:left;padding:11px 15px;gap:3px;border-radius:16px;border:1px solid #658ca435;line-height:1.4;background:#fff8}
+.serviceUI .drainMethods button:not(:disabled){cursor:pointer}
+.serviceUI .drainMethods button:is(:hover,[aria-pressed=true]){background:#e1f6ff;border-color:#067ea0}
+.serviceUI .drainMethods button strong{font-size:15px;font-weight:750;display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.serviceUI .drainMethods button strong b{background:#0b6782;color:white;padding:2px 9px;border-radius:18px;font-size:11.5px}
+.serviceUI .drainMethods button small{font-size:12px;line-height:1.5;font-weight:600;color:#33556a}
+.serviceUI .drainMethods button p{font-size:13px;margin:0}
+@media(max-width:550px){
+ .app.serviceUI .serviceCard .quickActions button{padding-inline:13px!important;line-height:1.16!important}
+ .app.serviceUI .serviceCard .quickActions button svg{display:none}
+ .app.serviceUI .serviceCard .quickActions{max-width:35%}
+ .app.serviceUI .island .serviceCard .readout,.app.serviceUI .serviceCard .readout{gap:3px;padding:3px}
+ .app.serviceUI .serviceCard .switchGround{min-width:34px;gap:1px;padding:0 4px;font-size:10px}
+ .app.serviceUI .serviceCard .switchGround svg{height:16px;width:16px}
+ .app.serviceUI .setupDefaults{gap:14px;margin-inline:8px}
+ .app.serviceUI .setupDefaults label{font-size:12px;gap:3px}
+ .app.serviceUI .setupDefaults select{font-size:12.5px;padding-inline:7px;min-width:0}
+ .app.serviceUI .rainBoundary,.app.serviceUI .rainInputs label{flex:auto}
+ .app.serviceUI .rainBoundary{width:55%}
+ .app.serviceUI .rainInputs label{width:45%}
+ .app.serviceUI .island .rainInputs{font-size:12px;gap:14px;margin-inline:7px}
+ .app.serviceUI .serviceCard .floodTime .inlineAction{font-size:11px;padding:4px 7px}
+ .app.serviceUI .serviceCard .floodTime span>b{font-size:12px}
+ .app.serviceUI .jobSheet .sheetBody{padding:16px}
+ .app.serviceUI .jobDetails{font-size:13px}
+ .app.serviceUI .jobSheet h2{font-size:18px}
+ .app.serviceUI .jobDetails table{font-size:12px}
+ .app.serviceUI .jobDetails :is(th,td){padding-inline:1px}
+}
+@media (max-width:390px){
+ .serviceUI .rainBoundary span>svg{display:none}
+ .app.serviceUI .setupDefaults{gap:11px;margin-inline:6px}
+ .app.serviceUI .setupDefaults label{justify-content:space-between}
+ .app.serviceUI .setupDefaults select{padding:7px 3px;font-size:12px}
+ .app.serviceUI .island .rainInputs{font-size:11.5px;gap:10px;margin-inline:5px}
+ .app.serviceUI .rainBoundary select{font-size:11px}
+ .app.serviceUI .serviceCard .quickActions button{padding-inline:10px!important;font-size:12px!important}
+ .app.serviceUI .serviceCard .readout strong{font-size:13px}
+}
+@media (max-width:350px){
+ .app.serviceUI .serviceCard .quickActions{max-width:29%}
+ .app.serviceUI .island .rainInputs{font-size:10.5px;margin-inline:3px}
+ .app.serviceUI .rainBoundary select{font-size:10.5px}
+ .app.serviceUI .rainBoundary button{width:25px;height:25px}
+ .app.serviceUI .rainBoundary>span{gap:2px}
+ .app.serviceUI .serviceCard .readout svg{width:13px;height:13px;flex:none}
+ .app.serviceUI .serviceCard .readout strong{font-size:12px}
+ .app.serviceUI .setupDefaults label{font-size:11px}
+}
+@media (max-height:500px) and (orientation:landscape){
+ .app.serviceUI .serviceCard .setupDefaults,.app.serviceUI .serviceCard .rainInputs{padding:0 0 3px;margin-bottom:2px}
+ .app.serviceUI .serviceCard .setupDefaults select{padding-block:5px}
+}
+
+.jobDetails .logger{margin:12px 0}
+.jobDetails .logger summary{cursor:pointer;padding:9px 0;color:#125880;font-weight:650}
+
+
+.serviceUI .drainMethods button small[data-reliable=false]{color:#923515;font-weight:745}
+
+/* Inlet-level readings in the all-sites projection use simulated road
+   depths. Pipe discharge and ponding remain independent. */
+.app.serviceUI .pins[data-overview] .drainPin .mapPin{
+ min-height:34px;gap:7px;padding:8px 11px;font-size:12px;opacity:1;
+ color:white!important;background:#092a44e6!important;
+ border:1px solid #d2f7ffc4!important;
+ box-shadow:0 3px 10px #00142963,0 0 0 1px #00244550!important
+}
+.app.serviceUI .pins[data-overview] .drainPin[data-report][data-risk="3"] .mapPin{background:#992439f2!important}
+.app.serviceUI .pins[data-overview] .drainPin[data-report][data-risk="0"] .mapPin{background:#075949f2!important}
+.app.serviceUI .pins[data-overview] .drainPin[data-report][data-risk="0"]{--risk:#4dffd6}
+.app.serviceUI .pins[data-overview] .drainPin .mapPin:hover{background:#005375!important}
+.app.serviceUI .pins[data-overview] .mapPin:focus-visible{outline:3px solid white;outline-offset:1px}
+.localDepth{font-variant-numeric:tabular-nums}
+.app.serviceUI .pins[data-overview][data-dense] .pinSpot .mapPin .localDepth{display:inline}
+.streetFocus,.streetFocus>div,.streetFocus button{display:flex;align-items:center;gap:6px}
+.streetFocus{position:relative;justify-content:space-between;padding:0 6px 5px;margin-bottom:4px;font-size:13px;font-weight:610;line-height:1.25;color:white;border-bottom:1px solid #ddf7ff33;font-variant-numeric:tabular-nums}
+.streetFocus button{border-radius:24px;padding:0 10px;min-width:38px;height:36px;justify-content:center;background:#ebfaff14}
+.streetFocus button:hover{background:#dffaff27}
+.streetFocus button svg{width:17px;height:17px}
+.streetFocus small{font-size:12px;min-width:32px;text-align:center}
+.streetFocus>span{padding:0 8px;text-align:center}
+@media(max-width:620px),(max-height:490px){
+ .streetFocus{padding:0 3px 4px;gap:2px;font-size:12px}
+ .streetFocus>div{gap:1px}
+ .streetFocus button{min-width:33px;height:32px;gap:3px;padding-inline:7px}
+ .streetFocus small{font-size:11px;min-width:26px}
+ .streetFocus>span{padding-inline:3px}
+ .app.serviceUI .pins[data-overview] .drainPin .mapPin{font-size:11px;min-height:30px;padding:5px 8px;gap:4px}
+}
+@media(max-width:480px),(max-height:510px){
+ .app.serviceUI .pins[data-overview][data-dense] .pinSpot .mapPin .localDepth{display:none}
+}
+@media(max-width:355px){
+ .streetFocus button[data-overview-back] svg{display:none}
+ .streetFocus{font-size:11px}
+}
+
+.app .pins .drainPin[data-unread]{--risk:#95d2ee}
+.probeTrail{list-style:none;padding:0;margin:10px 0}
+.probeTrail li{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid var(--glass-line);font-size:13px}
+.probeTrail li>b{width:23px;height:23px;display:grid;place-items:center;border-radius:50%;background:var(--glass-inset);flex-shrink:0}
+.probeTrail strong,.probeTrail small{display:block}
+.probeTrail small{font-size:12px;color:var(--glass-soft)}
+.probeTrail [data-visit=control] strong,.probeTrail [data-visit=control]>b{color:var(--glass-key)}
+.probeTrail li>span{margin-left:auto;text-align:end;font-size:12px;font-weight:650}
+.app.serviceUI .jobDetails .logger tr :is(th,td):first-child{width:30%}
+@media(max-width:450px),(max-height:490px){
+ .probeTrail li{gap:6px;font-size:12px}
+ .probeTrail li>span{font-size:11px;max-width:39%}
+}
+@media(prefers-reduced-motion:reduce){.sectorCheck span{animation:none}}
+
+/* Same action slot, hit target and type hierarchy in both inspections. */
+.app.serviceUI .island .rainInputs .blockageSetting{flex:.90;min-width:0}
+.app.serviceUI .island .rainInputs .rainBoundary:not(.blockageSetting){flex:1.14;min-width:0}
+.app.serviceUI .blockageSetting select{max-width:77%}
+.app.serviceUI .island .blockageSetting>span strong{font-weight:650}
+.app.serviceUI .blockageSetting b{min-width:28px;text-align:right}
+.app.serviceUI .serviceCard .track .switchGround{display:flex;align-items:center;gap:4px;font-size:12px;padding:0 8px}
+.app.serviceUI .serviceCard .track .switchGround svg{width:16px;height:16px}
+.app.serviceUI .serviceCard .readout small[data-recommendation]{color:#b8fff6;font-weight:680;font-size:12.5px;line-height:1.25}
+.app.serviceUI .pins .drainPin[data-resolved] .mapPin{background:#035d4cef!important;color:#f3fffa!important;box-shadow:0 0 0 1px #76ffdcba,0 0 18px #08f7b490!important}
+.app.serviceUI .pins .drainPin[data-resolved][data-missed] .mapPin{background:#a9203cf5!important;box-shadow:0 0 0 1px #ffb1c1b9,0 0 18px #ff487b7a!important}
+.app.serviceUI .pins .drainPin[data-report][data-resolved] .targetDot{background:#56ffcc}
+.app.serviceUI .pins .drainPin[data-missed] .targetDot{background:#ff7594}
+.app.serviceUI .pins .drainPin[data-report]:not([data-resolved]) .mapPin .drainOutcome{color:#fff}
+.serviceUI .sectorCheck,.serviceUI .echoView{width:84px;height:50px;position:relative;display:grid;align-items:center;pointer-events:none;flex-shrink:0}
+.serviceUI .echoView canvas{width:100%;height:50px;display:block}
+.serviceUI .sectorCheck{display:flex;justify-content:center;gap:4px}
+.sectorCheck span{width:4px;height:58%;background:#a6efff;border-radius:8px;transform-origin:center;animation:readMeters 1.2s ease infinite}
+@keyframes readMeters{0%,100%{opacity:.4;transform:scaleY(.35)}50%{opacity:1;transform:scaleY(1.1)}}
+@media (max-width:620px),(max-height:490px){
+ .app.serviceUI .serviceCard .readout small[data-recommendation]{font-size:11px}
+ .app.serviceUI .serviceCard .track .switchGround{font-size:11px;padding:0 2px;gap:2px}
+ .app.serviceUI .serviceCard .track .switchGround svg{display:none}
+ .serviceUI .sectorCheck,.serviceUI .echoView{width:60px;height:42px}
+ .serviceUI .echoView canvas{height:42px}
+}
+@media (max-width:355px){
+ .app.serviceUI .island .rainInputs .blockageSetting{flex:.84}
+ .app.serviceUI .serviceCard .readout small[data-recommendation]{font-size:10.5px}
+ .serviceUI .sectorCheck,.serviceUI .echoView{width:42px;height:39px}
+ .serviceUI .sectorCheck{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){.sectorCheck span{animation:none}}
+
+/* A compact, labelled site selector shares the existing settings row. */
+.serviceUI .leakPicker{display:flex;align-items:center;gap:7px;justify-content:space-between;flex:1.02;min-width:0;color:#cef0ff;font-size:13px}
+.serviceUI .leakPicker strong{font-weight:570;white-space:nowrap}
+.app.serviceUI .leakPicker [data-severity-target]{padding-inline:6px;min-width:0;color:#c0f4ff;border-color:#94eaff59;background:#86e7ff1c}
+.serviceUI .gradeBars{display:inline-flex;gap:1px;align-items:flex-end;height:12px;flex-shrink:0}
+.serviceUI .gradeBars i{height:4px;width:3px;border-radius:3px;background:currentColor;display:block}
+.serviceUI .gradeBars i:nth-child(2){height:8px}
+.serviceUI .gradeBars i:last-child{height:12px}
+.serviceUI [data-leak-level="0"] .gradeBars i:not(:first-child),.serviceUI [data-leak-level="1"] .gradeBars i:last-child{opacity:.32}
+.app.serviceUI .pins .pinSpot[data-editing-leak] .mapPin{outline:2px solid #ddfaff;outline-offset:2px}
+.app.serviceUI .pins[data-dense] .gradeName{display:none}
+@media(max-width:550px){
+ .app.serviceUI .leakPicker{gap:4px;font-size:12px;flex:1.11}
+ .app.serviceUI .pins .gradeName{display:none}
+ .app.serviceUI .leakPicker [data-severity-target]{padding-inline:3px}
+}
+@media(max-width:365px){
+ .app.serviceUI .serviceCard .setupDefaults{gap:7px;margin-inline:3px}
+ .app.serviceUI .leakPicker{font-size:11px}
+ .app.serviceUI .serviceCard .setupDefaults select{padding-inline:1px;font-size:11.5px}
+ .app.serviceUI .serviceCard .setupDefaults label{flex:.94}
+}

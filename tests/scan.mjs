@@ -1,0 +1,53 @@
+import {launch,origin} from './browser.mjs'
+import assert from 'node:assert/strict'
+const {context,page:p,errors,external,snap}=await launch(1600,960)
+p.setDefaultTimeout(14000)
+const click=async text=>p.getByText(text,{exact:true}).first().click()
+const layer=async name=>p.locator('[data-layer='+name+']').click()
+
+try{
+ await p.goto(origin,{waitUntil:'domcontentloaded'})
+ await p.waitForSelector('.cityStart')
+ await p.waitForTimeout(1350)
+ await p.keyboard.press('2')
+ await snap('scan-main',p,3940)
+ await p.waitForTimeout(1400)
+ await p.mouse.move(10,12)
+ await snap('scan-alt',p,90)
+ const loc=async code=>p.locator('[data-station="'+code+'"] + .stem + .targetDot').boundingBox()
+ const a=await loc('J05'),b=await loc('J06')
+ const x=a.x*.68+b.x*.32,y=(a.y+a.height/2)*.68+(b.y+b.height/2)*.32
+ for(let i=0;i<21;i++){
+   await p.mouse.move(x,y+i)
+   if(await p.locator('.pipeTrace').isVisible())break
+ }
+ console.log('Tooltip',await p.locator('.pipeTrace').allTextContents())
+ assert(await p.locator('.pipeTrace').isVisible())
+ await snap('scan-tool')
+ assert.equal(await p.locator('[data-layer]').count(),1)
+ assert.equal(await p.locator('[data-layer=cut],[data-layer=pipes]').count(),0)
+ await layer('lens')
+ await p.locator('[data-lens=on]').waitFor()
+ await layer('scan')
+ await p.getByRole('button',{name:'English',exact:true}).click()
+ await p.locator('[data-station=QB]').click()
+ await p.locator('[data-job-action=start]').click()
+ await p.locator('[data-lens=on]').waitFor()
+ await p.mouse.move(1,1)
+ await snap('scan-ai',p,700)
+ await p.locator('[data-job-action=pause]').click()
+ await p.locator('[data-phase=paused]').waitFor()
+ await p.setViewportSize({width:390,height:844})
+ await snap('scan-mobile',p,1350)
+ await p.setViewportSize({width:320,height:600})
+ await snap('scan-small',p,1300)
+ await p.locator('[data-job-action=resume]').click()
+ await p.locator('[data-phase=located]').waitFor({timeout:80000})
+ const job=await(await p.request.get(origin+'/api/state')).json()
+ assert(!job.result)
+ assert(job.records.some(r=>r.probe===12||r.probe===13))
+ assert(job.extra)
+ console.log({errors:errors.map(x=>x.slice(0,180)),external})
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[])
+ console.log('PASS X-ray, pickable pipes, one lens switch, autonomous extra probe')
+}finally{await context.close()}

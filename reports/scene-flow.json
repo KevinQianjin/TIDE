@@ -1,0 +1,111 @@
+{
+  "scenes": [
+    {
+      "kind": "supply",
+      "frames": [
+        [
+          "city",
+          "on",
+          "off",
+          "off"
+        ],
+        [
+          "sweep",
+          "off",
+          "on",
+          "on"
+        ],
+        [
+          "readings",
+          "off",
+          "on",
+          "on"
+        ],
+        [
+          "network",
+          "off",
+          "off",
+          "on"
+        ],
+        [
+          "result",
+          "on",
+          "off",
+          "off"
+        ]
+      ],
+      "reads": [
+        2.3979454795767365,
+        5.485051295146365,
+        3.223296058655956,
+        6.787547730016844,
+        2.690937646033011,
+        8.343513475969901,
+        1.408749981393081
+      ],
+      "queue": 8,
+      "longest": 4,
+      "occupied": 8,
+      "release": 5,
+      "discharge": [
+        2.375091376074648,
+        4.223901116300676,
+        6.65769294939002
+      ],
+      "primary": "J11",
+      "visits": 3
+    },
+    {
+      "kind": "drains",
+      "frames": [
+        [
+          "city",
+          "on",
+          "off",
+          "off"
+        ],
+        [
+          "sweep",
+          "off",
+          "on",
+          "on"
+        ],
+        [
+          "readings",
+          "off",
+          "on",
+          "on"
+        ],
+        [
+          "network",
+          "off",
+          "off",
+          "on"
+        ],
+        [
+          "result",
+          "on",
+          "off",
+          "off"
+        ]
+      ],
+      "reads": [
+        77.9,
+        75,
+        114.9,
+        114.8,
+        145.6,
+        270.3
+      ],
+      "queue": null,
+      "longest": null,
+      "occupied": null,
+      "release": null,
+      "discharge": null,
+      "primary": "D10",
+      "visits": 3
+    }
+  ],
+  "errors": [],
+  "external": []
+}

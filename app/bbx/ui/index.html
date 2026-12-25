@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Black Box · Episode replay</title>
+<script defer src="/assets/locale.js"></script>
+<style>
+:root {
+  /* primitives */
+  --ink-950:#070d13;
+  --ink-900:#0a1016;
+  --ink-850:#0e1720;
+  --ink-800:#111c26;
+  --ink-750:#162432;
+  --ink-700:#1a2b3a;
+  --ink-600:#203243;
+  --ink-500:#2b4052;
+  --line-700:#293743;
+  --line-500:#34414a;
+  --line-400:#416578;
+  --paper-50:#f3f8fc;
+  --paper-100:#edf4fa;
+  --paper-300:#c6d6e4;
+  --paper-400:#acbfce;
+  --mint-400:#69f2cf;
+  --mint-500:#3cd6b0;
+  --mint-900:#06211b;
+  --amber-400:#ffb66d;
+  --amber-500:#ffd19a;
+  --amber-900:#2c1a0a;
+  --amber-950:#2b1704;
+  --lilac-400:#c2affe;
+  --lilac-950:#211043;
+
+  /* semantic colour roles */
+  --color-bg:var(--ink-900);
+  --color-surface:var(--ink-800);
+  --color-surface-raised:var(--ink-750);
+  --color-surface-strong:var(--ink-600);
+  --color-border:var(--line-700);
+  --color-border-strong:var(--line-500);
+  --color-text:var(--paper-100);
+  --color-text-muted:var(--paper-300);
+  --color-text-subtle:var(--paper-400);
+  --color-primary:var(--mint-400);
+  --color-primary-hover:var(--mint-500);
+  --color-primary-ink:var(--mint-900);
+  --color-warning:var(--amber-400);
+  --color-warning-hover:var(--amber-500);
+  --color-warning-ink:var(--amber-950);
+  --color-warning-bg:var(--amber-900);
+  --color-peg:var(--mint-400);
+  --color-peg-ink:var(--mint-900);
+  --color-wall:var(--amber-400);
+  --color-wall-ink:var(--amber-950);
+  --color-friction:var(--lilac-400);
+  --color-friction-ink:var(--lilac-950);
+  --color-board-bg:var(--ink-950);
+  --color-board-frame:var(--line-400);
+  --color-board-grid:var(--ink-500);
+  --color-grid-empty:var(--ink-500);
+  --color-path-1:var(--mint-400);
+  --color-path-2:var(--amber-400);
+  --color-path-3:var(--lilac-400);
+  --color-uncertain-fill:rgba(105,242,207,.16);
+  --color-focus:var(--paper-50);
+
+  /* type scale */
+  --font-sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --font-mono:ui-monospace,Consolas,"SFMono-Regular",monospace;
+  --text-xs:.75rem;
+  --text-sm:.875rem;
+  --text-md:1rem;
+  --text-lg:1.125rem;
+  --text-xl:1.375rem;
+  --text-2xl:1.625rem;
+  --text-display:clamp(1.75rem,4vw,2.5rem);
+  --leading-tight:1.15;
+  --leading-normal:1.5;
+
+  /* spacing, radius, motion and control tokens */
+  --space-1:4px;
+  --space-2:8px;
+  --space-3:12px;
+  --space-4:16px;
+  --space-5:20px;
+  --space-6:24px;
+  --space-8:32px;
+  --radius-sm:6px;
+  --radius-md:10px;
+  --radius-lg:14px;
+  --motion-fast:150ms;
+  --content-max:1160px;
+  --chart-height:120px;
+  --chart-height-compact:76px;
+  --control-min:44px;
+}
+* { box-sizing:border-box }
+[hidden] { display:none!important }
+html { background:var(--color-bg) }
+body { margin:0 auto; max-width:var(--content-max); padding:var(--space-6) var(--space-4); background:var(--color-bg); color:var(--color-text);
+  font-family:var(--font-sans); font-size:var(--text-md); line-height:var(--leading-normal) }
+header,nav,.line { display:flex; align-items:center; justify-content:space-between; gap:var(--space-3) }
+header { padding-bottom:var(--space-5); border-bottom:1px solid var(--color-border) }
+header strong { letter-spacing:.14em; font-size:var(--text-sm) }
+header strong:before { content:"◩"; color:var(--color-primary); margin-right:var(--space-3) }
+small,output,button,select,.line { font-family:var(--font-mono); font-size:var(--text-sm); line-height:var(--leading-normal) }
+small { color:var(--color-text-muted) }
+h1 { margin:var(--space-5) 0 var(--space-2); font-size:var(--text-display); line-height:var(--leading-tight); letter-spacing:-.03em }
+h2 { margin:0 0 var(--space-3); font-size:var(--text-lg); line-height:var(--leading-tight) }
+main { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(350px,1fr); gap:var(--space-4); margin-top:var(--space-5) }
+section { background:var(--color-surface); border:1px solid var(--color-border); border-radius:var(--radius-lg); padding:var(--space-5); min-width:0 }
+canvas { display:block; width:100%; margin-bottom:var(--space-4); background:var(--color-board-bg); border-radius:var(--radius-md) }
+button,select { border:1px solid transparent; border-radius:var(--radius-sm); background:var(--color-primary); color:var(--color-primary-ink);
+  padding:var(--space-3) var(--space-4); min-height:var(--control-min); cursor:pointer; font-weight:600;
+  transition:background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, color var(--motion-fast) ease, transform var(--motion-fast) ease }
+select { background:var(--color-surface-raised); color:var(--color-text); border-color:var(--color-border-strong); font-weight:500; max-width:100% }
+button:hover:not(:disabled) { background:var(--color-primary-hover) }
+button:active:not(:disabled) { transform:translateY(1px) }
+button:disabled { background:var(--color-surface-strong); color:var(--color-text-subtle); border-color:var(--color-border-strong); opacity:1; cursor:not-allowed }
+button.secondary { background:var(--color-surface-raised); color:var(--color-text); border-color:var(--color-border-strong) }
+button.secondary:hover:not(:disabled) { background:var(--color-surface-strong) }
+button.warning { background:var(--color-warning); color:var(--color-warning-ink) }
+button.warning:hover:not(:disabled) { background:var(--color-warning-hover) }
+button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,.board button:focus-visible { outline:2px solid var(--color-focus); outline-offset:2px }
+#builder>label { display:flex; align-items:center; gap:var(--space-3); min-height:44px; cursor:pointer }
+#beat-ai { width:20px; height:20px; accent-color:var(--color-primary) }
+nav { margin-top:var(--space-4) }
+.line { margin:var(--space-2) 0; flex-wrap:wrap }
+b,output { color:var(--color-primary) }
+progress { display:block; width:100%; height:10px; accent-color:var(--color-primary) }
+#builder,#truth { margin-top:var(--space-6) }
+#box3d { height:clamp(180px,27vw,290px); margin:var(--space-4) 0 var(--space-2); background:var(--color-board-bg);
+  border:1px solid var(--color-board-frame); border-radius:var(--radius-md); overflow:hidden }
+#box3d canvas { width:100%; height:100%; margin:0; background:transparent; border-radius:0 }
+#box3d-status { display:block; margin-bottom:var(--space-4) }
+#anchor { margin-top:var(--space-6); min-height:min(70vh,680px) }
+#anchor .eyebrow { color:var(--color-primary); font-family:var(--font-mono); font-size:var(--text-sm); text-transform:uppercase; letter-spacing:.12em }
+#anchor h2 { font-size:var(--text-display); margin:var(--space-4) 0 }
+#anchor p { max-width:70ch }
+#anchor-costs { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--space-3); margin:var(--space-6) 0 }
+#anchor-costs>div { padding:var(--space-4); background:var(--color-surface-raised); border:1px solid var(--color-border-strong); border-radius:var(--radius-md) }
+#anchor-costs span { display:block; color:var(--color-text-muted) }
+#anchor-costs output { display:block; margin-top:var(--space-2); font-size:var(--text-2xl); font-weight:600 }
+#anchor-result { padding:var(--space-4); border-left:3px solid var(--color-primary); background:var(--color-board-bg) }
+#anchor a { color:var(--color-primary); overflow-wrap:anywhere }
+#comparison,#scores { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-6) }
+#scores { grid-template-columns:repeat(3,minmax(0,1fr)); margin:var(--space-5) 0; padding:var(--space-4) 0; border-block:1px solid var(--color-border) }
+#scores .line { display:grid; gap:var(--space-2); margin:0; color:var(--color-text-muted) }
+#scores b { font-family:var(--font-sans); font-size:var(--text-2xl); font-weight:600; line-height:var(--leading-tight); color:var(--color-primary) }
+.board { display:grid; gap:var(--space-2); margin:var(--space-5) auto; max-width:700px }
+.board>* { min-width:0; aspect-ratio:1.55; background:var(--color-surface-strong); color:var(--color-text-subtle); border-radius:var(--radius-sm);
+  display:grid; place-items:center; padding:0; font-size:clamp(var(--text-xs),2vw,var(--text-md)) }
+.board button { min-height:0; border-color:transparent }
+.board button:hover,.board button:focus-visible { outline:2px solid var(--color-focus); outline-offset:2px }
+.board .uncertain { background-image:repeating-linear-gradient(135deg,var(--color-uncertain-fill) 0 5px,transparent 5px 10px);
+  outline:2px dashed var(--color-warning); outline-offset:-2px }
+.board .uncertain[data-kind=peg] { background-image:repeating-linear-gradient(135deg,rgba(6,33,27,.55) 0 5px,transparent 5px 10px) }
+.board [data-kind=peg] { background-color:var(--color-peg); color:var(--color-peg-ink) }
+.board [data-kind=wall] { background-color:var(--color-wall); color:var(--color-wall-ink) }
+.board [data-kind=friction] { background-color:var(--color-friction); color:var(--color-friction-ink) }
+#tools { display:flex; gap:var(--space-2); justify-content:center; flex-wrap:wrap }
+#tools button { padding:var(--space-2) var(--space-3); background:var(--color-surface-raised); color:var(--color-text); border-color:var(--color-border-strong); font-weight:500 }
+#tools button:hover { background:var(--color-surface-strong) }
+#tools button[aria-pressed=true] { border-color:var(--color-focus) }
+#tools button[aria-pressed=true][data-kind=peg] { background:var(--color-peg); color:var(--color-peg-ink) }
+#tools button[aria-pressed=true][data-kind=wall] { background:var(--color-wall); color:var(--color-wall-ink) }
+#tools button[aria-pressed=true][data-kind=friction] { background:var(--color-friction); color:var(--color-friction-ink) }
+#notice { display:block; margin-top:var(--space-3); color:var(--color-warning); font-weight:600 }
+#notice:not(:empty) { padding:var(--space-3) var(--space-4); border-left:3px solid var(--color-warning); background:var(--color-warning-bg); border-radius:var(--radius-sm); max-width:70ch }
+#challenge { margin-top:var(--space-6); border-color:var(--color-primary) }
+#challenge select { padding:var(--space-3); border-radius:var(--radius-sm) }
+#challenge nav { flex-wrap:wrap }
+#forecast:empty { display:none }
+#pair { margin-block:var(--space-4) }
+.lane { background:var(--color-border); height:4px; margin:10px 6px 16px }
+.elapsed { position:relative; height:100%; background:currentColor; color:var(--color-primary) }
+.lane:last-child .elapsed { color:var(--color-warning) }
+.elapsed::after { content:""; position:absolute; right:-6px; top:-4px; width:12px; height:12px; border-radius:50%; background:currentColor }
+#flight { max-height:42vh; object-fit:contain }
+#legend { display:flex; gap:var(--space-4); flex-wrap:wrap; font-family:var(--font-mono); font-size:var(--text-sm); margin-bottom:var(--space-3) }
+#legend span { overflow-wrap:anywhere }
+#advice:not(:empty) { margin:var(--space-4) 0; padding:var(--space-4); background:var(--color-board-bg); border:1px solid var(--color-border); border-radius:var(--radius-md) }
+#advice .line:first-child { color:var(--color-primary); font-weight:bold }
+#advice .line { overflow-wrap:anywhere }
+#economics { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--space-3); margin-top:var(--space-4) }
+#economics>div { padding:var(--space-3); background:var(--color-board-bg); border:1px solid var(--color-border); border-radius:var(--radius-md) }
+#economics h3 { margin:0 0 var(--space-2); font-size:var(--text-sm) }
+#economics progress { margin-bottom:var(--space-3) }
+#economics small { display:block }
+#history { display:flex; align-items:end; gap:var(--space-2); height:var(--chart-height) }
+#history div { background:var(--color-warning); flex:1; position:relative; min-height:2px; border-radius:var(--radius-sm) var(--radius-sm) 0 0 }
+#history span { position:absolute; bottom:100%; width:100%; text-align:center; font-family:var(--font-mono); font-size:var(--text-xs); padding-bottom:var(--space-1) }
+#results { overflow:auto; margin-top:var(--space-4) }
+table { width:100%; text-align:left; font-family:var(--font-mono); font-size:var(--text-sm); border-collapse:collapse }
+td,th { padding:var(--space-3); border-bottom:1px solid var(--color-border) }
+tr:last-child { color:var(--color-primary) }
+#key { display:block; color:var(--color-text-subtle) }
+@media(max-width:780px){
+  main { grid-template-columns:1fr; gap:var(--space-3); margin-top:var(--space-4) }
+  section { padding:var(--space-4) }
+  nav { gap:var(--space-2) }
+  body { padding:var(--space-5) var(--space-3) }
+  #comparison,#scores { grid-template-columns:1fr; gap:var(--space-3) }
+  #anchor-costs { grid-template-columns:1fr }
+  #economics { grid-template-columns:1fr }
+  #scores .line { display:flex }
+}
+@media(min-width:781px){
+  main { gap:var(--space-3); margin-top:var(--space-4) }
+  main>section:first-child { grid-row:1/4 }
+  main>section { padding:var(--space-4) }
+  #history { height:var(--chart-height-compact) }
+  #history span { font-size:var(--text-xs) }
+  main .line { margin:var(--space-1) 0 }
+  h2 { margin-bottom:var(--space-2) }
+  body { padding-block:var(--space-4) }
+  header { padding-bottom:var(--space-3) }
+  h1 { margin-top:var(--space-3) }
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after { transition-duration:.01ms!important; animation-duration:.01ms!important; animation-iteration-count:1!important; scroll-behavior:auto!important }
+}
+</style>
+<header><strong>BLACK BOX</strong><small id="source"></small></header>
+<h1 id="title">Loading episode…</h1>
+<small id="caption"></small>
+<output id="notice" role="status"></output>
+<section id="challenge" hidden>
+<h2>Test an unseen probe</h2>
+<nav><select id="probe" aria-label="Untried probe"></select><button id="predict">Predict</button></nav>
+<div id="forecast" aria-live="polite"></div>
+<div id="advice"></div>
+<nav><button id="change" class="warning">Flip hidden switch</button><button id="open" class="secondary">Reveal</button></nav>
+</section>
+<section id="builder" hidden>
+<label><input id="beat-ai" type="checkbox"> Beat the AI</label>
+<p id="beat-rules">Build a board, then explore its predictions.</p>
+<div id="tools"></div>
+<div class="board" id="layout"></div>
+<nav><button id="preset" class="secondary">Demo layout</button><button id="twins" class="secondary">Ambiguous layout</button><small id="hint"></small><button id="seal">SEAL</button></nav>
+</section>
+<section id="truth" hidden>
+<h2 id="beat-result" hidden aria-live="polite"></h2>
+<div id="box3d" role="img" aria-label="Three-dimensional view of the opened box and judge’s board"></div>
+<small id="box3d-status">The lid opens to show the judge’s hidden board.</small>
+<div id="comparison">
+<div><h2>Judge’s board</h2><div class="board" id="actual"></div></div>
+<div><h2>Most likely board</h2><div class="board" id="inferred"></div></div>
+</div>
+<small id="uncertainty"></small>
+<div id="scores"></div>
+<button id="again">Build another</button>
+<button id="show-anchor" class="secondary">Real-world analogue</button>
+<details id="results"><summary>Compare baselines · RESULTS.md</summary><table></table></details>
+</section>
+<section id="anchor" hidden aria-labelledby="anchor-title">
+<small class="eyebrow">Analogue / synthetic</small>
+<h2 id="anchor-title">Which service line should we investigate next?</h2>
+<p>Underground service-line surveys face a choice: gather another observation at a known cost, then decide whether a more intrusive investigation is justified.</p>
+<div id="anchor-costs">
+<div><span>Customer visual inspection</span><output id="cost-visual"></output></div>
+<div><span>Vacuum excavation</span><output id="cost-vacuum"></output></div>
+<div><span>Mechanical excavation</span><output id="cost-mechanical"></output></div>
+</div>
+<small>EPA 2024, Exhibit 4-77 (printed p. 427; PDF p. 428). Mechanical cost is the pre-adjustment survey average. <a href="https://www.epa.gov/system/files/documents/2024-10/508_lcri_final_ea_10-21-2024.pdf#page=428" target="_blank" rel="noopener noreferrer">Source [K11]</a>.</small>
+<p id="anchor-result">In the synthetic board evaluation, active probing reached the true observational equivalence class after <output id="anchor-probes"></output> probes on average. This is a board result, not field accuracy for service lines.</p>
+<p><strong>Decision:</strong> choose the next investigation and when to escalate. The field costs are an analogue for why probe choice matters.</p>
+<button id="anchor-back" class="secondary">Back to reveal</button>
+</section>
+<main hidden>
+<section>
+<h2 id="stageTitle">Candidate worlds</h2>
+<div id="legend"></div>
+<canvas id="flight" hidden width="960" height="660" aria-label="Overlaid candidate trajectories"></canvas>
+<canvas id="grid" width="1100" height="600" aria-label="Candidate probabilities by world index"></canvas>
+<small id="key">Each square is a world. Brighter squares have more weight.</small>
+<div id="pair" hidden></div>
+<nav><button id="back" class="secondary" disabled>Back</button><output id="position"></output><button id="next" disabled>Next probe</button></nav>
+</section>
+<section><h2>Posterior · top worlds</h2><div id="bars"></div>
+<div id="economics" hidden>
+<div id="info-bars"><h3>Expected information · bits</h3><small>Gain <output id="gain-bits"></output></small><progress id="gain-bar"></progress><small>Expected uncertainty after <output id="after-bits"></output></small><progress id="after-bar"></progress></div>
+<div id="cost-ladder"><h3>Investigation costs · analogue</h3><small>Customer visual inspection <output id="ladder-visual"></output></small><small>Vacuum excavation <output id="ladder-vacuum"></output></small><small>Mechanical excavation <output id="ladder-mechanical"></output> (pre-adjustment survey average)</small><small>EPA 2024 [K11] · field costs, not board prices</small></div>
+</div></section>
+<section><h2>Entropy history · bits</h2><div id="history"></div><small>Prior → latest probe</small></section>
+<section><h2 id="whyTitle">Why this probe?</h2><p id="explanation" aria-live="polite"></p><div id="why"></div></section>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const css = name => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+function explainProbe(rationale) {
+  const {criterion, expected_info_bits, info_per_cost, spread_x, entropy_before, index} = rationale;
+  // Keep the trace values intact. Rounding here could invent a different gain.
+  const bits = n => n + (n === 1 ? ' bit' : ' bits');
+  if (criterion === 'eig_per_cost' && Number.isFinite(info_per_cost))
+    return 'This probe offers the most expected information per unit of cost (' + bits(info_per_cost) + ').';
+  if (Number.isFinite(expected_info_bits))
+    return 'We expect this probe to reduce uncertainty about the world by ' + bits(expected_info_bits) + '.';
+  if (criterion === 'disagreement' && Number.isFinite(spread_x))
+    return 'The worlds disagree most about where this probe will exit, with a spread of ' + spread_x + '.';
+  if (criterion === 'random' && Number.isFinite(entropy_before))
+    return 'We chose at random while ' + bits(entropy_before) + ' of uncertainty remained.';
+  if (Number.isInteger(index))
+    return 'The fixed schedule calls for the probe at index ' + index + '.';
+  return 'No selection reason was recorded.';
+}
+
+function line(parent, label, value) {
+  const row = document.createElement('div');
+  row.className = 'line';
+  row.textContent = label;
+  const number = document.createElement('b');
+  number.textContent = value;
+  row.append(number);
+  parent.append(row);
+}
+
+const main = document.querySelector('main');
+main.after(byId('challenge'));
+const symbols = {peg:'● Peg', wall:'■ Wall', friction:'▧ Friction'};
+const serviceLineCosts = Object.freeze({visual:40.50, vacuum:371.81, mechanical:1490}); // EPA 2024 [K11], Exhibit 4-77
+function showEconomics(rationale) {
+  const gain = rationale?.expected_info_bits;
+  const after = rationale?.expected_entropy_after;
+  const available = Number.isFinite(gain) && Number.isFinite(after);
+  byId('economics').hidden = !available;
+  if (!available) return;
+  const total = Math.max(gain + after, Number.EPSILON);
+  byId('gain-bits').textContent = String(gain);
+  byId('after-bits').textContent = String(after);
+  byId('gain-bar').max = byId('after-bar').max = total;
+  byId('gain-bar').value = gain;
+  byId('after-bar').value = after;
+  const dollars = value => value.toLocaleString('en-US',{style:'currency',currency:'USD'});
+  for (const [key,value] of Object.entries(serviceLineCosts))
+    byId('ladder-'+key).textContent = dollars(value);
+}
+function showAnchor(meta) {
+  const dollars = value => value.toLocaleString('en-US',{style:'currency',currency:'USD'});
+  byId('cost-visual').textContent = dollars(serviceLineCosts.visual);
+  byId('cost-vacuum').textContent = dollars(serviceLineCosts.vacuum);
+  byId('cost-mechanical').textContent = dollars(serviceLineCosts.mechanical);
+  byId('anchor-probes').textContent = meta.results.find(row => row[0] === 'eig')?.[1] ?? 'Unavailable';
+  byId('truth').hidden = true;
+  byId('anchor').hidden = false;
+  byId('title').textContent = 'The real-world analogue';
+  byId('caption').textContent = 'EPA investigation costs are an analogue; the board result is synthetic.';
+  byId('source').textContent = 'EPA 2024 [K11] / synthetic result';
+  window.scrollTo(0,0);
+}
+async function request(path, options) {
+  const response = await fetch(path, {cache:'no-store', ...options});
+  if (!response.ok) throw Error('Request failed. Check the board or reload the episode.');
+  return response.json();
+}
+function board(target, geometry, layout, choose) {
+  const grid = byId(target);
+  grid.replaceChildren();
+  grid.style.gridTemplateColumns = 'repeat('+geometry.cols+',1fr)';
+  for (let i=0; i<geometry.rows*geometry.cols; i++) {
+    const cell = document.createElement(choose ? 'button' : 'div');
+    const kind = Object.keys(layout).find(key => layout[key] === i);
+    cell.textContent = symbols[kind] || (choose ? String(i+1) : '·');
+    if (kind) cell.dataset.kind = kind;
+    if (choose) {
+      cell.setAttribute('aria-label','Position '+(i+1)+(kind ? ', '+kind : ''));
+      cell.onclick = () => choose(i);
+    }
+    grid.append(cell);
+  }
+}
+async function build() {
+  const geometry = await request('/world');
+  const layout = {};
+  let selected = 'peg';
+  main.hidden = byId('truth').hidden = byId('anchor').hidden = true;
+  byId('actual').replaceChildren();
+  byId('inferred').replaceChildren();
+  byId('scores').replaceChildren();
+  byId('beat-result').hidden = true;
+  byId('challenge').hidden = true;
+  byId('notice').textContent = '';
+  byId('builder').hidden = false;
+  byId('source').textContent = 'Judge / build';
+  byId('title').textContent = 'Build the hidden world';
+  byId('caption').textContent = 'Place each object in a different position. Select an object again to move it.';
+  const mode = byId('beat-ai');
+  mode.onchange = () => {
+    byId('beat-rules').textContent = mode.checked
+      ? 'Choose a board you think will fool the AI. It gets '+geometry.budget+' probes. You win if its final guess is outside the true equivalence class. Indistinguishable layouts count as correct.'
+      : 'Build a board, then explore its predictions.';
+  };
+  mode.onchange();
+  function draw() {
+    const tools = byId('tools');
+    tools.replaceChildren();
+    for (const [key,label] of Object.entries(symbols)) {
+      const button = document.createElement('button');
+      button.dataset.kind = key;
+      button.textContent = label + (key in layout ? ' ✓' : '');
+      button.setAttribute('aria-pressed',key === selected);
+      button.onclick = () => { selected = key; draw(); };
+      tools.append(button);
+    }
+    board('layout',geometry,layout,i => {
+      if (Object.values(layout).includes(i)) {
+        selected = Object.keys(layout).find(key => layout[key] === i);
+      } else {
+        layout[selected] = i;
+        selected = Object.keys(symbols).find(key => !(key in layout)) || selected;
+      }
+      draw();
+    });
+    byId('seal').disabled = Object.keys(layout).length !== Object.keys(symbols).length;
+    byId('hint').textContent = byId('seal').disabled ? 'Place the '+selected : 'Ready to seal';
+  }
+  draw();
+  byId('twins').onclick = () => {
+    Object.assign(layout,{peg:1,wall:0,friction:2});
+    mode.checked = false;
+    mode.dispatchEvent(new Event('change'));
+    draw();
+  };
+  byId('preset').onclick = () => {
+    Object.assign(layout,{peg:1,wall:9,friction:4});
+    draw();
+  };
+  byId('seal').onclick = async () => {
+    byId('builder').hidden = true;
+    byId('layout').replaceChildren();
+    byId('title').textContent = 'Box sealed';
+    byId('caption').textContent = 'Running probes…';
+    byId('notice').textContent = '';
+    try {
+      const sealed = await request('/world?mode='+(mode.checked ? 'beat_ai' : 'explore'),{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(layout)});
+      const trace = await request('/trace');
+      if (trace.meta.revision !== sealed.revision) throw Error('Board replaced. Please reload.');
+      byId('seal').onclick = null;
+      byId('preset').onclick = byId('twins').onclick = null;
+      byId('tools').replaceChildren();
+      replay(trace);
+    } catch (error) {
+      await build();
+      byId('notice').textContent = error.message;
+    }
+  };
+}
+function challengeVerdict(result) {
+  return result.fooled ? 'You fooled the AI' : 'The AI found the correct class';
+}
+async function reveal(revision) {
+  const truth = await request('/reveal?expected='+revision);
+  const {meta,geometry} = truth;
+  const layout = world => Object.fromEntries(world.features.map(f => [f.kind,f.slot]));
+  board('actual',geometry,layout(truth));
+  board('inferred',geometry,layout(meta.inferred));
+  for (const index of meta.unresolved) {
+    const cell = byId('inferred').children[index];
+    cell.classList.add('uncertain');
+    cell.setAttribute('aria-label',cell.textContent+' unresolved');
+  }
+  const percent = value => value.toLocaleString('en-US',{style:'percent',maximumFractionDigits:1});
+  byId('uncertainty').textContent = meta.unresolved.length
+    ? 'Striped positions have less than '+percent(meta.support_threshold)+' support for the state shown.'
+    : 'Every position has at least '+percent(meta.support_threshold)+' support for the state shown.';
+  const scores = byId('scores');
+  scores.replaceChildren();
+  line(scores,'Structural accuracy',percent(meta.structural_accuracy));
+  line(scores,'Probes used',meta.probes_used);
+  if(meta.extension) {
+    line(scores,'Additional sensor',1);
+    line(scores,'Peak probability before / after',percent(meta.extension.before_peak)+' → '+percent(meta.extension.after_peak));
+  }
+  line(scores,'Exit RMSE · '+meta.counterfactual_count+' unseen probes',meta.exit_rmse?.toFixed(3) ?? 'Unavailable');
+  if(meta.recovery!=null) line(scores,'Recovery probes',meta.recovery);
+  byId('beat-result').hidden = !meta.challenge;
+  if(meta.challenge) {
+    const {prediction,result} = meta.challenge;
+    byId('beat-result').textContent = challengeVerdict(result);
+    line(scores,'Confidence in guessed class',percent(prediction.class_probability));
+    line(scores,'Confidence in exact layout',percent(prediction.map_probability));
+    line(scores,'Indistinguishable layouts in guessed class',prediction.class_size);
+    line(scores,'Exact layout matched',result.exact_layout ? 'Yes' : 'No');
+  }
+  const table=byId('results').querySelector('table');
+  table.replaceChildren();
+  byId('results').open=false;
+  byId('results').hidden=!meta.results.length;
+  for(const cells of meta.results) {
+    const row=table.insertRow();
+    for(const value of cells) row.insertCell().textContent=value;
+  }
+  byId('truth').hidden = false;
+  byId('anchor').hidden = true;
+  window.box3d?.open(truth,geometry);
+  byId('notice').textContent = '';
+  byId('challenge').hidden = true;
+  byId('again').onclick = () => build().catch(fail);
+  byId('show-anchor').onclick = () => showAnchor(meta);
+  byId('anchor-back').onclick = () => {
+    byId('anchor').hidden = true;
+    byId('truth').hidden = false;
+    byId('title').textContent = 'Box opened';
+    byId('caption').textContent = 'Structural accuracy counts objects placed in the correct position.';
+    byId('source').textContent = meta.challenge ? 'Beat the AI / result' : 'Judge / reveal';
+    window.scrollTo(0,0);
+  };
+  byId('title').textContent = 'Box opened';
+  byId('caption').textContent = 'Structural accuracy counts objects placed in the correct position.';
+  byId('source').textContent = meta.challenge ? 'Beat the AI / result' : 'Judge / reveal';
+  main.hidden = true;
+  window.scrollTo(0,0);
+}
+function challenge(meta) {
+  const select = byId('probe');
+  const action = byId('predict');
+  const forecast = byId('forecast');
+  byId('challenge').hidden = false;
+  byId('open').onclick=()=>reveal(meta.revision).catch(fail);
+  byId('change').onclick=async ()=>{
+    byId('change').disabled=true;
+    try {
+      await request('/change?expected='+meta.revision,{method:'POST'});
+      const trace=await request('/trace');
+      replay(trace,trace.changed_at+1);
+    } catch(error) {fail(error);byId('change').disabled=false;}
+  };
+  function render() {
+    const pending = meta.pending;
+    byId('advice').replaceChildren();
+    byId('change').disabled=!!(pending||meta.extra_pending||meta.extra_record);
+    byId('open').disabled=!!(pending||meta.extra_pending);
+    if(!pending) advice(meta,render);
+    const probes = pending ? [pending.probe] : meta.available_probes;
+    select.replaceChildren();
+    for (const p of probes)
+      select.add(new Option('Entry '+p.entry+' · '+p.angle+'° · speed '+p.speed));
+    select.disabled = !!pending || !probes.length || !!(meta.extra_pending||meta.extra_record);
+    action.disabled = !probes.length || !!(meta.extra_pending||meta.extra_record);
+    action.textContent = pending ? 'Run probe' : probes.length ? 'Predict' : 'All probes used';
+    forecast.replaceChildren();
+    const record = pending || meta.counterfactuals.at(-1);
+    if (!record || (!pending && !record.error)) return;
+    const p = record.probe;
+    line(forecast,'Committed · entry '+p.entry+' · '+p.angle+'° · speed '+p.speed,
+      (record.level*100)+'% interval');
+    for (const [i,label] of ['Exit position','Exit speed','Flight time'].entries()) {
+      const range = record.interval[i].map(x=>x.toFixed(3)).join(', ');
+      line(forecast,label,record.mean[i].toFixed(3)+' ['+range+']');
+      if (record.actual)
+        line(forecast,'Actual · signed error',record.actual[i].toFixed(3)+' · '+record.error[i].toFixed(3));
+    }
+  }
+  action.onclick = async () => {
+    action.disabled = select.disabled = byId('next').disabled = byId('back').disabled = true;
+    try {
+      const path = meta.pending ? '/run' : '/predict';
+      const probe = meta.available_probes[select.selectedIndex];
+      const result = await request(path+'?expected='+meta.revision,{method:'POST',
+        headers:{'Content-Type':'application/json'},body:JSON.stringify(meta.pending ? {} : probe)});
+      if (meta.pending) {
+        meta.counterfactuals.push(result);
+        meta.available_probes = meta.available_probes.filter(p =>
+          p.entry !== result.probe.entry || p.angle !== result.probe.angle || p.speed !== result.probe.speed);
+        delete meta.pending;
+      } else meta.pending = result;
+      render();
+      byId('challenge').scrollIntoView({block:'start'});
+    } catch (error) { fail(error); }
+    finally { byId('back').disabled = byId('next').disabled = false; }
+  };
+  render();
+}
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const colors = ['--color-path-1','--color-path-2','--color-path-3'].map(css);
+const pathDash = [[], [.13,.12], [.04,.10]];
+const pathGlyph = ['━','┅','┄'];
+let animation;
+function drawFlight(frame, board) {
+  cancelAnimationFrame(animation);
+  const canvas = byId('flight');
+  const ctx = canvas.getContext('2d');
+  const {width:w,height:h,cols,rows} = board;
+  const scale = Math.min(canvas.width/(w+1), canvas.height/(h+1));
+  const tracks = frame.map((world,index) => {
+    let length = 0;
+    const points = world.path.map(([x,y],i,path) => {
+      if (i) length += Math.hypot(x-path[i-1][0],y-path[i-1][1]);
+      return {x,y,length};
+    });
+    return {world,points,length,color:colors[index]};
+  });
+  function position(track,t) {
+    const d = track.length*t;
+    const i = track.points.findIndex(p=>p.length>=d);
+    if (i<=0) return track.points[0];
+    const a = track.points[i-1], b = track.points[i];
+    const f = (d-a.length)/(b.length-a.length);
+    return {x:a.x+(b.x-a.x)*f,y:a.y+(b.y-a.y)*f};
+  }
+  function circle(x,y,r) {
+    ctx.beginPath(); ctx.arc(x,y,r,0,2*Math.PI); ctx.fill(); ctx.stroke();
+  }
+  function paint(t) {
+    const focus = position(tracks[0],t);
+    const zoom = focus ? 0.1*Math.sin(Math.PI*t)**2 : 0;
+    ctx.resetTransform();
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    ctx.save();
+    ctx.translate(canvas.width/2,canvas.height/2);
+    ctx.scale(scale,scale);
+    ctx.translate(-w/2-zoom*(focus?.x||0),-h/2-zoom*(focus?.y||0));
+    ctx.scale(1+zoom,1+zoom);
+    ctx.fillStyle=css('--color-board-bg'); ctx.strokeStyle=css('--color-board-frame'); ctx.lineWidth=.035;
+    ctx.fillRect(0,0,w,h); ctx.strokeRect(0,0,w,h);
+    ctx.strokeStyle=css('--color-board-grid'); ctx.lineWidth=.018;
+    for(let i=1;i<cols;i++) ctx.strokeRect(i*w/cols,0,0,h);
+    for(let i=1;i<rows;i++) ctx.strokeRect(0,i*h/rows,w,0);
+    for(let i=tracks.length-1;i>=0;i--) {
+      const {world,color}=tracks[i];
+      ctx.strokeStyle=color; ctx.fillStyle=color+'35'; ctx.lineWidth=.045;
+      ctx.globalAlpha=i===0 ? .95 : .65;
+      for(const [x,y] of world.cells) {
+        const dx=w/cols/2,dy=h/rows/2;
+        ctx.fillRect(x-dx,y-dy,2*dx,2*dy);
+        ctx.save();ctx.beginPath();ctx.rect(x-dx,y-dy,2*dx,2*dy);ctx.clip();
+        ctx.beginPath();
+        for(let a=-dx-dy;a<dx+dy;a+=.28){
+          ctx.moveTo(x+a-dy,y+dy);ctx.lineTo(x+a+dy,y-dy);
+        }
+        ctx.stroke();ctx.restore();
+      }
+      for(const [x,y,r] of world.circles) circle(x,y,r);
+      for(const [x,r,y,b] of world.rectangles) {
+        ctx.fillRect(x,y,r-x,b-y);ctx.strokeRect(x,y,r-x,b-y);
+      }
+    }
+    ctx.globalAlpha=1;
+    for(let i=tracks.length-1;i>=0;i--) {
+      const track=tracks[i], ball=position(track,t);
+      if(!ball) continue;
+      ctx.strokeStyle=track.color; ctx.lineWidth=i===0?.06:.035;
+      ctx.setLineDash(pathDash[i] || []);
+      ctx.beginPath();ctx.moveTo(track.points[0].x,0);
+      for(const p of track.points) if(p.length<=t*track.length) ctx.lineTo(p.x,p.y);
+      ctx.lineTo(ball.x,ball.y);ctx.stroke();ctx.setLineDash([]);
+      ctx.fillStyle=track.color+'40';circle(ball.x,ball.y,.23);
+      ctx.fillStyle=css('--color-text');circle(ball.x,ball.y,.12);
+    }
+    ctx.restore();
+  }
+  const start = performance.now();
+  function tick(now) {
+    const t=motion.matches ? 1 : Math.max(0,Math.min(1,(now-start)/1550));
+    paint(t);
+    if(t<1) animation=requestAnimationFrame(tick);
+  }
+  tick(start);
+}
+function advice(meta,render) {
+  const node=byId('advice');
+  node.replaceChildren();
+  if(!meta.ambiguity) return;
+  const {size,probes,advice}=meta.ambiguity;
+  node.textContent='No probe in the '+probes+' separates these '+size+' worlds.';
+  for(const [index,option] of advice.entries()){
+    const field=option.where.replace(/^probe\(|\)$/g,'');
+    line(node,'Extra '+field,option.info_bits.toFixed(2)+' bits');
+    if(render&&!meta.extra_pending&&!meta.extra_record&&option.kind==='probe'){
+      const button=document.createElement('button');
+      button.className='secondary';button.dataset.sensor=index;
+      button.textContent='Forecast sensor '+(index+1);
+      node.append(button);
+      button.onclick=()=>perform(index);
+    }
+  }
+  const record=meta.extra_pending||meta.extra_record;
+  if(record){
+    const p=record.probe;
+    line(node,'Committed · entry '+p.entry+' · '+p.angle+'° · speed '+p.speed,'90% interval');
+    for(const [i,label] of ['Exit position','Exit speed','Flight time'].entries()){
+      line(node,label,record.mean[i].toFixed(3)+' ['+record.interval[i].map(x=>x.toFixed(3)).join(', ')+']');
+      if(record.actual)line(node,'Actual · signed error',record.actual[i].toFixed(3)+' · '+record.error[i].toFixed(3));
+    }
+    line(node,'Extra cost',record.cost.toFixed(2));
+    if(meta.extra_pending){
+      const sensor=document.createElement('button');
+      sensor.id='run-extra';sensor.textContent='Run extra sensor';sensor.onclick=()=>perform(null);node.append(sensor);
+    }else{
+      line(node,'Entropy before / after',record.before_entropy.toFixed(3)+' → '+record.after_entropy.toFixed(3)+' bits');
+      line(node,'Peak probability before / after',(record.before_peak*100).toFixed(1)+'% → '+(record.after_peak*100).toFixed(1)+'%');
+    }
+  }
+  async function perform(index){
+    byId('challenge').querySelectorAll('button,select').forEach(x=>x.disabled=true);
+    try{
+      const op=index===null?'run-extra':'predict-extra';
+      const result=await request('/'+op+'?expected='+meta.revision+(index===null?'':'&choice='+index),{method:'POST'});
+      if(index===null){meta.extra_record=result;delete meta.extra_pending;}
+      else meta.extra_pending=result;
+    }catch(e){fail(e)}
+    render();
+    node.scrollIntoView({block:'center'});
+  }
+}
+
+// Sensor readings give elapsed times, not the sealed board's paths.
+function showPair(container, members, after) {
+  container.textContent = after ? 'Both chosen after probe '+after : 'Both chosen before any observations';
+  const scale = Math.max(...members.map(s => s.observation.flight_time), Number.EPSILON);
+  for (const {step, observation} of members) {
+    const t = observation.flight_time;
+    line(container, 'Probe '+step, (observation.timeout ? 'Timeout' : 'Exit')+' · '+t.toFixed(3)+' s');
+    const lane = document.createElement('div');
+    lane.className = 'lane';
+    const elapsed = document.createElement('div');
+    elapsed.className = 'elapsed';
+    const width = (100*t/scale)+'%';
+    elapsed.style.width = width;
+    lane.append(elapsed);
+    container.append(lane);
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      elapsed.animate([{width:'0%'}, {width}], {duration:1800*t/scale, easing:'linear'});
+    }
+  }
+}
+
+function replay({scenario, steps, meta, recovered_at, changed_at},start=0) {
+  main.hidden = false;
+  // Sparse maps keyed by zero-based family index. The prior is uniform.
+  const n = meta.n_worlds;
+  if (!Number.isInteger(n) || n < 1 || meta.posteriors?.length !== steps.length)
+    throw Error('Missing candidate count or posterior history');
+  byId('source').textContent = scenario + (meta.fixture ? ' / fixture' : ' / replay');
+  const canvas = byId('grid');
+  const ctx = canvas.getContext('2d');
+  const cols = Math.ceil(Math.sqrt(n * 1.8));
+  canvas.width = cols * 20;
+  canvas.height = Math.ceil(n / cols) * 20;
+  const prior = Object.fromEntries(Array.from({length:n}, (_,i) => [i,1/n]));
+  const entropy = [Math.log2(n), ...steps.map(s => s.entropy_after)];
+  const scale = Math.max(...entropy, 1);
+  const parallel = meta.probe_mode === 'parallel';
+  const stride = parallel ? 2 : 1;
+  byId('whyTitle').textContent = parallel ? 'Why these probes?' : 'Why this probe?';
+  function show(k) {
+    const members = steps.slice(Math.max(0,k-stride),k);
+    const pair = byId('pair');
+    pair.hidden = !parallel || !k;
+    pair.replaceChildren();
+    if (!pair.hidden) showPair(pair, members, meta.probe_batches[k/2-1].selection_after_step);
+    const step = steps[k-1];
+    byId('notice').textContent = members.some(s => meta.invalid_steps?.includes(s.step))
+      ? 'UNEXPECTED — model may be invalid. Rebuilding from this observation.'
+      : recovered_at != null && k >= recovered_at ? 'Model recovered after probe '+recovered_at : '';
+    const weights = k ? meta.posteriors[k-1] : prior;
+    // Suppress only numerical dust in the live display, never in inference.
+    const live = meta.frames?.[k-1];
+    const ranked = Object.entries(weights).filter(([,p]) => live ? p>=.0001 : p>0).sort((a,b) => b[1]-a[1]);
+    const frame=live?.filter(w=>weights[w.id]>=.0001);
+    cancelAnimationFrame(animation);
+    canvas.hidden=!!frame;
+    byId('flight').hidden=!frame;
+    byId('legend').replaceChildren();
+    byId('stageTitle').textContent=frame?'Leading candidates':'Candidate worlds';
+    byId('key').textContent=frame?'Predicted paths · playback by distance · striped areas slow the ball':'Each square is a world. Brighter squares have more weight.';
+    if(frame) {
+      frame.forEach((world,i)=>{
+        const label=document.createElement('span');
+        label.style.color=colors[i];
+        label.textContent=(pathGlyph[i] || '•')+' '+world.id+' · '+(weights[world.id]*100).toFixed(2)+'%'+(world.timeout?' · timeout':'');
+        byId('legend').append(label);
+      });
+      drawFlight(frame,meta.board);
+    }
+    byId('title').textContent = ranked.length.toLocaleString('en-US') + (ranked.length === 1 ? ' world' : ' worlds') + ' in play';
+    byId('caption').textContent = k ? (live?'Worlds with at least 0.01% probability after probe ':'Worlds with nonzero probability after probe ')+step.step : 'Before probing, every world is equally likely.';
+    for (let i=0; !frame && i<n; i++) {
+      ctx.fillStyle = css('--color-grid-empty');
+      const x = i%cols*20, y = Math.floor(i/cols)*20;
+      ctx.fillRect(x,y,15,15);
+      if (weights[i]) {
+        ctx.fillStyle = css('--color-primary');
+        ctx.globalAlpha = k ? .25 + .75*Math.sqrt(weights[i]/ranked[0][1]) : .55;
+        ctx.fillRect(x,y,15,15);
+        ctx.globalAlpha = 1;
+      }
+    }
+    const bars = byId('bars');
+    bars.replaceChildren();
+    for (const [id,p] of ranked.slice(0,live ? 3 : 6)) {
+      line(bars,'World '+id,(100*p).toFixed(2)+'%');
+      const bar = document.createElement('progress');
+      bar.value = p;
+      bar.setAttribute('aria-label','World '+id);
+      bars.append(bar);
+    }
+    const history = byId('history');
+    history.replaceChildren();
+    for (const h of entropy.slice(0,k+1)) {
+      const bar = document.createElement('div');
+      bar.style.height = (h/scale*80)+'%';
+      const label = document.createElement('span');
+      label.textContent = h.toFixed(2);
+      bar.append(label);
+      history.append(bar);
+    }
+    const why = byId('why');
+    byId('explanation').textContent = !k ? 'Advance to see the first selection.'
+      : parallel ? 'Each estimate uses the same starting belief.' : explainProbe(step.rationale);
+    showEconomics(step?.rationale);
+    why.replaceChildren();
+    for (const member of members) {
+      const {entry,angle,speed} = member.probe;
+      const detail = document.createElement('div');
+      why.append(detail);
+      if (parallel) {
+        const reason = document.createElement('p');
+        reason.textContent = 'Probe '+member.step+' · '+explainProbe(member.rationale);
+        detail.append(reason);
+      }
+      detail.append('Entry '+entry+' · '+angle+'° · speed '+speed);
+      line(detail,'Selector',member.selector);
+      for (const [key,value] of Object.entries(member.rationale)) {
+        if (key==='criterion' && value===member.selector) continue;
+        line(detail,key.replaceAll('_',' '),typeof value==='number'?value.toFixed(3):String(value));
+      }
+    }
+    byId('position').textContent = parallel ? 'Pair '+k/2+' / '+steps.length/2 : 'Probe '+k+' / '+steps.length;
+    byId('back').disabled = !k;
+    byId('back').onclick = () => show(k-stride);
+    byId('next').disabled = !steps.length;
+    const last = k === steps.length;
+    const open = last && scenario === 'all' && meta.revision && meta.available_probes;
+    byId('challenge').hidden = !open || changed_at!=null || !!meta.challenge;
+    if (open && changed_at==null && !meta.challenge) {
+      challenge(meta);
+    }
+    window.scrollTo(0,0);
+    const test = open && changed_at==null && !meta.challenge;
+    byId('next').textContent = test ? 'Test prediction' : open ? 'Reveal' : last ? 'Restart' : parallel ? 'Next pair' : 'Next probe';
+    byId('next').classList.toggle('secondary', test || open);
+    byId('next').onclick = () => {
+      if(test) byId('challenge').scrollIntoView({block:'start'});
+      else if(open) reveal(meta.revision).catch(fail);
+      else show(last ? 0 : k+stride);
+    };
+  }
+  show(start);
+}
+function fail(error) { byId('notice').textContent = error.message; }
+request('/trace').then(trace => trace ? replay(trace) : build()).catch(fail);
+</script>
+<script type="module" src="/assets/box3d.js"></script>
+</html>

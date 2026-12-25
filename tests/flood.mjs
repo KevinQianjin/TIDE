@@ -1,0 +1,135 @@
+/** A deliberately incomplete flush. Detect the residual in a fresh test. */
+import {setRange} from './ui-steps.mjs'
+import {launch,origin,root} from './browser.mjs'
+import assert from 'node:assert/strict'
+import path from 'node:path'
+import fs from 'node:fs'
+assert(process.env.BBX_TEST_URL)
+const {context,page:p,errors,external,snap}=await launch(1440,900,{hasTouch:true})
+const el=s=>p.locator(s).first()
+const tap=async s=>{await el(s).tap();await p.mouse.move(1,1)}
+const action=id=>tap('[data-job-action='+id+']')
+const read=async()=>await(await p.request.get(origin+'/api/flood')).json()
+const wait=ms=>p.waitForTimeout(ms)
+const save=async(name,ms=510)=>{
+ await wait(ms)
+ await p.screenshot({path:path.join(root,'reports','gallery','forecast-'+name+'.png')})
+}
+const sent=[]
+p.on('request',r=>{
+ if(!r.url().endsWith('/api/flood')||r.method()!=='POST')return
+ sent.push(r.postDataJSON())
+})
+const at=async t=>{await setRange(p,'[data-forecast-time]',t);await el('[data-offset="'+t+'"]').waitFor()}
+try{
+ p.setDefaultTimeout(32000)
+ await p.goto(origin)
+ await tap('.cityClock')
+ await p.locator('.dayChoices button').nth(2).tap()
+ await p.keyboard.press('Escape')
+ await tap('[data-dock=drains]')
+ await el('[data-rain]:enabled').waitFor()
+ await wait(2070)
+ await tap('[data-manhole=D10]')
+ await setRange(p,'[data-rain]',140)
+ await setRange(p,'[data-clog]',82)
+ await action('start')
+ await el('[data-sector-check]').waitFor()
+ const empty=await read()
+ assert(empty.pending.kind==='district'&&!empty.agent.count)
+ assert.deepEqual(empty.agent.points,[])
+ await el('[data-echo=D11]').waitFor()
+ await save('control',754)
+ await el('[data-phase=located]').waitFor({timeout:75000})
+ const preview=await read()
+ assert(!preview.validation)
+ assert.deepEqual(preview.agent.history.map(h=>h.site),[-1,9,10])
+ assert.equal(preview.agent.history[2].purpose,'control')
+ assert.deepEqual(preview.agent.points,[9])
+ assert.equal(preview.agent.status,'located')
+ const {forecast,scene,comparison,agent}=preview
+ const options=Object.fromEntries(forecast.options.map(o=>[o.id,o]))
+ assert.equal(forecast.recommended,'pump')
+ assert.equal(preview.selected,forecast.recommended)
+ assert.equal(options.jet.eligible,false)
+ assert.equal(options.mechanical.eligible,true)
+ assert.deepEqual(forecast.intervals,[0,300,600,900,1800])
+ assert.equal(scene.frames.length,61)
+ assert.deepEqual(scene.frames[0],comparison.frames[0])
+ assert(options.pump.peak<options.wait.peak)
+ assert.equal(await el('main').getAttribute('data-surface-active'),'on')
+ await el('[data-overview]').waitFor()
+ const timeline=[]
+ for(const t of forecast.intervals){
+   await at(t)
+   const i=t/scene.step
+   const depths=await p.locator('[data-report][data-pond]').evaluateAll(a=>a.map(v=>+v.dataset.pond))
+   assert.equal(depths.length,1)
+   timeline.push({t,predicted:scene.frames[i].maxDepth,without:comparison.frames[i].maxDepth,localMm:depths[0]})
+ }
+ assert(new Set(timeline.map(r=>r.localMm)).size>1)
+ assert(sent.every(r=>r.op!=='repair'))
+ console.log('PASS one charged paired observation, inlet and control. Independent forecast over all five time points')
+ await at(600)
+ await tap('[data-compare]')
+ await save('district',2230)
+ await tap('[data-manhole=D10]')
+ await el('[data-street-focus=D10]').waitFor()
+ await save('street',2130)
+ await at(900)
+ await save('high-water-zh-Hant',1440)
+ await tap('.language')
+ await el('html[lang=en]').waitFor()
+ await save('high-water-en',1410)
+ await tap('.language')
+ await el('html[lang=zh-Hant]').waitFor()
+ assert.equal(await el('[data-offset]').getAttribute('data-offset'),'900')
+ await at(600)
+ await tap('[data-compare]')
+ await save('dispatch',1200)
+ await tap('[data-overview-back]')
+ await el('[data-overview]').waitFor()
+ await tap('[data-switch-ground]')
+ await el('main[data-surface-active=off]').waitFor()
+ await at(0)
+ await save('below',2180)
+ await tap('[data-methods]')
+ await el('[data-option=jet] [data-reliable=false]').waitFor()
+ await save('methods')
+ await tap('[data-option=jet]')
+ await el('[data-job-action=repair]:enabled').waitFor()
+ const manual=await read()
+ assert.equal(manual.selected,'jet')
+ assert.deepEqual(manual.agent,agent)
+ assert(!manual.validation)
+ assert(!sent.some(s=>s.op==='repair'))
+ await at(900)
+ await action('repair')
+ await el('[data-phase=verified]').waitFor()
+ const verified=await read()
+ const v=verified.validation
+ assert.deepEqual(verified.agent,agent)
+ assert(v.matched&&!v.cleared)
+ assert.deepEqual(v.remaining,[9])
+ assert(v.flagged.includes(9))
+ assert(Math.abs(v.afterLoss[9]-17)<1.e-7)
+ assert.equal(v.recheck.length,12)
+ assert(v.budget<1.e-8&&v.controlBudget<1.e-8)
+ await at(900)
+ await save('residual',1890)
+ await tap('[data-details]')
+ await el('[data-verified]').waitFor()
+ await save('recheck')
+ assert.deepEqual(sent.slice(1).map(x=>x.op),['inspect','inspect','inspect','preview','repair'])
+ for(const s of sent.slice(1))assert.deepEqual(Object.keys(s).sort(),['episode','expected','op',...(s.op==='preview'?['option']:[])])
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[])
+ const proof={case:'D10',rain:140,loss:82,history:agent.history,confidence:agent.confidence,
+   recommendation:forecast.recommended,timeline,options:forecast.options,chosen:manual.selected,
+   validation:v,errors,external}
+ fs.writeFileSync(path.join(root,'reports','forecast.json'),JSON.stringify(proof,null,2)+'\n')
+ console.log('PASS explicit alternative selection. Incomplete jet flushing leaves 17 percentage points and is flagged on retest')
+}catch(e){
+ await snap('flood-error',p,180)
+ console.error((await p.locator('body').innerText()).slice(-380))
+ throw e
+}finally{await context.close()}

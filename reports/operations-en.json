@@ -1,0 +1,102 @@
+{
+  "requests": [
+    "supply",
+    "inspect",
+    "inspect",
+    "inspect",
+    "repair",
+    "drains",
+    "inspect",
+    "inspect",
+    "inspect",
+    "inspect",
+    "inspect",
+    "repair"
+  ],
+  "supply": {
+    "levels": {
+      "J03": 0,
+      "J07": 1,
+      "J11": 2
+    },
+    "steps": 3,
+    "estimated": "J03+J07+J11",
+    "verification": {
+      "probe": 5,
+      "estimatedLoad": 1.12,
+      "readings": [
+        [
+          386.0450486887597,
+          18.93116215007029
+        ],
+        [
+          386.0685152127936,
+          18.918909576967103
+        ],
+        [
+          385.1266139975757,
+          18.750894301472734
+        ]
+      ],
+      "reference": [
+        385.2592519362835,
+        19.107200000000002
+      ],
+      "afterFlow": 19.107200000000002,
+      "beforeFlow": 32.376344651291724,
+      "restored": true,
+      "residualFlow": 0,
+      "beforePressure": 367.49730491296606,
+      "afterPressure": 377.82457144098254,
+      "requested": [
+        2,
+        6,
+        10
+      ],
+      "fixed": [
+        2,
+        6,
+        10
+      ],
+      "remaining": []
+    }
+  },
+  "drain": {
+    "steps": 5,
+    "opening": "district",
+    "route": [
+      [
+        -1,
+        "district"
+      ],
+      [
+        6,
+        "locate"
+      ],
+      [
+        0,
+        "locate"
+      ],
+      [
+        1,
+        "control"
+      ],
+      [
+        11,
+        "locate"
+      ]
+    ],
+    "estimated": [
+      1,
+      6
+    ],
+    "pick": "mechanical",
+    "selected": "mechanical",
+    "verified": [
+      1,
+      6
+    ]
+  },
+  "errors": [],
+  "external": []
+}

@@ -1,0 +1,25 @@
+{
+  "synthetic": true,
+  "separateProcess": true,
+  "blankOpening": true,
+  "ignored": [
+    "episode"
+  ],
+  "control": "fixed sensor packets / different hidden worlds",
+  "supply": {
+    "pairs": 64,
+    "identicalInputs": 192,
+    "preDecisionComparisons": 448,
+    "differences": 0,
+    "distinctAnswersAfterDispatch": 64,
+    "missedSitesNotRepaired": 64
+  },
+  "drains": {
+    "pairs": 64,
+    "identicalInputs": 320,
+    "preDecisionComparisons": 704,
+    "differences": 0,
+    "distinctAnswersAfterDispatch": 64,
+    "missedSitesNotRepaired": 57
+  }
+}

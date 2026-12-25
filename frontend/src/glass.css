@@ -1,0 +1,153 @@
+/* Refracted harbour glass. Each face has its own optical boundary. */
+.app .launchStrip.harbourDock{
+  bottom:max(32px,calc(env(safe-area-inset-bottom) + 20px));border-radius:48px;isolation:isolate;
+}
+.app .harbourDock .launchItems{gap:11px;justify-content:center}
+.app .harbourDock .launchItems>button{
+  height:auto;padding:0;min-width:0;background:none;box-shadow:none;isolation:isolate;
+  border:0;border-radius:48px;outline-offset:5px;color:white;touch-action:manipulation;
+  transition:transform .27s cubic-bezier(.24,1.4,.4,1);cursor:pointer;
+}
+.harbourDock .launchItems button+button:before{display:none}
+/* One set of material properties for buttons, toolbars, popovers and sheets.
+   The moving light is optical only. A fixed veil keeps labels legible even
+   over directly lit façades, white water and the sky. */
+.app.serviceUI{
+ --glass-ink:#fff;--glass-secondary:#e3f4ff;--glass-soft:#d2e8fa;--glass-key:#9eefff;
+ --glass-line:#ddf7ff38;--glass-inset:#ddf7ff12;--glass-over:#e2f7ff26;
+ --glass-veil:linear-gradient(163deg,#07263e44,#02193069);
+ --glass-ground:linear-gradient(145deg,#183e5791,#0929438c);
+ --glass-edge:linear-gradient(149deg,#ffffffa1 1%,#fffffff0 14%,#edffff4a 37%,#e8fbff38 50%,#bafeffaa 72%,#fffd 85%,#e8ffff43);
+ --glass-shadow:0 12px 36px #00132a42,0 3px 10px #0015272e,inset 0 0 0 1px #ecfbff48;
+ --glass-type:0 1px 3px #00142ca3,0 0 9px #00112342;
+ --glass-frost:blur(15px) saturate(135%);
+}
+.app.serviceUI :is(.harbourGlass,.glassBacking,.mapNote,.pipeTrace){
+ isolation:isolate;box-sizing:border-box;
+ background:var(--glass-ground)!important;color:var(--glass-ink)!important;
+ text-shadow:var(--glass-type);
+ border:0!important;backdrop-filter:var(--glass-frost);
+ box-shadow:var(--glass-shadow)!important;
+}
+.app.serviceUI .harbourGlass{position:relative}
+.app.serviceUI .harbourGlass[data-glass-host]:before{z-index:0}
+.app.serviceUI .harbourGlass>:is(.sheetBody,button,[role=separator]){position:relative;z-index:1}
+.app.serviceUI .glassBacking{position:relative}
+.app.serviceUI .harbourGlass[data-glass-ready]{background:transparent!important;backdrop-filter:none!important}
+.app.serviceUI :is(.harbourGlass,.glassBacking,.mapNote,.pipeTrace):is(:before,:after){
+ display:block;content:"";pointer-events:none;position:absolute;inset:0;border-radius:inherit;z-index:-1
+}
+.app.serviceUI :is(.harbourGlass,.glassBacking,.mapNote,.pipeTrace):before{
+ background:radial-gradient(113px 72px at var(--gx,12%) var(--gy,-30%),#ffffff27,transparent),
+   linear-gradient(165deg,#edfbff12,transparent 36%,transparent 79%,#d3fcff0a),var(--glass-veil);
+ box-shadow:inset 0 2px 6px #bceaff21,inset 0 -3px 9px #91e4ff18;
+}
+.app.serviceUI :is(.harbourGlass,.glassBacking,.mapNote,.pipeTrace):after{
+ padding:1.2px;background:var(--glass-edge);z-index:3;
+ mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude
+}
+.app.serviceUI :is(.mapNote,.pipeTrace,.glassBacking){background:var(--glass-veil),#07263e4d!important}
+.app.serviceUI :is(.mapNote,.pipeTrace,.glassBacking):before{background:linear-gradient(155deg,#ffffff12,transparent 35%)}
+.app.serviceUI .harbourGlass:is(.utilityGroup,.followGroup){
+ padding:3px;display:inline-flex;align-items:center;white-space:nowrap;border-radius:99px;
+ font-weight:650;line-height:1.2
+}
+.app.serviceUI .utilityGroup button{height:42px!important;font-size:14px!important}
+.app.serviceUI .harbourGlass:is(.utilityGroup,.followGroup,.angleFace) button{
+ color:var(--glass-ink)!important;cursor:pointer;text-shadow:var(--glass-type);transition:background .18s
+}
+.app.serviceUI :is(.utilityGroup,.followGroup,.angleFace) button:is(:hover,:focus-visible){background:var(--glass-over)}
+.app.serviceUI :is(.utilityGroup,.followGroup,.angleFace) button[aria-pressed=true]{background:#b1eaff35;color:#ddffff!important}
+.app.serviceUI :is(.utilityGroup,.followGroup,.angleFace) button:focus-visible{outline:2px solid #dcfbff;outline-offset:-2px}
+.app.serviceUI .exploreReturn{display:flex;align-items:center;gap:6px;padding-inline:16px;height:40px;font-weight:650;cursor:pointer}
+.app.serviceUI .exploreReturn svg{width:18px;height:18px}
+.app.serviceUI :is(.exploreReturn,.photoTools .subBtn){font-size:14px;font-weight:655}
+.app.serviceUI .angleMenu{padding:0;border:0;background:transparent;overflow:visible;box-shadow:none;backdrop-filter:none}
+.app.serviceUI .angleFace{padding:7px;max-height:calc(100dvh - 102px);overflow:auto;border-radius:24px}
+.app.serviceUI :is(.sceneMenu,.angleMenu){--menu-edge:var(--glass-line);--menu-hover:var(--glass-over)}
+.app.serviceUI .sheetFace{
+ --ink:var(--glass-ink);--secondary:var(--glass-secondary);--sub:var(--glass-soft);--ocean:var(--glass-key);
+ color-scheme:dark;border-radius:25px;overflow:hidden;
+}
+.app.serviceUI .sheetBody{
+ color:var(--glass-ink);border:0;box-shadow:none;background:transparent;border-radius:inherit;
+ scrollbar-width:thin;scrollbar-color:#dff7ff5e transparent;overscroll-behavior:contain
+}
+.app.serviceUI .jobSheet::backdrop{background:#01112042;backdrop-filter:blur(5px)}
+.app.serviceUI .jobSheet.timeWindow::backdrop{background:transparent;backdrop-filter:none}
+.app.serviceUI .sheetFace :is(.jobDetails,.miniIcon,.uiBtn,.dayChoices button,.rainToggle,.clockRead input){color:var(--glass-ink)}
+.app.serviceUI .sheetFace :is(.dayChoices button,.miniIcon,.uiBtn,.rainToggle,.finding,.drainMethods button){
+ background:var(--glass-inset);border-color:var(--glass-line);text-shadow:var(--glass-type);box-shadow:none
+}
+.app.serviceUI .sheetFace :is(.dayChoices button,.miniIcon,.uiBtn,.rainToggle,.drainMethods button):enabled:hover{background:var(--glass-over)}
+.app.serviceUI .sheetFace :is(.dayChoices,.drainMethods) button[aria-pressed=true]{
+ background:#5ce6fa25;border-color:var(--glass-key);box-shadow:inset 0 0 0 1px var(--glass-key)
+}
+.app.serviceUI .sheetFace :is(.finding strong,.logger summary,.clockRead span){color:var(--glass-key)}
+.app.serviceUI .sheetFace :is(.dayChoices small,.jobDetails .muted,.drainMethods button small,.hint){color:var(--glass-soft)}
+.app.serviceUI .sheetFace .drainMethods button small[data-reliable=false]{color:#ffdc9d}
+.app.serviceUI .sheetFace .drainMethods button strong b{background:var(--glass-key);color:#062339;text-shadow:none}
+.app.serviceUI .sheetFace :is(th,td){border-color:var(--glass-line)}
+.app.serviceUI .sheetFace .rainToggle span{background:#bed9ed50}
+.app.serviceUI .sheetFace .rainToggle[aria-checked=true] span{background:#07949d}
+.app.serviceUI .sheetFace :focus-visible{outline:2px solid #bcf4ff;outline-offset:2px}
+.app.serviceUI .surveyPane .serviceCard :is(.quickActions,.setupDefaults select,.inlineAction[aria-pressed=true]){text-shadow:none}
+.app.serviceUI .surveyPane .island :is(.readout small,.track small,.rainInputs,.track,.switchGround,.setupDefaults label){color:var(--glass-secondary)}
+.app.serviceUI .island button[data-home]{background:var(--glass-inset)}
+.app.serviceUI .island button[data-home]:hover{background:var(--glass-over)}
+.app.serviceUI .serviceCard .switchGround[aria-pressed=true]{background:var(--glass-over)}
+.app.serviceUI .sheetBody header{position:relative}
+@media(prefers-reduced-transparency:reduce){
+ .app.serviceUI{--glass-veil:linear-gradient(#0c2a40,#0c2a40);--glass-ground:#0c2a40;--glass-frost:none}
+ .app.serviceUI .harbourGlass[data-glass-ready]{background:#0c2a40!important}
+ .app.serviceUI .harbourGlass>canvas{visibility:hidden}
+}
+.app .harbourDock .launchGlass{padding:0!important;border-radius:48px!important}
+.harbourDock .dockTitle{
+ display:flex;position:relative;z-index:1;justify-content:center;align-items:center;gap:9px;
+ height:58px;min-width:132px;white-space:nowrap;padding:0 25px;line-height:1.1;font-size:16px;font-weight:680;
+ text-shadow:0 1px 4px #00172fe0,0 0 12px #0004;color:#fff
+}
+.app .harbourDock .dockTitle svg{height:22px;width:22px;color:inherit;stroke-width:1.85;filter:drop-shadow(0 1px 3px #00162fa8)}
+@media (hover:hover){
+ .app .harbourDock .launchItems button:hover{transform:translateY(-3px)}
+ .harbourDock button:hover .dockTitle{background:#e8f9ff12;border-radius:inherit}
+}
+.app .harbourDock .launchItems button:active{transform:scale(.948);transition-duration:.095s;scale:1}
+.app .harbourDock button:focus-visible{outline:2px solid #fff}
+.app .moreMenu.sceneMenu{
+ --menu-hover:#e2f7ff29;--menu-edge:#ebfaff38;background:none!important;box-shadow:none;
+ border:0!important;backdrop-filter:none;padding:0;overflow:visible;width:214px;
+ color:white;transform-origin:91% 0;border-radius:25px;inset:calc(var(--edge) + 56px) var(--edge) auto auto
+}
+.sceneMenu::backdrop{background:transparent}
+.app .sceneMenu .menuFace{color:white;border-radius:25px!important;padding:7px!important}
+
+.sceneRows{position:relative;z-index:2;overflow:auto;max-height:calc(100dvh - var(--edge) - 91px)}
+.app .sceneRows button{
+ min-height:44px;color:white;line-height:1.15;font-weight:600;font-size:14.5px;
+ text-shadow:0 1px 4px #00172ff0,0 0 10px #00152ccd;transition:background .16s;cursor:pointer;touch-action:manipulation
+}
+.sceneRows button svg{filter:drop-shadow(0 1px 3px #00172f9e)}
+.sceneRows button svg:nth-of-type(2){margin-left:auto}
+.app .sceneRows button:focus-visible{outline:2px solid #bceeff;outline-offset:-2px}
+@media(max-width:550px){
+ .app .launchStrip.harbourDock{width:max-content;bottom:max(23px,calc(env(safe-area-inset-bottom) + 16px))}
+ .app .harbourDock .launchItems{gap:7px}
+ .harbourDock .dockTitle{min-width:0;padding-inline:clamp(11px,4vw,23px);font-size:14.5px;gap:6px;height:53px}
+ .app .harbourDock .dockTitle svg{width:19px;height:19px}
+}
+@media(max-width:380px){
+ .app .harbourDock .launchItems{gap:5px}
+ .harbourDock .dockTitle{height:49px;font-size:14px;gap:4px;padding-inline:11px}
+ .en .harbourDock .dockTitle{font-size:13.5px;padding-inline:10px}
+ .app .harbourDock .dockTitle svg{width:17px;height:17px}
+}
+@media(max-height:500px) and (orientation:landscape){
+ .app .launchStrip.harbourDock{bottom:12px}
+ .harbourDock .dockTitle{height:46px;font-size:14.5px;min-width:106px;padding-inline:16px}
+ .app .sceneRows button{min-height:38px}
+}
+@media(prefers-reduced-motion:reduce){
+ .app .harbourDock .launchItems button{transform:none!important;transition:none}
+}

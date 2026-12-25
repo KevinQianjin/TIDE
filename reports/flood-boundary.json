@@ -1,0 +1,10 @@
+{
+  "schema": 1,
+  "profiles": 8,
+  "paired": 1160,
+  "fullPairs": 16,
+  "publicSnapshots": 2996,
+  "mismatchedSnapshots": 0,
+  "ignoredField": "episode",
+  "violations": 0
+}

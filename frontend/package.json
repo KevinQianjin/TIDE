@@ -1,0 +1,36 @@
+{
+  "name": "black-box-3d",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "check": "tsc --noEmit",
+    "test": "cd .. && node tests/weather-motion.mjs"
+  },
+  "dependencies": {
+    "@ui-sdk/core": "0.1.0-beta.13",
+    "@ui-sdk/react": "0.1.0-beta.13",
+    "lucide-react": "^0.551.0",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "three": "0.181.2",
+    "@fontsource-variable/manrope": "^5.2.8",
+    "@fontsource-variable/space-grotesk": "^5.2.8",
+    "qrcode": "1.5.4"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.1.17",
+    "tailwindcss": "4.1.17",
+    "typescript": "5.9.3",
+    "vite": "7.2.4",
+    "@vitejs/plugin-react": "5.1.1",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@types/three": "^0.181.0",
+    "@types/node": "^24.0.0",
+    "@types/qrcode": "^1.5.5",
+    "playwright-core": "^1.56.1"
+  }
+}

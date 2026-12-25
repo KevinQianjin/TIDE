@@ -1,0 +1,106 @@
+{
+  "seed": 970412031,
+  "synthetic": true,
+  "supply": {
+    "n": 1024,
+    "exact": 1004,
+    "wrong": 20,
+    "abstain": 0,
+    "accuracy": 0.98046875,
+    "visits": 5.23828125,
+    "cost": 10.03671875,
+    "byCount": [
+      {
+        "n": 256,
+        "exact": 256,
+        "wrong": 0,
+        "abstain": 0,
+        "accuracy": 1.0,
+        "visits": 4.83203125,
+        "cost": 9.053125
+      },
+      {
+        "n": 256,
+        "exact": 254,
+        "wrong": 2,
+        "abstain": 0,
+        "accuracy": 0.9921875,
+        "visits": 5.375,
+        "cost": 10.236328125
+      },
+      {
+        "n": 256,
+        "exact": 244,
+        "wrong": 12,
+        "abstain": 0,
+        "accuracy": 0.953125,
+        "visits": 5.6953125,
+        "cost": 11.037109375
+      },
+      {
+        "n": 256,
+        "exact": 250,
+        "wrong": 6,
+        "abstain": 0,
+        "accuracy": 0.9765625,
+        "visits": 5.05078125,
+        "cost": 9.8203125
+      }
+    ]
+  },
+  "drain": {
+    "n": 1024,
+    "exact": 871,
+    "wrong": 1,
+    "abstain": 152,
+    "accuracy": 0.8505859375,
+    "visits": 12.0,
+    "cost": 40.8,
+    "byCount": [
+      {
+        "n": 256,
+        "exact": 199,
+        "wrong": 1,
+        "abstain": 56,
+        "accuracy": 0.77734375,
+        "visits": 12.0,
+        "cost": 40.8
+      },
+      {
+        "n": 256,
+        "exact": 217,
+        "wrong": 0,
+        "abstain": 39,
+        "accuracy": 0.84765625,
+        "visits": 12.0,
+        "cost": 40.8
+      },
+      {
+        "n": 256,
+        "exact": 213,
+        "wrong": 0,
+        "abstain": 43,
+        "accuracy": 0.83203125,
+        "visits": 12.0,
+        "cost": 40.8
+      },
+      {
+        "n": 256,
+        "exact": 242,
+        "wrong": 0,
+        "abstain": 14,
+        "accuracy": 0.9453125,
+        "visits": 12.0,
+        "cost": 40.8
+      }
+    ]
+  },
+  "verified": {
+    "n": 32,
+    "peakMaeCm": 0.7983377840625,
+    "mass": 7.4644e-15,
+    "benefit": 8,
+    "worse": 0,
+    "same": 24
+  }
+}
