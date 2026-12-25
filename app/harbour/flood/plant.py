@@ -6,6 +6,7 @@ import numpy as np
 from .blind import CREDITS,LIMIT,SECONDS,Request
 from .hydro import A, FULL, START, HORIZON, N, Case, rain_line, route
 from .drawdown import District, LOCAL_SD, PAIR_SD, NORMAL, RAIN_SD, WEATHER_AT, pooled, response
+from .drawdown import REGULATED, STANDARD, regulated
 from .inference import SDS,PASSIVE
 from .terrain import streets
 
@@ -30,7 +31,11 @@ class Plant:
                         1000*pipes.flow[START,0,10]])
         return rates,trunk,pooled(response(self.cases)[0])
 
-    def pressure_test(self,site):
+    def pressure_test(self,site,mode=STANDARD):
+        if mode == REGULATED:
+            return regulated(self.cases,site)[0]
+        if mode != STANDARD:
+            raise ValueError("Unknown drawdown setting")
         return response(self.cases,(site,))[0,0]
 
 
@@ -60,7 +65,7 @@ class ObservationPort:
             i=plan.site
             if not 0<=i<N or self.__count[i]>=3:
                 raise ValueError("Meter unavailable")
-            levels=self.__plant.pressure_test(i)
+            levels=self.__plant.pressure_test(i,plan.mode)
             value=tuple(map(float,np.round(levels+self.__noise[self.__count[i],i],1)))
             self.__count[i]+=1
         self.__at=plan.at

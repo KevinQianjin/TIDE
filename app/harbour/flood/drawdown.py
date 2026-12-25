@@ -1,15 +1,15 @@
 """Hydraulic transients for the service instrument, in millimetres.
 
-A synthetic isolated test circuit starts at 80% of diameter. Each trace uses
+The standard isolated test starts at 80% of diameter. Each trace uses
 the same public storage and discharge solver as the city. There is no runoff
-or upstream inflow in a test. Its water stays in the test circuit, so this
+or upstream inflow. A regulated test uses a preset clean-water feed. Its water stays in the test circuit, so this
 experiment cannot change the street forecast. Six shared loggers each provide
 one summed trace. A paid retest isolates exactly one inlet.
 """
 from __future__ import annotations
 from dataclasses import dataclass
 import numpy as np
-from .hydro import Case, CLEAR, N, STORES, route, START
+from .hydro import Case, CLEAR, N, STORES, route, START, FULL, SHAFT, MAXIMUM
 
 PAIRS=((0,1),(2,3),(4,5),(6,7),(8,11),(9,10))
 GROUP=np.empty(N,int)
@@ -41,6 +41,36 @@ def response(cases,sites=tuple(range(N))):
     first=flow.depths(0)[rows,indices]
     after=flow.depths(list(TIMES))[:,rows,indices]
     return (1000.*(first-after).T).reshape(len(cases),len(sites),len(TIMES))
+
+
+# A second setting of the isolated test rig. At design discharge the
+# regulated feed leaves a 350 mm fall in 10 s. With slower discharge the
+# level can rise by at most 420 mm. No feedback from the unknown site.
+STANDARD = "standard"
+REGULATED = "regulated"
+FREEBOARD = .420
+DROP = .350
+
+
+def regulated(cases, site):
+    """One isolated ten-second test. Input and returned levels are distinct.
+
+    A full shaft concentrates storage change in the shaft cross section.
+    An open-loop feed keeps a clear reach above the crown during the test.
+    The one-second forcing is a unit multiplier on the fixed feed (m³/s).
+    Excess water goes to the solver's spill ledger. A clipped trace is
+    ambiguous and may need a separate paid standard test.
+    """
+    if not 0 <= site < N:
+        raise ValueError("Unknown test reach")
+    water = np.zeros((len(cases), N))
+    water[:, site] = MAXIMUM[site] - SHAFT * FREEBOARD
+    feed = np.zeros(N)
+    feed[site] = max(0., FULL[site] - SHAFT * DROP / STEPS)
+    flow = route(cases, np.ones(STEPS + 1), checkpoint=(water, 0., 0.), catchment=feed)
+    first = flow.depths(0)[:, site]
+    later = flow.depths(list(TIMES))[:, :, site]
+    return 1000. * (first - later).T
 
 
 def pooled(traces):

@@ -9,7 +9,7 @@
     {
       "purpose": "district",
       "site": null,
-      "D10Probability": 0.8203390958737746
+      "D10Probability": 1.0
     },
     {
       "purpose": "locate",
@@ -23,42 +23,52 @@
     }
   ],
   "recommended": "pump",
+  "minute15": {
+    "wait": {
+      "meanAtD10Cm": 19.9,
+      "districtMaxCm": 20.1611
+    },
+    "pump": {
+      "meanAtD10Cm": 0.0,
+      "districtMaxCm": 5.1082
+    }
+  },
   "options": {
     "wait": {
-      "districtPeakCm": 42.9119,
+      "districtPeakCm": 42.7755,
       "cost": 0,
       "clearingDelaySeconds": 0,
       "pumpDelaySeconds": 0,
       "completionProbability": null,
       "eligible": true,
-      "score": 108.8227
+      "score": 108.2384
     },
     "jet": {
-      "districtPeakCm": 31.2081,
+      "districtPeakCm": 31.1032,
       "cost": 2,
       "clearingDelaySeconds": 65,
       "pumpDelaySeconds": 0,
-      "completionProbability": 1.2106851013464746e-15,
+      "completionProbability": 7.849569653297379e-12,
       "eligible": false,
-      "score": 80.4845
+      "score": 79.8933
     },
     "mechanical": {
-      "districtPeakCm": 34.5984,
+      "districtPeakCm": 34.4847,
       "cost": 5,
       "clearingDelaySeconds": 115,
       "pumpDelaySeconds": 0,
       "completionProbability": 1.0,
       "eligible": true,
-      "score": 79.6824
+      "score": 79.1701
     },
     "pump": {
-      "districtPeakCm": 31.8326,
+      "districtPeakCm": 31.7183,
       "cost": 11,
       "clearingDelaySeconds": 115,
       "pumpDelaySeconds": 45,
       "completionProbability": 1.0,
       "eligible": true,
-      "score": 66.6151
+      "score": 66.1171
     }
   },
   "districtPeakCmOnReplay": {

@@ -1,0 +1,23 @@
+{
+  "synthetic": true,
+  "separateProcess": true,
+  "ignored": [
+    "episode"
+  ],
+  "pulsed": {
+    "pairs": 64,
+    "identicalInputs": 240,
+    "preDecisionComparisons": 624,
+    "differences": 0,
+    "distinctAnswersAfterDispatch": 64,
+    "missedSitesNotRepaired": 57
+  },
+  "limited": {
+    "pairs": 64,
+    "identicalInputs": 240,
+    "preDecisionComparisons": 624,
+    "differences": 0,
+    "distinctAnswersAfterDispatch": 64,
+    "missedSitesNotRepaired": 57
+  }
+}

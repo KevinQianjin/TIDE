@@ -15,6 +15,8 @@ from bbx.contracts import SensorConfig, WorldSpec
 from ..active import Predictive, Reading, information
 from .drawdown import (District, PAIRS, GROUP, TIMES, STEPS, LOCAL_SD, PAIR_SD,
                        response, local)
+from .drawdown import STANDARD, REGULATED
+from . import precision
 from .hydro import A, N, CLEAR, START, Case, HORIZON, route, rain_line
 from .inference import THRESHOLD, PASSIVE, SDS
 from .rainfall import RainEstimate
@@ -61,6 +63,11 @@ class Request:
     prediction:tuple[float,...]=()
     sd:tuple[float,...]=()
     purpose:str='district'
+    mode:str=STANDARD
+
+    def __post_init__(self):
+        if self.mode not in (STANDARD, REGULATED) or (self.district and self.mode != STANDARD):
+            raise ValueError('Invalid test setting')
 
     @property
     def district(self):
@@ -78,11 +85,14 @@ class Request:
         return dict(kind="district" if self.district else "drawdown",purpose=self.purpose,
                     site=self.site,cost=self.price/10,seconds=SECONDS,at=self.at,
                     unit="mixed" if self.district else "mm",gain=round(self.gain,4),
-                    expected=list(self.prediction),sd=list(self.sd))
+                    expected=list(self.prediction),sd=list(self.sd),
+                    **({"mode":self.mode} if self.mode != STANDARD else {}))
 
 
 class DrainObserver:
     def __init__(self):
+        self.fine=None
+        self.axis=LOSS
         self.packet=None
         self.profile=RainEstimate((0.,)*N)
         self.passive=self.baseline=()
@@ -127,7 +137,18 @@ class DrainObserver:
     def resolved(self):
         return bool(self.packet and self.consistent and self.confidence>=THRESHOLD
                     and np.count_nonzero(self.counts)>=2 and all(self.counts[i] for i in self.points)
-                    and not self.controls())
+                    and not self.controls() and self.safe_to_stop())
+
+    def safe_to_stop(self):
+        # Reserve a tighter error budget for omitted faults than for the
+        # complete decision. Pairwise independence is assumed only across
+        # different installed meters. A lack of positive sites is not a pass.
+        if self.fine is None:
+            return True
+        low = self.marginals[:, 1:self.axis.searchsorted(10., side="right")].sum(1)
+        if low.max() > .5 and np.any(self.counts == 0):
+            return False
+        return self.fine.missed(self.points) <= .005
 
     def available(self):
         if not self.packet:
@@ -161,10 +182,15 @@ class DrainObserver:
         # an already tested neighbour. The final evidence rule is unchanged.
         unvisited={i for i in self.points if not self.counts[i]}
         preferred=controls & unvisited if unvisited else controls
+        if self.fine is not None:
+            return self._choose_fine(choices,controls,preferred)
+        return self._choose_standard(choices,controls,preferred,GRID)
+
+    def _choose_standard(self,choices,controls,preferred,grid):
         def offer(key):
             i=key-REMOTE
             p=self.marginals[i]
-            gain,branches=information(p,GRID[i]/LOCAL_SD[i])
+            gain,branches=information(p,grid[i]/LOCAL_SD[i])
             def binary(a):
                 a=np.clip(a,1.e-15,1.-1.e-15)
                 return -a*np.log2(a)-(1.-a)*np.log2(1.-a)
@@ -175,9 +201,43 @@ class DrainObserver:
             return score,gain,-key
         _,gain,neg=max(map(offer,choices))
         i=-neg-REMOTE
-        avg,sd=Predictive(self.marginals[i],GRID[i],LOCAL_SD[i]).moments()
+        avg,sd=Predictive(self.marginals[i],grid[i],LOCAL_SD[i]).moments()
         purpose="control" if i in controls else "repeat" if self.counts[i] else "locate"
         return Request(-neg,self.at+SECONDS,gain,tuple(map(float,avg)),tuple(map(float,sd)),purpose)
+
+    def _refinement(self, sums):
+        trunk_z = (np.asarray(self.passive) - self.baseline) / SDS[PASSIVE]
+        if precision.needs_precision(sums, trunk_z):
+            return precision.PairedModel(sums, precision.calibration()[0])
+
+    def _modes(self):
+        return (REGULATED, STANDARD)
+
+    def _choose_fine(self, choices, controls, preferred):
+        p = self.marginals
+        weak = p[:, 1:self.axis.searchsorted(10., side="right")].sum(1)
+        fault = np.clip(1. - p[:, 0], 0., 1.)
+        # Consider a control and a visit to a proposed repair mandatory.
+        # Retests compete primarily on unresolved location risk. Size alone
+        # should not consume the reserve while sites remain untested.
+        unseen = self.counts == 0
+        urgency = 1.6 * fault * unseen + .6 * weak * unseen
+        urgency += np.array([5. if i in preferred else 0. for i in range(N)])
+        offers = []
+        for mode in self._modes():
+            location, bits = precision.values(p, mode)
+            # Saturated regulated traces have low size information. A
+            # conventional reading is a paid alternative in those cases.
+            utility = location + (.012 * unseen + .0001) * bits + urgency
+            for key in choices:
+                i = key - REMOTE
+                score = float(utility[i] * self.priority[i] / COST)
+                offers.append((score, float(bits[i]), -key, mode))
+        _, gain, neg, mode = max(offers)
+        i = -neg - REMOTE
+        avg, sd = Predictive(p[i], precision.library()[mode][i], LOCAL_SD[i]).moments()
+        purpose = "control" if i in controls else "repeat" if self.counts[i] else "locate"
+        return Request(-neg,self.at+SECONDS,gain,tuple(map(float,avg)),tuple(map(float,sd)),purpose,mode)
 
     def _observe(self,j,key,y,sigma,means):
         self.beliefs[j]=self.beliefs[j].update(key,Reading(y),SensorConfig(*sigma))
@@ -199,13 +259,23 @@ class DrainObserver:
             self.anomaly=bool(np.square((self.passive-ref[0])/SDS[PASSIVE]).sum()>16.)
             fit=np.linalg.norm((ref[1:]-self.passive)/SDS[PASSIVE],axis=1)
             self.priority=1.+1./(1.+fit)+.4*spill/(1.+spill)
-            for j,trace in enumerate(value.sums):
-                self._observe(j,j,trace,PAIR_SD[j],PAIR[j])
+            self.fine = self._refinement(value.sums)
+            if self.fine is None:
+                for j,trace in enumerate(value.sums):
+                    self._observe(j,j,trace,PAIR_SD[j],PAIR[j])
+            else:
+                self.axis = precision.LOSS
+                self.residuals = self.fine.residuals.reshape(len(PAIRS), -1)
             y=value.outlets
         else:
             y=local(value)
             i=plan.site
-            self._observe(GROUP[i],plan.key,y,LOCAL_SD[i],LOCAL[i])
+            if self.fine is not None:
+                self.fine.observe(i,plan.mode,y)
+            elif plan.mode == STANDARD:
+                self._observe(GROUP[i],plan.key,y,LOCAL_SD[i],LOCAL[i])
+            else:
+                raise ValueError("Unsupported test setting")
             self.counts[i]+=1
         self.at=plan.at
         self.used.add(plan.key)
@@ -215,11 +285,14 @@ class DrainObserver:
                              posterior=self.mass.tolist()))
 
     def entropy(self):
+        if self.fine is not None:
+            return float(self.fine.bits.sum())
         return sum(b.entropy() for b in self.beliefs)
 
     def _refresh(self):
-        self.joint=np.stack([b.posterior().reshape(SIZE,SIZE) for b in self.beliefs])
-        self.marginals=np.zeros((N,SIZE))
+        self.joint=(self.fine.joint if self.fine is not None else
+                    np.stack([b.posterior().reshape(SIZE,SIZE) for b in self.beliefs]))
+        self.marginals=np.zeros((N,len(self.axis)))
         self.confidence=1.
         self.points=[]
         for (a,b),p in zip(PAIRS,self.joint):
@@ -234,6 +307,10 @@ class DrainObserver:
         self.points.sort()
         self.mass=np.r_[np.clip(1.-self.marginals[:,0],0.,1.),self.joint[:,0,0].prod()]
         self.best=int(np.argmax(self.mass[:N])) if self.packet and (self.points or not self.resolved) else CLEAR
+        self._project()
+
+    def _project(self):
+        size=len(self.axis)
         # Preserve within-pair correlations when propagating belief to the
         # terrain. Independent permutations across physically distinct meters.
         count=20 if not self.available() else 8
@@ -241,8 +318,8 @@ class DrainObserver:
         columns=np.empty((count,N))
         for (i,j),p in zip(PAIRS,self.joint):
             idx=np.searchsorted(p.ravel().cumsum(),(rng.permutation(count)+.5)/count)
-            columns[:,i]=LOSS[idx//SIZE]
-            columns[:,j]=LOSS[idx%SIZE]
+            columns[:,i]=self.axis[idx//size]
+            columns[:,j]=self.axis[idx%size]
         samples,n=np.unique(columns,axis=0,return_counts=True)
         cases=tuple(Case.from_points((i,float(v)) for i,v in enumerate(row) if v) for row in samples)
         self.weights=n/count
@@ -252,11 +329,12 @@ class DrainObserver:
                                   pipes=pipes,surface=streets(pipes))
 
     def recovery_probability(self,sites,maximum):
-        m=int(np.searchsorted(LOSS,maximum,side="right"))
+        size=len(self.axis)
+        m=int(np.searchsorted(self.axis,maximum,side="right"))
         chance=1.
         for (i,j),p in zip(PAIRS,self.joint):
             if i in sites or j in sites:
-                chance*=float(p[:m if i in sites else SIZE,:m if j in sites else SIZE].sum())
+                chance*=float(p[:m if i in sites else size,:m if j in sites else size].sum())
         return min(1.,chance)
 
     def public(self):
@@ -269,4 +347,4 @@ class DrainObserver:
                     initial=self.initial,anomaly=self.anomaly,consistent=self.consistent,multi=True,
                     points=self.points.copy(),gauges=data.gauges if data else (),
                     rainRates=self.profile.rates if data else (),pairs=PAIRS,seconds=TIMES,
-                    paired=data.sums if data else (),losses=(self.marginals@LOSS).tolist() if data else [])
+                    paired=data.sums if data else (),losses=(self.marginals@self.axis).tolist() if data else [])

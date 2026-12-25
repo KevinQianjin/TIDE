@@ -11,6 +11,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .session import FloodSession, trial
 from .hydro import Case, CLEAR, Pulse
 from .dispatch import DrainJob
+from .metered import PulsedJob, LimitedJob
 from .. import operations
 
 
@@ -50,7 +51,10 @@ class Operation(BaseModel):
     quality: Literal["normal", "weak"] | None = None
 
 
-def install(app, control):
+def install(app, control, *, drain_policy='pulsed'):
+    # Choose the fixed public rig once at startup. No job settings, readings
+    # or answer can change it, and no new fields are added to the HTTP API.
+    controller = {'original': DrainJob, 'pulsed': PulsedJob, 'limited': LimitedJob}[drain_policy]
     # Normal synchronous handlers run in FastAPI's thread pool. A disconnected
     # request cannot abandon an in-flight solver and release the room lock.
     lock = threading.Lock()
@@ -122,7 +126,8 @@ def install(app, control):
                     weather=Pulse(edit.rain,edit.centre,cells,origins)
                     if payload.op=="drains" and not case.points:
                         raise ValueError("Select at least one blocked inlet")
-                    job=DrainJob(weather,case,seed=secrets.randbits(64))
+                    factory = controller if payload.op == 'drains' else DrainJob
+                    job=factory(weather,case,seed=secrets.randbits(64))
                     if payload.op=="drains":
                         blind=None
                     elif blind is None:

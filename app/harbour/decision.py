@@ -18,9 +18,13 @@ def vector(x,n):
 
 
 class DrainProgram:
-    def __init__(self):
-        from .flood.blind import DrainObserver
-        self.policy=DrainObserver()
+    def __init__(self, kind="drains"):
+        if kind == "drains":
+            from .flood.blind import DrainObserver
+            self.policy = DrainObserver()
+        else:
+            from .flood.economy import Acquisition, Limited
+            self.policy = {"pulsed": Acquisition, "limited": Limited}[kind]()
         self.pending=self.policy.choose()
         self.forecast=None
         self.done=False
@@ -111,7 +115,7 @@ class SupplyProgram:
 
 
 def create(kind):
-    return {"drains":DrainProgram,"supply":SupplyProgram}[kind]()
+    return SupplyProgram() if kind == "supply" else DrainProgram(kind)
 
 
 def main(kind):

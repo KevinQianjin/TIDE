@@ -1,0 +1,3434 @@
+{
+  "seed": 163591207,
+  "oldSeed": 920360317,
+  "synthetic": true,
+  "files": {
+    "app/harbour/flood/economy.py": "e89ec5d055862f90ea3a5282659ceb25faa5174ea0f8ece5ace34afa4e98971c",
+    "app/harbour/flood/manifold.py": "bf9d3c55fd81c670954c0b8cfd2d637d6abf147621b4456fc05f5f4d8cb16fe1",
+    "app/harbour/flood/metered.py": "a05dde85a6a7a6b70fbd28e37829b50d16af1ffdedf1f6974316ebee7d13a5f6",
+    "app/harbour/flood/blind.py": "a0472cd75988b1494662e821558b6cb4ddfd17d94a8c0aec8704d79e294a6e8c",
+    "app/harbour/flood/drawdown.py": "b57e8cd93123a5a9260c7b55db84543e37f072831360d2a1ed10a8747c61bb0a",
+    "app/harbour/flood/precision.json": "d9568e8d8cd1d269faa0d2047db6dad88607070b9693131d3316211433662beb",
+    "app/harbour/flood/precision.py": "08d37eaa676c16d63b855ecd1b9034b3c7a94dcef3b4fcb7c1d363cf9125a779",
+    "app/harbour/flood/plant.py": "317b179d17549f9a893ce1720ffa5c961ab04211b7251e18fe5399633beaf888",
+    "app/harbour/flood/dispatch.py": "4f15feb17d2c8512a0170e2c1c7a9be973385339ab95215e64a1207e5378920d",
+    "app/harbour/flood/hydro.py": "37c0a90421fb0f1db8632bad58fcbbdb97f01a824ebe40bf5709bf6dc14b1995",
+    "experiments/service.py": "f4c76ec32de934839cfae14a7cc0b1004a07a3c9b867c20134953c374fa48ff6",
+    "experiments/precision_eval.py": "87216bdef1ee8e285bb1aea0174ca1a82f8ca4fd24f96ec7533a1ee0bc62fa61"
+  },
+  "additionalDistrictFeedM3": 32.77839537126508,
+  "extraDistrictSwitches": 6,
+  "sampleSeconds": [
+    3,
+    6,
+    10
+  ],
+  "alternative": "Pulsed district fixture required for pulsed and limited",
+  "coefficients": [
+    7.8125,
+    3.0,
+    6.0,
+    0.0
+  ],
+  "standardCredits": 51.2,
+  "replay": {
+    "previous": {
+      "n": 2400,
+      "exact": 2393,
+      "rate": 0.9970833,
+      "wilson95": [
+        0.9939915,
+        0.9985864
+      ],
+      "abstain": 7,
+      "wrong": 0,
+      "visits": 31297,
+      "mean": 13.0404167,
+      "mean95": [
+        13.0255541,
+        13.0552792
+      ],
+      "max": 15,
+      "checksAll": 2295,
+      "meanCost": 44.5374167,
+      "confirmedMean": 13.0346845,
+      "earlyUnresolved": 0,
+      "minimum": {
+        "1-4": {
+          "n": 789,
+          "exact": 787,
+          "rate": 0.9974651,
+          "wilson95": [
+            0.9908051,
+            0.9993046
+          ],
+          "abstain": 2,
+          "wrong": 0,
+          "visits": 10316,
+          "mean": 13.0747782,
+          "mean95": [
+            13.0551133,
+            13.0944431
+          ],
+          "max": 15,
+          "checksAll": 789,
+          "meanCost": 44.6542459,
+          "confirmedMean": 13.0698856,
+          "earlyUnresolved": 0
+        },
+        "5-9": {
+          "n": 543,
+          "exact": 542,
+          "rate": 0.9981584,
+          "wilson95": [
+            0.989643,
+            0.9996748
+          ],
+          "abstain": 1,
+          "wrong": 0,
+          "visits": 7097,
+          "mean": 13.0699816,
+          "mean95": [
+            13.0461969,
+            13.0937662
+          ],
+          "max": 15,
+          "checksAll": 543,
+          "meanCost": 44.6379374,
+          "confirmedMean": 13.0664207,
+          "earlyUnresolved": 0
+        },
+        "10-14": {
+          "n": 388,
+          "exact": 387,
+          "rate": 0.9974227,
+          "wilson95": [
+            0.9855474,
+            0.9995449
+          ],
+          "abstain": 1,
+          "wrong": 0,
+          "visits": 5055,
+          "mean": 13.0283505,
+          "mean95": [
+            12.985825,
+            13.0708761
+          ],
+          "max": 15,
+          "checksAll": 358,
+          "meanCost": 44.4963918,
+          "confirmedMean": 13.0232558,
+          "earlyUnresolved": 0
+        },
+        "15-34": {
+          "n": 680,
+          "exact": 677,
+          "rate": 0.9955882,
+          "wilson95": [
+            0.9871101,
+            0.9984985
+          ],
+          "abstain": 3,
+          "wrong": 0,
+          "visits": 8829,
+          "mean": 12.9838235,
+          "mean95": [
+            12.9484001,
+            13.019247
+          ],
+          "max": 15,
+          "checksAll": 605,
+          "meanCost": 44.345,
+          "confirmedMean": 12.9748892,
+          "earlyUnresolved": 0
+        }
+      },
+      "count": {
+        "1-1": {
+          "n": 600,
+          "exact": 597,
+          "rate": 0.995,
+          "wilson95": [
+            0.9854038,
+            0.9982981
+          ],
+          "abstain": 3,
+          "wrong": 0,
+          "visits": 7811,
+          "mean": 13.0183333,
+          "mean95": [
+            12.9821044,
+            13.0545622
+          ],
+          "max": 15,
+          "checksAll": 549,
+          "meanCost": 44.4623333,
+          "confirmedMean": 13.0083752,
+          "earlyUnresolved": 0
+        },
+        "2-2": {
+          "n": 600,
+          "exact": 598,
+          "rate": 0.9966667,
+          "wilson95": [
+            0.9879286,
+            0.9990854
+          ],
+          "abstain": 2,
+          "wrong": 0,
+          "visits": 7835,
+          "mean": 13.0583333,
+          "mean95": [
+            13.024207,
+            13.0924596
+          ],
+          "max": 15,
+          "checksAll": 568,
+          "meanCost": 44.5983333,
+          "confirmedMean": 13.0518395,
+          "earlyUnresolved": 0
+        },
+        "3-3": {
+          "n": 600,
+          "exact": 598,
+          "rate": 0.9966667,
+          "wilson95": [
+            0.9879286,
+            0.9990854
+          ],
+          "abstain": 2,
+          "wrong": 0,
+          "visits": 7834,
+          "mean": 13.0566667,
+          "mean95": [
+            13.0281515,
+            13.0851818
+          ],
+          "max": 15,
+          "checksAll": 582,
+          "meanCost": 44.5926667,
+          "confirmedMean": 13.0501672,
+          "earlyUnresolved": 0
+        },
+        "4-12": {
+          "n": 600,
+          "exact": 600,
+          "rate": 1.0,
+          "wilson95": [
+            0.9936383,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 7817,
+          "mean": 13.0283333,
+          "mean95": [
+            13.0128192,
+            13.0438475
+          ],
+          "max": 14,
+          "checksAll": 596,
+          "meanCost": 44.4963333,
+          "confirmedMean": 13.0283333,
+          "earlyUnresolved": 0
+        },
+        "4-4": {
+          "n": 65,
+          "exact": 65,
+          "rate": 1.0,
+          "wilson95": [
+            0.9441985,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 847,
+          "mean": 13.0307692,
+          "mean95": [
+            12.9704626,
+            13.0910758
+          ],
+          "max": 14,
+          "checksAll": 63,
+          "meanCost": 44.5046154,
+          "confirmedMean": 13.0307692,
+          "earlyUnresolved": 0
+        },
+        "5-5": {
+          "n": 72,
+          "exact": 72,
+          "rate": 1.0,
+          "wilson95": [
+            0.9493488,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 937,
+          "mean": 13.0138889,
+          "mean95": [
+            12.9665186,
+            13.0612591
+          ],
+          "max": 14,
+          "checksAll": 71,
+          "meanCost": 44.4472222,
+          "confirmedMean": 13.0138889,
+          "earlyUnresolved": 0
+        },
+        "6-6": {
+          "n": 53,
+          "exact": 53,
+          "rate": 1.0,
+          "wilson95": [
+            0.932418,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 693,
+          "mean": 13.0754717,
+          "mean95": [
+            13.003676,
+            13.1472674
+          ],
+          "max": 14,
+          "checksAll": 53,
+          "meanCost": 44.6566038,
+          "confirmedMean": 13.0754717,
+          "earlyUnresolved": 0
+        },
+        "7-7": {
+          "n": 60,
+          "exact": 60,
+          "rate": 1.0,
+          "wilson95": [
+            0.9398281,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 782,
+          "mean": 13.0333333,
+          "mean95": [
+            12.9875297,
+            13.079137
+          ],
+          "max": 14,
+          "checksAll": 60,
+          "meanCost": 44.5133333,
+          "confirmedMean": 13.0333333,
+          "earlyUnresolved": 0
+        },
+        "8-8": {
+          "n": 70,
+          "exact": 70,
+          "rate": 1.0,
+          "wilson95": [
+            0.9479769,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 914,
+          "mean": 13.0571429,
+          "mean95": [
+            12.9893918,
+            13.1248939
+          ],
+          "max": 14,
+          "checksAll": 69,
+          "meanCost": 44.5942857,
+          "confirmedMean": 13.0571429,
+          "earlyUnresolved": 0
+        },
+        "9-9": {
+          "n": 61,
+          "exact": 61,
+          "rate": 1.0,
+          "wilson95": [
+            0.9407561,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 793,
+          "mean": 13.0,
+          "mean95": [
+            13.0,
+            13.0
+          ],
+          "max": 13,
+          "checksAll": 61,
+          "meanCost": 44.4,
+          "confirmedMean": 13.0,
+          "earlyUnresolved": 0
+        },
+        "10-10": {
+          "n": 74,
+          "exact": 74,
+          "rate": 1.0,
+          "wilson95": [
+            0.9506502,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 964,
+          "mean": 13.027027,
+          "mean95": [
+            12.9898276,
+            13.0642264
+          ],
+          "max": 14,
+          "checksAll": 74,
+          "meanCost": 44.4918919,
+          "confirmedMean": 13.027027,
+          "earlyUnresolved": 0
+        },
+        "11-11": {
+          "n": 87,
+          "exact": 87,
+          "rate": 1.0,
+          "wilson95": [
+            0.9577125,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 1132,
+          "mean": 13.0114943,
+          "mean95": [
+            12.9889659,
+            13.0340226
+          ],
+          "max": 14,
+          "checksAll": 87,
+          "meanCost": 44.4390805,
+          "confirmedMean": 13.0114943,
+          "earlyUnresolved": 0
+        },
+        "12-12": {
+          "n": 58,
+          "exact": 58,
+          "rate": 1.0,
+          "wilson95": [
+            0.9378821,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 755,
+          "mean": 13.0172414,
+          "mean95": [
+            12.9834489,
+            13.0510339
+          ],
+          "max": 14,
+          "checksAll": 58,
+          "meanCost": 44.4586207,
+          "confirmedMean": 13.0172414,
+          "earlyUnresolved": 0
+        }
+      }
+    },
+    "ordinary": {
+      "n": 2400,
+      "exact": 2393,
+      "rate": 0.9970833,
+      "wilson95": [
+        0.9939915,
+        0.9985864
+      ],
+      "abstain": 0,
+      "wrong": 7,
+      "visits": 30809,
+      "mean": 12.8370833,
+      "mean95": [
+        12.8214716,
+        12.8526951
+      ],
+      "max": 15,
+      "checksAll": 1998,
+      "meanCost": 43.8460833,
+      "confirmedMean": 12.8370833,
+      "earlyUnresolved": 0,
+      "minimum": {
+        "1-4": {
+          "n": 789,
+          "exact": 782,
+          "rate": 0.991128,
+          "wilson95": [
+            0.9818009,
+            0.9956959
+          ],
+          "abstain": 0,
+          "wrong": 7,
+          "visits": 10143,
+          "mean": 12.8555133,
+          "mean95": [
+            12.8287961,
+            12.8822305
+          ],
+          "max": 14,
+          "checksAll": 670,
+          "meanCost": 43.9087452,
+          "confirmedMean": 12.8555133,
+          "earlyUnresolved": 0
+        },
+        "5-9": {
+          "n": 543,
+          "exact": 543,
+          "rate": 1.0,
+          "wilson95": [
+            0.9929752,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 6977,
+          "mean": 12.8489871,
+          "mean95": [
+            12.8184128,
+            12.8795614
+          ],
+          "max": 14,
+          "checksAll": 459,
+          "meanCost": 43.8865562,
+          "confirmedMean": 12.8489871,
+          "earlyUnresolved": 0
+        },
+        "10-14": {
+          "n": 388,
+          "exact": 388,
+          "rate": 1.0,
+          "wilson95": [
+            0.9901964,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 4969,
+          "mean": 12.806701,
+          "mean95": [
+            12.7673584,
+            12.8460437
+          ],
+          "max": 13,
+          "checksAll": 313,
+          "meanCost": 43.7427835,
+          "confirmedMean": 12.806701,
+          "earlyUnresolved": 0
+        },
+        "15-34": {
+          "n": 680,
+          "exact": 680,
+          "rate": 1.0,
+          "wilson95": [
+            0.9943825,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 8720,
+          "mean": 12.8235294,
+          "mean95": [
+            12.7923532,
+            12.8547057
+          ],
+          "max": 15,
+          "checksAll": 556,
+          "meanCost": 43.8,
+          "confirmedMean": 12.8235294,
+          "earlyUnresolved": 0
+        }
+      },
+      "count": {
+        "1-1": {
+          "n": 600,
+          "exact": 599,
+          "rate": 0.9983333,
+          "wilson95": [
+            0.9906204,
+            0.9997057
+          ],
+          "abstain": 0,
+          "wrong": 1,
+          "visits": 7665,
+          "mean": 12.775,
+          "mean95": [
+            12.739392,
+            12.810608
+          ],
+          "max": 14,
+          "checksAll": 464,
+          "meanCost": 43.635,
+          "confirmedMean": 12.775,
+          "earlyUnresolved": 0
+        },
+        "2-2": {
+          "n": 600,
+          "exact": 600,
+          "rate": 1.0,
+          "wilson95": [
+            0.9936383,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 7694,
+          "mean": 12.8233333,
+          "mean95": [
+            12.7910888,
+            12.8555779
+          ],
+          "max": 15,
+          "checksAll": 489,
+          "meanCost": 43.7993333,
+          "confirmedMean": 12.8233333,
+          "earlyUnresolved": 0
+        },
+        "3-3": {
+          "n": 600,
+          "exact": 599,
+          "rate": 0.9983333,
+          "wilson95": [
+            0.9906204,
+            0.9997057
+          ],
+          "abstain": 0,
+          "wrong": 1,
+          "visits": 7693,
+          "mean": 12.8216667,
+          "mean95": [
+            12.7889867,
+            12.8543466
+          ],
+          "max": 14,
+          "checksAll": 489,
+          "meanCost": 43.7936667,
+          "confirmedMean": 12.8216667,
+          "earlyUnresolved": 0
+        },
+        "4-12": {
+          "n": 600,
+          "exact": 595,
+          "rate": 0.9916667,
+          "wilson95": [
+            0.9806423,
+            0.9964354
+          ],
+          "abstain": 0,
+          "wrong": 5,
+          "visits": 7757,
+          "mean": 12.9283333,
+          "mean95": [
+            12.9071662,
+            12.9495004
+          ],
+          "max": 14,
+          "checksAll": 556,
+          "meanCost": 44.1563333,
+          "confirmedMean": 12.9283333,
+          "earlyUnresolved": 0
+        },
+        "4-4": {
+          "n": 65,
+          "exact": 65,
+          "rate": 1.0,
+          "wilson95": [
+            0.9441985,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 837,
+          "mean": 12.8769231,
+          "mean95": [
+            12.7856813,
+            12.9681648
+          ],
+          "max": 14,
+          "checksAll": 56,
+          "meanCost": 43.9815385,
+          "confirmedMean": 12.8769231,
+          "earlyUnresolved": 0
+        },
+        "5-5": {
+          "n": 72,
+          "exact": 72,
+          "rate": 1.0,
+          "wilson95": [
+            0.9493488,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 927,
+          "mean": 12.875,
+          "mean95": [
+            12.7980731,
+            12.9519269
+          ],
+          "max": 13,
+          "checksAll": 63,
+          "meanCost": 43.975,
+          "confirmedMean": 12.875,
+          "earlyUnresolved": 0
+        },
+        "6-6": {
+          "n": 53,
+          "exact": 53,
+          "rate": 1.0,
+          "wilson95": [
+            0.932418,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 684,
+          "mean": 12.9056604,
+          "mean95": [
+            12.8262136,
+            12.9851071
+          ],
+          "max": 13,
+          "checksAll": 48,
+          "meanCost": 44.0792453,
+          "confirmedMean": 12.9056604,
+          "earlyUnresolved": 0
+        },
+        "7-7": {
+          "n": 60,
+          "exact": 60,
+          "rate": 1.0,
+          "wilson95": [
+            0.9398281,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 775,
+          "mean": 12.9166667,
+          "mean95": [
+            12.8461426,
+            12.9871907
+          ],
+          "max": 13,
+          "checksAll": 55,
+          "meanCost": 44.1166667,
+          "confirmedMean": 12.9166667,
+          "earlyUnresolved": 0
+        },
+        "8-8": {
+          "n": 70,
+          "exact": 68,
+          "rate": 0.9714286,
+          "wilson95": [
+            0.9016774,
+            0.9921294
+          ],
+          "abstain": 0,
+          "wrong": 2,
+          "visits": 903,
+          "mean": 12.9,
+          "mean95": [
+            12.8292144,
+            12.9707856
+          ],
+          "max": 13,
+          "checksAll": 63,
+          "meanCost": 44.06,
+          "confirmedMean": 12.9,
+          "earlyUnresolved": 0
+        },
+        "9-9": {
+          "n": 61,
+          "exact": 61,
+          "rate": 1.0,
+          "wilson95": [
+            0.9407561,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 789,
+          "mean": 12.9344262,
+          "mean95": [
+            12.8717922,
+            12.9970602
+          ],
+          "max": 13,
+          "checksAll": 57,
+          "meanCost": 44.1770492,
+          "confirmedMean": 12.9344262,
+          "earlyUnresolved": 0
+        },
+        "10-10": {
+          "n": 74,
+          "exact": 74,
+          "rate": 1.0,
+          "wilson95": [
+            0.9506502,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 960,
+          "mean": 12.972973,
+          "mean95": [
+            12.9357736,
+            13.0101724
+          ],
+          "max": 13,
+          "checksAll": 72,
+          "meanCost": 44.3081081,
+          "confirmedMean": 12.972973,
+          "earlyUnresolved": 0
+        },
+        "11-11": {
+          "n": 87,
+          "exact": 84,
+          "rate": 0.9655172,
+          "wilson95": [
+            0.9034592,
+            0.9882042
+          ],
+          "abstain": 0,
+          "wrong": 3,
+          "visits": 1128,
+          "mean": 12.9655172,
+          "mean95": [
+            12.9269534,
+            13.004081
+          ],
+          "max": 13,
+          "checksAll": 84,
+          "meanCost": 44.2827586,
+          "confirmedMean": 12.9655172,
+          "earlyUnresolved": 0
+        },
+        "12-12": {
+          "n": 58,
+          "exact": 58,
+          "rate": 1.0,
+          "wilson95": [
+            0.9378821,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 754,
+          "mean": 13.0,
+          "mean95": [
+            13.0,
+            13.0
+          ],
+          "max": 13,
+          "checksAll": 58,
+          "meanCost": 44.4,
+          "confirmedMean": 13.0,
+          "earlyUnresolved": 0
+        }
+      }
+    },
+    "pulsed": {
+      "n": 2400,
+      "exact": 2400,
+      "rate": 1.0,
+      "wilson95": [
+        0.998402,
+        1.0
+      ],
+      "abstain": 0,
+      "wrong": 0,
+      "visits": 13233,
+      "mean": 5.51375,
+      "mean95": [
+        5.3954164,
+        5.6320836
+      ],
+      "max": 13,
+      "checksAll": 145,
+      "meanCost": 18.94675,
+      "confirmedMean": 5.51375,
+      "earlyUnresolved": 0,
+      "minimum": {
+        "1-4": {
+          "n": 789,
+          "exact": 789,
+          "rate": 1.0,
+          "wilson95": [
+            0.9951548,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 5753,
+          "mean": 7.2915082,
+          "mean95": [
+            7.0459536,
+            7.5370629
+          ],
+          "max": 13,
+          "checksAll": 115,
+          "meanCost": 24.991128,
+          "confirmedMean": 7.2915082,
+          "earlyUnresolved": 0
+        },
+        "5-9": {
+          "n": 543,
+          "exact": 543,
+          "rate": 1.0,
+          "wilson95": [
+            0.9929752,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 3072,
+          "mean": 5.6574586,
+          "mean95": [
+            5.4229776,
+            5.8919395
+          ],
+          "max": 13,
+          "checksAll": 26,
+          "meanCost": 19.4353591,
+          "confirmedMean": 5.6574586,
+          "earlyUnresolved": 0
+        },
+        "10-14": {
+          "n": 388,
+          "exact": 388,
+          "rate": 1.0,
+          "wilson95": [
+            0.9901964,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 1877,
+          "mean": 4.8376289,
+          "mean95": [
+            4.6445777,
+            5.03068
+          ],
+          "max": 13,
+          "checksAll": 4,
+          "meanCost": 16.6479381,
+          "confirmedMean": 4.8376289,
+          "earlyUnresolved": 0
+        },
+        "15-34": {
+          "n": 680,
+          "exact": 680,
+          "rate": 1.0,
+          "wilson95": [
+            0.9943825,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 2531,
+          "mean": 3.7220588,
+          "mean95": [
+            3.6460463,
+            3.7980714
+          ],
+          "max": 12,
+          "checksAll": 0,
+          "meanCost": 12.855,
+          "confirmedMean": 3.7220588,
+          "earlyUnresolved": 0
+        }
+      },
+      "count": {
+        "1-1": {
+          "n": 600,
+          "exact": 600,
+          "rate": 1.0,
+          "wilson95": [
+            0.9936383,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 1809,
+          "mean": 3.015,
+          "mean95": [
+            3.0032736,
+            3.0267264
+          ],
+          "max": 5,
+          "checksAll": 0,
+          "meanCost": 10.451,
+          "confirmedMean": 3.015,
+          "earlyUnresolved": 0
+        },
+        "2-2": {
+          "n": 600,
+          "exact": 600,
+          "rate": 1.0,
+          "wilson95": [
+            0.9936383,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 2418,
+          "mean": 4.03,
+          "mean95": [
+            4.012868,
+            4.047132
+          ],
+          "max": 6,
+          "checksAll": 0,
+          "meanCost": 13.902,
+          "confirmedMean": 4.03,
+          "earlyUnresolved": 0
+        },
+        "3-3": {
+          "n": 600,
+          "exact": 600,
+          "rate": 1.0,
+          "wilson95": [
+            0.9936383,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 3002,
+          "mean": 5.0033333,
+          "mean95": [
+            4.9987175,
+            5.0079492
+          ],
+          "max": 6,
+          "checksAll": 0,
+          "meanCost": 17.2113333,
+          "confirmedMean": 5.0033333,
+          "earlyUnresolved": 0
+        },
+        "4-12": {
+          "n": 600,
+          "exact": 600,
+          "rate": 1.0,
+          "wilson95": [
+            0.9936383,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 6004,
+          "mean": 10.0066667,
+          "mean95": [
+            9.8102352,
+            10.2030981
+          ],
+          "max": 13,
+          "checksAll": 145,
+          "meanCost": 34.2226667,
+          "confirmedMean": 10.0066667,
+          "earlyUnresolved": 0
+        },
+        "4-4": {
+          "n": 65,
+          "exact": 65,
+          "rate": 1.0,
+          "wilson95": [
+            0.9441985,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 392,
+          "mean": 6.0307692,
+          "mean95": [
+            5.9704626,
+            6.0910758
+          ],
+          "max": 8,
+          "checksAll": 0,
+          "meanCost": 20.7046154,
+          "confirmedMean": 6.0307692,
+          "earlyUnresolved": 0
+        },
+        "5-5": {
+          "n": 72,
+          "exact": 72,
+          "rate": 1.0,
+          "wilson95": [
+            0.9493488,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 504,
+          "mean": 7.0,
+          "mean95": [
+            7.0,
+            7.0
+          ],
+          "max": 7,
+          "checksAll": 0,
+          "meanCost": 24.0,
+          "confirmedMean": 7.0,
+          "earlyUnresolved": 0
+        },
+        "6-6": {
+          "n": 53,
+          "exact": 53,
+          "rate": 1.0,
+          "wilson95": [
+            0.932418,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 424,
+          "mean": 8.0,
+          "mean95": [
+            8.0,
+            8.0
+          ],
+          "max": 8,
+          "checksAll": 0,
+          "meanCost": 27.4,
+          "confirmedMean": 8.0,
+          "earlyUnresolved": 0
+        },
+        "7-7": {
+          "n": 60,
+          "exact": 60,
+          "rate": 1.0,
+          "wilson95": [
+            0.9398281,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 540,
+          "mean": 9.0,
+          "mean95": [
+            9.0,
+            9.0
+          ],
+          "max": 9,
+          "checksAll": 0,
+          "meanCost": 30.8,
+          "confirmedMean": 9.0,
+          "earlyUnresolved": 0
+        },
+        "8-8": {
+          "n": 70,
+          "exact": 70,
+          "rate": 1.0,
+          "wilson95": [
+            0.9479769,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 700,
+          "mean": 10.0,
+          "mean95": [
+            10.0,
+            10.0
+          ],
+          "max": 10,
+          "checksAll": 0,
+          "meanCost": 34.2,
+          "confirmedMean": 10.0,
+          "earlyUnresolved": 0
+        },
+        "9-9": {
+          "n": 61,
+          "exact": 61,
+          "rate": 1.0,
+          "wilson95": [
+            0.9407561,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 671,
+          "mean": 11.0,
+          "mean95": [
+            11.0,
+            11.0
+          ],
+          "max": 11,
+          "checksAll": 0,
+          "meanCost": 37.6,
+          "confirmedMean": 11.0,
+          "earlyUnresolved": 0
+        },
+        "10-10": {
+          "n": 74,
+          "exact": 74,
+          "rate": 1.0,
+          "wilson95": [
+            0.9506502,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 888,
+          "mean": 12.0,
+          "mean95": [
+            12.0,
+            12.0
+          ],
+          "max": 12,
+          "checksAll": 0,
+          "meanCost": 41.0,
+          "confirmedMean": 12.0,
+          "earlyUnresolved": 0
+        },
+        "11-11": {
+          "n": 87,
+          "exact": 87,
+          "rate": 1.0,
+          "wilson95": [
+            0.9577125,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 1131,
+          "mean": 13.0,
+          "mean95": [
+            13.0,
+            13.0
+          ],
+          "max": 13,
+          "checksAll": 87,
+          "meanCost": 44.4,
+          "confirmedMean": 13.0,
+          "earlyUnresolved": 0
+        },
+        "12-12": {
+          "n": 58,
+          "exact": 58,
+          "rate": 1.0,
+          "wilson95": [
+            0.9378821,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 754,
+          "mean": 13.0,
+          "mean95": [
+            13.0,
+            13.0
+          ],
+          "max": 13,
+          "checksAll": 58,
+          "meanCost": 44.4,
+          "confirmedMean": 13.0,
+          "earlyUnresolved": 0
+        }
+      }
+    },
+    "limited": {
+      "n": 2400,
+      "exact": 2264,
+      "rate": 0.9433333,
+      "wilson95": [
+        0.9333552,
+        0.9518945
+      ],
+      "abstain": 136,
+      "wrong": 0,
+      "visits": 11917,
+      "mean": 4.9654167,
+      "mean95": [
+        4.8683621,
+        5.0624712
+      ],
+      "max": 13,
+      "checksAll": 53,
+      "meanCost": 17.0824167,
+      "confirmedMean": 5.0834806,
+      "earlyUnresolved": 136,
+      "minimum": {
+        "1-4": {
+          "n": 789,
+          "exact": 679,
+          "rate": 0.860583,
+          "wilson95": [
+            0.834662,
+            0.8830098
+          ],
+          "abstain": 110,
+          "wrong": 0,
+          "visits": 4681,
+          "mean": 5.9328264,
+          "mean95": [
+            5.7243331,
+            6.1413197
+          ],
+          "max": 13,
+          "checksAll": 33,
+          "meanCost": 20.3716096,
+          "confirmedMean": 6.4079529,
+          "earlyUnresolved": 110
+        },
+        "5-9": {
+          "n": 543,
+          "exact": 520,
+          "rate": 0.9576427,
+          "wilson95": [
+            0.937244,
+            0.9716117
+          ],
+          "abstain": 23,
+          "wrong": 0,
+          "visits": 2855,
+          "mean": 5.2578269,
+          "mean95": [
+            5.0526283,
+            5.4630254
+          ],
+          "max": 13,
+          "checksAll": 16,
+          "meanCost": 18.0766114,
+          "confirmedMean": 5.3576923,
+          "earlyUnresolved": 23
+        },
+        "10-14": {
+          "n": 388,
+          "exact": 385,
+          "rate": 0.992268,
+          "wilson95": [
+            0.9775171,
+            0.997367
+          ],
+          "abstain": 3,
+          "wrong": 0,
+          "visits": 1850,
+          "mean": 4.7680412,
+          "mean95": [
+            4.5848948,
+            4.9511877
+          ],
+          "max": 13,
+          "checksAll": 4,
+          "meanCost": 16.4113402,
+          "confirmedMean": 4.7818182,
+          "earlyUnresolved": 3
+        },
+        "15-34": {
+          "n": 680,
+          "exact": 680,
+          "rate": 1.0,
+          "wilson95": [
+            0.9943825,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 2531,
+          "mean": 3.7220588,
+          "mean95": [
+            3.6460463,
+            3.7980714
+          ],
+          "max": 12,
+          "checksAll": 0,
+          "meanCost": 12.855,
+          "confirmedMean": 3.7220588,
+          "earlyUnresolved": 0
+        }
+      },
+      "count": {
+        "1-1": {
+          "n": 600,
+          "exact": 600,
+          "rate": 1.0,
+          "wilson95": [
+            0.9936383,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 1809,
+          "mean": 3.015,
+          "mean95": [
+            3.0032736,
+            3.0267264
+          ],
+          "max": 5,
+          "checksAll": 0,
+          "meanCost": 10.451,
+          "confirmedMean": 3.015,
+          "earlyUnresolved": 0
+        },
+        "2-2": {
+          "n": 600,
+          "exact": 600,
+          "rate": 1.0,
+          "wilson95": [
+            0.9936383,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 2418,
+          "mean": 4.03,
+          "mean95": [
+            4.012868,
+            4.047132
+          ],
+          "max": 6,
+          "checksAll": 0,
+          "meanCost": 13.902,
+          "confirmedMean": 4.03,
+          "earlyUnresolved": 0
+        },
+        "3-3": {
+          "n": 600,
+          "exact": 600,
+          "rate": 1.0,
+          "wilson95": [
+            0.9936383,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 3002,
+          "mean": 5.0033333,
+          "mean95": [
+            4.9987175,
+            5.0079492
+          ],
+          "max": 6,
+          "checksAll": 0,
+          "meanCost": 17.2113333,
+          "confirmedMean": 5.0033333,
+          "earlyUnresolved": 0
+        },
+        "4-12": {
+          "n": 600,
+          "exact": 464,
+          "rate": 0.7733333,
+          "wilson95": [
+            0.7381556,
+            0.8050334
+          ],
+          "abstain": 136,
+          "wrong": 0,
+          "visits": 4688,
+          "mean": 7.8133333,
+          "mean95": [
+            7.5517644,
+            8.0749023
+          ],
+          "max": 13,
+          "checksAll": 53,
+          "meanCost": 26.7653333,
+          "confirmedMean": 9.2241379,
+          "earlyUnresolved": 136
+        },
+        "4-4": {
+          "n": 65,
+          "exact": 65,
+          "rate": 1.0,
+          "wilson95": [
+            0.9441985,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 392,
+          "mean": 6.0307692,
+          "mean95": [
+            5.9704626,
+            6.0910758
+          ],
+          "max": 8,
+          "checksAll": 0,
+          "meanCost": 20.7046154,
+          "confirmedMean": 6.0307692,
+          "earlyUnresolved": 0
+        },
+        "5-5": {
+          "n": 72,
+          "exact": 72,
+          "rate": 1.0,
+          "wilson95": [
+            0.9493488,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 504,
+          "mean": 7.0,
+          "mean95": [
+            7.0,
+            7.0
+          ],
+          "max": 7,
+          "checksAll": 0,
+          "meanCost": 24.0,
+          "confirmedMean": 7.0,
+          "earlyUnresolved": 0
+        },
+        "6-6": {
+          "n": 53,
+          "exact": 53,
+          "rate": 1.0,
+          "wilson95": [
+            0.932418,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 424,
+          "mean": 8.0,
+          "mean95": [
+            8.0,
+            8.0
+          ],
+          "max": 8,
+          "checksAll": 0,
+          "meanCost": 27.4,
+          "confirmedMean": 8.0,
+          "earlyUnresolved": 0
+        },
+        "7-7": {
+          "n": 60,
+          "exact": 60,
+          "rate": 1.0,
+          "wilson95": [
+            0.9398281,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 540,
+          "mean": 9.0,
+          "mean95": [
+            9.0,
+            9.0
+          ],
+          "max": 9,
+          "checksAll": 0,
+          "meanCost": 30.8,
+          "confirmedMean": 9.0,
+          "earlyUnresolved": 0
+        },
+        "8-8": {
+          "n": 70,
+          "exact": 70,
+          "rate": 1.0,
+          "wilson95": [
+            0.9479769,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 700,
+          "mean": 10.0,
+          "mean95": [
+            10.0,
+            10.0
+          ],
+          "max": 10,
+          "checksAll": 0,
+          "meanCost": 34.2,
+          "confirmedMean": 10.0,
+          "earlyUnresolved": 0
+        },
+        "9-9": {
+          "n": 61,
+          "exact": 61,
+          "rate": 1.0,
+          "wilson95": [
+            0.9407561,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 671,
+          "mean": 11.0,
+          "mean95": [
+            11.0,
+            11.0
+          ],
+          "max": 11,
+          "checksAll": 0,
+          "meanCost": 37.6,
+          "confirmedMean": 11.0,
+          "earlyUnresolved": 0
+        },
+        "10-10": {
+          "n": 74,
+          "exact": 30,
+          "rate": 0.4054054,
+          "wilson95": [
+            0.3009056,
+            0.5192416
+          ],
+          "abstain": 44,
+          "wrong": 0,
+          "visits": 492,
+          "mean": 6.6486486,
+          "mean95": [
+            5.6350071,
+            7.6622902
+          ],
+          "max": 12,
+          "checksAll": 0,
+          "meanCost": 22.8054054,
+          "confirmedMean": 12.0,
+          "earlyUnresolved": 44
+        },
+        "11-11": {
+          "n": 87,
+          "exact": 27,
+          "rate": 0.3103448,
+          "wilson95": [
+            0.2228916,
+            0.4138382
+          ],
+          "abstain": 60,
+          "wrong": 0,
+          "visits": 531,
+          "mean": 6.1034483,
+          "mean95": [
+            5.1256773,
+            7.0812192
+          ],
+          "max": 13,
+          "checksAll": 27,
+          "meanCost": 20.9517241,
+          "confirmedMean": 13.0,
+          "earlyUnresolved": 60
+        },
+        "12-12": {
+          "n": 58,
+          "exact": 26,
+          "rate": 0.4482759,
+          "wilson95": [
+            0.3274985,
+            0.5754792
+          ],
+          "abstain": 32,
+          "wrong": 0,
+          "visits": 434,
+          "mean": 7.4827586,
+          "mean95": [
+            6.1917048,
+            8.7738124
+          ],
+          "max": 13,
+          "checksAll": 26,
+          "meanCost": 25.6413793,
+          "confirmedMean": 13.0,
+          "earlyUnresolved": 32
+        }
+      }
+    },
+    "bounds": {
+      "perfectMean": 5.5008333333333335,
+      "if90PctByCountMinThree": 5.175833333333333,
+      "atLeastFailuresIfFiveMinThree": 121,
+      "idealAt90MinThree": 4.549166666666666
+    }
+  },
+  "light": {
+    "previous": {
+      "n": 20000,
+      "exact": 19939,
+      "rate": 0.99695,
+      "wilson95": [
+        0.9960845,
+        0.9976247
+      ],
+      "abstain": 56,
+      "wrong": 5,
+      "visits": 260731,
+      "mean": 13.03655,
+      "mean95": [
+        13.0309491,
+        13.0421509
+      ],
+      "max": 15,
+      "checksAll": 18996,
+      "meanCost": 44.52427,
+      "confirmedMean": 13.0310369,
+      "earlyUnresolved": 0,
+      "minimum": {
+        "1-4": {
+          "n": 6303,
+          "exact": 6278,
+          "rate": 0.9960336,
+          "wilson95": [
+            0.9941511,
+            0.9973119
+          ],
+          "abstain": 20,
+          "wrong": 5,
+          "visits": 82411,
+          "mean": 13.074885,
+          "mean95": [
+            13.0674431,
+            13.0823268
+          ],
+          "max": 15,
+          "checksAll": 6296,
+          "meanCost": 44.6546089,
+          "confirmedMean": 13.068757,
+          "earlyUnresolved": 0
+        },
+        "5-9": {
+          "n": 4782,
+          "exact": 4772,
+          "rate": 0.9979088,
+          "wilson95": [
+            0.9961546,
+            0.9988637
+          ],
+          "abstain": 10,
+          "wrong": 0,
+          "visits": 62578,
+          "mean": 13.0861564,
+          "mean95": [
+            13.0771524,
+            13.0951604
+          ],
+          "max": 15,
+          "checksAll": 4782,
+          "meanCost": 44.6929318,
+          "confirmedMean": 13.0821459,
+          "earlyUnresolved": 0
+        },
+        "10-14": {
+          "n": 3053,
+          "exact": 3039,
+          "rate": 0.9954143,
+          "wilson95": [
+            0.9923171,
+            0.9972664
+          ],
+          "abstain": 14,
+          "wrong": 0,
+          "visits": 39708,
+          "mean": 13.0062234,
+          "mean95": [
+            12.9900959,
+            13.0223509
+          ],
+          "max": 15,
+          "checksAll": 2774,
+          "meanCost": 44.4211595,
+          "confirmedMean": 12.9970385,
+          "earlyUnresolved": 0
+        },
+        "15-34": {
+          "n": 5862,
+          "exact": 5850,
+          "rate": 0.9979529,
+          "wilson95": [
+            0.9964251,
+            0.9988286
+          ],
+          "abstain": 12,
+          "wrong": 0,
+          "visits": 76034,
+          "mean": 12.9706585,
+          "mean95": [
+            12.9575751,
+            12.9837419
+          ],
+          "max": 15,
+          "checksAll": 5144,
+          "meanCost": 44.3002388,
+          "confirmedMean": 12.9664957,
+          "earlyUnresolved": 0
+        }
+      },
+      "count": {
+        "1-1": {
+          "n": 5000,
+          "exact": 4983,
+          "rate": 0.9966,
+          "wilson95": [
+            0.9945615,
+            0.9978761
+          ],
+          "abstain": 15,
+          "wrong": 2,
+          "visits": 65138,
+          "mean": 13.0276,
+          "mean95": [
+            13.0140639,
+            13.0411361
+          ],
+          "max": 15,
+          "checksAll": 4573,
+          "meanCost": 44.49384,
+          "confirmedMean": 13.021665,
+          "earlyUnresolved": 0
+        },
+        "2-2": {
+          "n": 5000,
+          "exact": 4981,
+          "rate": 0.9962,
+          "wilson95": [
+            0.9940723,
+            0.9975659
+          ],
+          "abstain": 18,
+          "wrong": 1,
+          "visits": 65162,
+          "mean": 13.0324,
+          "mean95": [
+            13.0201102,
+            13.0446898
+          ],
+          "max": 15,
+          "checksAll": 4690,
+          "meanCost": 44.51016,
+          "confirmedMean": 13.025291,
+          "earlyUnresolved": 0
+        },
+        "3-3": {
+          "n": 5000,
+          "exact": 4983,
+          "rate": 0.9966,
+          "wilson95": [
+            0.9945615,
+            0.9978761
+          ],
+          "abstain": 17,
+          "wrong": 0,
+          "visits": 65224,
+          "mean": 13.0448,
+          "mean95": [
+            13.0338094,
+            13.0557906
+          ],
+          "max": 15,
+          "checksAll": 4767,
+          "meanCost": 44.55232,
+          "confirmedMean": 13.0381296,
+          "earlyUnresolved": 0
+        },
+        "4-12": {
+          "n": 5000,
+          "exact": 4992,
+          "rate": 0.9984,
+          "wilson95": [
+            0.9968457,
+            0.999189
+          ],
+          "abstain": 6,
+          "wrong": 2,
+          "visits": 65207,
+          "mean": 13.0414,
+          "mean95": [
+            13.0345599,
+            13.0482401
+          ],
+          "max": 15,
+          "checksAll": 4966,
+          "meanCost": 44.54076,
+          "confirmedMean": 13.0390469,
+          "earlyUnresolved": 0
+        },
+        "4-4": {
+          "n": 595,
+          "exact": 592,
+          "rate": 0.994958,
+          "wilson95": [
+            0.985282,
+            0.9982838
+          ],
+          "abstain": 2,
+          "wrong": 1,
+          "visits": 7792,
+          "mean": 13.0957983,
+          "mean95": [
+            13.0653068,
+            13.1262899
+          ],
+          "max": 15,
+          "checksAll": 584,
+          "meanCost": 44.7257143,
+          "confirmedMean": 13.0893761,
+          "earlyUnresolved": 0
+        },
+        "5-5": {
+          "n": 566,
+          "exact": 563,
+          "rate": 0.9946996,
+          "wilson95": [
+            0.9845337,
+            0.9981958
+          ],
+          "abstain": 3,
+          "wrong": 0,
+          "visits": 7388,
+          "mean": 13.0530035,
+          "mean95": [
+            13.027438,
+            13.0785691
+          ],
+          "max": 15,
+          "checksAll": 559,
+          "meanCost": 44.580212,
+          "confirmedMean": 13.0426288,
+          "earlyUnresolved": 0
+        },
+        "6-6": {
+          "n": 612,
+          "exact": 611,
+          "rate": 0.998366,
+          "wilson95": [
+            0.9908032,
+            0.9997115
+          ],
+          "abstain": 0,
+          "wrong": 1,
+          "visits": 7987,
+          "mean": 13.0506536,
+          "mean95": [
+            13.0276678,
+            13.0736394
+          ],
+          "max": 15,
+          "checksAll": 603,
+          "meanCost": 44.5722222,
+          "confirmedMean": 13.0506536,
+          "earlyUnresolved": 0
+        },
+        "7-7": {
+          "n": 543,
+          "exact": 542,
+          "rate": 0.9981584,
+          "wilson95": [
+            0.989643,
+            0.9996748
+          ],
+          "abstain": 1,
+          "wrong": 0,
+          "visits": 7083,
+          "mean": 13.0441989,
+          "mean95": [
+            13.0222409,
+            13.0661569
+          ],
+          "max": 15,
+          "checksAll": 538,
+          "meanCost": 44.5502762,
+          "confirmedMean": 13.0405904,
+          "earlyUnresolved": 0
+        },
+        "8-8": {
+          "n": 535,
+          "exact": 535,
+          "rate": 1.0,
+          "wilson95": [
+            0.9928709,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 6984,
+          "mean": 13.0542056,
+          "mean95": [
+            13.0330046,
+            13.0754066
+          ],
+          "max": 15,
+          "checksAll": 534,
+          "meanCost": 44.5842991,
+          "confirmedMean": 13.0542056,
+          "earlyUnresolved": 0
+        },
+        "9-9": {
+          "n": 532,
+          "exact": 532,
+          "rate": 1.0,
+          "wilson95": [
+            0.992831,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 6934,
+          "mean": 13.0338346,
+          "mean95": [
+            13.0175961,
+            13.050073
+          ],
+          "max": 15,
+          "checksAll": 532,
+          "meanCost": 44.5150376,
+          "confirmedMean": 13.0338346,
+          "earlyUnresolved": 0
+        },
+        "10-10": {
+          "n": 540,
+          "exact": 540,
+          "rate": 1.0,
+          "wilson95": [
+            0.9929364,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 7029,
+          "mean": 13.0166667,
+          "mean95": [
+            13.0047,
+            13.0286333
+          ],
+          "max": 14,
+          "checksAll": 539,
+          "meanCost": 44.4566667,
+          "confirmedMean": 13.0166667,
+          "earlyUnresolved": 0
+        },
+        "11-11": {
+          "n": 534,
+          "exact": 534,
+          "rate": 1.0,
+          "wilson95": [
+            0.9928576,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 6950,
+          "mean": 13.0149813,
+          "mean95": [
+            13.0046684,
+            13.0252942
+          ],
+          "max": 14,
+          "checksAll": 534,
+          "meanCost": 44.4509363,
+          "confirmedMean": 13.0149813,
+          "earlyUnresolved": 0
+        },
+        "12-12": {
+          "n": 543,
+          "exact": 543,
+          "rate": 1.0,
+          "wilson95": [
+            0.9929752,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 7060,
+          "mean": 13.0018416,
+          "mean95": [
+            12.9982321,
+            13.0054511
+          ],
+          "max": 14,
+          "checksAll": 543,
+          "meanCost": 44.4062615,
+          "confirmedMean": 13.0018416,
+          "earlyUnresolved": 0
+        }
+      }
+    },
+    "ordinary": {
+      "n": 20000,
+      "exact": 19977,
+      "rate": 0.99885,
+      "wilson95": [
+        0.9982749,
+        0.9992335
+      ],
+      "abstain": 0,
+      "wrong": 23,
+      "visits": 256742,
+      "mean": 12.8371,
+      "mean95": [
+        12.8316214,
+        12.8425786
+      ],
+      "max": 15,
+      "checksAll": 16618,
+      "meanCost": 43.84614,
+      "confirmedMean": 12.8371,
+      "earlyUnresolved": 0,
+      "minimum": {
+        "1-4": {
+          "n": 6303,
+          "exact": 6281,
+          "rate": 0.9965096,
+          "wilson95": [
+            0.9947206,
+            0.9976938
+          ],
+          "abstain": 0,
+          "wrong": 22,
+          "visits": 81112,
+          "mean": 12.8687926,
+          "mean95": [
+            12.8595439,
+            12.8780414
+          ],
+          "max": 15,
+          "checksAll": 5410,
+          "meanCost": 43.953895,
+          "confirmedMean": 12.8687926,
+          "earlyUnresolved": 0
+        },
+        "5-9": {
+          "n": 4782,
+          "exact": 4781,
+          "rate": 0.9997909,
+          "wilson95": [
+            0.9988163,
+            0.9999631
+          ],
+          "abstain": 0,
+          "wrong": 1,
+          "visits": 61456,
+          "mean": 12.8515266,
+          "mean95": [
+            12.8408016,
+            12.8622516
+          ],
+          "max": 15,
+          "checksAll": 4052,
+          "meanCost": 43.8951903,
+          "confirmedMean": 12.8515266,
+          "earlyUnresolved": 0
+        },
+        "10-14": {
+          "n": 3053,
+          "exact": 3053,
+          "rate": 1.0,
+          "wilson95": [
+            0.9987433,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 39096,
+          "mean": 12.8057648,
+          "mean95": [
+            12.7907091,
+            12.8208206
+          ],
+          "max": 15,
+          "checksAll": 2449,
+          "meanCost": 43.7396004,
+          "confirmedMean": 12.8057648,
+          "earlyUnresolved": 0
+        },
+        "15-34": {
+          "n": 5862,
+          "exact": 5862,
+          "rate": 1.0,
+          "wilson95": [
+            0.9993451,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 75078,
+          "mean": 12.8075742,
+          "mean95": [
+            12.7970482,
+            12.8181002
+          ],
+          "max": 14,
+          "checksAll": 4707,
+          "meanCost": 43.7457523,
+          "confirmedMean": 12.8075742,
+          "earlyUnresolved": 0
+        }
+      },
+      "count": {
+        "1-1": {
+          "n": 5000,
+          "exact": 4997,
+          "rate": 0.9994,
+          "wilson95": [
+            0.9982373,
+            0.9997959
+          ],
+          "abstain": 0,
+          "wrong": 3,
+          "visits": 63977,
+          "mean": 12.7954,
+          "mean95": [
+            12.7835629,
+            12.8072371
+          ],
+          "max": 15,
+          "checksAll": 3963,
+          "meanCost": 43.70436,
+          "confirmedMean": 12.7954,
+          "earlyUnresolved": 0
+        },
+        "2-2": {
+          "n": 5000,
+          "exact": 4997,
+          "rate": 0.9994,
+          "wilson95": [
+            0.9982373,
+            0.9997959
+          ],
+          "abstain": 0,
+          "wrong": 3,
+          "visits": 64027,
+          "mean": 12.8054,
+          "mean95": [
+            12.7936806,
+            12.8171194
+          ],
+          "max": 15,
+          "checksAll": 3996,
+          "meanCost": 43.73836,
+          "confirmedMean": 12.8054,
+          "earlyUnresolved": 0
+        },
+        "3-3": {
+          "n": 5000,
+          "exact": 4996,
+          "rate": 0.9992,
+          "wilson95": [
+            0.9979447,
+            0.9996889
+          ],
+          "abstain": 0,
+          "wrong": 4,
+          "visits": 64124,
+          "mean": 12.8248,
+          "mean95": [
+            12.8135977,
+            12.8360023
+          ],
+          "max": 15,
+          "checksAll": 4088,
+          "meanCost": 43.80432,
+          "confirmedMean": 12.8248,
+          "earlyUnresolved": 0
+        },
+        "4-12": {
+          "n": 5000,
+          "exact": 4987,
+          "rate": 0.9974,
+          "wilson95": [
+            0.9955564,
+            0.9984799
+          ],
+          "abstain": 0,
+          "wrong": 13,
+          "visits": 64614,
+          "mean": 12.9228,
+          "mean95": [
+            12.9144634,
+            12.9311366
+          ],
+          "max": 15,
+          "checksAll": 4571,
+          "meanCost": 44.13752,
+          "confirmedMean": 12.9228,
+          "earlyUnresolved": 0
+        },
+        "4-4": {
+          "n": 595,
+          "exact": 594,
+          "rate": 0.9983193,
+          "wilson95": [
+            0.9905421,
+            0.9997033
+          ],
+          "abstain": 0,
+          "wrong": 1,
+          "visits": 7645,
+          "mean": 12.8487395,
+          "mean95": [
+            12.8160383,
+            12.8814407
+          ],
+          "max": 15,
+          "checksAll": 495,
+          "meanCost": 43.8857143,
+          "confirmedMean": 12.8487395,
+          "earlyUnresolved": 0
+        },
+        "5-5": {
+          "n": 566,
+          "exact": 565,
+          "rate": 0.9982332,
+          "wilson95": [
+            0.9900609,
+            0.9996881
+          ],
+          "abstain": 0,
+          "wrong": 1,
+          "visits": 7279,
+          "mean": 12.860424,
+          "mean95": [
+            12.8294292,
+            12.8914188
+          ],
+          "max": 14,
+          "checksAll": 483,
+          "meanCost": 43.9254417,
+          "confirmedMean": 12.860424,
+          "earlyUnresolved": 0
+        },
+        "6-6": {
+          "n": 612,
+          "exact": 609,
+          "rate": 0.995098,
+          "wilson95": [
+            0.985688,
+            0.9983315
+          ],
+          "abstain": 0,
+          "wrong": 3,
+          "visits": 7882,
+          "mean": 12.879085,
+          "mean95": [
+            12.8513177,
+            12.9068523
+          ],
+          "max": 14,
+          "checksAll": 534,
+          "meanCost": 43.9888889,
+          "confirmedMean": 12.879085,
+          "earlyUnresolved": 0
+        },
+        "7-7": {
+          "n": 543,
+          "exact": 540,
+          "rate": 0.9944751,
+          "wilson95": [
+            0.9838838,
+            0.9981193
+          ],
+          "abstain": 0,
+          "wrong": 3,
+          "visits": 7002,
+          "mean": 12.8950276,
+          "mean95": [
+            12.8682301,
+            12.9218252
+          ],
+          "max": 14,
+          "checksAll": 484,
+          "meanCost": 44.0430939,
+          "confirmedMean": 12.8950276,
+          "earlyUnresolved": 0
+        },
+        "8-8": {
+          "n": 535,
+          "exact": 535,
+          "rate": 1.0,
+          "wilson95": [
+            0.9928709,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 6918,
+          "mean": 12.9308411,
+          "mean95": [
+            12.9058519,
+            12.9558303
+          ],
+          "max": 14,
+          "checksAll": 492,
+          "meanCost": 44.1648598,
+          "confirmedMean": 12.9308411,
+          "earlyUnresolved": 0
+        },
+        "9-9": {
+          "n": 532,
+          "exact": 530,
+          "rate": 0.9962406,
+          "wilson95": [
+            0.9863977,
+            0.9989684
+          ],
+          "abstain": 0,
+          "wrong": 2,
+          "visits": 6890,
+          "mean": 12.9511278,
+          "mean95": [
+            12.9281788,
+            12.9740769
+          ],
+          "max": 15,
+          "checksAll": 500,
+          "meanCost": 44.2338346,
+          "confirmedMean": 12.9511278,
+          "earlyUnresolved": 0
+        },
+        "10-10": {
+          "n": 540,
+          "exact": 538,
+          "rate": 0.9962963,
+          "wilson95": [
+            0.9865976,
+            0.9989837
+          ],
+          "abstain": 0,
+          "wrong": 2,
+          "visits": 6992,
+          "mean": 12.9481481,
+          "mean95": [
+            12.9261853,
+            12.970111
+          ],
+          "max": 14,
+          "checksAll": 507,
+          "meanCost": 44.2237037,
+          "confirmedMean": 12.9481481,
+          "earlyUnresolved": 0
+        },
+        "11-11": {
+          "n": 534,
+          "exact": 533,
+          "rate": 0.9981273,
+          "wilson95": [
+            0.9894697,
+            0.9996694
+          ],
+          "abstain": 0,
+          "wrong": 1,
+          "visits": 6946,
+          "mean": 13.0074906,
+          "mean95": [
+            12.9985142,
+            13.016467
+          ],
+          "max": 14,
+          "checksAll": 533,
+          "meanCost": 44.4254682,
+          "confirmedMean": 13.0074906,
+          "earlyUnresolved": 0
+        },
+        "12-12": {
+          "n": 543,
+          "exact": 543,
+          "rate": 1.0,
+          "wilson95": [
+            0.9929752,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 7060,
+          "mean": 13.0018416,
+          "mean95": [
+            12.9982321,
+            13.0054511
+          ],
+          "max": 14,
+          "checksAll": 543,
+          "meanCost": 44.4062615,
+          "confirmedMean": 13.0018416,
+          "earlyUnresolved": 0
+        }
+      }
+    },
+    "pulsed": {
+      "n": 20000,
+      "exact": 19998,
+      "rate": 0.9999,
+      "wilson95": [
+        0.9996354,
+        0.9999726
+      ],
+      "abstain": 0,
+      "wrong": 2,
+      "visits": 109282,
+      "mean": 5.4641,
+      "mean95": [
+        5.4242439,
+        5.5039561
+      ],
+      "max": 13,
+      "checksAll": 1077,
+      "meanCost": 18.77794,
+      "confirmedMean": 5.4641,
+      "earlyUnresolved": 0,
+      "minimum": {
+        "1-4": {
+          "n": 6303,
+          "exact": 6301,
+          "rate": 0.9996827,
+          "wilson95": [
+            0.9988437,
+            0.999913
+          ],
+          "abstain": 0,
+          "wrong": 2,
+          "visits": 45455,
+          "mean": 7.2116452,
+          "mean95": [
+            7.1262187,
+            7.2970718
+          ],
+          "max": 13,
+          "checksAll": 828,
+          "meanCost": 24.7195938,
+          "confirmedMean": 7.2116452,
+          "earlyUnresolved": 0
+        },
+        "5-9": {
+          "n": 4782,
+          "exact": 4782,
+          "rate": 1.0,
+          "wilson95": [
+            0.9991973,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 27407,
+          "mean": 5.731284,
+          "mean95": [
+            5.6533462,
+            5.8092218
+          ],
+          "max": 13,
+          "checksAll": 220,
+          "meanCost": 19.6863655,
+          "confirmedMean": 5.731284,
+          "earlyUnresolved": 0
+        },
+        "10-14": {
+          "n": 3053,
+          "exact": 3053,
+          "rate": 1.0,
+          "wilson95": [
+            0.9987433,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 14226,
+          "mean": 4.659679,
+          "mean95": [
+            4.5962996,
+            4.7230584
+          ],
+          "max": 13,
+          "checksAll": 23,
+          "meanCost": 16.0429086,
+          "confirmedMean": 4.659679,
+          "earlyUnresolved": 0
+        },
+        "15-34": {
+          "n": 5862,
+          "exact": 5862,
+          "rate": 1.0,
+          "wilson95": [
+            0.9993451,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 22194,
+          "mean": 3.7860798,
+          "mean95": [
+            3.76024,
+            3.8119197
+          ],
+          "max": 13,
+          "checksAll": 6,
+          "meanCost": 13.0726714,
+          "confirmedMean": 3.7860798,
+          "earlyUnresolved": 0
+        }
+      },
+      "count": {
+        "1-1": {
+          "n": 5000,
+          "exact": 4999,
+          "rate": 0.9998,
+          "wilson95": [
+            0.9988679,
+            0.9999647
+          ],
+          "abstain": 0,
+          "wrong": 1,
+          "visits": 15141,
+          "mean": 3.0282,
+          "mean95": [
+            3.0223981,
+            3.0340019
+          ],
+          "max": 7,
+          "checksAll": 0,
+          "meanCost": 10.49588,
+          "confirmedMean": 3.0282,
+          "earlyUnresolved": 0
+        },
+        "2-2": {
+          "n": 5000,
+          "exact": 5000,
+          "rate": 1.0,
+          "wilson95": [
+            0.9992323,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 20076,
+          "mean": 4.0152,
+          "mean95": [
+            4.0113024,
+            4.0190976
+          ],
+          "max": 6,
+          "checksAll": 0,
+          "meanCost": 13.85168,
+          "confirmedMean": 4.0152,
+          "earlyUnresolved": 0
+        },
+        "3-3": {
+          "n": 5000,
+          "exact": 4999,
+          "rate": 0.9998,
+          "wilson95": [
+            0.9988679,
+            0.9999647
+          ],
+          "abstain": 0,
+          "wrong": 1,
+          "visits": 25058,
+          "mean": 5.0116,
+          "mean95": [
+            5.0079787,
+            5.0152213
+          ],
+          "max": 7,
+          "checksAll": 0,
+          "meanCost": 17.23944,
+          "confirmedMean": 5.0116,
+          "earlyUnresolved": 0
+        },
+        "4-12": {
+          "n": 5000,
+          "exact": 5000,
+          "rate": 1.0,
+          "wilson95": [
+            0.9992323,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 49007,
+          "mean": 9.8014,
+          "mean95": [
+            9.7337864,
+            9.8690136
+          ],
+          "max": 13,
+          "checksAll": 1077,
+          "meanCost": 33.52476,
+          "confirmedMean": 9.8014,
+          "earlyUnresolved": 0
+        },
+        "4-4": {
+          "n": 595,
+          "exact": 595,
+          "rate": 1.0,
+          "wilson95": [
+            0.9935852,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 3575,
+          "mean": 6.0084034,
+          "mean95": [
+            5.998536,
+            6.0182707
+          ],
+          "max": 8,
+          "checksAll": 0,
+          "meanCost": 20.6285714,
+          "confirmedMean": 6.0084034,
+          "earlyUnresolved": 0
+        },
+        "5-5": {
+          "n": 566,
+          "exact": 566,
+          "rate": 1.0,
+          "wilson95": [
+            0.9932587,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 3965,
+          "mean": 7.0053004,
+          "mean95": [
+            6.9993132,
+            7.0112875
+          ],
+          "max": 8,
+          "checksAll": 0,
+          "meanCost": 24.0180212,
+          "confirmedMean": 7.0053004,
+          "earlyUnresolved": 0
+        },
+        "6-6": {
+          "n": 612,
+          "exact": 612,
+          "rate": 1.0,
+          "wilson95": [
+            0.9937623,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 4896,
+          "mean": 8.0,
+          "mean95": [
+            8.0,
+            8.0
+          ],
+          "max": 8,
+          "checksAll": 0,
+          "meanCost": 27.4,
+          "confirmedMean": 8.0,
+          "earlyUnresolved": 0
+        },
+        "7-7": {
+          "n": 543,
+          "exact": 543,
+          "rate": 1.0,
+          "wilson95": [
+            0.9929752,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 4888,
+          "mean": 9.0018416,
+          "mean95": [
+            8.9982321,
+            9.0054511
+          ],
+          "max": 10,
+          "checksAll": 0,
+          "meanCost": 30.8062615,
+          "confirmedMean": 9.0018416,
+          "earlyUnresolved": 0
+        },
+        "8-8": {
+          "n": 535,
+          "exact": 535,
+          "rate": 1.0,
+          "wilson95": [
+            0.9928709,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 5350,
+          "mean": 10.0,
+          "mean95": [
+            10.0,
+            10.0
+          ],
+          "max": 10,
+          "checksAll": 0,
+          "meanCost": 34.2,
+          "confirmedMean": 10.0,
+          "earlyUnresolved": 0
+        },
+        "9-9": {
+          "n": 532,
+          "exact": 532,
+          "rate": 1.0,
+          "wilson95": [
+            0.992831,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 5852,
+          "mean": 11.0,
+          "mean95": [
+            11.0,
+            11.0
+          ],
+          "max": 11,
+          "checksAll": 0,
+          "meanCost": 37.6,
+          "confirmedMean": 11.0,
+          "earlyUnresolved": 0
+        },
+        "10-10": {
+          "n": 540,
+          "exact": 540,
+          "rate": 1.0,
+          "wilson95": [
+            0.9929364,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 6480,
+          "mean": 12.0,
+          "mean95": [
+            12.0,
+            12.0
+          ],
+          "max": 12,
+          "checksAll": 0,
+          "meanCost": 41.0,
+          "confirmedMean": 12.0,
+          "earlyUnresolved": 0
+        },
+        "11-11": {
+          "n": 534,
+          "exact": 534,
+          "rate": 1.0,
+          "wilson95": [
+            0.9928576,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 6942,
+          "mean": 13.0,
+          "mean95": [
+            13.0,
+            13.0
+          ],
+          "max": 13,
+          "checksAll": 534,
+          "meanCost": 44.4,
+          "confirmedMean": 13.0,
+          "earlyUnresolved": 0
+        },
+        "12-12": {
+          "n": 543,
+          "exact": 543,
+          "rate": 1.0,
+          "wilson95": [
+            0.9929752,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 7059,
+          "mean": 13.0,
+          "mean95": [
+            13.0,
+            13.0
+          ],
+          "max": 13,
+          "checksAll": 543,
+          "meanCost": 44.4,
+          "confirmedMean": 13.0,
+          "earlyUnresolved": 0
+        }
+      }
+    },
+    "limited": {
+      "n": 20000,
+      "exact": 18913,
+      "rate": 0.94565,
+      "wilson95": [
+        0.9424216,
+        0.9487072
+      ],
+      "abstain": 1085,
+      "wrong": 2,
+      "visits": 98799,
+      "mean": 4.93995,
+      "mean95": [
+        4.907442,
+        4.972458
+      ],
+      "max": 13,
+      "checksAll": 356,
+      "meanCost": 16.99583,
+      "confirmedMean": 5.0512292,
+      "earlyUnresolved": 1085,
+      "minimum": {
+        "1-4": {
+          "n": 6303,
+          "exact": 5445,
+          "rate": 0.8638743,
+          "wilson95": [
+            0.8551866,
+            0.8721189
+          ],
+          "abstain": 856,
+          "wrong": 2,
+          "visits": 37154,
+          "mean": 5.8946533,
+          "mean95": [
+            5.8225457,
+            5.966761
+          ],
+          "max": 13,
+          "checksAll": 228,
+          "meanCost": 20.2418214,
+          "confirmedMean": 6.3495502,
+          "earlyUnresolved": 856
+        },
+        "5-9": {
+          "n": 4782,
+          "exact": 4571,
+          "rate": 0.9558762,
+          "wilson95": [
+            0.9496804,
+            0.9613402
+          ],
+          "abstain": 211,
+          "wrong": 0,
+          "visits": 25391,
+          "mean": 5.3097031,
+          "mean95": [
+            5.2423483,
+            5.3770578
+          ],
+          "max": 13,
+          "checksAll": 103,
+          "meanCost": 18.2529904,
+          "confirmedMean": 5.4163203,
+          "earlyUnresolved": 211
+        },
+        "10-14": {
+          "n": 3053,
+          "exact": 3035,
+          "rate": 0.9941042,
+          "wilson95": [
+            0.9906992,
+            0.9962673
+          ],
+          "abstain": 18,
+          "wrong": 0,
+          "visits": 14060,
+          "mean": 4.6053063,
+          "mean95": [
+            4.5452399,
+            4.6653726
+          ],
+          "max": 13,
+          "checksAll": 19,
+          "meanCost": 15.8580413,
+          "confirmedMean": 4.614827,
+          "earlyUnresolved": 18
+        },
+        "15-34": {
+          "n": 5862,
+          "exact": 5862,
+          "rate": 1.0,
+          "wilson95": [
+            0.9993451,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 22194,
+          "mean": 3.7860798,
+          "mean95": [
+            3.76024,
+            3.8119197
+          ],
+          "max": 13,
+          "checksAll": 6,
+          "meanCost": 13.0726714,
+          "confirmedMean": 3.7860798,
+          "earlyUnresolved": 0
+        }
+      },
+      "count": {
+        "1-1": {
+          "n": 5000,
+          "exact": 4999,
+          "rate": 0.9998,
+          "wilson95": [
+            0.9988679,
+            0.9999647
+          ],
+          "abstain": 0,
+          "wrong": 1,
+          "visits": 15141,
+          "mean": 3.0282,
+          "mean95": [
+            3.0223981,
+            3.0340019
+          ],
+          "max": 7,
+          "checksAll": 0,
+          "meanCost": 10.49588,
+          "confirmedMean": 3.0282,
+          "earlyUnresolved": 0
+        },
+        "2-2": {
+          "n": 5000,
+          "exact": 5000,
+          "rate": 1.0,
+          "wilson95": [
+            0.9992323,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 20076,
+          "mean": 4.0152,
+          "mean95": [
+            4.0113024,
+            4.0190976
+          ],
+          "max": 6,
+          "checksAll": 0,
+          "meanCost": 13.85168,
+          "confirmedMean": 4.0152,
+          "earlyUnresolved": 0
+        },
+        "3-3": {
+          "n": 5000,
+          "exact": 4999,
+          "rate": 0.9998,
+          "wilson95": [
+            0.9988679,
+            0.9999647
+          ],
+          "abstain": 0,
+          "wrong": 1,
+          "visits": 25058,
+          "mean": 5.0116,
+          "mean95": [
+            5.0079787,
+            5.0152213
+          ],
+          "max": 7,
+          "checksAll": 0,
+          "meanCost": 17.23944,
+          "confirmedMean": 5.0116,
+          "earlyUnresolved": 0
+        },
+        "4-12": {
+          "n": 5000,
+          "exact": 3915,
+          "rate": 0.783,
+          "wilson95": [
+            0.7713596,
+            0.7942059
+          ],
+          "abstain": 1085,
+          "wrong": 0,
+          "visits": 38524,
+          "mean": 7.7048,
+          "mean95": [
+            7.6181687,
+            7.7914313
+          ],
+          "max": 13,
+          "checksAll": 356,
+          "meanCost": 26.39632,
+          "confirmedMean": 9.0086845,
+          "earlyUnresolved": 1085
+        },
+        "4-4": {
+          "n": 595,
+          "exact": 595,
+          "rate": 1.0,
+          "wilson95": [
+            0.9935852,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 3575,
+          "mean": 6.0084034,
+          "mean95": [
+            5.998536,
+            6.0182707
+          ],
+          "max": 8,
+          "checksAll": 0,
+          "meanCost": 20.6285714,
+          "confirmedMean": 6.0084034,
+          "earlyUnresolved": 0
+        },
+        "5-5": {
+          "n": 566,
+          "exact": 566,
+          "rate": 1.0,
+          "wilson95": [
+            0.9932587,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 3965,
+          "mean": 7.0053004,
+          "mean95": [
+            6.9993132,
+            7.0112875
+          ],
+          "max": 8,
+          "checksAll": 0,
+          "meanCost": 24.0180212,
+          "confirmedMean": 7.0053004,
+          "earlyUnresolved": 0
+        },
+        "6-6": {
+          "n": 612,
+          "exact": 612,
+          "rate": 1.0,
+          "wilson95": [
+            0.9937623,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 4896,
+          "mean": 8.0,
+          "mean95": [
+            8.0,
+            8.0
+          ],
+          "max": 8,
+          "checksAll": 0,
+          "meanCost": 27.4,
+          "confirmedMean": 8.0,
+          "earlyUnresolved": 0
+        },
+        "7-7": {
+          "n": 543,
+          "exact": 543,
+          "rate": 1.0,
+          "wilson95": [
+            0.9929752,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 4888,
+          "mean": 9.0018416,
+          "mean95": [
+            8.9982321,
+            9.0054511
+          ],
+          "max": 10,
+          "checksAll": 0,
+          "meanCost": 30.8062615,
+          "confirmedMean": 9.0018416,
+          "earlyUnresolved": 0
+        },
+        "8-8": {
+          "n": 535,
+          "exact": 535,
+          "rate": 1.0,
+          "wilson95": [
+            0.9928709,
+            1.0
+          ],
+          "abstain": 0,
+          "wrong": 0,
+          "visits": 5350,
+          "mean": 10.0,
+          "mean95": [
+            10.0,
+            10.0
+          ],
+          "max": 10,
+          "checksAll": 0,
+          "meanCost": 34.2,
+          "confirmedMean": 10.0,
+          "earlyUnresolved": 0
+        },
+        "9-9": {
+          "n": 532,
+          "exact": 529,
+          "rate": 0.9943609,
+          "wilson95": [
+            0.9835533,
+            0.9980804
+          ],
+          "abstain": 3,
+          "wrong": 0,
+          "visits": 5828,
+          "mean": 10.9548872,
+          "mean95": [
+            10.9039345,
+            11.00584
+          ],
+          "max": 11,
+          "checksAll": 0,
+          "meanCost": 37.4466165,
+          "confirmedMean": 11.0,
+          "earlyUnresolved": 3
+        },
+        "10-10": {
+          "n": 540,
+          "exact": 179,
+          "rate": 0.3314815,
+          "wilson95": [
+            0.2930901,
+            0.3722536
+          ],
+          "abstain": 361,
+          "wrong": 0,
+          "visits": 3231,
+          "mean": 5.9833333,
+          "mean95": [
+            5.6256633,
+            6.3410034
+          ],
+          "max": 12,
+          "checksAll": 0,
+          "meanCost": 20.5433333,
+          "confirmedMean": 12.0,
+          "earlyUnresolved": 361
+        },
+        "11-11": {
+          "n": 534,
+          "exact": 165,
+          "rate": 0.3089888,
+          "wilson95": [
+            0.271278,
+            0.3494281
+          ],
+          "abstain": 369,
+          "wrong": 0,
+          "visits": 3252,
+          "mean": 6.0898876,
+          "mean95": [
+            5.6976056,
+            6.4821696
+          ],
+          "max": 13,
+          "checksAll": 165,
+          "meanCost": 20.905618,
+          "confirmedMean": 13.0,
+          "earlyUnresolved": 369
+        },
+        "12-12": {
+          "n": 543,
+          "exact": 191,
+          "rate": 0.3517495,
+          "wilson95": [
+            0.3127548,
+            0.3928271
+          ],
+          "abstain": 352,
+          "wrong": 0,
+          "visits": 3539,
+          "mean": 6.5174954,
+          "mean95": [
+            6.1154856,
+            6.9195052
+          ],
+          "max": 13,
+          "checksAll": 191,
+          "meanCost": 22.3594843,
+          "confirmedMean": 13.0,
+          "earlyUnresolved": 352
+        }
+      }
+    },
+    "bounds": {
+      "perfectMean": 5.4499,
+      "if90PctByCountMinThree": 5.1249,
+      "atLeastFailuresIfFiveMinThree": 900,
+      "idealAt90MinThree": 4.5152
+    }
+  },
+  "regular": {
+    "pulsed": {
+      "n": 2048,
+      "exact": 2048,
+      "rate": 1.0,
+      "wilson95": [
+        0.9981278,
+        1.0
+      ],
+      "abstain": 0,
+      "wrong": 0,
+      "visits": 11227,
+      "mean": 5.4819336,
+      "mean95": [
+        5.3566573,
+        5.6072099
+      ],
+      "max": 13,
+      "checksAll": 106,
+      "meanCost": 18.8385742,
+      "confirmedMean": 5.4819336,
+      "earlyUnresolved": 0
+    },
+    "limited": {
+      "n": 2048,
+      "exact": 2048,
+      "rate": 1.0,
+      "wilson95": [
+        0.9981278,
+        1.0
+      ],
+      "abstain": 0,
+      "wrong": 0,
+      "visits": 11227,
+      "mean": 5.4819336,
+      "mean95": [
+        5.3566573,
+        5.6072099
+      ],
+      "max": 13,
+      "checksAll": 106,
+      "meanCost": 18.8385742,
+      "confirmedMean": 5.4819336,
+      "earlyUnresolved": 0
+    }
+  },
+  "mixed": {
+    "pulsed": {
+      "n": 1024,
+      "exact": 1024,
+      "rate": 1.0,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ],
+      "abstain": 0,
+      "wrong": 0,
+      "visits": 5961,
+      "mean": 5.8212891,
+      "mean95": [
+        5.6474985,
+        5.9950797
+      ],
+      "max": 13,
+      "checksAll": 67,
+      "meanCost": 19.9923828,
+      "confirmedMean": 5.8212891,
+      "earlyUnresolved": 0
+    },
+    "limited": {
+      "n": 1024,
+      "exact": 1024,
+      "rate": 1.0,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ],
+      "abstain": 0,
+      "wrong": 0,
+      "visits": 5961,
+      "mean": 5.8212891,
+      "mean95": [
+        5.6474985,
+        5.9950797
+      ],
+      "max": 13,
+      "checksAll": 67,
+      "meanCost": 19.9923828,
+      "confirmedMean": 5.8212891,
+      "earlyUnresolved": 0
+    }
+  },
+  "clear": {
+    "pulsed": {
+      "n": 512,
+      "exact": 512,
+      "rate": 1.0,
+      "wilson95": [
+        0.992553,
+        1.0
+      ],
+      "abstain": 0,
+      "wrong": 0,
+      "visits": 1537,
+      "mean": 3.0019531,
+      "mean95": [
+        2.9981251,
+        3.0057812
+      ],
+      "max": 4,
+      "checksAll": 0,
+      "meanCost": 10.4066406,
+      "confirmedMean": 3.0019531,
+      "earlyUnresolved": 0
+    },
+    "limited": {
+      "n": 512,
+      "exact": 512,
+      "rate": 1.0,
+      "wilson95": [
+        0.992553,
+        1.0
+      ],
+      "abstain": 0,
+      "wrong": 0,
+      "visits": 1537,
+      "mean": 3.0019531,
+      "mean95": [
+        2.9981251,
+        3.0057812
+      ],
+      "max": 4,
+      "checksAll": 0,
+      "meanCost": 10.4066406,
+      "confirmedMean": 3.0019531,
+      "earlyUnresolved": 0
+    }
+  },
+  "onePercent": {
+    "pulsed": {
+      "n": 512,
+      "exact": 510,
+      "rate": 0.9960938,
+      "wilson95": [
+        0.9858706,
+        0.9989281
+      ],
+      "abstain": 0,
+      "wrong": 2,
+      "visits": 2835,
+      "mean": 5.5371094,
+      "mean95": [
+        5.2889788,
+        5.78524
+      ],
+      "max": 13,
+      "checksAll": 25,
+      "meanCost": 19.0261719,
+      "confirmedMean": 5.5371094,
+      "earlyUnresolved": 0
+    },
+    "limited": {
+      "n": 512,
+      "exact": 510,
+      "rate": 0.9960938,
+      "wilson95": [
+        0.9858706,
+        0.9989281
+      ],
+      "abstain": 0,
+      "wrong": 2,
+      "visits": 2835,
+      "mean": 5.5371094,
+      "mean95": [
+        5.2889788,
+        5.78524
+      ],
+      "max": 13,
+      "checksAll": 25,
+      "meanCost": 19.0261719,
+      "confirmedMean": 5.5371094,
+      "earlyUnresolved": 0
+    }
+  }
+}

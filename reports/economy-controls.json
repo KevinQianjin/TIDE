@@ -1,0 +1,191 @@
+{
+  "seed": 900672915,
+  "files": {
+    "app/harbour/flood/economy.py": "e89ec5d055862f90ea3a5282659ceb25faa5174ea0f8ece5ace34afa4e98971c",
+    "app/harbour/flood/manifold.py": "bf9d3c55fd81c670954c0b8cfd2d637d6abf147621b4456fc05f5f4d8cb16fe1",
+    "app/harbour/flood/metered.py": "a05dde85a6a7a6b70fbd28e37829b50d16af1ffdedf1f6974316ebee7d13a5f6",
+    "app/harbour/flood/blind.py": "a0472cd75988b1494662e821558b6cb4ddfd17d94a8c0aec8704d79e294a6e8c",
+    "app/harbour/flood/drawdown.py": "b57e8cd93123a5a9260c7b55db84543e37f072831360d2a1ed10a8747c61bb0a",
+    "app/harbour/flood/precision.json": "d9568e8d8cd1d269faa0d2047db6dad88607070b9693131d3316211433662beb",
+    "app/harbour/flood/precision.py": "08d37eaa676c16d63b855ecd1b9034b3c7a94dcef3b4fcb7c1d363cf9125a779",
+    "app/harbour/flood/plant.py": "317b179d17549f9a893ce1720ffa5c961ab04211b7251e18fe5399633beaf888",
+    "app/harbour/flood/dispatch.py": "4f15feb17d2c8512a0170e2c1c7a9be973385339ab95215e64a1207e5378920d",
+    "app/harbour/flood/hydro.py": "37c0a90421fb0f1db8632bad58fcbbdb97f01a824ebe40bf5709bf6dc14b1995",
+    "experiments/service.py": "f4c76ec32de934839cfae14a7cc0b1004a07a3c9b867c20134953c374fa48ff6",
+    "experiments/precision_eval.py": "87216bdef1ee8e285bb1aea0174ca1a82f8ca4fd24f96ec7533a1ee0bc62fa61"
+  },
+  "synthetic": true,
+  "perfectMean": 5.4423828125,
+  "groups": {
+    "nominal": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.4599609375,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "switch3": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.4599609375,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "switch4": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.4599609375,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "switch5": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.4599609375,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "reversed": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.4609375,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "originalOrder": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.462890625,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "offset": {
+      "n": 1024,
+      "exact": 1021,
+      "abstain": 2,
+      "mean": 5.50390625,
+      "wilson95": [
+        0.991422,
+        0.9990032
+      ]
+    },
+    "feed0.1": {
+      "n": 1024,
+      "exact": 997,
+      "abstain": 20,
+      "mean": 5.5673828125,
+      "wilson95": [
+        0.9619088,
+        0.9818165
+      ]
+    },
+    "feed0.25": {
+      "n": 1024,
+      "exact": 465,
+      "abstain": 374,
+      "mean": 5.6220703125,
+      "wilson95": [
+        0.4238345,
+        0.4847117
+      ]
+    },
+    "combined": {
+      "n": 1024,
+      "exact": 960,
+      "abstain": 48,
+      "mean": 5.6494140625,
+      "wilson95": [
+        0.9209766,
+        0.9507532
+      ]
+    },
+    "gap0.0": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.5390625,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "gap0.005": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.490234375,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "gap0.01": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.45703125,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "gap0.0125": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.4580078125,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "gap0.015": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.4580078125,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "gap0.02": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.4580078125,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    },
+    "gap0.03": {
+      "n": 1024,
+      "exact": 1024,
+      "abstain": 0,
+      "mean": 5.4609375,
+      "wilson95": [
+        0.9962626,
+        1.0
+      ]
+    }
+  }
+}

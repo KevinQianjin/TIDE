@@ -1,0 +1,28 @@
+{
+  "seed": 761183593,
+  "synthetic": true,
+  "developmentOnly": true,
+  "reference": [
+    {
+      "mode": "standard",
+      "visits": 13,
+      "n": 1024,
+      "mapExact": 585,
+      "exactAt95": 5
+    },
+    {
+      "mode": "standard",
+      "visits": 37,
+      "n": 1024,
+      "mapExact": 676,
+      "exactAt95": 37
+    },
+    {
+      "mode": "regulated",
+      "visits": 13,
+      "n": 1024,
+      "mapExact": 1024,
+      "exactAt95": 1012
+    }
+  ]
+}

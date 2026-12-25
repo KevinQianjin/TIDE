@@ -15,7 +15,36 @@ Run these in the repository root. Only the optional browser tests and frontend d
 | `START.bat --check --port 0` | Prepare the offline runtime, test the local server and exit. |
 | `START-RTX.bat --check --port 0` | Report the active WebGL 2 adapter as well. |
 | `VERIFY.bat` | Check bundled dependencies, run the Python tests, verify the original board model and check its report. The first run builds three reference tables locally. |
-| `SERVICE.bat` | Replay the synthetic water scenarios and check whether identical observations give identical decisions across hidden setups. |
+| `SERVICE.bat` | Replay 1,024 supply cases and the previous drainage benchmark using the original district meters. Check that identical observations give identical decisions across hidden setups. |
+
+## 完整查證與重播 · Full verification and replay
+
+`START.bat` and `START-EN.bat` use full verification for drainage. The simulation changes the water feed after the second sample of the shared meter. The observer must test each proposed site and check a clear inlet when one exists. The supply workflow is unchanged.
+
+雨水渠預設為完整查證（`pulsed`）。`--drain-policy original` 重播上一次精密量測版本，`--drain-policy limited` 僅用於比較提早停查的取捨。各版本皆把未確定的案例計為失敗。詳見[驗收報告](../reports/economy-validation.md)。
+
+Run the following from the project root after the first launch. Each evaluation compares its output with the committed results. The 20,000-case evaluation also runs the previous fixtures and independent controls. No GPU is required.
+
+```powershell
+$env:OPENBLAS_NUM_THREADS="1"
+$env:MKL_NUM_THREADS="1"
+$env:OMP_NUM_THREADS="1"
+.\runtime\python\python.exe -I -B -X utf8 docs\examples\d10.py
+.\runtime\python\python.exe -I -B -X utf8 experiments\economy_boundary.py
+.\runtime\python\python.exe -I -B -X utf8 experiments\economy_service.py
+.\runtime\python\python.exe -I -B -X utf8 experiments\economy_eval.py
+.\runtime\python\python.exe -I -B -X utf8 experiments\economy_controls.py
+```
+
+| Evidence | How to read it |
+| --- | --- |
+| [D10 replay](examples/d10.json) | Sensor seed 26. The first command prints this example for comparison. Minute 15 is 900 seconds on the forecast timeline. |
+| [Supply visits](../reports/service.csv) | Filter to `task=supply`. Count `exact` matches and average `visits` over every case in each `count` group. |
+| [Drainage visits](../reports/economy-holdout.csv) | Filter to `group=light` and `model=pulsed`. Count each case ID once. The other models are paired comparisons. |
+| [End-to-end drainage](../reports/economy-service.json) | The `pulsed` section covers 256 cases with forecasts, simulated work and verification. The 20,000-case set assesses localization only. |
+| [Previous precision policy](../reports/precision-validation.md) | Calibration and validation for the policy that precedes full verification. The CLI name `original` refers to this policy. |
+
+The fault-count comparison in each README uses exact site sets. An incorrect size alone does not invalidate a correct location set. The test fixtures simulate isolated circuits with preinstalled synchronized water feeds. Read the [calibration sensitivity results](../reports/economy-controls.json) before interpreting the reported visit counts.
 
 ## 原始碼 · From source
 

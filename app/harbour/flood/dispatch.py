@@ -7,7 +7,7 @@ import numpy as np
 
 from ..channel import Channel
 from .blind import DISTRICT,REMOTE,Request
-from .drawdown import District,local
+from .drawdown import District,local,STANDARD
 from .forecast import WAIT,forward,joint_error
 from .hydro import A,FULL,START
 from .maintenance import Method,assess
@@ -50,7 +50,8 @@ class DrainJob:
         self.pending=None
         if raw is not None:
             k=DISTRICT if raw["kind"]=="district" else REMOTE+raw["site"]
-            self.pending=Request(k,raw["at"],raw["gain"],tuple(raw["expected"]),tuple(raw["sd"]),raw["purpose"])
+            self.pending=Request(k,raw["at"],raw["gain"],tuple(raw["expected"]),tuple(raw["sd"]),
+                                 raw["purpose"],raw.get("mode",STANDARD))
         self.phase="diagnose" if self.pending else "diagnosed"
 
     def inspect(self,instrument=None):

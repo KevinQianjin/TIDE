@@ -1,0 +1,21 @@
+{
+  "synthetic": true,
+  "separateProcess": true,
+  "files": {
+    "precision.json": "d9568e8d8cd1d269faa0d2047db6dad88607070b9693131d3316211433662beb",
+    "precision.py": "08d37eaa676c16d63b855ecd1b9034b3c7a94dcef3b4fcb7c1d363cf9125a779",
+    "blind.py": "a0472cd75988b1494662e821558b6cb4ddfd17d94a8c0aec8704d79e294a6e8c",
+    "drawdown.py": "b57e8cd93123a5a9260c7b55db84543e37f072831360d2a1ed10a8747c61bb0a",
+    "plant.py": "317b179d17549f9a893ce1720ffa5c961ab04211b7251e18fe5399633beaf888",
+    "dispatch.py": "4f15feb17d2c8512a0170e2c1c7a9be973385339ab95215e64a1207e5378920d"
+  },
+  "ignored": [
+    "episode"
+  ],
+  "pairs": 64,
+  "identicalInputs": 864,
+  "regulatedInputs": 800,
+  "differences": 0,
+  "preDecisionComparisons": 1248,
+  "distinctAnswersAfterDispatch": 64
+}

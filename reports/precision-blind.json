@@ -1,0 +1,332 @@
+{
+  "synthetic": true,
+  "seed": 920360317,
+  "files": {
+    "precision.json": "d9568e8d8cd1d269faa0d2047db6dad88607070b9693131d3316211433662beb",
+    "precision.py": "08d37eaa676c16d63b855ecd1b9034b3c7a94dcef3b4fcb7c1d363cf9125a779",
+    "blind.py": "a0472cd75988b1494662e821558b6cb4ddfd17d94a8c0aec8704d79e294a6e8c",
+    "drawdown.py": "b57e8cd93123a5a9260c7b55db84543e37f072831360d2a1ed10a8747c61bb0a",
+    "plant.py": "317b179d17549f9a893ce1720ffa5c961ab04211b7251e18fe5399633beaf888",
+    "dispatch.py": "4f15feb17d2c8512a0170e2c1c7a9be973385339ab95215e64a1207e5378920d"
+  },
+  "algorithms": {
+    "V6": "deployed adaptive screening and two settings"
+  },
+  "limit": {
+    "visits": 15,
+    "seconds": 150,
+    "credits": 51.2,
+    "confidence": 0.95,
+    "extraRentalPerRegulatedTest": 1.7
+  },
+  "light": {
+    "V6": {
+      "n": 2400,
+      "exact": 2393,
+      "rate": 0.9970833,
+      "wilson95": [
+        0.9939915,
+        0.9985864
+      ],
+      "wrong": 0,
+      "abstain": 7,
+      "falsePositiveCases": 0,
+      "siteRecall": 0.9984634,
+      "meanVisits": 13.0404167,
+      "maxVisits": 15,
+      "meanCost": 44.5374167,
+      "meanRegulated": 11.9958333,
+      "premiumMeanCost": 64.9303333,
+      "premiumFixedCapRate": 0.0,
+      "status": {
+        "located": 2393,
+        "uncertain": 7
+      },
+      "minimum": {
+        "1-4": {
+          "n": 789,
+          "exact": 787,
+          "rate": 0.9974651,
+          "wilson95": [
+            0.9908051,
+            0.9993046
+          ],
+          "wrong": 0,
+          "abstain": 2,
+          "falsePositiveCases": 0,
+          "siteRecall": 0.9990512,
+          "meanVisits": 13.0747782,
+          "maxVisits": 15,
+          "meanCost": 44.6542459,
+          "meanRegulated": 12.0152091,
+          "premiumMeanCost": 65.0801014,
+          "premiumFixedCapRate": 0.0,
+          "status": {
+            "located": 787,
+            "uncertain": 2
+          }
+        },
+        "5-9": {
+          "n": 543,
+          "exact": 542,
+          "rate": 0.9981584,
+          "wilson95": [
+            0.989643,
+            0.9996748
+          ],
+          "wrong": 0,
+          "abstain": 1,
+          "falsePositiveCases": 0,
+          "siteRecall": 0.9994975,
+          "meanVisits": 13.0699816,
+          "maxVisits": 15,
+          "meanCost": 44.6379374,
+          "meanRegulated": 12.0331492,
+          "premiumMeanCost": 65.094291,
+          "premiumFixedCapRate": 0.0,
+          "status": {
+            "located": 542,
+            "uncertain": 1
+          }
+        },
+        "10-14": {
+          "n": 388,
+          "exact": 387,
+          "rate": 0.9974227,
+          "wilson95": [
+            0.9855474,
+            0.9995449
+          ],
+          "wrong": 0,
+          "abstain": 1,
+          "falsePositiveCases": 0,
+          "siteRecall": 0.9972578,
+          "meanVisits": 13.0283505,
+          "maxVisits": 15,
+          "meanCost": 44.4963918,
+          "meanRegulated": 11.992268,
+          "premiumMeanCost": 64.8832474,
+          "premiumFixedCapRate": 0.0,
+          "status": {
+            "located": 387,
+            "uncertain": 1
+          }
+        },
+        "15-34": {
+          "n": 680,
+          "exact": 677,
+          "rate": 0.9955882,
+          "wilson95": [
+            0.9871101,
+            0.9984985
+          ],
+          "wrong": 0,
+          "abstain": 3,
+          "falsePositiveCases": 0,
+          "siteRecall": 0.9956897,
+          "meanVisits": 12.9838235,
+          "maxVisits": 15,
+          "meanCost": 44.345,
+          "meanRegulated": 11.9455882,
+          "premiumMeanCost": 64.6525,
+          "premiumFixedCapRate": 0.0,
+          "status": {
+            "located": 677,
+            "uncertain": 3
+          }
+        }
+      },
+      "sites": {
+        "1": {
+          "n": 600,
+          "exact": 597,
+          "rate": 0.995,
+          "wilson95": [
+            0.9854038,
+            0.9982981
+          ],
+          "wrong": 0,
+          "abstain": 3,
+          "falsePositiveCases": 0,
+          "siteRecall": 0.995,
+          "meanVisits": 13.0183333,
+          "maxVisits": 15,
+          "meanCost": 44.4623333,
+          "meanRegulated": 11.9983333,
+          "premiumMeanCost": 64.8595,
+          "premiumFixedCapRate": 0.0,
+          "status": {
+            "located": 597,
+            "uncertain": 3
+          }
+        },
+        "2": {
+          "n": 600,
+          "exact": 598,
+          "rate": 0.9966667,
+          "wilson95": [
+            0.9879286,
+            0.9990854
+          ],
+          "wrong": 0,
+          "abstain": 2,
+          "falsePositiveCases": 0,
+          "siteRecall": 0.9966667,
+          "meanVisits": 13.0583333,
+          "maxVisits": 15,
+          "meanCost": 44.5983333,
+          "meanRegulated": 12.0316667,
+          "premiumMeanCost": 65.0521667,
+          "premiumFixedCapRate": 0.0,
+          "status": {
+            "located": 598,
+            "uncertain": 2
+          }
+        },
+        "3": {
+          "n": 600,
+          "exact": 598,
+          "rate": 0.9966667,
+          "wilson95": [
+            0.9879286,
+            0.9990854
+          ],
+          "wrong": 0,
+          "abstain": 2,
+          "falsePositiveCases": 0,
+          "siteRecall": 0.9966667,
+          "meanVisits": 13.0566667,
+          "maxVisits": 15,
+          "meanCost": 44.5926667,
+          "meanRegulated": 12.02,
+          "premiumMeanCost": 65.0266667,
+          "premiumFixedCapRate": 0.0,
+          "status": {
+            "located": 598,
+            "uncertain": 2
+          }
+        },
+        "4-12": {
+          "n": 600,
+          "exact": 600,
+          "rate": 1.0,
+          "wilson95": [
+            0.9936383,
+            1.0
+          ],
+          "wrong": 0,
+          "abstain": 0,
+          "falsePositiveCases": 0,
+          "siteRecall": 1.0,
+          "meanVisits": 13.0283333,
+          "maxVisits": 14,
+          "meanCost": 44.4963333,
+          "meanRegulated": 11.9333333,
+          "premiumMeanCost": 64.783,
+          "premiumFixedCapRate": 0.0,
+          "status": {
+            "located": 600
+          }
+        }
+      }
+    }
+  },
+  "regular": {
+    "V6": {
+      "n": 1024,
+      "exact": 1023,
+      "rate": 0.9990234,
+      "wilson95": [
+        0.9944892,
+        0.9998276
+      ],
+      "wrong": 0,
+      "abstain": 1,
+      "falsePositiveCases": 0,
+      "siteRecall": 0.9997219,
+      "meanVisits": 12.1435547,
+      "maxVisits": 15,
+      "meanCost": 41.4880859,
+      "meanRegulated": 9.7431641,
+      "premiumMeanCost": 58.0514648,
+      "premiumFixedCapRate": 0.1582031,
+      "status": {
+        "located": 1023,
+        "uncertain": 1
+      }
+    }
+  },
+  "clear": {
+    "V6": {
+      "n": 512,
+      "exact": 512,
+      "rate": 1.0,
+      "wilson95": [
+        0.992553,
+        1.0
+      ],
+      "wrong": 0,
+      "abstain": 0,
+      "falsePositiveCases": 0,
+      "siteRecall": null,
+      "meanVisits": 12.9902344,
+      "maxVisits": 15,
+      "meanCost": 44.3667969,
+      "meanRegulated": 11.9902344,
+      "premiumMeanCost": 64.7501953,
+      "premiumFixedCapRate": 0.0,
+      "status": {
+        "clear": 512
+      }
+    }
+  },
+  "mixed": {
+    "V6": {
+      "n": 512,
+      "exact": 466,
+      "rate": 0.9101562,
+      "wilson95": [
+        0.8822365,
+        0.9319671
+      ],
+      "wrong": 43,
+      "abstain": 3,
+      "falsePositiveCases": 0,
+      "siteRecall": 0.9681725,
+      "meanVisits": 12.3496094,
+      "maxVisits": 15,
+      "meanCost": 42.1886719,
+      "meanRegulated": 10.6289062,
+      "premiumMeanCost": 60.2578125,
+      "premiumFixedCapRate": 0.0097656,
+      "status": {
+        "located": 509,
+        "uncertain": 3
+      }
+    }
+  },
+  "onePercent": {
+    "V6": {
+      "n": 256,
+      "exact": 256,
+      "rate": 1.0,
+      "wilson95": [
+        0.9852161,
+        1.0
+      ],
+      "wrong": 0,
+      "abstain": 0,
+      "falsePositiveCases": 0,
+      "siteRecall": 1.0,
+      "meanVisits": 13.171875,
+      "maxVisits": 15,
+      "meanCost": 44.984375,
+      "meanRegulated": 12.171875,
+      "premiumMeanCost": 65.6765625,
+      "premiumFixedCapRate": 0.0,
+      "status": {
+        "located": 256
+      }
+    }
+  }
+}

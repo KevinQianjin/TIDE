@@ -20,3 +20,5 @@ frontend/dist/static/*.css linguist-generated=true
 app/bbx/ui/three*.js linguist-vendored=true
 frontend/src/components/liquid-glass/** linguist-vendored=true
 runtime/** linguist-vendored=true
+app/harbour/flood/economy.py -text whitespace=cr-at-eol
+app/harbour/flood/manifold.py -text whitespace=cr-at-eol

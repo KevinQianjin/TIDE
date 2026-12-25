@@ -30,7 +30,7 @@ def dispose(p):
 
 class Channel:
     def __init__(self,kind,*,isolated):
-        if kind not in ("supply","drains"):
+        if kind not in ("supply","drains","pulsed","limited"):
             raise ValueError("Unknown physical system")
         self.process=self.local=self._release=None
         self.closed=False

@@ -71,7 +71,7 @@ class BoardFallback:
             scope=dict(scope,path="/",raw_path=b"/")
         await self.board(scope,receive,send)
 
-def create_app(*,lan=False,port=8740):
+def create_app(*,lan=False,port=8740,drain_policy='pulsed'):
     app=FastAPI(openapi_url=None,docs_url=None,redoc_url=None)
     session=Session(Settings())
     suspended=None
@@ -90,7 +90,7 @@ def create_app(*,lan=False,port=8740):
     def control(request):
         if not local(request):
             raise HTTPException(403,"Operate from the local screen")
-    install_flood(app, control)
+    install_flood(app, control, drain_policy=drain_policy)
     @app.middleware("http")
     async def safe(request,call_next):
         if not same_origin(request):
@@ -250,6 +250,8 @@ def create_app(*,lan=False,port=8740):
 def main():
     parser=argparse.ArgumentParser()
     parser.add_argument("--port",type=int)
+    parser.add_argument("--drain-policy", choices=("original","pulsed","limited"), default="pulsed",
+                        help="Shared meter rig. Limited can stop with unconfirmed sites to save visits.")
     parser.add_argument("--lang",choices=["zh-Hant","en"],default="zh-Hant")
     parser.add_argument("--check",action="store_true",help="Start a loopback server, verify the built application and exit")
     parser.add_argument("--lan",action="store_true",help="Opt in for the paired judge device on a trusted LAN")
@@ -276,7 +278,7 @@ def main():
     print(f"\nBLACK BOX 3D   {url}\n",flush=True)
     if not args.check: print("關閉這個視窗或按 Ctrl+C 停止。  Keep this window open. Ctrl+C to stop.",flush=True)
     if args.lan: print("僅限信任的區域網路，請保密配對碼。  Trusted LAN mode. Keep the pairing link private.")
-    app=create_app(lan=args.lan,port=port)
+    app=create_app(lan=args.lan,port=port,drain_policy=args.drain_policy)
     server=uvicorn.Server(uvicorn.Config(app,host=host,port=port,access_log=False,proxy_headers=False,ws="websockets-sansio"))
     if args.check:
         import http.client

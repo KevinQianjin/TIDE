@@ -1,0 +1,169 @@
+{
+  "synthetic": true,
+  "files": {
+    "precision.json": "d9568e8d8cd1d269faa0d2047db6dad88607070b9693131d3316211433662beb",
+    "precision.py": "08d37eaa676c16d63b855ecd1b9034b3c7a94dcef3b4fcb7c1d363cf9125a779",
+    "blind.py": "a0472cd75988b1494662e821558b6cb4ddfd17d94a8c0aec8704d79e294a6e8c",
+    "drawdown.py": "b57e8cd93123a5a9260c7b55db84543e37f072831360d2a1ed10a8747c61bb0a",
+    "plant.py": "317b179d17549f9a893ce1720ffa5c961ab04211b7251e18fe5399633beaf888",
+    "dispatch.py": "4f15feb17d2c8512a0170e2c1c7a9be973385339ab95215e64a1207e5378920d"
+  },
+  "paired": {
+    "n": 2400,
+    "seed": 920360317,
+    "original": 1229,
+    "current": 2393,
+    "originalAbstain": 157,
+    "originalMeanVisits": 6.0579167,
+    "rescued": 1169,
+    "lost": 5
+  },
+  "pricing": [
+    {
+      "addPerRegulated": 0.0,
+      "n": 2400,
+      "fixedCredits": 51.2,
+      "fixedExact": 2393,
+      "fixedRate": 0.9970833,
+      "fixedWilson95": [
+        0.9939915,
+        0.9985864
+      ],
+      "capInterruptions": 0,
+      "expandedExact": 2393,
+      "expandedRate": 0.9970833,
+      "expandedMeanCost": 44.5374167,
+      "expandedMaxCost": 51.2
+    },
+    {
+      "addPerRegulated": 0.34,
+      "n": 2400,
+      "fixedCredits": 51.2,
+      "fixedExact": 2221,
+      "fixedRate": 0.9254167,
+      "fixedWilson95": [
+        0.9142125,
+        0.9352611
+      ],
+      "capInterruptions": 179,
+      "expandedExact": 2393,
+      "expandedRate": 0.9970833,
+      "expandedMeanCost": 48.616,
+      "expandedMaxCost": 55.96
+    },
+    {
+      "addPerRegulated": 0.5,
+      "n": 2400,
+      "fixedCredits": 51.2,
+      "fixedExact": 2221,
+      "fixedRate": 0.9254167,
+      "fixedWilson95": [
+        0.9142125,
+        0.9352611
+      ],
+      "capInterruptions": 179,
+      "expandedExact": 2393,
+      "expandedRate": 0.9970833,
+      "expandedMeanCost": 50.5353333,
+      "expandedMaxCost": 58.2
+    },
+    {
+      "addPerRegulated": 1.7,
+      "n": 2400,
+      "fixedCredits": 51.2,
+      "fixedExact": 0,
+      "fixedRate": 0.0,
+      "fixedWilson95": [
+        0.0,
+        0.001598
+      ],
+      "capInterruptions": 2400,
+      "expandedExact": 2393,
+      "expandedRate": 0.9970833,
+      "expandedMeanCost": 64.9303333,
+      "expandedMaxCost": 75.0
+    }
+  ],
+  "repricing": "Same visit sequence, truncated at cap. No optimization at new price.",
+  "seed": 360145821,
+  "stress": {
+    "nominal": {
+      "n": 512,
+      "exact": 512,
+      "rate": 1.0,
+      "wilson95": [
+        0.992553,
+        1.0
+      ],
+      "abstain": 0,
+      "conflicts": 0
+    },
+    "commonOffset": {
+      "n": 512,
+      "exact": 469,
+      "rate": 0.9160156,
+      "wilson95": [
+        0.8887825,
+        0.9370526
+      ],
+      "abstain": 36,
+      "conflicts": 1
+    },
+    "feed0.1%": {
+      "n": 512,
+      "exact": 503,
+      "rate": 0.9824219,
+      "wilson95": [
+        0.9669335,
+        0.9907251
+      ],
+      "abstain": 6,
+      "conflicts": 0
+    },
+    "feed0.25%": {
+      "n": 512,
+      "exact": 274,
+      "rate": 0.5351562,
+      "wilson95": [
+        0.4918525,
+        0.5779364
+      ],
+      "abstain": 118,
+      "conflicts": 44
+    },
+    "combined": {
+      "n": 512,
+      "exact": 446,
+      "rate": 0.8710938,
+      "wilson95": [
+        0.8392811,
+        0.8973794
+      ],
+      "abstain": 48,
+      "conflicts": 1
+    }
+  },
+  "perturbations": "Gaussian instrument offsets persist across all three levels and revisits. Feed multiplier SD is a fraction of the nominal flow. Common offset SD is a fraction of local meter SD. Original noise is retained.",
+  "parametersFeedSDAndOffsetSD": {
+    "nominal": [
+      0.0,
+      0.0
+    ],
+    "commonOffset": [
+      0.0,
+      0.5
+    ],
+    "feed0.1%": [
+      0.001,
+      0.0
+    ],
+    "feed0.25%": [
+      0.0025,
+      0.0
+    ],
+    "combined": [
+      0.001,
+      0.5
+    ]
+  }
+}
