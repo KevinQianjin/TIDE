@@ -10,6 +10,10 @@ from receipts import Signer, statement, require
 from city_map import catalogue, degrees, east, lateral
 import blind_room as game
 from challenge_sensor import JudgeDevice
+from model_instrument import read_device
+from model_field import FIELD, VERSION, MAX_FIELD
+from selection import MOBILE_LIMIT
+from station_feed import Standard
 from lowbox import LIVE
 
 sys.path.insert(0, str(ROOT / "tools"))
@@ -47,7 +51,7 @@ def automatic(mode, variant, save=False, replay=False):
     start = time.monotonic()
     import chamber
 
-    chamber.INSTANCE = "qa"
+    chamber.INSTANCE = "qa-routing-" + mode
     game.RECORDS = WORK / "challenge-qa"
     hw = "sparse" if variant == "physical" else "adaptive"
     exp = variant if variant in ("swap", "off", "change", "stable") else "normal"
@@ -146,7 +150,7 @@ def automatic(mode, variant, save=False, replay=False):
                 invalid(lambda: send("measure", []), q)
                 q.operator("resume", q.op)
                 invalid(lambda: send("reveal", {}), q)
-            raw = [] if j == stop_at else raw_device.read(req, j)
+            raw = [] if j == stop_at else read_device(raw_device, req, j)
             h = q.chain
             send("measure", raw)
             invalid(lambda: send("measure", [], head=h), q)
@@ -229,7 +233,22 @@ def automatic(mode, variant, save=False, replay=False):
                 q.score["offlineMisses"]
                 == sum(r["status"] == "miss" and not r["observed"] for r in q.score["rows"])
             )
-            require(all(r["observed"] for r in q.score["rows"] if r["status"] == "hit"))
+            # A silent station cannot confirm a fault. Only a separate,
+            # billed direct visit may provide that missing evidence.
+            recovered = {
+                r["i"] for r in q.score["rows"] if not r["observed"] and r["status"] == "hit"
+            }
+            mobile = {v["site"] for v in q.decisions if v["valid"] and v["reason"] == "mobile"}
+            require(recovered <= mobile and len(recovered) == q.locked["selection"].get("added", 0))
+            for i in recovered:
+                record = next(z for z in q.decisions[-1]["result"]["evidence"] if z["i"] == i)
+                require(
+                    record["mobile"]
+                    and record["positive"]
+                    and record["verdict"] == "confirmed"
+                    and record["p"] >= 0.999
+                    and record["visits"] > 0
+                )
             require(q.score["status"] in ("partial", "uncertain") and not q.score["exact"])
             require(q.locked["available"] == (pct * q.locked["meters"] + 50) // 100)
             require(q.score["available"] == pct and q.locked["confidence"] is None)
@@ -238,9 +257,15 @@ def automatic(mode, variant, save=False, replay=False):
             else:
                 observed = set(q.decisions[0]["observedStations"])
                 require(len(observed) == q.locked["available"])
+                meter = Standard(mode)
                 for item in q.observations[1:]:
                     req = item["request"]
-                    if req["site"] < 0:
+                    if req["site"] == FIELD:
+                        require(
+                            0 < len(req["ask"]) <= MAX_FIELD
+                            and all(int(meter.station[i]) in observed for i in req["ask"])
+                        )
+                    elif req["site"] < 0:
                         require(all((s if type(s) is int else s[0]) in observed for s in req["ask"]))
         elif variant == "physical":
             require(q.score["status"] in ("partial", "uncertain") and not q.score["exact"])
@@ -252,7 +277,22 @@ def automatic(mode, variant, save=False, replay=False):
             and not LIVE
         )
         require(q.roomdata["pinPolicy"] == "network-v1")
+        require(q.roomdata["modelPolicy"] == VERSION)
+        route = q.locked.get("selection")
+        if mon:
+            require(route is None)
+        else:
+            require(route == q.decisions[-1]["result"]["selection"])
+            require(
+                0 <= route["extra"] <= MOBILE_LIMIT
+                and sum(route["experts"].values()) == route["groups"]
+            )
+            require(all(c["result"]["selection"]["links"] == len(links) for c in q.decisions))
+            if 0 < pct < 100:
+                require(route["graphUsed"] and route["telemetry"] and route["noise"] > 0)
         record = dict(
+            selection=route,
+            policy=VERSION,
             pinPolicy=q.roomdata["pinPolicy"],
             noise=noise,
             coverage=pct,
@@ -295,7 +335,6 @@ def automatic(mode, variant, save=False, replay=False):
             "/",
             record["n"],
             record["seconds"],
-            q.run,
             flush=True,
         )
         return record
@@ -320,5 +359,8 @@ if __name__ == "__main__":
     ]
     if args.reference:
         require(len(trials) == 2 * len(CASES) and len(trials) >= 24 and args.replay)
-    p = ROOT / "reports/adaptive" if args.reference else WORK
-    (p / "challenge.json").write_text(json.dumps(dict(cases=trials), indent=2) + "\n", encoding="utf8")
+    p = ROOT / "reports/selection" if args.reference else WORK
+    p.mkdir(exist_ok=True, parents=True)
+    (p / "challenge.json").write_text(
+        json.dumps(dict(cases=trials), indent=2) + "\n", encoding="utf8"
+    )

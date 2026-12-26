@@ -1,0 +1,321 @@
+{
+  "mode": "supply",
+  "split": [
+    870113659,
+    1536
+  ],
+  "fit": 1024,
+  "mean": 8,
+  "retention": 0.97,
+  "frontier": [
+    {
+      "mean": 1,
+      "proposals": 1024,
+      "retained": 1000,
+      "goal": 2707
+    },
+    {
+      "mean": 2,
+      "proposals": 2047,
+      "retained": 1645,
+      "goal": 2707
+    },
+    {
+      "mean": 3,
+      "proposals": 3072,
+      "retained": 1977,
+      "goal": 2707
+    },
+    {
+      "mean": 4,
+      "proposals": 4096,
+      "retained": 2196,
+      "goal": 2707
+    },
+    {
+      "mean": 5,
+      "proposals": 5120,
+      "retained": 2346,
+      "goal": 2707
+    },
+    {
+      "mean": 6,
+      "proposals": 6144,
+      "retained": 2478,
+      "goal": 2707
+    },
+    {
+      "mean": 7,
+      "proposals": 7168,
+      "retained": 2570,
+      "goal": 2707
+    },
+    {
+      "mean": 8,
+      "proposals": 8192,
+      "retained": 2634,
+      "goal": 2707
+    },
+    {
+      "mean": 9,
+      "proposals": 9216,
+      "retained": 2670,
+      "goal": 2707
+    },
+    {
+      "mean": 10,
+      "proposals": 10240,
+      "retained": 2693,
+      "goal": 2707
+    },
+    {
+      "mean": 11,
+      "proposals": 11264,
+      "retained": 2704,
+      "goal": 2707
+    },
+    {
+      "mean": 12,
+      "proposals": 12288,
+      "retained": 2705,
+      "goal": 2707
+    },
+    {
+      "mean": 13,
+      "proposals": 13312,
+      "retained": 2707,
+      "goal": 2707
+    },
+    {
+      "mean": 14,
+      "proposals": 13367,
+      "retained": 2707,
+      "goal": 2707
+    },
+    {
+      "mean": 15,
+      "proposals": 13367,
+      "retained": 2707,
+      "goal": 2707
+    },
+    {
+      "mean": 16,
+      "proposals": 13367,
+      "retained": 2707,
+      "goal": 2707
+    },
+    {
+      "mean": 17,
+      "proposals": 13367,
+      "retained": 2707,
+      "goal": 2707
+    },
+    {
+      "mean": 18,
+      "proposals": 13367,
+      "retained": 2707,
+      "goal": 2707
+    },
+    {
+      "mean": 19,
+      "proposals": 13367,
+      "retained": 2707,
+      "goal": 2707
+    },
+    {
+      "mean": 20,
+      "proposals": 13367,
+      "retained": 2707,
+      "goal": 2707
+    },
+    {
+      "mean": 21,
+      "proposals": 13367,
+      "retained": 2707,
+      "goal": 2707
+    },
+    {
+      "mean": 22,
+      "proposals": 13367,
+      "retained": 2707,
+      "goal": 2707
+    },
+    {
+      "mean": 23,
+      "proposals": 13367,
+      "retained": 2707,
+      "goal": 2707
+    },
+    {
+      "mean": 24,
+      "proposals": 13367,
+      "retained": 2707,
+      "goal": 2707
+    }
+  ],
+  "localCap": 24,
+  "lambdaRidge": 11.0,
+  "deviance": [
+    8168.010141215992,
+    8136.545118483115,
+    8136.360047466809,
+    8136.360018151636,
+    8136.360018151596
+  ],
+  "coefficients": 57,
+  "weights": "d697ba4893dbdb005b9b7f38c9ea0a61e13f9fdf65fb964cc4089025a5608d6a",
+  "sources": {
+    "tools/fit_policy.py": "bb0c1640aa72c2b1c33ca379a0998e9460e933aef2eb6c6cf85abffd2543649d",
+    "tools/priority_examples.py": "a5e7ca9de8c1d1fe3d03e9e2633149fd7fc553a137e746cbe88f350df9b9fe39",
+    "app/expert_policy.py": "9bbbe6fe92b142e97016445c964b56ed997450f083dad861c1be6817d7c4a4af",
+    "app/fused_rank.py": "de8d0bb99c94ce7fed17f93f821483ee888e9081545825f168bba9de78d353aa",
+    "data/adaptive/supply-priority.npz": "5e3c8b2ecd12a49bd83a458e11f0d436daa17d71123690b5352b91e80e558632",
+    "data/adaptive/supply-selection.npz": "c300f0d7c452a2a8cff115fec854cffb57c59d261ab13602c2ae34fe030615d2"
+  },
+  "thresholds": {
+    "adaptive": 3.29215,
+    "graph": 0.76514,
+    "hybrid": -3.10509,
+    "auto": -3.07823
+  },
+  "calibration": {
+    "adaptive": {
+      "episodes": 1024,
+      "truth": 4714,
+      "exposed": 3567,
+      "proposals": 8190,
+      "mean": 7.998046875,
+      "retained": 1872,
+      "hitRate": 0.22857142857142856,
+      "maxVisits": 24,
+      "byRank": {
+        "1": 423,
+        "3": 798,
+        "6": 1146,
+        "12": 1608,
+        "24": 2171
+      }
+    },
+    "graph": {
+      "episodes": 1024,
+      "truth": 4714,
+      "exposed": 3567,
+      "proposals": 8192,
+      "mean": 8.0,
+      "retained": 1814,
+      "hitRate": 0.221435546875,
+      "maxVisits": 24,
+      "byRank": {
+        "1": 326,
+        "3": 690,
+        "6": 1053,
+        "12": 1503,
+        "24": 1994
+      }
+    },
+    "hybrid": {
+      "episodes": 1024,
+      "truth": 4714,
+      "exposed": 3567,
+      "proposals": 8192,
+      "mean": 8.0,
+      "retained": 2634,
+      "hitRate": 0.321533203125,
+      "maxVisits": 24,
+      "byRank": {
+        "1": 548,
+        "3": 1261,
+        "6": 1827,
+        "12": 2345,
+        "24": 2707
+      }
+    },
+    "auto": {
+      "episodes": 1024,
+      "truth": 4714,
+      "exposed": 3567,
+      "proposals": 8192,
+      "mean": 8.0,
+      "retained": 2636,
+      "hitRate": 0.32177734375,
+      "maxVisits": 24,
+      "byRank": {
+        "1": 548,
+        "3": 1277,
+        "6": 1827,
+        "12": 2338,
+        "24": 2704
+      }
+    }
+  },
+  "validation": {
+    "adaptive": {
+      "episodes": 512,
+      "truth": 2374,
+      "exposed": 1737,
+      "proposals": 4288,
+      "mean": 8.375,
+      "retained": 943,
+      "hitRate": 0.2199160447761194,
+      "maxVisits": 24,
+      "byRank": {
+        "1": 219,
+        "3": 419,
+        "6": 629,
+        "12": 888,
+        "24": 1120
+      }
+    },
+    "graph": {
+      "episodes": 512,
+      "truth": 2374,
+      "exposed": 1737,
+      "proposals": 4116,
+      "mean": 8.0390625,
+      "retained": 927,
+      "hitRate": 0.22521865889212828,
+      "maxVisits": 24,
+      "byRank": {
+        "1": 180,
+        "3": 366,
+        "6": 588,
+        "12": 811,
+        "24": 1032
+      }
+    },
+    "hybrid": {
+      "episodes": 512,
+      "truth": 2374,
+      "exposed": 1737,
+      "proposals": 4034,
+      "mean": 7.87890625,
+      "retained": 1307,
+      "hitRate": 0.32399603371343577,
+      "maxVisits": 24,
+      "byRank": {
+        "1": 286,
+        "3": 652,
+        "6": 947,
+        "12": 1191,
+        "24": 1364
+      }
+    },
+    "auto": {
+      "episodes": 512,
+      "truth": 2374,
+      "exposed": 1737,
+      "proposals": 4071,
+      "mean": 7.951171875,
+      "retained": 1306,
+      "hitRate": 0.3208056988454925,
+      "maxVisits": 24,
+      "byRank": {
+        "1": 285,
+        "3": 656,
+        "6": 948,
+        "12": 1197,
+        "24": 1366
+      }
+    }
+  }
+}

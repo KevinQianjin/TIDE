@@ -21,7 +21,33 @@ INSTANCE = ""
 COMPACT = (",", ":")
 
 
-def files():
+SELECTION_MODULES = (
+    "model_worker",
+    "model_field",
+    "selection",
+    "autonomous",
+    "field_priority",
+    "field_design",
+    "drain_design",
+    "transfer_rank",
+    "expert_policy",
+    "field_graph",
+    "fused_rank",
+    "field_match",
+    "precision_gate",
+)
+
+
+def files(selection=False):
+    if selection:
+        for name in SELECTION_MODULES:
+            yield "app/" + name + ".py"
+        yield "data/adaptive/supply-eligible.npz"
+        yield "data/adaptive/drain-transfer.npz"
+        for mode in ("supply", "drain"):
+            yield "data/adaptive/" + mode + "-selection.npz"
+            yield "data/adaptive/" + mode + "-priority.npz"
+            yield "data/adaptive/" + mode + "-policy.npz"
     for path in MODULES:
         yield "app/" + path + ".py"
     for folder in ("python", "lib"):
@@ -68,10 +94,12 @@ def source(item, legacy):
     return ROOT / item
 
 
-@lru_cache(maxsize=2)
-def manifest(legacy=False):
+@lru_cache(maxsize=4)
+def manifest(legacy=False, selection=False):
+    if legacy and selection:
+        raise ValueError("Invalid observer version")
     rows = {}
-    for item in files():
+    for item in files(selection):
         p = source(item, legacy)
         if not p.is_file() or p.is_symlink() or not p.resolve().is_relative_to(ROOT):
             raise ValueError("Invalid inference file")
@@ -79,17 +107,17 @@ def manifest(legacy=False):
     return rows
 
 
-def fingerprint(legacy=False):
+def fingerprint(legacy=False, selection=False):
     return hashlib.sha256(
-        json.dumps(manifest(legacy), sort_keys=True, separators=COMPACT).encode("ascii")
+        json.dumps(manifest(legacy, selection), sort_keys=True, separators=COMPACT).encode("ascii")
     ).hexdigest()
 
 
-def build(legacy=False):
+def build(legacy=False, selection=False):
     with SETUP:
-        name = hashlib.sha256((fingerprint(legacy) + str(ROOT) + INSTANCE).encode("utf8")).hexdigest()[
-            :26
-        ]
+        name = hashlib.sha256(
+            (fingerprint(legacy, selection) + str(ROOT) + INSTANCE).encode("utf8")
+        ).hexdigest()[:26]
         folder = WORK / "chamber" / name[:10]
         if (
             not folder.resolve().is_relative_to(WORK.resolve())
@@ -109,7 +137,7 @@ def build(legacy=False):
             raise RuntimeError("Invalid canary")
         dest = folder / ".run"
         dest.mkdir(exist_ok=True)
-        expected = manifest(legacy)
+        expected = manifest(legacy, selection)
         existing = set()
         for path in folder.rglob("*"):
             if path.is_symlink() or path.is_junction() or not path.resolve().is_relative_to(folder):
@@ -129,14 +157,20 @@ def build(legacy=False):
 
 
 class Session:
-    def __init__(self, mode, kind, *, legacy=False):
+    def __init__(self, mode, kind, *, legacy=False, selection=False):
         self.proc = None
         self.events = queue.Queue()
         self.closed = False
         self.exit = None
-        folder, name = build(legacy)
+        folder, name = build(legacy, selection)
+        if selection:
+            kind = {"adaptive": "auto", "sparse": "field", "monitor": "monitor"}[kind]
         self.proc = lowbox.Process(folder, name, mode, kind)
-        self.proof = dict(self.proc.proof, files=len(manifest(legacy)), code=fingerprint(legacy))
+        self.proof = dict(
+            self.proc.proof,
+            files=len(manifest(legacy, selection)),
+            code=fingerprint(legacy, selection),
+        )
         self.err = bytearray()
 
         def receive():

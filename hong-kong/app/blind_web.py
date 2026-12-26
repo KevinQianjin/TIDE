@@ -77,6 +77,13 @@ def instrument(mode):
     return gzip.compress(raw, compresslevel=2, mtime=0)
 
 
+@lru_cache(2)
+def field_data(mode):
+    from model_field import binary
+
+    return gzip.compress(binary(mode), compresslevel=2, mtime=0)
+
+
 def file_page(h):
     return h.emit((WEB / "tide.html").read_bytes(), "text/html; charset=utf-8")
 
@@ -102,9 +109,7 @@ def read_asset(h, path, q):
     if path == "/blind/atlas":
         return h.emit((WEB / "atlas.bin").read_bytes(), "application/octet-stream", cached=True)
     if path in STATIC:
-        return h.emit(
-            (WEB / path[1:]).read_bytes(), STATIC[path], cached=path.startswith("/vendor/")
-        )
+        return h.emit((WEB / path[1:]).read_bytes(), STATIC[path], cached=path.startswith("/vendor/"))
     if path == "/api/network":
         mode = mode_name(q["mode"][0])
         return h.emit(
@@ -112,6 +117,10 @@ def read_asset(h, path, q):
         )
     if path == "/api/projection":
         return h.emit((CITY / "projection.json").read_bytes(), "application/json", cached=True)
+    if path == "/blind/field":
+        return h.emit(
+            field_data(mode_name(q["mode"][0])), "application/octet-stream", gzip=True, cached=True
+        )
     if path == "/blind/instrument":
         return h.emit(
             instrument(mode_name(q["mode"][0])), "application/octet-stream", gzip=True, cached=True
@@ -133,8 +142,7 @@ def read_json(h, limit):
     h.connection.settimeout(30)
     h.close_connection = True
     require(
-        h.headers.get_content_type() == "application/json"
-        and not h.headers.get("Transfer-Encoding")
+        h.headers.get_content_type() == "application/json" and not h.headers.get("Transfer-Encoding")
     )
     require(len(h.headers.get_all("Content-Length", [])) == 1)
     n = int(h.headers["Content-Length"])
@@ -163,9 +171,7 @@ def download(h, room, kind):
     h.send_header("Content-Type", mime)
     h.send_header("Content-Length", str(path.stat().st_size))
     h.send_header("Cache-Control", "no-store")
-    h.send_header(
-        "Content-Disposition", 'attachment; filename="TIDE-' + room[:10] + "." + kind + '"'
-    )
+    h.send_header("Content-Disposition", 'attachment; filename="TIDE-' + room[:10] + "." + kind + '"')
     h.send_header("X-Content-Type-Options", "nosniff")
     h.end_headers()
     with path.open("rb") as f:

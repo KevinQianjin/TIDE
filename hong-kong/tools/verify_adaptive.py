@@ -263,10 +263,15 @@ def verified_challenges():
     )
     require(availability.aggregate(proof["rows"]) == proof["metrics"], "Availability grades")
     import noise_check
+    import noise_replay
+
+    # Preserve the exact archived explanation source AND check the
+    # installed implementation against the newly reproduced 144 rows.
+    noise_replay.verify()
 
     stress = read("noise")
     require(
-        stress["sources"] == noise_check.sources()
+        stress["sources"] == noise_replay.sources()
         and stress["seed"] == noise_check.SEED
         and len(stress["rows"]) == 144
         and noise_check.summarize(stress["rows"]) == stress["metrics"],

@@ -78,6 +78,31 @@ def checks(path, receipt):
                 "Prediction.json",
                 lambda d: d["limitations"].append(dict(kind="interrupted")),
             )
+        if "selection" in json.loads((path / "Prediction.json").read_bytes()):
+            expect("model-policy", "PublicNetwork.json", lambda d: wrong(d, "modelPolicy"))
+            expect("expert-map", "Prediction.json", lambda d: wrong(d["selection"], "assignment"))
+            expect(
+                "model-steps",
+                "Decisions.jsonl",
+                lambda rows: bump(rows[0]["result"]["selection"], "spatial"),
+            )
+            expect("receipt-model", private, lambda d: bump(d["event"]["body"]["selection"], "extra"))
+            values = (path / "Observations.jsonl").read_bytes().splitlines()
+            if any(json.loads(q)["request"]["site"] == -6 for q in values):
+
+                def field(rows):
+                    return next(q for q in rows if q["request"]["site"] == -6)
+
+                expect(
+                    "hydraulic-channel",
+                    "Observations.jsonl",
+                    lambda rows: bump(field(rows)["request"]["ask"], 0),
+                )
+                expect(
+                    "hydraulic-epoch",
+                    "Observations.jsonl",
+                    lambda rows: bump(field(rows)["values"], 3),
+                )
         expect("measurement", "Observations.jsonl", lambda d: bump(d[0]["values"], -1))
         expect("request", "Observations.jsonl", lambda d: bump(d[0]["request"], "site"))
         expect("decision", "Decisions.jsonl", lambda d: bump(d[0], "deltaCost"))
@@ -140,8 +165,7 @@ def main():
         rows.append(checks(folder, stem.with_name(tag + "-private.json")))
         print(tag, len(rows[-1]["rejected"]), "changes rejected", flush=True)
     sources = {
-        f: digest((ROOT / f).read_bytes())
-        for f in ("app/blind_verify.py", "tools/check_openings.py")
+        f: digest((ROOT / f).read_bytes()) for f in ("app/blind_verify.py", "tools/check_openings.py")
     }
     report = dict(cases=rows, sources=sources)
     (ROOT / "reports/adaptive/integrity.json").write_text(

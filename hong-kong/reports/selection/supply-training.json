@@ -1,0 +1,406 @@
+{
+  "mode": "supply",
+  "card": {
+    "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "version": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cc": [
+      12,
+      0
+    ]
+  },
+  "seed": 768153309,
+  "n": 62709,
+  "width": 44,
+  "hidden": 24,
+  "layers": 3,
+  "parameters": 8089,
+  "epochs": 36,
+  "train": 384,
+  "validation": 96,
+  "trainingLabels": 25680,
+  "baseline": {
+    "targets": 6432,
+    "meanDiscount": 0.1328323312732709,
+    "recall24": 0.10105721393034826,
+    "recall96": 0.20304726368159204,
+    "medianRank": 1154.0
+  },
+  "best": 25,
+  "history": [
+    {
+      "targets": 6432,
+      "meanDiscount": 0.13901758986881585,
+      "recall24": 0.11707089552238806,
+      "recall96": 0.25046641791044777,
+      "medianRank": 975.5,
+      "epoch": 1,
+      "loss": 0.7067751884460449
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.13991777086176435,
+      "recall24": 0.12095771144278607,
+      "recall96": 0.25279850746268656,
+      "medianRank": 963.0,
+      "epoch": 2,
+      "loss": 0.6845670541127523
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.13721678453885947,
+      "recall24": 0.11893656716417911,
+      "recall96": 0.24455845771144277,
+      "medianRank": 1564.0,
+      "epoch": 3,
+      "loss": 0.6748019854227701
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14112562908574222,
+      "recall24": 0.12313432835820895,
+      "recall96": 0.26337064676616917,
+      "medianRank": 1003.0,
+      "epoch": 4,
+      "loss": 0.667179266611735
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14083191813572715,
+      "recall24": 0.12468905472636815,
+      "recall96": 0.2629042288557214,
+      "medianRank": 1103.5,
+      "epoch": 5,
+      "loss": 0.6602554718653361
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14072180337926354,
+      "recall24": 0.1234452736318408,
+      "recall96": 0.261660447761194,
+      "medianRank": 1014.0,
+      "epoch": 6,
+      "loss": 0.6545772155125936
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.1418575851819725,
+      "recall24": 0.12624378109452736,
+      "recall96": 0.26554726368159204,
+      "medianRank": 1023.5,
+      "epoch": 7,
+      "loss": 0.6491549809773763
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14028299200693958,
+      "recall24": 0.12375621890547264,
+      "recall96": 0.2660136815920398,
+      "medianRank": 1338.5,
+      "epoch": 8,
+      "loss": 0.6464865605036417
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.13867571528921047,
+      "recall24": 0.12515547263681592,
+      "recall96": 0.26119402985074625,
+      "medianRank": 1933.5,
+      "epoch": 9,
+      "loss": 0.6418751875559489
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14026465728604726,
+      "recall24": 0.12764303482587064,
+      "recall96": 0.2585509950248756,
+      "medianRank": 1218.5,
+      "epoch": 10,
+      "loss": 0.6387308438618978
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.13958398413318204,
+      "recall24": 0.12779850746268656,
+      "recall96": 0.26181592039800994,
+      "medianRank": 1559.5,
+      "epoch": 11,
+      "loss": 0.634642759958903
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14302130694581017,
+      "recall24": 0.12981965174129353,
+      "recall96": 0.2767412935323383,
+      "medianRank": 903.5,
+      "epoch": 12,
+      "loss": 0.6321880420049032
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.1413352605018654,
+      "recall24": 0.13044154228855723,
+      "recall96": 0.2689676616915423,
+      "medianRank": 1249.0,
+      "epoch": 13,
+      "loss": 0.6305687030156454
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14163353026921877,
+      "recall24": 0.12935323383084577,
+      "recall96": 0.27347636815920395,
+      "medianRank": 1148.5,
+      "epoch": 14,
+      "loss": 0.625251571337382
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14244370570299508,
+      "recall24": 0.13044154228855723,
+      "recall96": 0.2697450248756219,
+      "medianRank": 985.0,
+      "epoch": 15,
+      "loss": 0.6254477103551229
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14263505613963062,
+      "recall24": 0.1310634328358209,
+      "recall96": 0.2737873134328358,
+      "medianRank": 909.5,
+      "epoch": 16,
+      "loss": 0.6217606862386068
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14162199717332039,
+      "recall24": 0.13168532338308458,
+      "recall96": 0.2719216417910448,
+      "medianRank": 1208.0,
+      "epoch": 17,
+      "loss": 0.6189985275268555
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14235640025527746,
+      "recall24": 0.1310634328358209,
+      "recall96": 0.2739427860696517,
+      "medianRank": 1086.5,
+      "epoch": 18,
+      "loss": 0.6173174381256104
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14069818641397283,
+      "recall24": 0.13121890547263682,
+      "recall96": 0.2728544776119403,
+      "medianRank": 1568.5,
+      "epoch": 19,
+      "loss": 0.6146641572316488
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14290367796810863,
+      "recall24": 0.1326181592039801,
+      "recall96": 0.2751865671641791,
+      "medianRank": 1035.0,
+      "epoch": 20,
+      "loss": 0.6133805513381958
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14245759864441682,
+      "recall24": 0.13059701492537312,
+      "recall96": 0.27347636815920395,
+      "medianRank": 1161.5,
+      "epoch": 21,
+      "loss": 0.6111133495966593
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.1433816959553154,
+      "recall24": 0.13168532338308458,
+      "recall96": 0.2789179104477612,
+      "medianRank": 919.0,
+      "epoch": 22,
+      "loss": 0.6099821329116821
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14255392667293432,
+      "recall24": 0.13044154228855723,
+      "recall96": 0.2728544776119403,
+      "medianRank": 1068.5,
+      "epoch": 23,
+      "loss": 0.6079241037368774
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.1395415263574054,
+      "recall24": 0.13090796019900497,
+      "recall96": 0.26803482587064675,
+      "medianRank": 1990.0,
+      "epoch": 24,
+      "loss": 0.6064803202946981
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14329885315829824,
+      "recall24": 0.13292910447761194,
+      "recall96": 0.2798507462686567,
+      "medianRank": 979.5,
+      "epoch": 25,
+      "loss": 0.6047103007634481
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14218577251360218,
+      "recall24": 0.1333955223880597,
+      "recall96": 0.2739427860696517,
+      "medianRank": 1199.0,
+      "epoch": 26,
+      "loss": 0.602981448173523
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.140736266153348,
+      "recall24": 0.13230721393034825,
+      "recall96": 0.2722325870646766,
+      "medianRank": 1566.0,
+      "epoch": 27,
+      "loss": 0.6024444500605265
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.1430479272596423,
+      "recall24": 0.1326181592039801,
+      "recall96": 0.27705223880597013,
+      "medianRank": 957.5,
+      "epoch": 28,
+      "loss": 0.6011185646057129
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.1427278393290448,
+      "recall24": 0.13199626865671643,
+      "recall96": 0.2764303482587065,
+      "medianRank": 1069.0,
+      "epoch": 29,
+      "loss": 0.599752942721049
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.1408318668710543,
+      "recall24": 0.1310634328358209,
+      "recall96": 0.2706778606965174,
+      "medianRank": 1420.0,
+      "epoch": 30,
+      "loss": 0.5987086296081543
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14165568257940397,
+      "recall24": 0.13152985074626866,
+      "recall96": 0.27347636815920395,
+      "medianRank": 1299.0,
+      "epoch": 31,
+      "loss": 0.5979586044947306
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14146847208673308,
+      "recall24": 0.13246268656716417,
+      "recall96": 0.27036691542288555,
+      "medianRank": 1316.5,
+      "epoch": 32,
+      "loss": 0.5971429745356241
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.1421138907005953,
+      "recall24": 0.13137437810945274,
+      "recall96": 0.2726990049751244,
+      "medianRank": 1122.5,
+      "epoch": 33,
+      "loss": 0.5966205994288126
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14154712354151003,
+      "recall24": 0.13246268656716417,
+      "recall96": 0.2720771144278607,
+      "medianRank": 1319.5,
+      "epoch": 34,
+      "loss": 0.596173882484436
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.1428842711222003,
+      "recall24": 0.13386194029850745,
+      "recall96": 0.27720771144278605,
+      "medianRank": 1013.5,
+      "epoch": 35,
+      "loss": 0.5957827965418497
+    },
+    {
+      "targets": 6432,
+      "meanDiscount": 0.14249790583681216,
+      "recall24": 0.13246268656716417,
+      "recall96": 0.27549751243781095,
+      "medianRank": 1065.5,
+      "epoch": 36,
+      "loss": 0.5955332120259603
+    }
+  ],
+  "parity": 4.76837158203125e-06,
+  "seconds": 247.742,
+  "weights": "c300f0d7c452a2a8cff115fec854cffb57c59d261ab13602c2ae34fe030615d2",
+  "baseWeights": "74b5562e895d9cf503203c812014429c97f9e30c9df50b09f431c2e52b221542",
+  "inputs": {
+    "elapsed": 51.369,
+    "splits": {
+      "train": [
+        89772145,
+        384
+      ],
+      "validation": [
+        98371631,
+        96
+      ]
+    },
+    "coverage": [
+      2,
+      5,
+      10,
+      15,
+      20,
+      25,
+      37,
+      45,
+      50,
+      60,
+      75,
+      88,
+      95,
+      99
+    ],
+    "inputs": {
+      "tools/model_examples.py": "74d2c1ff20577ac6e5e079e675bc0f020fbca86f2e300f53521932290eb877a1",
+      "app/model_field.py": "6898181ae618ae9a7205b753ee699d5c6dde241fe6350a14f4f47c1cbe34904c",
+      "app/model_instrument.py": "bda4cf3000fd3253a7bd5021b57fbad74ad492346b4776b2e211bbb70fd8cc3d",
+      "app/challenge_sensor.py": "10600c6832911edeee99d313915a8fdd1f0153072004c02b1378decaadc0a658",
+      "app/selection.py": "a03b819f48f6aaf3ccc05622edc29acc12154e872f185cdf1cdbeb361f36fce4",
+      "app/field_design.py": "486df57dfad571f06082fe4a184a8a72f52fc93d9477018fab0d754a21896da0",
+      "app/drain_design.py": "51fdb98a5f149aed78be525b5928bc7c7986163e85171ad971f1f59b54618ed7",
+      "app/field_match.py": "1ffb3811c11b8d65ff5c89fc172846fcb1e8d03f3fdbbf9ce2d90253b5eb1d63",
+      "data/adaptive/drain-transfer.npz": "33ee6484d7a490ffe11eb3e1f6f1ebdac55c0baf0bbc6b5c5d001c7fdcf892c9",
+      "data/adaptive/supply-eligible.npz": "43e71445dd24fbd5b9b27d851a977adc7a823b5815d7347f6910f21fb4cfb28b"
+    }
+  },
+  "code": {
+    "tools/fit_selection.py": "cb345b1d864e8a3e680173c1d53b3976523ce9ae0405e047c933557cdf5b4d4f",
+    "app/field_graph.py": "b51bd4e3fcac1cf06caec4ba5848e15afffa883a660bf7c59507c547e1c33886",
+    "app/hydraulic_rank.py": "e37216e47e4718c7a1fd86ae5173be9961edac2fd66a1d7da5938be5c1e608d9"
+  }
+}

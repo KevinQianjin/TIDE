@@ -34,6 +34,7 @@ import {
 } from './citygeo'
 import { style, dataLayers } from './stylemap'
 import { parseDevice } from './blindDevice'
+import { calibration } from './modelInstrument'
 setWorkerCount(Math.min(2, navigator.hardwareConcurrency || 1))
 let atlas, base
 const get = async (url, binary = false) => {
@@ -121,7 +122,7 @@ const labels = [
   [114.192, 22.28, '銅鑼灣', 'Causeway Bay', 10],
   [114.038, 22.366, '馬灣', 'Ma Wan', 10],
 ]
-export function useAtlas(mode) {
+export function useAtlas(mode, instrumented = false) {
   const [data, set] = useState(null)
   const [bad, failed] = useState(false)
   useEffect(() => {
@@ -135,10 +136,12 @@ export function useAtlas(mode) {
       get('/api/network?mode=' + mode),
       get('/blind/instrument?mode=' + mode, true),
       atlas,
+      ...(instrumented ? [get('/blind/field?mode=' + mode + '&v=1', true)] : []),
     ])
-      .then(([[q, places], raw, buf]) => {
+      .then(([[q, places], raw, buf, , field]) => {
         if (stop) return
         const rig = parseDevice(buf)
+        if (field) rig.calib = calibration(mode, rig.n, field)
         if (raw.mode !== mode || raw.links.length !== rig.n) throw Error('GEOMETRY')
         const mesh = prepare(raw, q)
         // Keep the loaded endpoints for the judge editor and post-reveal flow map.
@@ -153,7 +156,7 @@ export function useAtlas(mode) {
     return () => {
       stop = true
     }
-  }, [mode])
+  }, [mode, instrumented])
   return [data?.mode === mode ? data : null, bad]
 }
 export const pinPt = (r) => [r[2] * 1e-7, r[3] * 1e-7]

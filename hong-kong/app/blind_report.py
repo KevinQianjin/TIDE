@@ -137,7 +137,9 @@ def file_pdf(pages):
 @lru_cache(1)
 def coastline():
     features = json.loads((WEB / "district.geojson").read_bytes())["features"]
-    polygons = next(f["geometry"]["coordinates"] for f in features if f["properties"]["kind"] == "sea")
+    polygons = next(
+        f["geometry"]["coordinates"] for f in features if f["properties"]["kind"] == "sea"
+    )
     x0, y0, w, _ = PARAMS["grid"]
     scale = 208 / (5 * w)
     out = ["0.86 0.93 0.985 rg 0.54 0.72 0.8 RG .24 w"]
@@ -259,7 +261,9 @@ def report(s, events, outlook=None):
     else:
         result, caption = "No faults in this case", "本題無異常，未達全網確認標準"
     box(41, 147, 513, 62, LIGHT)
-    positive = v["verified"] and not v["stopped"] and (v["exact"] or (v["matched"] and v["truth"] > 0))
+    positive = (
+        v["verified"] and not v["stopped"] and (v["exact"] or (v["matched"] and v["truth"] > 0))
+    )
     t(53, 176, result, 16, "B", OK if positive else AMBER)
     zh(
         53,
@@ -305,7 +309,9 @@ def report(s, events, outlook=None):
     if v["stopped"]:
         status += " Sensor feed stopped."
     if "offlineMisses" in v:
-        status += f" Unobserved links {p['unknown']:,}. Misses at offline stations {v['offlineMisses']}."
+        status += (
+            f" Unobserved links {p['unknown']:,}. Misses at offline stations {v['offlineMisses']}."
+        )
     t(42, 409, status, 9, "B", OK if v["verified"] else RED)
     zh(42, 431, "完整定位須命中所有異常且無誤報。證據不足或感測器關閉均不計成功。", 10)
     t(
@@ -405,7 +411,13 @@ def report(s, events, outlook=None):
             "pump": ("Clear & pump", "疏通加抽水"),
         }
         box(41, 140, 513, 62, LIGHT)
-        t(54, 162, "30 min  /  Cumulative leak (m3)" if supply else "30 min  /  Wet area (m2)", 11, "B")
+        t(
+            54,
+            162,
+            "30 min  /  Cumulative leak (m3)" if supply else "30 min  /  Wet area (m2)",
+            11,
+            "B",
+        )
         zh(54, 184, "累計漏水量" if supply else "地表積水面積", 10, GREY)
         for j, q in enumerate([wait, best]):
             if q is None:
@@ -458,11 +470,19 @@ def report(s, events, outlook=None):
                 else (minute, f["wet"], f["road"], f["volume"], f["flooding"])
             )
             for x, value in zip(cols, fields):
-                t(x, 423 + 18 * k, f"{value:,.2f}" if isinstance(value, float) else f"{value:,}", 9, "M")
+                t(
+                    x,
+                    423 + 18 * k,
+                    f"{value:,.2f}" if isinstance(value, float) else f"{value:,}",
+                    9,
+                    "M",
+                )
         t(42, 532, "Response options", 14, "B")
         zh(212, 531, "建議方案以藍色顯示，費用為模擬單位", 10, GREY)
         cols = (49, 247, 318, 384, 480)
-        ruled(("PLAN", "DELAY min", "COST", "LOST  m3" if supply else "WET MAX m2", "SCORE"), cols, 558)
+        ruled(
+            ("PLAN", "DELAY min", "COST", "LOST  m3" if supply else "WET MAX m2", "SCORE"), cols, 558
+        )
         for k, q in enumerate(choices):
             name, cn = labels[q["id"]]
             y = 583 + 20 * k
@@ -540,7 +560,12 @@ def report(s, events, outlook=None):
             zh(390, 100 + shift, "量測及決策紀錄", 12, ACCENT)
         else:
             page("Evidence trail", "量測及決策紀錄")
-        zh(42, 129 + shift, "左起為次序、檢查目的、管段、讀數個數、檢查前後機率、模擬費用及時間。", 10)
+        zh(
+            42,
+            129 + shift,
+            "左起為次序、檢查目的、管段、讀數個數、檢查前後機率、模擬費用及時間。",
+            10,
+        )
         t(
             42,
             149 + shift,
@@ -575,6 +600,158 @@ def report(s, events, outlook=None):
             for k, (x, a) in enumerate(zip(xs, vals)):
                 t(x, y, a, 8.6, "B" if k == 1 else "M")
             box(41, y + 6, 513, 0.55, LINE)
+    selection = p.get("selection")
+    if selection:
+        page("Model selection", "自主選模與查證")
+        r = selection
+        zh(42, 127, "依實際回應、管網連通性和讀數品質選擇檢查方式。統計截至診斷鎖定。", 10, GREY)
+        t(
+            42,
+            146,
+            "The observer saw returned measurements and public geometry. Figures are frozen at lock.",
+            9.5,
+            "A",
+            GREY,
+        )
+
+        def share(count, total):
+            if not total:
+                return "-"
+            return "<100%" if count < total and count / total > 0.9995 else f"{count / total:.1%}"
+
+        # The solver-only bench has neither a paired pulse nor an
+        # additional mobile allowance. Count its ordinary visits instead.
+        integrated = "repeatBatches" in r
+        figures = [
+            (
+                "STATIONS",
+                "測站回應",
+                share(r["available"], r["stations"]),
+                f"{r['available']:,} / {r['stations']:,}",
+            ),
+            (
+                "REACH",
+                "鄰域覆蓋",
+                share(r["spatial"], r["links"]),
+                f"{r['spatial']:,} / {r['links']:,}",
+            ),
+            (
+                "EST. NOISE",
+                "估算雜訊",
+                fmt(r.get("noise"), "x"),
+                "Paired pulse" if r.get("noise") is not None else "No estimate",
+            ),
+            (
+                "MOBILE",
+                "補測次數",
+                str(r["extra"]) + " / " + str(r["limit"]),
+                f"{r.get('added', 0)} confirmed",
+            )
+            if integrated
+            else ("VISITS", "到場次數", f"{p['visits']:,}", "Field only"),
+        ]
+        for j, (name, cn, value, sub) in enumerate(figures):
+            x = 41 + j * 130
+            box(x, 166, 123, 79, LIGHT)
+            t(x + 8, 185, name, 8, "B", GREY)
+            zh(x + 76, 185, cn, 8, GREY)
+            t(x + 8, 210, value, 17, "B", ACCENT)
+            t(x + 8, 233, sub, 8.5, "M", GREY)
+        zh(42, 267, "鄰域覆蓋包括直接回應和相鄰一段。缺測管段仍可能存在故障。", 9.5)
+        t(
+            42,
+            285,
+            "Reach includes direct and one-hop coverage. An unanswered link remains a potential blind spot.",
+            9,
+            "A",
+            GREY,
+        )
+        t(42, 316, "Hydraulic groups", 14, "B")
+        zh(198, 315, "各水力分區最後採用的策略", 10, GREY)
+        methods = {
+            "adaptive": "Adaptive",
+            "hybrid": "Hybrid",
+            "graph": "GraphSAGE",
+            "search": "Mobile search",
+            "unknown": "Unassigned",
+        }
+        ruled(tuple(methods.values()), (49, 151, 247, 351, 462), 342)
+        for j, k in enumerate(methods):
+            t((49, 151, 247, 351, 462)[j], 365, f"{r['experts'][k]:,}", 11, "M")
+        t(
+            42,
+            392,
+            f"Groups {r['groups']:,}    /    Reassignments {r['reassigned']:,}    /    Updates {r['updates']:,}    /    Weak groups {r['weakGroups']:,}",
+            9,
+            "B",
+            GREY,
+        )
+        t(42, 424, "Instrument quality", 14, "B")
+        zh(198, 423, "有效時段與訊號品質", 10, GREY)
+        ruled(
+            ("Sensors", "Distinct epochs", "Mean lag", "Change proxy", "Extra pulses"),
+            (49, 141, 265, 356, 466),
+            450,
+        )
+        vals = (
+            f"{r['telemetry']:,}",
+            f"{r['epochs']:,}",
+            fmt(r["lag"]),
+            fmt(r["drift"], " SD"),
+            str(r.get("repeatStations", 0)),
+        )
+        for x, z in zip((49, 141, 265, 356, 466), vals):
+            t(x, 473, z, 10, "M")
+        zh(42, 495, "延遲以時段計。變動幅度亦包含真實水流變化。重傳的時段只計一次。", 9.5, GREY)
+        t(
+            42,
+            512,
+            "Lag is in epochs. Changes include real dynamics. Buffered frames count once.",
+            9,
+            "A",
+            GREY,
+        )
+        t(42, 547, "Decision history", 14, "B")
+        zh(198, 546, "策略切換摘錄", 10, GREY)
+        ruled(
+            ("Step", "Action", "Local strategy", "Group", "Reassignments"),
+            (49, 109, 215, 349, 438),
+            571,
+        )
+        pivots = []
+        prior = None
+        for index, step in enumerate(trail):
+            state = (step.get("result") or {}).get("selection")
+            if not state:
+                continue
+            key = state["method"], state["assignment"]
+            if key != prior or index == len(trail) - 1:
+                pivots.append(
+                    (
+                        index + 1,
+                        step.get("reason", "-"),
+                        methods[state["method"]],
+                        "-" if state["region"] is None else f"{state['region'] + 1:,}",
+                        state["reassigned"],
+                    )
+                )
+            prior = key
+        for j, row in enumerate(pivots if len(pivots) <= 5 else pivots[:4] + pivots[-1:]):
+            for x, z in zip((49, 109, 215, 349, 438), row):
+                t(x, 594 + 17 * j, z, 9, "M")
+        zh(42, 688, "圖模型只排列查證次序。故障機率由量測更新。完整紀錄見 Decisions.jsonl。", 9.5)
+        t(
+            42,
+            704,
+            "Ranks only schedule visits. Only measurements update the posterior. Full trail in Decisions.jsonl.",
+            9,
+            "A",
+            GREY,
+        )
+        box(41, 722, 513, 50, LIGHT)
+        t(54, 741, "Final assignment   /   SHA-256", 10, "B")
+        zh(306, 741, "最終分區策略指紋", 9)
+        t(54, 759, r["assignment"], 10, "M", ACCENT)
     page("Independent replay", "離線重播與核實")
     keys = [
         ("First commitment", "初次封存", s["seal"]),
@@ -593,7 +770,12 @@ def report(s, events, outlook=None):
         t(42, y + 21, h or "Not used", 10, "M", ACCENT)
     zh(42, 600, "請先核對驗證程式來源，在可信電腦上解壓並離線執行驗證。", 10.5)
     zh(42, 621, "通過表示可重現紀錄。故障定位成績須另看首頁，簽章亦不證明真實身份或時間。", 10)
-    t(42, 650, "1   Use a trusted matching Windows x64 distribution. Extract to a short local path.", 10)
+    t(
+        42,
+        650,
+        "1   Use a trusted matching Windows x64 distribution. Extract to a short local path.",
+        10,
+    )
     t(
         42,
         671,

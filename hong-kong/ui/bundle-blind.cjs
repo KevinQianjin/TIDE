@@ -15,8 +15,10 @@ const base = {
 if (process.argv.includes('--test')) {
   esbuild.buildSync({
     ...base,
-    entryPoints: ['blindDevice.js'],
-    outfile: '../.work/meter.cjs',
+    entryPoints: { meter: 'blindDevice.js', modelInstrument: 'modelInstrument.js' },
+    outdir: '../.work',
+    outExtension: { '.js': '.cjs' },
+    entryNames: '[name]',
     format: 'cjs',
     platform: 'node',
   })

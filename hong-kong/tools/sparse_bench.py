@@ -35,10 +35,14 @@ def fingerprint():
         for x in "sparse_observer sparse_plant telemetry field_plant hydraulic_rank pressure_search local_hydraulics graph_ops storage_wave route_value adaptive_meter city_plant city_map city_meter city_water city_rain bbx/belief".split()
     ]
     sources += ["native/hydraulic.c", "runtime/native/hydraulic.dll", "tools/sparse_library.py"]
+    # These are the six public parameter files consumed by the sparse V4
+    # benchmark. Its evidence must not depend on later models sharing a folder.
     sources += [
-        p.relative_to(ROOT).as_posix()
-        for p in sorted((ROOT / "data/adaptive").glob("*.npz"))
-        if p.name != "policy.npz"
+        "data/adaptive/" + name + ".npz"
+        for name in (
+            "drain-gnn", "drain-graph", "drain-reference",
+            "supply-gnn", "supply-graph", "water-operator",
+        )
     ]
     return {p: hashlib.sha256((ROOT / p).read_bytes()).hexdigest() for p in sources}
 

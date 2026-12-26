@@ -5,7 +5,7 @@ module.exports = (name, target = '../web') => {
   const inputs =
     name === 'adaptive'
       ? ['../web/style', '../web/city', name, 'material']
-      : [name, 'flood', 'material', 'stations']
+      : [name, 'flood', 'material', 'stations', 'modelEvidence']
   const css =
     inputs.map((x) => fs.readFileSync(path.join(__dirname, x + '.css'), 'utf8').trim()).join('\n\n') +
     '\n'

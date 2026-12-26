@@ -75,7 +75,7 @@ export function parseDevice(buffer) {
     mid: new Float64Array(buffer, 8 + 8 * k + 8 * n, 2 * n),
   }
 }
-function noise(salt, index, count, factor) {
+export function noise(salt, index, count, factor) {
   const data = shake256(bytes('TIDE4/observation/' + salt + '/' + index), {
     dkLen: 8 * Math.ceil(count / 2),
   })
@@ -100,7 +100,7 @@ const clip = (x) => Math.min(220, Math.max(0, x))
 const quant = (x) => Math.round(10 * x)
 // Independent of all world parameters. Only received station IDs and gauge
 // values travel to the public display. The private salt stays on this device.
-function onlineStations(k, salt, available) {
+export function onlineStations(k, salt, available) {
   const n = Math.floor((k * available + 50) / 100)
   const buf = shake256(bytes('TIDE4/stations/' + salt), { dkLen: k * 4 })
   const view = new DataView(buf.buffer, buf.byteOffset, buf.byteLength)
@@ -112,7 +112,7 @@ function onlineStations(k, salt, available) {
 }
 // Same four-neighbour interpolation as the independent offline scorer.
 // Compute the station field once per sealed source, then read only authorised channels.
-function rainfall(record, q, rig, salt, mid) {
+export function rainfall(record, q, rig, salt, mid) {
   const samples = record.samples,
     n = samples.length
   const xyz = new Float64Array(n * 3)

@@ -79,7 +79,17 @@ def verify_run(folder, replay=True, expected=None, receipt=None, *, verified_inp
         meta["network"] == digest((CITY / (mode + ".json.gz")).read_bytes())
         and meta["links"] == len(arrays(mode)["a"])
     )
-    legacy = meta["observer"] != fingerprint()
+    selection = "modelPolicy" in meta
+    if selection:
+        from model_field import VERSION
+
+        require(
+            meta["modelPolicy"] == VERSION
+            and meta["version"] == 2
+            and meta["observer"] == fingerprint(selection=True),
+            "Unknown model policy",
+        )
+    legacy = not selection and meta["observer"] != fingerprint()
     if legacy:
         require(meta["observer"] == fingerprint(True), "Inference manifest does not match")
     reasons = "reasonPolicy" in meta
@@ -87,7 +97,9 @@ def verify_run(folder, replay=True, expected=None, receipt=None, *, verified_inp
         require(not legacy and meta["reasonPolicy"] == "observations-v1", "Unknown reasons")
     coverage_detail = "coveragePolicy" in meta
     if coverage_detail:
-        require(not legacy and meta["coveragePolicy"] == "observed-links-v1", "Unknown coverage policy")
+        require(
+            not legacy and meta["coveragePolicy"] == "observed-links-v1", "Unknown coverage policy"
+        )
     if "noiseChoices" in meta:
         require(not legacy and meta["noiseChoices"] == [100, 150, 200], "Unsupported instrument")
     if "noisePct" in truth["first"]:
@@ -116,7 +128,10 @@ def verify_run(folder, replay=True, expected=None, receipt=None, *, verified_inp
             verb = hdr["verb"]
             body = ev["body"]
             require(
-                hdr["room"] == run and hdr["time"] >= stamp and hdr["prev"] == last and hdr["n"] == idx,
+                hdr["room"] == run
+                and hdr["time"] >= stamp
+                and hdr["prev"] == last
+                and hdr["n"] == idx,
                 "Timeline",
             )
             require(
@@ -169,7 +184,7 @@ def verify_run(folder, replay=True, expected=None, receipt=None, *, verified_inp
                 )
                 require(proof["writeDenied"] and proof["outsideDenied"] and proof["networkDenied"])
                 if replay:
-                    observer = Broker(mode, profile, legacy=legacy)
+                    observer = Broker(mode, profile, legacy=legacy, selection=selection)
                     require(
                         observer.report == body["initial"] and observer.worker.proof == proof,
                         "Initial state",
@@ -178,15 +193,23 @@ def verify_run(folder, replay=True, expected=None, receipt=None, *, verified_inp
                 phase, expect = "running", "measure"
             elif verb == "measure":
                 sample = observations[j]
-                require(set(sample) == {"request", "values", "index"} and type(sample["index"]) is int)
+                require(
+                    set(sample) == {"request", "values", "index"} and type(sample["index"]) is int
+                )
                 q = sample["request"]
-                require(set(q) == {"site", "ask"} and type(q["site"]) is int and type(q["ask"]) is list)
+                require(
+                    set(q) == {"site", "ask"} and type(q["site"]) is int and type(q["ask"]) is list
+                )
                 require(
                     sample["index"] == j and h(q) == record[idx - 1]["header"]["request"],
                     "Unrequested reading",
                 )
                 require(not stopped and prior["pending"]["site"] == q["site"])
-                check_packet(mode, profile, q, body)
+                check_packet(mode, profile, q, body, selection=selection)
+                if q["site"] == -6:
+                    require(
+                        j == 1 and observations[0]["request"]["site"] == -1, "Unexpected field sweep"
+                    )
                 if not body:
                     stopped = True
                 elif q["site"] >= 0:
@@ -226,7 +249,9 @@ def verify_run(folder, replay=True, expected=None, receipt=None, *, verified_inp
             elif verb == "lock":
                 if receipt is not None:
                     external_lock(saved, prediction, ev, meta)
-                require(body == prediction and prediction["chain"] == last and prediction["room"] == run)
+                require(
+                    body == prediction and prediction["chain"] == last and prediction["room"] == run
+                )
                 require(
                     prediction["mode"] == mode
                     and prediction["profile"] == profile
@@ -242,9 +267,18 @@ def verify_run(folder, replay=True, expected=None, receipt=None, *, verified_inp
                 )
                 require(
                     prediction["readings"]
-                    == sum(reading_count(mode, q["request"]["site"], q["values"]) for q in observations)
+                    == sum(
+                        reading_count(mode, q["request"]["site"], q["values"]) for q in observations
+                    )
                 )
                 require(prediction["visits"] == sum(visits.values()))
+                if selection and profile != "monitor":
+                    require(
+                        "selection" in prior and prediction.get("selection") == prior["selection"],
+                        "Model choice not bound to lock",
+                    )
+                else:
+                    require("selection" not in prediction, "Unversioned model choice")
                 if reasons:
                     from blind_limits import explain
 
@@ -277,11 +311,15 @@ def verify_run(folder, replay=True, expected=None, receipt=None, *, verified_inp
                     )
                     summary = load(folder, "Forecast")
                     require(h(summary) == hexd(body["summary"]), "Forecast was changed")
-                    require(summary["sized"] == meta["links"] and summary["choices"][0]["id"] == "wait")
+                    require(
+                        summary["sized"] == meta["links"] and summary["choices"][0]["id"] == "wait"
+                    )
                     require(set(body["frames"]) == {c["id"] for c in summary["choices"]})
                     for c in summary["choices"]:
                         frames = body["frames"][c["id"]]
-                        require(len(c["frames"]) == len(frames) == 31 and all(hexd(k) for k in frames))
+                        require(
+                            len(c["frames"]) == len(frames) == 31 and all(hexd(k) for k in frames)
+                        )
                     from outlook_packet import measures
 
                     require(
@@ -377,4 +415,6 @@ if __name__ == "__main__":
     print(
         "PASS | Commitments, signatures, event order, AI decisions, source observations and grade agree."
     )
-    print("Compare the prediction hash with the copy held by the judge. Exact is the diagnosis outcome.")
+    print(
+        "Compare the prediction hash with the copy held by the judge. Exact is the diagnosis outcome."
+    )

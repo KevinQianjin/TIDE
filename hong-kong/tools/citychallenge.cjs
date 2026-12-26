@@ -15,7 +15,9 @@ const online =
   exp === 'mixed' ? 37 : exp.startsWith('online') ? Number(exp.slice(6)) : exp === 'off' ? 0 : 100
 const factor = exp === 'mixed' ? 150 : exp.startsWith('noise') ? Number(exp.slice(5)) : 100
 const frames = []
-const tag = ['blind', mode, exp, lang, kind].join('-')
+const selection = process.env.TIDE_TEST_SELECTION === '1'
+const tag = (selection ? 'v5-' : '') + ['blind', mode, exp, lang, kind].join('-')
+assert(kind !== 'inline' || mode === 'drain', 'Same-map water preview is a drainage action')
 const dir = path.join(root, '.work')
 const base = 'http://127.0.0.1:' + Number(process.env.TIDE_TEST_PORT || 8901)
 const companion = 'http://127.0.0.1:' + Number(process.env.TIDE_TEST_JUDGE || 8911)
@@ -749,6 +751,42 @@ async function run() {
     assert.equal(record.truth, null)
     const prediction = JSON.parse(record.prediction)
     assert.equal(record.common.reasonPolicy, 'observations-v1')
+    if (selection && record.profile !== 'monitor') {
+      assert.equal(record.common.modelPolicy, 'hydraulic-routing-v1')
+      assert.deepEqual(prediction.selection, record.report.selection)
+      const m = prediction.selection
+      assert.match(m.assignment, /^[0-9a-f]{64}$/)
+      assert.equal(
+        Object.values(m.experts).reduce((a, b) => a + b, 0),
+        m.groups,
+      )
+      assert(m.spatial >= 0 && m.spatial <= m.links)
+      assert(m.extra >= 0 && m.extra <= 24)
+      assert(record.trail.every((v) => v.result.selection && v.result.selection.stations > 0))
+      assert.equal(
+        record.trail.reduce((a, v) => a + v.inputs, 0),
+        prediction.readings,
+      )
+      if (online && !solver) {
+        assert.equal(m.available, record.report.available)
+        assert(Math.abs(m.noise - factor / 100) < 0.19)
+        if (online < 100 || factor === 200) {
+          assert(m.telemetry > 0 && m.epochs >= m.telemetry && m.epochs <= 3 * m.telemetry)
+          const panel = record.trail.filter((t) => t.site === -6)
+          assert.equal(panel.length, 1)
+          assert.equal(panel[0].hydraulicStations, m.telemetry)
+          assert.equal(panel[0].distinctEpochs, m.epochs)
+          assert(m.graphUsed)
+        }
+        if (kind !== 'inline') assert(await p.locator('.result [data-test=model-summary]').isVisible())
+      }
+      if (!online) assert(!m.available && !m.telemetry && !m.extra && !m.graphUsed)
+      assert(
+        record.trail.every(
+          (v) => !(v.site >= 0 && v.before != null) || (v.before >= 0 && v.before <= 1),
+        ),
+      )
+    }
     const reasons = prediction.limitations.map((row) => row.kind)
     assert.equal(!!reasons.length, ['partial', 'uncertain'].includes(prediction.status))
     for (const client of [p, j]) {
@@ -953,6 +991,7 @@ async function run() {
       exact: verdict.exact,
       controls: verdict.sourceScore?.exact,
       profileRemoved: record.runtime.profileRemoved,
+      selection: prediction.selection,
       errors,
     }
     assert.deepEqual(errors, [])

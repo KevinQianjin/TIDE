@@ -48,6 +48,59 @@ def manifest():
         "README.en.md",
         "docs/VALIDATION.md",
         "docs/ADAPTIVE.md",
+        "docs/SELECTION.md",
+        "docs/SELECTION.en.md",
+        "docs/model-selection.png",
+        "docs/model-selection-en.png",
+        "app/model_field.py",
+        "app/model_instrument.py",
+        "app/model_worker.py",
+        "app/autonomous.py",
+        "app/expert_policy.py",
+        "app/selection.py",
+        "tools/fit_policy.py",
+        "tools/verify_selection.py",
+        "tools/selection_stats.py",
+        "tools/audit_stops.py",
+        "reports/selection/stops.json",
+        "tools/selection_bench.py",
+        "tools/build_transfer.py",
+        "tests/test_selection.py",
+        "tests/test_selection_study.py",
+        "ui/modelEvidence.jsx",
+        "ui/modelInstrument.js",
+        "reports/selection/openings.json",
+        "reports/selection/network.jsonl.gz",
+        "reports/selection/stress.jsonl.gz",
+        "reports/selection/layout.jsonl.gz",
+        "reports/selection/capacity.jsonl.gz",
+        "reports/selection/protocol.json",
+        "reports/selection/statistics.json",
+        "tools/selection_openings.py",
+        "tools/retrain.py",
+        "tools/replay_selection.py",
+        "tools/selection_table.py",
+        "tools/compare_fit.py",
+        "tools/offline_audit.py",
+        "reports/selection/neighbours.json",
+        "tools/sensitivity.py",
+        "reports/selection/sensitivity.json",
+        "reports/selection/sensitivity.npz",
+        "docs/model-report.png",
+        "reports/selection/coverage.csv",
+        "docs/response-recall.svg",
+        "tools/fit_selection.py",
+        "tools/fit_priority.py",
+        "tools/model_examples.py",
+        "tools/priority_examples.py",
+        "reports/selection/challenge.json",
+        "data/adaptive/drain-transfer.npz",
+        "data/adaptive/drain-selection.npz",
+        "data/adaptive/supply-selection.npz",
+        "data/adaptive/drain-priority.npz",
+        "data/adaptive/supply-priority.npz",
+        "data/adaptive/drain-policy.npz",
+        "data/adaptive/supply-policy.npz",
         "docs/CHALLENGE.md",
         "docs/CHALLENGE.en.md",
         "app/station_feed.py",
@@ -56,6 +109,10 @@ def manifest():
         "app/blind_limits.py",
         "ui/stopReasons.js",
         "tools/noise_check.py",
+        "tools/noise_replay.py",
+        "reports/adaptive/v4/blind_limits.py.txt",
+        "reports/selection/noise-parity.json",
+        "docs/model-report.png",
         "reports/adaptive/noise.json",
         "web/tide.js",
         "web/blindRemote.js",
@@ -212,9 +269,7 @@ def sqlite_checks():
                     "Reach index",
                 )
             else:
-                levels = dict(
-                    db.execute("select zoom_level,count(*) from tiles group by zoom_level")
-                )
+                levels = dict(db.execute("select zoom_level,count(*) from tiles group by zoom_level"))
                 require(
                     levels == dict(zip(range(8, 17), (2, 2, 6, 15, 47, 156, 528, 1923, 7238))),
                     "Map levels",
@@ -247,9 +302,7 @@ def additional_evidence():
             require(summary(group) == detail["tables"][mode][f"{lo}-{hi}"], "Band summary")
         require(summary(cases) == detail["tables"][mode]["all"], "Weak overall")
     coverage = read("coverage.json")
-    require(
-        len(coverage["areas"]) == 18 and coverage["serviceReservoirs"] == 179, "Location checks"
-    )
+    require(len(coverage["areas"]) == 18 and coverage["serviceReservoirs"] == 179, "Location checks")
     for mode, checks in coverage["checks"].items():
         require(
             checks["fullScans"] == 168
@@ -322,8 +375,7 @@ def simulated_rain():
     for p, q in zip(*(v["cases"] for v in pairs)):
         require(
             all(
-                p[k] == q[k]
-                for k in ("conditions", "synthetic", "seed", "visits", "status", "exact")
+                p[k] == q[k] for k in ("conditions", "synthetic", "seed", "visits", "status", "exact")
             ),
             "Mismatched weather pairs",
         )
@@ -353,4 +405,13 @@ if __name__ == "__main__":
     import verify_adaptive
 
     verify_adaptive.verify()
+    import verify_selection
+
+    verify_selection.verify()
+    import compare_fit
+
+    compare_fit.check()
+    import sensitivity
+
+    sensitivity.check()
     print("Package and recorded scores verified. This does not certify hydraulic accuracy.")

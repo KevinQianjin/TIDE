@@ -1,0 +1,488 @@
+{
+  "description": "Exploratory breakdown of Auto, partial coverage only. A visit counts a distinct true fault visited at least once. Adjacent means at least one neighbour returned a first packet. Far means none did. Neither implies hydraulic observability.",
+  "method": "27c4c091b1b2c268e540f07328f35a440e13564476c62e4182a44b7cd3cf1e3f",
+  "studies": {
+    "network": "b2306d26808b58e1d8e6b196f2c471b2f0b44fca7894aacba390bca60afb1401",
+    "layout": "98461e2f46e75232b3ea318c5fdb74ad4b94132f78d9c737cb1a581b32562fd4"
+  },
+  "counts": {
+    "drain": {
+      "network": {
+        "cases": 1728,
+        "links": 233708544,
+        "reached": 118317963,
+        "live": 100494720,
+        "all": {
+          "faults": 7992,
+          "visited": 3761,
+          "hits": 3761
+        },
+        "bySignal": {
+          "live": {
+            "all": {
+              "faults": 3460,
+              "visited": 3460,
+              "hits": 3460
+            },
+            "1-4": {
+              "faults": 320,
+              "visited": 320,
+              "hits": 320
+            },
+            "5-9": {
+              "faults": 155,
+              "visited": 155,
+              "hits": 155
+            },
+            "10-100": {
+              "faults": 2985,
+              "visited": 2985,
+              "hits": 2985
+            }
+          },
+          "silent-adjacent": {
+            "all": {
+              "faults": 607,
+              "visited": 207,
+              "hits": 207
+            },
+            "1-4": {
+              "faults": 71,
+              "visited": 0,
+              "hits": 0
+            },
+            "5-9": {
+              "faults": 32,
+              "visited": 1,
+              "hits": 1
+            },
+            "10-100": {
+              "faults": 504,
+              "visited": 206,
+              "hits": 206
+            }
+          },
+          "silent-far": {
+            "all": {
+              "faults": 3925,
+              "visited": 94,
+              "hits": 94
+            },
+            "1-4": {
+              "faults": 362,
+              "visited": 0,
+              "hits": 0
+            },
+            "5-9": {
+              "faults": 192,
+              "visited": 0,
+              "hits": 0
+            },
+            "10-100": {
+              "faults": 3371,
+              "visited": 94,
+              "hits": 94
+            }
+          }
+        }
+      },
+      "layout-cluster": {
+        "cases": 128,
+        "links": 17311744,
+        "reached": 8818554,
+        "live": 8655872,
+        "all": {
+          "faults": 592,
+          "visited": 302,
+          "hits": 302
+        },
+        "bySignal": {
+          "live": {
+            "all": {
+              "faults": 296,
+              "visited": 296,
+              "hits": 296
+            },
+            "1-4": {
+              "faults": 32,
+              "visited": 32,
+              "hits": 32
+            },
+            "5-9": {
+              "faults": 14,
+              "visited": 14,
+              "hits": 14
+            },
+            "10-100": {
+              "faults": 250,
+              "visited": 250,
+              "hits": 250
+            }
+          },
+          "silent-adjacent": {
+            "all": {
+              "faults": 10,
+              "visited": 6,
+              "hits": 6
+            },
+            "1-4": {
+              "faults": 0,
+              "visited": 0,
+              "hits": 0
+            },
+            "5-9": {
+              "faults": 0,
+              "visited": 0,
+              "hits": 0
+            },
+            "10-100": {
+              "faults": 10,
+              "visited": 6,
+              "hits": 6
+            }
+          },
+          "silent-far": {
+            "all": {
+              "faults": 286,
+              "visited": 0,
+              "hits": 0
+            },
+            "1-4": {
+              "faults": 30,
+              "visited": 0,
+              "hits": 0
+            },
+            "5-9": {
+              "faults": 18,
+              "visited": 0,
+              "hits": 0
+            },
+            "10-100": {
+              "faults": 238,
+              "visited": 0,
+              "hits": 0
+            }
+          }
+        }
+      },
+      "layout-scattered": {
+        "cases": 128,
+        "links": 17311744,
+        "reached": 13805984,
+        "live": 8655872,
+        "all": {
+          "faults": 592,
+          "visited": 375,
+          "hits": 375
+        },
+        "bySignal": {
+          "live": {
+            "all": {
+              "faults": 300,
+              "visited": 300,
+              "hits": 300
+            },
+            "1-4": {
+              "faults": 33,
+              "visited": 33,
+              "hits": 33
+            },
+            "5-9": {
+              "faults": 10,
+              "visited": 10,
+              "hits": 10
+            },
+            "10-100": {
+              "faults": 257,
+              "visited": 257,
+              "hits": 257
+            }
+          },
+          "silent-adjacent": {
+            "all": {
+              "faults": 177,
+              "visited": 59,
+              "hits": 59
+            },
+            "1-4": {
+              "faults": 16,
+              "visited": 1,
+              "hits": 1
+            },
+            "5-9": {
+              "faults": 14,
+              "visited": 0,
+              "hits": 0
+            },
+            "10-100": {
+              "faults": 147,
+              "visited": 58,
+              "hits": 58
+            }
+          },
+          "silent-far": {
+            "all": {
+              "faults": 115,
+              "visited": 16,
+              "hits": 16
+            },
+            "1-4": {
+              "faults": 13,
+              "visited": 0,
+              "hits": 0
+            },
+            "5-9": {
+              "faults": 8,
+              "visited": 0,
+              "hits": 0
+            },
+            "10-100": {
+              "faults": 94,
+              "visited": 16,
+              "hits": 16
+            }
+          }
+        }
+      }
+    },
+    "supply": {
+      "network": {
+        "cases": 1728,
+        "links": 108361152,
+        "reached": 56762293,
+        "live": 46595759,
+        "all": {
+          "faults": 7992,
+          "visited": 4919,
+          "hits": 4919
+        },
+        "bySignal": {
+          "live": {
+            "all": {
+              "faults": 3491,
+              "visited": 3491,
+              "hits": 3491
+            },
+            "1-4": {
+              "faults": 361,
+              "visited": 361,
+              "hits": 361
+            },
+            "5-9": {
+              "faults": 148,
+              "visited": 148,
+              "hits": 148
+            },
+            "10-100": {
+              "faults": 2982,
+              "visited": 2982,
+              "hits": 2982
+            }
+          },
+          "silent-adjacent": {
+            "all": {
+              "faults": 723,
+              "visited": 648,
+              "hits": 648
+            },
+            "1-4": {
+              "faults": 80,
+              "visited": 27,
+              "hits": 27
+            },
+            "5-9": {
+              "faults": 33,
+              "visited": 27,
+              "hits": 27
+            },
+            "10-100": {
+              "faults": 610,
+              "visited": 594,
+              "hits": 594
+            }
+          },
+          "silent-far": {
+            "all": {
+              "faults": 3778,
+              "visited": 780,
+              "hits": 780
+            },
+            "1-4": {
+              "faults": 372,
+              "visited": 17,
+              "hits": 17
+            },
+            "5-9": {
+              "faults": 187,
+              "visited": 16,
+              "hits": 16
+            },
+            "10-100": {
+              "faults": 3219,
+              "visited": 747,
+              "hits": 747
+            }
+          }
+        }
+      },
+      "layout-cluster": {
+        "cases": 128,
+        "links": 8026752,
+        "reached": 4064040,
+        "live": 4013495,
+        "all": {
+          "faults": 592,
+          "visited": 333,
+          "hits": 333
+        },
+        "bySignal": {
+          "live": {
+            "all": {
+              "faults": 325,
+              "visited": 325,
+              "hits": 325
+            },
+            "1-4": {
+              "faults": 32,
+              "visited": 32,
+              "hits": 32
+            },
+            "5-9": {
+              "faults": 16,
+              "visited": 16,
+              "hits": 16
+            },
+            "10-100": {
+              "faults": 277,
+              "visited": 277,
+              "hits": 277
+            }
+          },
+          "silent-adjacent": {
+            "all": {
+              "faults": 4,
+              "visited": 4,
+              "hits": 4
+            },
+            "1-4": {
+              "faults": 1,
+              "visited": 1,
+              "hits": 1
+            },
+            "5-9": {
+              "faults": 1,
+              "visited": 1,
+              "hits": 1
+            },
+            "10-100": {
+              "faults": 2,
+              "visited": 2,
+              "hits": 2
+            }
+          },
+          "silent-far": {
+            "all": {
+              "faults": 263,
+              "visited": 4,
+              "hits": 4
+            },
+            "1-4": {
+              "faults": 22,
+              "visited": 0,
+              "hits": 0
+            },
+            "5-9": {
+              "faults": 14,
+              "visited": 0,
+              "hits": 0
+            },
+            "10-100": {
+              "faults": 227,
+              "visited": 4,
+              "hits": 4
+            }
+          }
+        }
+      },
+      "layout-scattered": {
+        "cases": 128,
+        "links": 8026752,
+        "reached": 6923218,
+        "live": 4013505,
+        "all": {
+          "faults": 592,
+          "visited": 573,
+          "hits": 573
+        },
+        "bySignal": {
+          "live": {
+            "all": {
+              "faults": 287,
+              "visited": 287,
+              "hits": 287
+            },
+            "1-4": {
+              "faults": 26,
+              "visited": 26,
+              "hits": 26
+            },
+            "5-9": {
+              "faults": 14,
+              "visited": 14,
+              "hits": 14
+            },
+            "10-100": {
+              "faults": 247,
+              "visited": 247,
+              "hits": 247
+            }
+          },
+          "silent-adjacent": {
+            "all": {
+              "faults": 206,
+              "visited": 195,
+              "hits": 195
+            },
+            "1-4": {
+              "faults": 20,
+              "visited": 11,
+              "hits": 11
+            },
+            "5-9": {
+              "faults": 10,
+              "visited": 8,
+              "hits": 8
+            },
+            "10-100": {
+              "faults": 176,
+              "visited": 176,
+              "hits": 176
+            }
+          },
+          "silent-far": {
+            "all": {
+              "faults": 99,
+              "visited": 91,
+              "hits": 91
+            },
+            "1-4": {
+              "faults": 9,
+              "visited": 5,
+              "hits": 5
+            },
+            "5-9": {
+              "faults": 7,
+              "visited": 4,
+              "hits": 4
+            },
+            "10-100": {
+              "faults": 83,
+              "visited": 82,
+              "hits": 82
+            }
+          }
+        }
+      }
+    }
+  }
+}

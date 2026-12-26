@@ -2,16 +2,16 @@
 
 <p align="center"><strong>城市供排水世界模型</strong><br>地下哪裏出了問題？如果現在處理，半小時後的街道會有甚麼不同？</p>
 
-<p align="center"><strong>繁體中文</strong> · <a href="README.en.md">English</a> · <a href="https://github.com/KevinQianjin/TIDE/releases/tag/editions-2026.12">下載與版本紀錄</a></p>
+<p align="center"><strong>繁體中文</strong> · <a href="README.en.md">English</a> · <a href="https://github.com/KevinQianjin/TIDE/releases/tag/autonomous-2026.12">下載與版本紀錄</a></p>
 
 TIDE 讓你在地圖上埋下一個或多個故障。AI 根據有雜訊的讀數選擇檢查位置，鎖定診斷後預演不同處理方式。兩個版本都支援供水漏水、雨水渠堵塞、30 分鐘推演與處理後複查，**可分開下載和運行**。
 
 | 想體驗甚麼 | Windows x64 下載 | 解壓後啟動 |
 | --- | --- | --- |
-| 在街頭看爆管、積水與疏通效果 | **[虛擬城市版 · 83 MB](https://github.com/KevinQianjin/TIDE/releases/download/editions-2026.12/TIDE-Virtual-City-Windows-x64.zip)** | `virtual-city\START.bat` |
-| 在香港十八區出題，核對 AI 的證據 | **[香港實景版 · 401 MB](https://github.com/KevinQianjin/TIDE/releases/download/editions-2026.12/TIDE-Hong-Kong-Windows-x64.zip)** | `TIDE-AI\START.bat` |
+| 在街頭看爆管、積水與疏通效果 | **[虛擬城市版 · 83 MB](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/TIDE-Virtual-City-Windows-x64.zip)** | `virtual-city\START.bat` |
+| 在香港十八區出題，核對 AI 的證據 | **[香港實景版 · 433 MB](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/TIDE-Hong-Kong-Windows-x64.zip)** | `TIDE-AI\START.bat` |
 
-完整解壓所選的 ZIP，保留啟動視窗，以支援 WebGL 2 的 Chrome 或 Edge 操作。兩版皆有繁體中文及 English。離線演示可使用內附資料。[核對下載檔 SHA-256](https://github.com/KevinQianjin/TIDE/releases/download/editions-2026.12/SHA256SUMS.txt)
+完整解壓所選的 ZIP，保留啟動視窗，以支援 WebGL 2 的 Chrome 或 Edge 操作。兩版皆有繁體中文及 English。離線演示可使用內附資料。[核對下載檔 SHA-256](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/SHA256SUMS.txt)
 
 ## 01　虛擬城市版
 
@@ -31,6 +31,12 @@ TIDE 讓你在地圖上埋下一個或多個故障。AI 根據有雜訊的讀數
 
 ![香港維港日景與中環夜景、雨水渠積水預測和供水定位](hong-kong/docs/hong-kong.gif)
 
+**香港版第 5 版新增自主選模**。按一次「標準檢查」，AI 根據測站的實際回應為各個水力分區選擇策略，必要時派流動隊伍到失聯管段查證。評委可以查看改派原因，揭曉後重播核對每一步。
+
+在測站全部回應、標準雜訊的合成盲測中，供水 **512／512** 題、雨水渠 **511／512** 題通過完整查證。當部分測站失聯，AI 會分開報告已查證的故障和仍未覆蓋的範圍。
+
+[檢查畫面](hong-kong/docs/model-selection.png) · [訓練、配對盲測與限制](hong-kong/docs/SELECTION.md)
+
 **找對了所有位置，就代表每處都查清楚了嗎？** 評委可以跨區選擇既有線段，分別設定異常程度。把感測器可用率調成 99%，讓 AI 鎖定答案後，先查看未回應位置及積水或漏水預測，再揭曉逐點比較。
 
 - **地圖**　同一張 3D 地圖涵蓋十八區，呈現公開建築和地形。可切到 2D 精確選線，無須切換小區。
@@ -40,7 +46,7 @@ TIDE 讓你在地圖上埋下一個或多個故障。AI 根據有雜訊的讀數
 
 適用於支援 AppContainer 的 Windows 11 x64。第一次試用可在同一台電腦開啟評委視窗。正式展示建議評委使用另一台可信任電腦。
 
-**[香港版操作與示範](hong-kong/README.md)**　·　[評委手冊](hong-kong/docs/CHALLENGE.md)　·　[驗證與限制](hong-kong/docs/ADAPTIVE.md)　·　[地圖出處](hong-kong/docs/SOURCES.md)　·　[程式碼](hong-kong/)
+**[香港版操作與示範](hong-kong/README.md)**　·　[評委手冊](hong-kong/docs/CHALLENGE.md)　·　[過往基線](hong-kong/docs/ADAPTIVE.md)　·　[地圖出處](hong-kong/docs/SOURCES.md)　·　[程式碼](hong-kong/)
 
 ## 使用範圍與原始碼
 

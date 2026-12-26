@@ -14,11 +14,14 @@ import {
 import { IconButton, Quantity } from './glasskit'
 import { dual, pct, fmt, level, Counts, Stability } from './blindShared'
 import { siteName, stagePt } from './blindMap'
+import { ModelEvidence } from './modelEvidence'
 export function purpose(why, en) {
   const L = dual(en)
   return (
     {
       survey: L('全港初查', 'Network survey'),
+      telemetry: L('補取水力讀數', 'Hydraulic survey'),
+      mobile: L('流動查證', 'Mobile inspection'),
       reverse: L('反向量測', 'Reverse scan'),
       gate: L('分離相鄰訊號', 'Isolate paired signals'),
       hydraulic: L('讀取在線感測器', 'Read online sensors'),
@@ -33,7 +36,20 @@ export function purpose(why, en) {
 }
 function whyHere(c, sparse, en) {
   const L = dual(en)
+  if (c.pulse)
+    return L(
+      '雜訊較強，向訊號有分歧的測站再取一組獨立讀數。這次複測另計費用。',
+      'High dispersion warrants a fresh, paid pulse at stations with conflicting signals.',
+    )
   const reason = {
+    telemetry: L(
+      '只向已回應的測站收集三個時段的流量和壓力或水位變化。',
+      'Read flow and pressure or depth changes over three epochs at responding stations.',
+    ),
+    mobile: L(
+      '初查未收到此管段的讀數。鄰近測站有未解釋的變化，需獨立到場確認。',
+      'The first scan missed this link. Changes at nearby stations warrant an independent visit.',
+    ),
     survey: L(
       '先向全港測站請求訊號，再決定到場位置。',
       'Request readings from the network before selecting sites.',
@@ -43,8 +59,8 @@ function whyHere(c, sparse, en) {
       'Reverse the pulse for risky, ambiguous and control pairs to separate the two pipes.',
     ),
     gate: L(
-      '同一測站仍可能有多種解釋，分別限制其中一側的水流。',
-      'Several combinations still fit. Restrict one side of the pair to separate them.',
+      '調節測站的閥門，分辨相鄰兩段管道的訊號。',
+      'Change the gate setting to separate signals from neighbouring pipes.',
     ),
     hydraulic: L(
       '根據已連線測站的三個時段讀數，排列可能位置。',
@@ -95,17 +111,27 @@ function reading(r, sparse, drain, en) {
         )}
       </p>
     )
-  if (r.site === -4) {
+  if (r.site === -4 || r.site === -6) {
     const a = r.sample
     return (
       <>
         <small>
-          {L('樣本測站', 'Sample sensor')} #{a[0]} · {L('水頭差與流量差', 'Head and flow differences')}
+          {L('樣本測站', 'Sample sensor')} #{a[0] + 1} ·{' '}
+          {L('水頭差與流量差', 'Head and flow differences')}
         </small>
         <div className="samples">
           {[0, 1, 2].map((i) => (
             <div key={i}>
-              <small>{(drain ? ['60 s', '180 s', '360 s'] : ['0 min', '15 min', '30 min'])[i]}</small>
+              <small>
+                {
+                  (drain
+                    ? ['60 s', '180 s', '360 s']
+                    : r.site === -6
+                      ? [L('低壓', 'Low'), L('基準', 'Base'), L('高壓', 'High')]
+                      : ['0 min', '15 min', '30 min'])[Math.max(0, i - a[1])]
+                }
+                {i > 0 && i <= a[1] ? L(' · 重複', ' · Copy') : ''}
+              </small>
               <b>{a[3 + 2 * i]} mm</b>
               <b>{a[4 + 2 * i] / 1000} L/s</b>
             </div>
@@ -231,12 +257,22 @@ export function Evidence({ s, en, data, go, showAll = false, waterSlot }) {
           </button>
         )}
         <p>{whyHere(c, sparse, en)}</p>
+        <ModelEvidence
+          selection={r.result.selection}
+          en={en}
+          detail
+          current={
+            j === rows.length - 1 && (s.state === 'running' || s.state === 'checkpoint') && !showAll
+          }
+        />
         {r.site >= 0 && (
           <small>
             {L('隊伍', 'Team')} {c.team} · {L('預計抵達', 'ETA')} {fmt(c.eta)} min
-            {c.rankScore != null
-              ? ' · ' + L('排序分數 ', 'Rank ') + fmt(c.rankScore)
-              : ' · ' + L('資訊增益 ', 'Information gain ') + fmt(c.gain)}
+            {c.purpose === 'mobile'
+              ? ' · ' + L('獨立到場量測', 'Independent local measurement')
+              : c.rankScore != null
+                ? ' · ' + L('排序分數 ', 'Rank ') + fmt(c.rankScore)
+                : ' · ' + L('資訊增益 ', 'Information gain ') + fmt(c.gain)}
           </small>
         )}
         {reading(r, sparse, drain, en)}
@@ -332,19 +368,25 @@ export function Knowledge({ s, en, data, go }) {
         </h2>
       </div>
       <Counts s={s} en={en} />
-      <div className="row spread">
-        <span>{L('管網規模', 'Network size')}</span>
-        <b>
-          {fmt(s.common.links)} {L('段', 'links')}
-        </b>
-      </div>
-      {r?.available != null && (
-        <div className="row spread">
-          <span>{L('回應測站', 'Stations responding')}</span>
-          <b>
-            {fmt(r.available)} / {fmt(r.meters)}
-          </b>
-        </div>
+      {r?.selection?.available ? (
+        <ModelEvidence selection={r.selection} en={en} />
+      ) : (
+        <>
+          <div className="row spread">
+            <span>{L('管網規模', 'Network size')}</span>
+            <b>
+              {fmt(s.common.links)} {L('段', 'links')}
+            </b>
+          </div>
+          {r?.available != null && (
+            <div className="row spread">
+              <span>{L('回應測站', 'Stations responding')}</span>
+              <b>
+                {fmt(r.available)} / {fmt(r.meters)}
+              </b>
+            </div>
+          )}
+        </>
       )}
       {!s.valueCount ? (
         <div className="facts">
@@ -363,7 +405,9 @@ export function Knowledge({ s, en, data, go }) {
               {siteName(data, p.site, en)} · {data?.mesh.links[p.site]?.id}
             </button>
           )}
-          {p && <p>{whyHere(p, s.common.hardware === 'sparse', en)}</p>}
+          {p && (!r?.selection || !['telemetry', 'reverse'].includes(p.purpose)) && (
+            <p>{whyHere(p, s.common.hardware === 'sparse', en)}</p>
+          )}
           <Stability value={r.stability} en={en} />
           {latest && (
             <div className="muted row spread">
@@ -405,7 +449,8 @@ export function Knowledge({ s, en, data, go }) {
             )
           )}
           <small>
-            {L('到場確認', 'Confirmed on site')} · {list.length}　
+            {L('到場確認', 'Confirmed on site')} · {list.length}
+            {'　'}
             {L('累計模擬成本', 'Total simulated cost')} · {fmt(r.cost)}
           </small>
         </>

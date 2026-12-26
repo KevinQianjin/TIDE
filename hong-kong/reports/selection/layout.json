@@ -1,0 +1,7169 @@
+{
+  "cases": 512,
+  "grid": [
+    50
+  ],
+  "suite": "layout",
+  "quick": false,
+  "seed": 4166963437,
+  "repeats": 16,
+  "arms": [
+    "paired",
+    "adaptive",
+    "graph",
+    "hybrid",
+    "auto"
+  ],
+  "workers": 7,
+  "version": 3,
+  "blind": "numeric process comparison",
+  "limit": 204,
+  "visitsPerSite": 3,
+  "mobile": 24,
+  "fieldCap": 16384,
+  "stationPrice": 3.6,
+  "visitPrice": 4.6,
+  "code": "efb485f3b209b1835513b049c94436500b0cefa6149db845f8373632ab4b159e",
+  "sources": {
+    "app/model_instrument.py": "bda4cf3000fd3253a7bd5021b57fbad74ad492346b4776b2e211bbb70fd8cc3d",
+    "tools/selection_bench.py": "dd67dd6231c14938d53531a8ba35fa59754d1a82ba8ed1a466f5e81b97cfcc3f",
+    "app/challenge_sensor.py": "10600c6832911edeee99d313915a8fdd1f0153072004c02b1378decaadc0a658",
+    "app/blind_engine.py": "10147d2085c855fc8d8ef11662104aa49600477aeaa8f69b8ddfac0ff8e6147a",
+    "app/blind_judge.py": "6b7d04d687898c4eeb1a8482dea8c306471c372553b6a44374f5e4cda326e380",
+    "app/city_plant.py": "fd15ada87ef44e2b0c2de8586e2b7eb6266006693f8b12dcdd296547ab3ca62a"
+  },
+  "sha256": "061d1a566ce944779da7c7b78739515bf6622e107829571c1157a88859b1a557",
+  "seconds": 659.805,
+  "metrics": {
+    "supply": {
+      "all": {
+        "n": 256,
+        "withFault": 224,
+        "truth": 1184,
+        "offline": 572,
+        "arms": {
+          "paired": {
+            "hits": 612,
+            "false": 0,
+            "recovered": 0,
+            "matched": 67,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.47266,
+              "cost": 97314.47578,
+              "steps": 11.32031,
+              "mobile": 0.0,
+              "channels": 27020.97266,
+              "hydraulic": 0.0,
+              "readings": 81125.22656,
+              "repeats": 0.0,
+              "time": 130.14844
+            },
+            "states": {
+              "uncertain": 67,
+              "partial": 189
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 35,
+            "recall": 0.516892,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.29512,
+              "metres": 3.14798
+            }
+          },
+          "adaptive": {
+            "hits": 839,
+            "false": 0,
+            "recovered": 227,
+            "matched": 115,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.19922,
+              "cost": 156298.72578,
+              "steps": 12.35938,
+              "mobile": 2.07422,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216164.30859,
+              "repeats": 0.86328,
+              "time": 489.99219
+            },
+            "states": {
+              "uncertain": 51,
+              "partial": 205
+            },
+            "reachable": 256,
+            "active": 94,
+            "wrong": 0,
+            "matchedNonempty": 83,
+            "recall": 0.708615,
+            "recovery": 0.396853,
+            "byVisit": {
+              "1": 67,
+              "3": 127,
+              "6": 186,
+              "12": 212,
+              "24": 227
+            },
+            "linkedMAE": {
+              "mae": 0.42162,
+              "metres": 3.12049
+            }
+          },
+          "graph": {
+            "hits": 857,
+            "false": 0,
+            "recovered": 245,
+            "matched": 124,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 9.16016,
+              "cost": 156303.14609,
+              "steps": 13.32031,
+              "mobile": 3.03906,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216171.03516,
+              "repeats": 0.86328,
+              "time": 501.52344
+            },
+            "states": {
+              "uncertain": 51,
+              "partial": 205
+            },
+            "reachable": 256,
+            "active": 101,
+            "wrong": 0,
+            "matchedNonempty": 92,
+            "recall": 0.723818,
+            "recovery": 0.428322,
+            "byVisit": {
+              "1": 54,
+              "3": 103,
+              "6": 160,
+              "12": 209,
+              "24": 245
+            },
+            "linkedMAE": {
+              "mae": 0.41847,
+              "metres": 3.11216
+            }
+          },
+          "hybrid": {
+            "hits": 906,
+            "false": 0,
+            "recovered": 294,
+            "matched": 151,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 374,
+            "avg": {
+              "visits": 8.83984,
+              "cost": 156301.67266,
+              "steps": 13.0,
+              "mobile": 2.71875,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216168.79297,
+              "repeats": 0.86328,
+              "time": 497.67969
+            },
+            "states": {
+              "uncertain": 46,
+              "partial": 210
+            },
+            "reachable": 256,
+            "active": 110,
+            "wrong": 0,
+            "matchedNonempty": 119,
+            "recall": 0.765203,
+            "recovery": 0.513986,
+            "byVisit": {
+              "1": 86,
+              "3": 176,
+              "6": 233,
+              "12": 281,
+              "24": 294
+            },
+            "linkedMAE": {
+              "mae": 0.42338,
+              "metres": 3.14192
+            }
+          },
+          "auto": {
+            "hits": 906,
+            "false": 0,
+            "recovered": 294,
+            "matched": 150,
+            "exact": 0,
+            "graph": 256,
+            "changes": 686,
+            "assignments": 1139,
+            "fusion": 375,
+            "avg": {
+              "visits": 8.87891,
+              "cost": 156301.85234,
+              "steps": 13.03906,
+              "mobile": 2.75781,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216169.06641,
+              "repeats": 0.86328,
+              "time": 498.14844
+            },
+            "states": {
+              "uncertain": 46,
+              "partial": 210
+            },
+            "reachable": 256,
+            "active": 109,
+            "wrong": 0,
+            "matchedNonempty": 118,
+            "recall": 0.765203,
+            "recovery": 0.513986,
+            "byVisit": {
+              "1": 85,
+              "3": 177,
+              "6": 233,
+              "12": 279,
+              "24": 294
+            },
+            "linkedMAE": {
+              "mae": 0.42537,
+              "metres": 3.14231
+            }
+          }
+        }
+      },
+      "partial": {
+        "n": 256,
+        "withFault": 224,
+        "truth": 1184,
+        "offline": 572,
+        "arms": {
+          "paired": {
+            "hits": 612,
+            "false": 0,
+            "recovered": 0,
+            "matched": 67,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.47266,
+              "cost": 97314.47578,
+              "steps": 11.32031,
+              "mobile": 0.0,
+              "channels": 27020.97266,
+              "hydraulic": 0.0,
+              "readings": 81125.22656,
+              "repeats": 0.0,
+              "time": 130.14844
+            },
+            "states": {
+              "uncertain": 67,
+              "partial": 189
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 35,
+            "recall": 0.516892,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.29512,
+              "metres": 3.14798
+            }
+          },
+          "adaptive": {
+            "hits": 839,
+            "false": 0,
+            "recovered": 227,
+            "matched": 115,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.19922,
+              "cost": 156298.72578,
+              "steps": 12.35938,
+              "mobile": 2.07422,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216164.30859,
+              "repeats": 0.86328,
+              "time": 489.99219
+            },
+            "states": {
+              "uncertain": 51,
+              "partial": 205
+            },
+            "reachable": 256,
+            "active": 94,
+            "wrong": 0,
+            "matchedNonempty": 83,
+            "recall": 0.708615,
+            "recovery": 0.396853,
+            "byVisit": {
+              "1": 67,
+              "3": 127,
+              "6": 186,
+              "12": 212,
+              "24": 227
+            },
+            "linkedMAE": {
+              "mae": 0.42162,
+              "metres": 3.12049
+            }
+          },
+          "graph": {
+            "hits": 857,
+            "false": 0,
+            "recovered": 245,
+            "matched": 124,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 9.16016,
+              "cost": 156303.14609,
+              "steps": 13.32031,
+              "mobile": 3.03906,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216171.03516,
+              "repeats": 0.86328,
+              "time": 501.52344
+            },
+            "states": {
+              "uncertain": 51,
+              "partial": 205
+            },
+            "reachable": 256,
+            "active": 101,
+            "wrong": 0,
+            "matchedNonempty": 92,
+            "recall": 0.723818,
+            "recovery": 0.428322,
+            "byVisit": {
+              "1": 54,
+              "3": 103,
+              "6": 160,
+              "12": 209,
+              "24": 245
+            },
+            "linkedMAE": {
+              "mae": 0.41847,
+              "metres": 3.11216
+            }
+          },
+          "hybrid": {
+            "hits": 906,
+            "false": 0,
+            "recovered": 294,
+            "matched": 151,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 374,
+            "avg": {
+              "visits": 8.83984,
+              "cost": 156301.67266,
+              "steps": 13.0,
+              "mobile": 2.71875,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216168.79297,
+              "repeats": 0.86328,
+              "time": 497.67969
+            },
+            "states": {
+              "uncertain": 46,
+              "partial": 210
+            },
+            "reachable": 256,
+            "active": 110,
+            "wrong": 0,
+            "matchedNonempty": 119,
+            "recall": 0.765203,
+            "recovery": 0.513986,
+            "byVisit": {
+              "1": 86,
+              "3": 176,
+              "6": 233,
+              "12": 281,
+              "24": 294
+            },
+            "linkedMAE": {
+              "mae": 0.42338,
+              "metres": 3.14192
+            }
+          },
+          "auto": {
+            "hits": 906,
+            "false": 0,
+            "recovered": 294,
+            "matched": 150,
+            "exact": 0,
+            "graph": 256,
+            "changes": 686,
+            "assignments": 1139,
+            "fusion": 375,
+            "avg": {
+              "visits": 8.87891,
+              "cost": 156301.85234,
+              "steps": 13.03906,
+              "mobile": 2.75781,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216169.06641,
+              "repeats": 0.86328,
+              "time": 498.14844
+            },
+            "states": {
+              "uncertain": 46,
+              "partial": 210
+            },
+            "reachable": 256,
+            "active": 109,
+            "wrong": 0,
+            "matchedNonempty": 118,
+            "recall": 0.765203,
+            "recovery": 0.513986,
+            "byVisit": {
+              "1": 85,
+              "3": 177,
+              "6": 233,
+              "12": 279,
+              "24": 294
+            },
+            "linkedMAE": {
+              "mae": 0.42537,
+              "metres": 3.14231
+            }
+          }
+        }
+      },
+      "faulted": {
+        "n": 224,
+        "withFault": 224,
+        "truth": 1184,
+        "offline": 572,
+        "arms": {
+          "paired": {
+            "hits": 612,
+            "false": 0,
+            "recovered": 0,
+            "matched": 35,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 9.09821,
+              "cost": 97597.07857,
+              "steps": 11.97768,
+              "mobile": 0.0,
+              "channels": 27098.67411,
+              "hydraulic": 0.0,
+              "readings": 81362.70982,
+              "repeats": 0.0,
+              "time": 137.97321
+            },
+            "states": {
+              "partial": 189,
+              "uncertain": 35
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 35,
+            "recall": 0.516892,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.29512,
+              "metres": 3.14798
+            }
+          },
+          "adaptive": {
+            "hits": 839,
+            "false": 0,
+            "recovered": 227,
+            "matched": 83,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 448,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.97321,
+              "cost": 156582.0375,
+              "steps": 13.16518,
+              "mobile": 2.37054,
+              "channels": 43483.54464,
+              "hydraulic": 16384.0,
+              "readings": 216401.125,
+              "repeats": 0.87054,
+              "time": 499.59821
+            },
+            "states": {
+              "partial": 205,
+              "uncertain": 19
+            },
+            "reachable": 224,
+            "active": 94,
+            "wrong": 0,
+            "matchedNonempty": 83,
+            "recall": 0.708615,
+            "recovery": 0.396853,
+            "byVisit": {
+              "1": 67,
+              "3": 127,
+              "6": 186,
+              "12": 212,
+              "24": 227
+            },
+            "linkedMAE": {
+              "mae": 0.42162,
+              "metres": 3.12049
+            }
+          },
+          "graph": {
+            "hits": 857,
+            "false": 0,
+            "recovered": 245,
+            "matched": 92,
+            "exact": 0,
+            "graph": 224,
+            "changes": 0,
+            "assignments": 448,
+            "fusion": 0,
+            "avg": {
+              "visits": 10.07589,
+              "cost": 156587.10982,
+              "steps": 14.26786,
+              "mobile": 3.47321,
+              "channels": 43483.54464,
+              "hydraulic": 16384.0,
+              "readings": 216408.84375,
+              "repeats": 0.87054,
+              "time": 512.83036
+            },
+            "states": {
+              "partial": 205,
+              "uncertain": 19
+            },
+            "reachable": 224,
+            "active": 101,
+            "wrong": 0,
+            "matchedNonempty": 92,
+            "recall": 0.723818,
+            "recovery": 0.428322,
+            "byVisit": {
+              "1": 54,
+              "3": 103,
+              "6": 160,
+              "12": 209,
+              "24": 245
+            },
+            "linkedMAE": {
+              "mae": 0.41847,
+              "metres": 3.11216
+            }
+          },
+          "hybrid": {
+            "hits": 906,
+            "false": 0,
+            "recovered": 294,
+            "matched": 119,
+            "exact": 0,
+            "graph": 224,
+            "changes": 0,
+            "assignments": 448,
+            "fusion": 369,
+            "avg": {
+              "visits": 9.67411,
+              "cost": 156585.26161,
+              "steps": 13.86607,
+              "mobile": 3.07143,
+              "channels": 43483.54464,
+              "hydraulic": 16384.0,
+              "readings": 216406.03125,
+              "repeats": 0.87054,
+              "time": 508.00893
+            },
+            "states": {
+              "partial": 210,
+              "uncertain": 14
+            },
+            "reachable": 224,
+            "active": 108,
+            "wrong": 0,
+            "matchedNonempty": 119,
+            "recall": 0.765203,
+            "recovery": 0.513986,
+            "byVisit": {
+              "1": 86,
+              "3": 176,
+              "6": 233,
+              "12": 281,
+              "24": 294
+            },
+            "linkedMAE": {
+              "mae": 0.42338,
+              "metres": 3.14192
+            }
+          },
+          "auto": {
+            "hits": 906,
+            "false": 0,
+            "recovered": 294,
+            "matched": 118,
+            "exact": 0,
+            "graph": 224,
+            "changes": 667,
+            "assignments": 1056,
+            "fusion": 370,
+            "avg": {
+              "visits": 9.70982,
+              "cost": 156585.42589,
+              "steps": 13.90179,
+              "mobile": 3.10714,
+              "channels": 43483.54464,
+              "hydraulic": 16384.0,
+              "readings": 216406.28125,
+              "repeats": 0.87054,
+              "time": 508.4375
+            },
+            "states": {
+              "partial": 210,
+              "uncertain": 14
+            },
+            "reachable": 224,
+            "active": 107,
+            "wrong": 0,
+            "matchedNonempty": 118,
+            "recall": 0.765203,
+            "recovery": 0.513986,
+            "byVisit": {
+              "1": 85,
+              "3": 177,
+              "6": 233,
+              "12": 279,
+              "24": 294
+            },
+            "linkedMAE": {
+              "mae": 0.42537,
+              "metres": 3.14231
+            }
+          }
+        }
+      },
+      "healthy": {
+        "n": 32,
+        "withFault": 0,
+        "truth": 0,
+        "offline": 0,
+        "arms": {
+          "paired": {
+            "hits": 0,
+            "false": 0,
+            "recovered": 0,
+            "matched": 32,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 4.09375,
+              "cost": 95336.25625,
+              "steps": 6.71875,
+              "mobile": 0.0,
+              "channels": 26477.0625,
+              "hydraulic": 0.0,
+              "readings": 79462.84375,
+              "repeats": 0.0,
+              "time": 75.375
+            },
+            "states": {
+              "uncertain": 32
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 0,
+            "recall": null,
+            "recovery": null,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": null,
+              "metres": null
+            }
+          },
+          "adaptive": {
+            "hits": 0,
+            "false": 0,
+            "recovered": 0,
+            "matched": 32,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 2.78125,
+              "cost": 154315.54375,
+              "steps": 6.71875,
+              "mobile": 0.0,
+              "channels": 42861.875,
+              "hydraulic": 16384.0,
+              "readings": 214506.59375,
+              "repeats": 0.8125,
+              "time": 422.75
+            },
+            "states": {
+              "uncertain": 32
+            },
+            "reachable": 32,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 0,
+            "recall": null,
+            "recovery": null,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": null,
+              "metres": null
+            }
+          },
+          "graph": {
+            "hits": 0,
+            "false": 0,
+            "recovered": 0,
+            "matched": 32,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 2.75,
+              "cost": 154315.4,
+              "steps": 6.6875,
+              "mobile": 0.0,
+              "channels": 42861.875,
+              "hydraulic": 16384.0,
+              "readings": 214506.375,
+              "repeats": 0.8125,
+              "time": 422.375
+            },
+            "states": {
+              "uncertain": 32
+            },
+            "reachable": 32,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 0,
+            "recall": null,
+            "recovery": null,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": null,
+              "metres": null
+            }
+          },
+          "hybrid": {
+            "hits": 0,
+            "false": 0,
+            "recovered": 0,
+            "matched": 32,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 5,
+            "avg": {
+              "visits": 3.0,
+              "cost": 154316.55,
+              "steps": 6.9375,
+              "mobile": 0.25,
+              "channels": 42861.875,
+              "hydraulic": 16384.0,
+              "readings": 214508.125,
+              "repeats": 0.8125,
+              "time": 425.375
+            },
+            "states": {
+              "uncertain": 32
+            },
+            "reachable": 32,
+            "active": 2,
+            "wrong": 0,
+            "matchedNonempty": 0,
+            "recall": null,
+            "recovery": null,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": null,
+              "metres": null
+            }
+          },
+          "auto": {
+            "hits": 0,
+            "false": 0,
+            "recovered": 0,
+            "matched": 32,
+            "exact": 0,
+            "graph": 32,
+            "changes": 19,
+            "assignments": 83,
+            "fusion": 5,
+            "avg": {
+              "visits": 3.0625,
+              "cost": 154316.8375,
+              "steps": 7.0,
+              "mobile": 0.3125,
+              "channels": 42861.875,
+              "hydraulic": 16384.0,
+              "readings": 214508.5625,
+              "repeats": 0.8125,
+              "time": 426.125
+            },
+            "states": {
+              "uncertain": 32
+            },
+            "reachable": 32,
+            "active": 2,
+            "wrong": 0,
+            "matchedNonempty": 0,
+            "recall": null,
+            "recovery": null,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": null,
+              "metres": null
+            }
+          }
+        }
+      },
+      "weak": {
+        "n": 94,
+        "withFault": 94,
+        "truth": 554,
+        "offline": 265,
+        "arms": {
+          "paired": {
+            "hits": 289,
+            "false": 0,
+            "recovered": 0,
+            "matched": 12,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 9.56383,
+              "cost": 96998.81064,
+              "steps": 12.46809,
+              "mobile": 0.0,
+              "channels": 26931.89362,
+              "hydraulic": 0.0,
+              "readings": 80865.62766,
+              "repeats": 0.0,
+              "time": 143.80851
+            },
+            "states": {
+              "partial": 83,
+              "uncertain": 11
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 12,
+            "recall": 0.521661,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.27062,
+              "metres": 3.07499
+            }
+          },
+          "adaptive": {
+            "hits": 381,
+            "false": 0,
+            "recovered": 92,
+            "matched": 23,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 188,
+            "fusion": 0,
+            "avg": {
+              "visits": 9.75532,
+              "cost": 155985.07872,
+              "steps": 13.92553,
+              "mobile": 2.62766,
+              "channels": 43316.7234,
+              "hydraulic": 16384.0,
+              "readings": 215898.43617,
+              "repeats": 0.82979,
+              "time": 508.76596
+            },
+            "states": {
+              "partial": 86,
+              "uncertain": 8
+            },
+            "reachable": 94,
+            "active": 38,
+            "wrong": 0,
+            "matchedNonempty": 23,
+            "recall": 0.687726,
+            "recovery": 0.34717,
+            "byVisit": {
+              "1": 26,
+              "3": 51,
+              "6": 74,
+              "12": 83,
+              "24": 92
+            },
+            "linkedMAE": {
+              "mae": 0.38389,
+              "metres": 3.0201
+            }
+          },
+          "graph": {
+            "hits": 385,
+            "false": 0,
+            "recovered": 96,
+            "matched": 25,
+            "exact": 0,
+            "graph": 94,
+            "changes": 0,
+            "assignments": 188,
+            "fusion": 0,
+            "avg": {
+              "visits": 10.89362,
+              "cost": 155990.31489,
+              "steps": 15.06383,
+              "mobile": 3.76596,
+              "channels": 43316.7234,
+              "hydraulic": 16384.0,
+              "readings": 215906.40426,
+              "repeats": 0.82979,
+              "time": 522.42553
+            },
+            "states": {
+              "partial": 86,
+              "uncertain": 8
+            },
+            "reachable": 94,
+            "active": 38,
+            "wrong": 0,
+            "matchedNonempty": 25,
+            "recall": 0.694946,
+            "recovery": 0.362264,
+            "byVisit": {
+              "1": 19,
+              "3": 37,
+              "6": 64,
+              "12": 82,
+              "24": 96
+            },
+            "linkedMAE": {
+              "mae": 0.37712,
+              "metres": 3.00368
+            }
+          },
+          "hybrid": {
+            "hits": 415,
+            "false": 0,
+            "recovered": 126,
+            "matched": 40,
+            "exact": 0,
+            "graph": 94,
+            "changes": 0,
+            "assignments": 188,
+            "fusion": 164,
+            "avg": {
+              "visits": 10.90426,
+              "cost": 155990.36383,
+              "steps": 15.07447,
+              "mobile": 3.7766,
+              "channels": 43316.7234,
+              "hydraulic": 16384.0,
+              "readings": 215906.47872,
+              "repeats": 0.82979,
+              "time": 522.55319
+            },
+            "states": {
+              "partial": 89,
+              "uncertain": 5
+            },
+            "reachable": 94,
+            "active": 46,
+            "wrong": 0,
+            "matchedNonempty": 40,
+            "recall": 0.749097,
+            "recovery": 0.475472,
+            "byVisit": {
+              "1": 32,
+              "3": 72,
+              "6": 94,
+              "12": 119,
+              "24": 126
+            },
+            "linkedMAE": {
+              "mae": 0.38846,
+              "metres": 3.03793
+            }
+          },
+          "auto": {
+            "hits": 416,
+            "false": 0,
+            "recovered": 127,
+            "matched": 40,
+            "exact": 0,
+            "graph": 94,
+            "changes": 318,
+            "assignments": 475,
+            "fusion": 165,
+            "avg": {
+              "visits": 10.93617,
+              "cost": 155990.51064,
+              "steps": 15.10638,
+              "mobile": 3.80851,
+              "channels": 43316.7234,
+              "hydraulic": 16384.0,
+              "readings": 215906.70213,
+              "repeats": 0.82979,
+              "time": 522.93617
+            },
+            "states": {
+              "partial": 89,
+              "uncertain": 5
+            },
+            "reachable": 94,
+            "active": 45,
+            "wrong": 0,
+            "matchedNonempty": 40,
+            "recall": 0.750903,
+            "recovery": 0.479245,
+            "byVisit": {
+              "1": 32,
+              "3": 72,
+              "6": 94,
+              "12": 118,
+              "24": 127
+            },
+            "linkedMAE": {
+              "mae": 0.39262,
+              "metres": 3.03631
+            }
+          }
+        }
+      },
+      "single": {
+        "n": 32,
+        "withFault": 32,
+        "truth": 32,
+        "offline": 17,
+        "arms": {
+          "paired": {
+            "hits": 15,
+            "false": 0,
+            "recovered": 0,
+            "matched": 15,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 5.59375,
+              "cost": 98420.48125,
+              "steps": 8.28125,
+              "mobile": 0.0,
+              "channels": 27331.875,
+              "hydraulic": 0.0,
+              "readings": 82037.78125,
+              "repeats": 0.0,
+              "time": 94.0
+            },
+            "states": {
+              "partial": 15,
+              "uncertain": 17
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 15,
+            "recall": 0.46875,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.12933,
+              "metres": 2.35793
+            }
+          },
+          "adaptive": {
+            "hits": 20,
+            "false": 0,
+            "recovered": 5,
+            "matched": 20,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 3.0625,
+              "cost": 157395.4,
+              "steps": 7.0625,
+              "mobile": 0.28125,
+              "channels": 43717.03125,
+              "hydraulic": 16384.0,
+              "readings": 217000.15625,
+              "repeats": 1.15625,
+              "time": 426.75
+            },
+            "states": {
+              "partial": 20,
+              "uncertain": 12
+            },
+            "reachable": 32,
+            "active": 5,
+            "wrong": 0,
+            "matchedNonempty": 20,
+            "recall": 0.625,
+            "recovery": 0.294118,
+            "byVisit": {
+              "1": 3,
+              "3": 5,
+              "6": 5,
+              "12": 5,
+              "24": 5
+            },
+            "linkedMAE": {
+              "mae": 0.3505,
+              "metres": 2.42935
+            }
+          },
+          "graph": {
+            "hits": 20,
+            "false": 0,
+            "recovered": 5,
+            "matched": 20,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 3.5,
+              "cost": 157397.4125,
+              "steps": 7.5,
+              "mobile": 0.71875,
+              "channels": 43717.03125,
+              "hydraulic": 16384.0,
+              "readings": 217003.21875,
+              "repeats": 1.15625,
+              "time": 432.0
+            },
+            "states": {
+              "partial": 20,
+              "uncertain": 12
+            },
+            "reachable": 32,
+            "active": 8,
+            "wrong": 0,
+            "matchedNonempty": 20,
+            "recall": 0.625,
+            "recovery": 0.294118,
+            "byVisit": {
+              "1": 2,
+              "3": 3,
+              "6": 5,
+              "12": 5,
+              "24": 5
+            },
+            "linkedMAE": {
+              "mae": 0.379,
+              "metres": 2.22455
+            }
+          },
+          "hybrid": {
+            "hits": 24,
+            "false": 0,
+            "recovered": 9,
+            "matched": 24,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 19,
+            "avg": {
+              "visits": 3.5625,
+              "cost": 157397.7,
+              "steps": 7.5625,
+              "mobile": 0.78125,
+              "channels": 43717.03125,
+              "hydraulic": 16384.0,
+              "readings": 217003.65625,
+              "repeats": 1.15625,
+              "time": 432.75
+            },
+            "states": {
+              "partial": 24,
+              "uncertain": 8
+            },
+            "reachable": 32,
+            "active": 11,
+            "wrong": 0,
+            "matchedNonempty": 24,
+            "recall": 0.75,
+            "recovery": 0.529412,
+            "byVisit": {
+              "1": 5,
+              "3": 8,
+              "6": 9,
+              "12": 9,
+              "24": 9
+            },
+            "linkedMAE": {
+              "mae": 0.36583,
+              "metres": 2.65983
+            }
+          },
+          "auto": {
+            "hits": 24,
+            "false": 0,
+            "recovered": 9,
+            "matched": 24,
+            "exact": 0,
+            "graph": 32,
+            "changes": 35,
+            "assignments": 97,
+            "fusion": 19,
+            "avg": {
+              "visits": 3.46875,
+              "cost": 157397.26875,
+              "steps": 7.46875,
+              "mobile": 0.6875,
+              "channels": 43717.03125,
+              "hydraulic": 16384.0,
+              "readings": 217003.0,
+              "repeats": 1.15625,
+              "time": 431.625
+            },
+            "states": {
+              "partial": 24,
+              "uncertain": 8
+            },
+            "reachable": 32,
+            "active": 10,
+            "wrong": 0,
+            "matchedNonempty": 24,
+            "recall": 0.75,
+            "recovery": 0.529412,
+            "byVisit": {
+              "1": 5,
+              "3": 8,
+              "6": 9,
+              "12": 9,
+              "24": 9
+            },
+            "linkedMAE": {
+              "mae": 0.36583,
+              "metres": 2.65983
+            }
+          }
+        }
+      },
+      "double": {
+        "n": 32,
+        "withFault": 32,
+        "truth": 64,
+        "offline": 31,
+        "arms": {
+          "paired": {
+            "hits": 33,
+            "false": 0,
+            "recovered": 0,
+            "matched": 10,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 5.25,
+              "cost": 98563.125,
+              "steps": 8.03125,
+              "mobile": 0.0,
+              "channels": 27371.9375,
+              "hydraulic": 0.0,
+              "readings": 82155.5625,
+              "repeats": 0.0,
+              "time": 90.8125
+            },
+            "states": {
+              "uncertain": 10,
+              "partial": 22
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 10,
+            "recall": 0.515625,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.18879,
+              "metres": 3.26479
+            }
+          },
+          "adaptive": {
+            "hits": 46,
+            "false": 0,
+            "recovered": 13,
+            "matched": 18,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 4.125,
+              "cost": 157542.7125,
+              "steps": 8.25,
+              "mobile": 0.53125,
+              "channels": 43756.59375,
+              "hydraulic": 16384.0,
+              "readings": 217192.40625,
+              "repeats": 0.65625,
+              "time": 440.75
+            },
+            "states": {
+              "uncertain": 4,
+              "partial": 28
+            },
+            "reachable": 32,
+            "active": 11,
+            "wrong": 0,
+            "matchedNonempty": 18,
+            "recall": 0.71875,
+            "recovery": 0.419355,
+            "byVisit": {
+              "1": 10,
+              "3": 11,
+              "6": 13,
+              "12": 13,
+              "24": 13
+            },
+            "linkedMAE": {
+              "mae": 0.34522,
+              "metres": 3.31307
+            }
+          },
+          "graph": {
+            "hits": 48,
+            "false": 0,
+            "recovered": 15,
+            "matched": 20,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 4.53125,
+              "cost": 157544.58125,
+              "steps": 8.65625,
+              "mobile": 0.9375,
+              "channels": 43756.59375,
+              "hydraulic": 16384.0,
+              "readings": 217195.25,
+              "repeats": 0.65625,
+              "time": 445.625
+            },
+            "states": {
+              "uncertain": 4,
+              "partial": 28
+            },
+            "reachable": 32,
+            "active": 11,
+            "wrong": 0,
+            "matchedNonempty": 20,
+            "recall": 0.75,
+            "recovery": 0.483871,
+            "byVisit": {
+              "1": 8,
+              "3": 10,
+              "6": 13,
+              "12": 15,
+              "24": 15
+            },
+            "linkedMAE": {
+              "mae": 0.35354,
+              "metres": 3.31973
+            }
+          },
+          "hybrid": {
+            "hits": 50,
+            "false": 0,
+            "recovered": 17,
+            "matched": 22,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 22,
+            "avg": {
+              "visits": 4.21875,
+              "cost": 157543.14375,
+              "steps": 8.34375,
+              "mobile": 0.625,
+              "channels": 43756.59375,
+              "hydraulic": 16384.0,
+              "readings": 217193.0625,
+              "repeats": 0.65625,
+              "time": 441.875
+            },
+            "states": {
+              "uncertain": 4,
+              "partial": 28
+            },
+            "reachable": 32,
+            "active": 12,
+            "wrong": 0,
+            "matchedNonempty": 22,
+            "recall": 0.78125,
+            "recovery": 0.548387,
+            "byVisit": {
+              "1": 12,
+              "3": 16,
+              "6": 17,
+              "12": 17,
+              "24": 17
+            },
+            "linkedMAE": {
+              "mae": 0.3396,
+              "metres": 3.2713
+            }
+          },
+          "auto": {
+            "hits": 50,
+            "false": 0,
+            "recovered": 17,
+            "matched": 22,
+            "exact": 0,
+            "graph": 32,
+            "changes": 39,
+            "assignments": 102,
+            "fusion": 22,
+            "avg": {
+              "visits": 4.3125,
+              "cost": 157543.575,
+              "steps": 8.4375,
+              "mobile": 0.71875,
+              "channels": 43756.59375,
+              "hydraulic": 16384.0,
+              "readings": 217193.71875,
+              "repeats": 0.65625,
+              "time": 443.0
+            },
+            "states": {
+              "uncertain": 4,
+              "partial": 28
+            },
+            "reachable": 32,
+            "active": 12,
+            "wrong": 0,
+            "matchedNonempty": 22,
+            "recall": 0.78125,
+            "recovery": 0.548387,
+            "byVisit": {
+              "1": 12,
+              "3": 16,
+              "6": 16,
+              "12": 17,
+              "24": 17
+            },
+            "linkedMAE": {
+              "mae": 0.3396,
+              "metres": 3.2713
+            }
+          }
+        }
+      },
+      "triple": {
+        "n": 32,
+        "withFault": 32,
+        "truth": 96,
+        "offline": 33,
+        "arms": {
+          "paired": {
+            "hits": 63,
+            "false": 0,
+            "recovered": 0,
+            "matched": 8,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 7.75,
+              "cost": 95311.225,
+              "steps": 10.625,
+              "mobile": 0.0,
+              "channels": 26465.4375,
+              "hydraulic": 0.0,
+              "readings": 79453.5625,
+              "repeats": 0.0,
+              "time": 121.75
+            },
+            "states": {
+              "partial": 29,
+              "uncertain": 3
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 8,
+            "recall": 0.65625,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.29746,
+              "metres": 3.55764
+            }
+          },
+          "adaptive": {
+            "hits": 71,
+            "false": 0,
+            "recovered": 8,
+            "matched": 15,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 5.28125,
+              "cost": 154285.08125,
+              "steps": 9.4375,
+              "mobile": 0.4375,
+              "channels": 42850.21875,
+              "hydraulic": 16384.0,
+              "readings": 214490.5,
+              "repeats": 0.78125,
+              "time": 454.9375
+            },
+            "states": {
+              "partial": 30,
+              "uncertain": 2
+            },
+            "reachable": 32,
+            "active": 8,
+            "wrong": 0,
+            "matchedNonempty": 15,
+            "recall": 0.739583,
+            "recovery": 0.242424,
+            "byVisit": {
+              "1": 6,
+              "3": 6,
+              "6": 8,
+              "12": 8,
+              "24": 8
+            },
+            "linkedMAE": {
+              "mae": 0.38437,
+              "metres": 3.44042
+            }
+          },
+          "graph": {
+            "hits": 71,
+            "false": 0,
+            "recovered": 8,
+            "matched": 15,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 6.0,
+              "cost": 154288.3875,
+              "steps": 10.15625,
+              "mobile": 1.15625,
+              "channels": 42850.21875,
+              "hydraulic": 16384.0,
+              "readings": 214495.53125,
+              "repeats": 0.78125,
+              "time": 463.5625
+            },
+            "states": {
+              "partial": 30,
+              "uncertain": 2
+            },
+            "reachable": 32,
+            "active": 10,
+            "wrong": 0,
+            "matchedNonempty": 15,
+            "recall": 0.739583,
+            "recovery": 0.242424,
+            "byVisit": {
+              "1": 3,
+              "3": 5,
+              "6": 6,
+              "12": 8,
+              "24": 8
+            },
+            "linkedMAE": {
+              "mae": 0.38437,
+              "metres": 3.44042
+            }
+          },
+          "hybrid": {
+            "hits": 76,
+            "false": 0,
+            "recovered": 13,
+            "matched": 17,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 26,
+            "avg": {
+              "visits": 5.90625,
+              "cost": 154287.95625,
+              "steps": 10.0625,
+              "mobile": 1.0625,
+              "channels": 42850.21875,
+              "hydraulic": 16384.0,
+              "readings": 214494.875,
+              "repeats": 0.78125,
+              "time": 462.4375
+            },
+            "states": {
+              "partial": 31,
+              "uncertain": 1
+            },
+            "reachable": 32,
+            "active": 13,
+            "wrong": 0,
+            "matchedNonempty": 17,
+            "recall": 0.791667,
+            "recovery": 0.393939,
+            "byVisit": {
+              "1": 7,
+              "3": 10,
+              "6": 12,
+              "12": 13,
+              "24": 13
+            },
+            "linkedMAE": {
+              "mae": 0.36447,
+              "metres": 3.40281
+            }
+          },
+          "auto": {
+            "hits": 76,
+            "false": 0,
+            "recovered": 13,
+            "matched": 17,
+            "exact": 0,
+            "graph": 32,
+            "changes": 64,
+            "assignments": 124,
+            "fusion": 26,
+            "avg": {
+              "visits": 5.9375,
+              "cost": 154288.1,
+              "steps": 10.09375,
+              "mobile": 1.09375,
+              "channels": 42850.21875,
+              "hydraulic": 16384.0,
+              "readings": 214495.09375,
+              "repeats": 0.78125,
+              "time": 462.8125
+            },
+            "states": {
+              "partial": 31,
+              "uncertain": 1
+            },
+            "reachable": 32,
+            "active": 13,
+            "wrong": 0,
+            "matchedNonempty": 17,
+            "recall": 0.791667,
+            "recovery": 0.393939,
+            "byVisit": {
+              "1": 7,
+              "3": 10,
+              "6": 12,
+              "12": 13,
+              "24": 13
+            },
+            "linkedMAE": {
+              "mae": 0.36447,
+              "metres": 3.40281
+            }
+          }
+        }
+      },
+      "many": {
+        "n": 128,
+        "withFault": 128,
+        "truth": 992,
+        "offline": 491,
+        "arms": {
+          "paired": {
+            "hits": 501,
+            "false": 0,
+            "recovered": 0,
+            "matched": 2,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 11.27344,
+              "cost": 97721.17969,
+              "steps": 14.22656,
+              "mobile": 0.0,
+              "channels": 27130.36719,
+              "hydraulic": 0.0,
+              "readings": 81473.01562,
+              "repeats": 0.0,
+              "time": 164.8125
+            },
+            "states": {
+              "partial": 123,
+              "uncertain": 5
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 2,
+            "recall": 0.50504,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.30679,
+              "metres": 3.11243
+            }
+          },
+          "adaptive": {
+            "hits": 702,
+            "false": 0,
+            "recovered": 201,
+            "matched": 30,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 12.58594,
+              "cost": 156712.76719,
+              "steps": 16.85156,
+              "mobile": 3.83594,
+              "channels": 43515.24219,
+              "hydraulic": 16384.0,
+              "readings": 216531.20312,
+              "repeats": 0.875,
+              "time": 543.6875
+            },
+            "states": {
+              "partial": 127,
+              "uncertain": 1
+            },
+            "reachable": 128,
+            "active": 70,
+            "wrong": 0,
+            "matchedNonempty": 30,
+            "recall": 0.707661,
+            "recovery": 0.409369,
+            "byVisit": {
+              "1": 48,
+              "3": 105,
+              "6": 160,
+              "12": 186,
+              "24": 201
+            },
+            "linkedMAE": {
+              "mae": 0.43242,
+              "metres": 3.09521
+            }
+          },
+          "graph": {
+            "hits": 718,
+            "false": 0,
+            "recovered": 217,
+            "matched": 37,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 14.125,
+              "cost": 156719.84687,
+              "steps": 18.39062,
+              "mobile": 5.375,
+              "channels": 43515.24219,
+              "hydraulic": 16384.0,
+              "readings": 216541.97656,
+              "repeats": 0.875,
+              "time": 562.15625
+            },
+            "states": {
+              "partial": 127,
+              "uncertain": 1
+            },
+            "reachable": 128,
+            "active": 72,
+            "wrong": 0,
+            "matchedNonempty": 37,
+            "recall": 0.72379,
+            "recovery": 0.441955,
+            "byVisit": {
+              "1": 41,
+              "3": 85,
+              "6": 136,
+              "12": 181,
+              "24": 217
+            },
+            "linkedMAE": {
+              "mae": 0.42728,
+              "metres": 3.09055
+            }
+          },
+          "hybrid": {
+            "hits": 756,
+            "false": 0,
+            "recovered": 255,
+            "matched": 56,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 302,
+            "avg": {
+              "visits": 13.50781,
+              "cost": 156717.00781,
+              "steps": 17.77344,
+              "mobile": 4.75781,
+              "channels": 43515.24219,
+              "hydraulic": 16384.0,
+              "readings": 216537.65625,
+              "repeats": 0.875,
+              "time": 554.75
+            },
+            "states": {
+              "partial": 127,
+              "uncertain": 1
+            },
+            "reachable": 128,
+            "active": 72,
+            "wrong": 0,
+            "matchedNonempty": 56,
+            "recall": 0.762097,
+            "recovery": 0.519348,
+            "byVisit": {
+              "1": 62,
+              "3": 142,
+              "6": 195,
+              "12": 242,
+              "24": 255
+            },
+            "linkedMAE": {
+              "mae": 0.43667,
+              "metres": 3.12244
+            }
+          },
+          "auto": {
+            "hits": 756,
+            "false": 0,
+            "recovered": 255,
+            "matched": 55,
+            "exact": 0,
+            "graph": 128,
+            "changes": 529,
+            "assignments": 733,
+            "fusion": 303,
+            "avg": {
+              "visits": 13.5625,
+              "cost": 156717.25937,
+              "steps": 17.82812,
+              "mobile": 4.8125,
+              "channels": 43515.24219,
+              "hydraulic": 16384.0,
+              "readings": 216538.03906,
+              "repeats": 0.875,
+              "time": 555.40625
+            },
+            "states": {
+              "partial": 127,
+              "uncertain": 1
+            },
+            "reachable": 128,
+            "active": 72,
+            "wrong": 0,
+            "matchedNonempty": 55,
+            "recall": 0.762097,
+            "recovery": 0.519348,
+            "byVisit": {
+              "1": 61,
+              "3": 143,
+              "6": 196,
+              "12": 240,
+              "24": 255
+            },
+            "linkedMAE": {
+              "mae": 0.43905,
+              "metres": 3.12291
+            }
+          }
+        }
+      },
+      "known": {
+        "n": 256,
+        "withFault": 224,
+        "truth": 1184,
+        "offline": 572,
+        "arms": {
+          "paired": {
+            "hits": 612,
+            "false": 0,
+            "recovered": 0,
+            "matched": 67,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.47266,
+              "cost": 97314.47578,
+              "steps": 11.32031,
+              "mobile": 0.0,
+              "channels": 27020.97266,
+              "hydraulic": 0.0,
+              "readings": 81125.22656,
+              "repeats": 0.0,
+              "time": 130.14844
+            },
+            "states": {
+              "uncertain": 67,
+              "partial": 189
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 35,
+            "recall": 0.516892,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.29512,
+              "metres": 3.14798
+            }
+          },
+          "adaptive": {
+            "hits": 839,
+            "false": 0,
+            "recovered": 227,
+            "matched": 115,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.19922,
+              "cost": 156298.72578,
+              "steps": 12.35938,
+              "mobile": 2.07422,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216164.30859,
+              "repeats": 0.86328,
+              "time": 489.99219
+            },
+            "states": {
+              "uncertain": 51,
+              "partial": 205
+            },
+            "reachable": 256,
+            "active": 94,
+            "wrong": 0,
+            "matchedNonempty": 83,
+            "recall": 0.708615,
+            "recovery": 0.396853,
+            "byVisit": {
+              "1": 67,
+              "3": 127,
+              "6": 186,
+              "12": 212,
+              "24": 227
+            },
+            "linkedMAE": {
+              "mae": 0.42162,
+              "metres": 3.12049
+            }
+          },
+          "graph": {
+            "hits": 857,
+            "false": 0,
+            "recovered": 245,
+            "matched": 124,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 9.16016,
+              "cost": 156303.14609,
+              "steps": 13.32031,
+              "mobile": 3.03906,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216171.03516,
+              "repeats": 0.86328,
+              "time": 501.52344
+            },
+            "states": {
+              "uncertain": 51,
+              "partial": 205
+            },
+            "reachable": 256,
+            "active": 101,
+            "wrong": 0,
+            "matchedNonempty": 92,
+            "recall": 0.723818,
+            "recovery": 0.428322,
+            "byVisit": {
+              "1": 54,
+              "3": 103,
+              "6": 160,
+              "12": 209,
+              "24": 245
+            },
+            "linkedMAE": {
+              "mae": 0.41847,
+              "metres": 3.11216
+            }
+          },
+          "hybrid": {
+            "hits": 906,
+            "false": 0,
+            "recovered": 294,
+            "matched": 151,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 374,
+            "avg": {
+              "visits": 8.83984,
+              "cost": 156301.67266,
+              "steps": 13.0,
+              "mobile": 2.71875,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216168.79297,
+              "repeats": 0.86328,
+              "time": 497.67969
+            },
+            "states": {
+              "uncertain": 46,
+              "partial": 210
+            },
+            "reachable": 256,
+            "active": 110,
+            "wrong": 0,
+            "matchedNonempty": 119,
+            "recall": 0.765203,
+            "recovery": 0.513986,
+            "byVisit": {
+              "1": 86,
+              "3": 176,
+              "6": 233,
+              "12": 281,
+              "24": 294
+            },
+            "linkedMAE": {
+              "mae": 0.42338,
+              "metres": 3.14192
+            }
+          },
+          "auto": {
+            "hits": 906,
+            "false": 0,
+            "recovered": 294,
+            "matched": 150,
+            "exact": 0,
+            "graph": 256,
+            "changes": 686,
+            "assignments": 1139,
+            "fusion": 375,
+            "avg": {
+              "visits": 8.87891,
+              "cost": 156301.85234,
+              "steps": 13.03906,
+              "mobile": 2.75781,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216169.06641,
+              "repeats": 0.86328,
+              "time": 498.14844
+            },
+            "states": {
+              "uncertain": 46,
+              "partial": 210
+            },
+            "reachable": 256,
+            "active": 109,
+            "wrong": 0,
+            "matchedNonempty": 118,
+            "recall": 0.765203,
+            "recovery": 0.513986,
+            "byVisit": {
+              "1": 85,
+              "3": 177,
+              "6": 233,
+              "12": 279,
+              "24": 294
+            },
+            "linkedMAE": {
+              "mae": 0.42537,
+              "metres": 3.14231
+            }
+          }
+        }
+      },
+      "cluster": {
+        "n": 128,
+        "withFault": 112,
+        "truth": 592,
+        "offline": 267,
+        "arms": {
+          "paired": {
+            "hits": 325,
+            "false": 0,
+            "recovered": 0,
+            "matched": 38,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.69531,
+              "cost": 97317.84844,
+              "steps": 11.53125,
+              "mobile": 0.0,
+              "channels": 27021.625,
+              "hydraulic": 0.0,
+              "readings": 81128.74219,
+              "repeats": 0.0,
+              "time": 132.70312
+            },
+            "states": {
+              "uncertain": 31,
+              "partial": 97
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 22,
+            "recall": 0.548986,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.2972,
+              "metres": 3.18446
+            }
+          },
+          "adaptive": {
+            "hits": 328,
+            "false": 0,
+            "recovered": 3,
+            "matched": 38,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 7.625,
+              "cost": 156298.33438,
+              "steps": 11.77344,
+              "mobile": 1.1875,
+              "channels": 43406.46094,
+              "hydraulic": 16384.0,
+              "readings": 216162.16406,
+              "repeats": 0.83594,
+              "time": 482.98438
+            },
+            "states": {
+              "uncertain": 28,
+              "partial": 100
+            },
+            "reachable": 128,
+            "active": 8,
+            "wrong": 0,
+            "matchedNonempty": 22,
+            "recall": 0.554054,
+            "recovery": 0.011236,
+            "byVisit": {
+              "1": 0,
+              "3": 1,
+              "6": 1,
+              "12": 1,
+              "24": 3
+            },
+            "linkedMAE": {
+              "mae": 0.29762,
+              "metres": 3.17863
+            }
+          },
+          "graph": {
+            "hits": 326,
+            "false": 0,
+            "recovered": 1,
+            "matched": 38,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 6.83594,
+              "cost": 156294.70469,
+              "steps": 10.98438,
+              "mobile": 0.40625,
+              "channels": 43406.46094,
+              "hydraulic": 16384.0,
+              "readings": 216156.64062,
+              "repeats": 0.83594,
+              "time": 473.51562
+            },
+            "states": {
+              "uncertain": 28,
+              "partial": 100
+            },
+            "reachable": 128,
+            "active": 11,
+            "wrong": 0,
+            "matchedNonempty": 22,
+            "recall": 0.550676,
+            "recovery": 0.003745,
+            "byVisit": {
+              "1": 0,
+              "3": 1,
+              "6": 1,
+              "12": 1,
+              "24": 1
+            },
+            "linkedMAE": {
+              "mae": 0.29706,
+              "metres": 3.17971
+            }
+          },
+          "hybrid": {
+            "hits": 332,
+            "false": 0,
+            "recovered": 7,
+            "matched": 39,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 45,
+            "avg": {
+              "visits": 6.76562,
+              "cost": 156294.38125,
+              "steps": 10.91406,
+              "mobile": 0.33594,
+              "channels": 43406.46094,
+              "hydraulic": 16384.0,
+              "readings": 216156.14844,
+              "repeats": 0.83594,
+              "time": 472.67188
+            },
+            "states": {
+              "uncertain": 28,
+              "partial": 100
+            },
+            "reachable": 128,
+            "active": 10,
+            "wrong": 0,
+            "matchedNonempty": 23,
+            "recall": 0.560811,
+            "recovery": 0.026217,
+            "byVisit": {
+              "1": 3,
+              "3": 5,
+              "6": 5,
+              "12": 6,
+              "24": 7
+            },
+            "linkedMAE": {
+              "mae": 0.29922,
+              "metres": 3.16078
+            }
+          },
+          "auto": {
+            "hits": 333,
+            "false": 0,
+            "recovered": 8,
+            "matched": 39,
+            "exact": 0,
+            "graph": 128,
+            "changes": 300,
+            "assignments": 553,
+            "fusion": 46,
+            "avg": {
+              "visits": 6.80469,
+              "cost": 156294.56094,
+              "steps": 10.95312,
+              "mobile": 0.375,
+              "channels": 43406.46094,
+              "hydraulic": 16384.0,
+              "readings": 216156.42188,
+              "repeats": 0.83594,
+              "time": 473.14062
+            },
+            "states": {
+              "uncertain": 28,
+              "partial": 100
+            },
+            "reachable": 128,
+            "active": 10,
+            "wrong": 0,
+            "matchedNonempty": 23,
+            "recall": 0.5625,
+            "recovery": 0.029963,
+            "byVisit": {
+              "1": 3,
+              "3": 5,
+              "6": 6,
+              "12": 6,
+              "24": 8
+            },
+            "linkedMAE": {
+              "mae": 0.30468,
+              "metres": 3.15839
+            }
+          }
+        }
+      },
+      "scattered": {
+        "n": 128,
+        "withFault": 112,
+        "truth": 592,
+        "offline": 305,
+        "arms": {
+          "paired": {
+            "hits": 287,
+            "false": 0,
+            "recovered": 0,
+            "matched": 29,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.25,
+              "cost": 97311.10312,
+              "steps": 11.10938,
+              "mobile": 0.0,
+              "channels": 27020.32031,
+              "hydraulic": 0.0,
+              "readings": 81121.71094,
+              "repeats": 0.0,
+              "time": 127.59375
+            },
+            "states": {
+              "uncertain": 36,
+              "partial": 92
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 13,
+            "recall": 0.484797,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.29275,
+              "metres": 3.10667
+            }
+          },
+          "adaptive": {
+            "hits": 511,
+            "false": 0,
+            "recovered": 224,
+            "matched": 77,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.77344,
+              "cost": 156299.11719,
+              "steps": 12.94531,
+              "mobile": 2.96094,
+              "channels": 43405.21094,
+              "hydraulic": 16384.0,
+              "readings": 216166.45312,
+              "repeats": 0.89062,
+              "time": 497.0
+            },
+            "states": {
+              "uncertain": 23,
+              "partial": 105
+            },
+            "reachable": 128,
+            "active": 86,
+            "wrong": 0,
+            "matchedNonempty": 61,
+            "recall": 0.863176,
+            "recovery": 0.734426,
+            "byVisit": {
+              "1": 67,
+              "3": 126,
+              "6": 185,
+              "12": 211,
+              "24": 224
+            },
+            "linkedMAE": {
+              "mae": 0.50122,
+              "metres": 3.08318
+            }
+          },
+          "graph": {
+            "hits": 531,
+            "false": 0,
+            "recovered": 244,
+            "matched": 86,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 11.48438,
+              "cost": 156311.5875,
+              "steps": 15.65625,
+              "mobile": 5.67188,
+              "channels": 43405.21094,
+              "hydraulic": 16384.0,
+              "readings": 216185.42969,
+              "repeats": 0.89062,
+              "time": 529.53125
+            },
+            "states": {
+              "uncertain": 23,
+              "partial": 105
+            },
+            "reachable": 128,
+            "active": 90,
+            "wrong": 0,
+            "matchedNonempty": 70,
+            "recall": 0.896959,
+            "recovery": 0.8,
+            "byVisit": {
+              "1": 54,
+              "3": 102,
+              "6": 159,
+              "12": 208,
+              "24": 244
+            },
+            "linkedMAE": {
+              "mae": 0.49301,
+              "metres": 3.07069
+            }
+          },
+          "hybrid": {
+            "hits": 574,
+            "false": 0,
+            "recovered": 287,
+            "matched": 112,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 329,
+            "avg": {
+              "visits": 10.91406,
+              "cost": 156308.96406,
+              "steps": 15.08594,
+              "mobile": 5.10156,
+              "channels": 43405.21094,
+              "hydraulic": 16384.0,
+              "readings": 216181.4375,
+              "repeats": 0.89062,
+              "time": 522.6875
+            },
+            "states": {
+              "uncertain": 18,
+              "partial": 110
+            },
+            "reachable": 128,
+            "active": 100,
+            "wrong": 0,
+            "matchedNonempty": 96,
+            "recall": 0.969595,
+            "recovery": 0.940984,
+            "byVisit": {
+              "1": 83,
+              "3": 171,
+              "6": 228,
+              "12": 275,
+              "24": 287
+            },
+            "linkedMAE": {
+              "mae": 0.49519,
+              "metres": 3.13102
+            }
+          },
+          "auto": {
+            "hits": 573,
+            "false": 0,
+            "recovered": 286,
+            "matched": 111,
+            "exact": 0,
+            "graph": 128,
+            "changes": 386,
+            "assignments": 586,
+            "fusion": 329,
+            "avg": {
+              "visits": 10.95312,
+              "cost": 156309.14375,
+              "steps": 15.125,
+              "mobile": 5.14062,
+              "channels": 43405.21094,
+              "hydraulic": 16384.0,
+              "readings": 216181.71094,
+              "repeats": 0.89062,
+              "time": 523.15625
+            },
+            "states": {
+              "uncertain": 18,
+              "partial": 110
+            },
+            "reachable": 128,
+            "active": 99,
+            "wrong": 0,
+            "matchedNonempty": 95,
+            "recall": 0.967905,
+            "recovery": 0.937705,
+            "byVisit": {
+              "1": 82,
+              "3": 172,
+              "6": 227,
+              "12": 273,
+              "24": 286
+            },
+            "linkedMAE": {
+              "mae": 0.4955,
+              "metres": 3.13296
+            }
+          }
+        }
+      },
+      "1x": {
+        "n": 86,
+        "withFault": 74,
+        "truth": 394,
+        "offline": 185,
+        "arms": {
+          "paired": {
+            "hits": 209,
+            "false": 0,
+            "recovered": 0,
+            "matched": 23,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 4.12791,
+              "cost": 63426.96047,
+              "steps": 6.67442,
+              "mobile": 0.0,
+              "channels": 17613.32558,
+              "hydraulic": 0.0,
+              "readings": 52871.87209,
+              "repeats": 0.0,
+              "time": 75.0
+            },
+            "states": {
+              "uncertain": 22,
+              "partial": 64
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 11,
+            "recall": 0.530457,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.1855,
+              "metres": 2.13652
+            }
+          },
+          "adaptive": {
+            "hits": 290,
+            "false": 0,
+            "recovered": 81,
+            "matched": 43,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 0,
+            "avg": {
+              "visits": 6.63953,
+              "cost": 122420.91395,
+              "steps": 10.18605,
+              "mobile": 2.51163,
+              "channels": 33997.32558,
+              "hydraulic": 16384.0,
+              "readings": 187906.52326,
+              "repeats": 0.0,
+              "time": 465.13953
+            },
+            "states": {
+              "uncertain": 18,
+              "partial": 68
+            },
+            "reachable": 86,
+            "active": 32,
+            "wrong": 0,
+            "matchedNonempty": 31,
+            "recall": 0.736041,
+            "recovery": 0.437838,
+            "byVisit": {
+              "1": 22,
+              "3": 46,
+              "6": 68,
+              "12": 78,
+              "24": 81
+            },
+            "linkedMAE": {
+              "mae": 0.26707,
+              "metres": 2.12196
+            }
+          },
+          "graph": {
+            "hits": 290,
+            "false": 0,
+            "recovered": 81,
+            "matched": 44,
+            "exact": 0,
+            "graph": 86,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 0,
+            "avg": {
+              "visits": 6.9186,
+              "cost": 122422.19767,
+              "steps": 10.46512,
+              "mobile": 2.7907,
+              "channels": 33997.32558,
+              "hydraulic": 16384.0,
+              "readings": 187908.47674,
+              "repeats": 0.0,
+              "time": 468.48837
+            },
+            "states": {
+              "uncertain": 19,
+              "partial": 67
+            },
+            "reachable": 86,
+            "active": 34,
+            "wrong": 0,
+            "matchedNonempty": 32,
+            "recall": 0.736041,
+            "recovery": 0.437838,
+            "byVisit": {
+              "1": 15,
+              "3": 34,
+              "6": 52,
+              "12": 70,
+              "24": 81
+            },
+            "linkedMAE": {
+              "mae": 0.262,
+              "metres": 2.11812
+            }
+          },
+          "hybrid": {
+            "hits": 305,
+            "false": 0,
+            "recovered": 96,
+            "matched": 52,
+            "exact": 0,
+            "graph": 86,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 121,
+            "avg": {
+              "visits": 6.55814,
+              "cost": 122420.53953,
+              "steps": 10.10465,
+              "mobile": 2.43023,
+              "channels": 33997.32558,
+              "hydraulic": 16384.0,
+              "readings": 187905.95349,
+              "repeats": 0.0,
+              "time": 464.16279
+            },
+            "states": {
+              "uncertain": 16,
+              "partial": 70
+            },
+            "reachable": 86,
+            "active": 36,
+            "wrong": 0,
+            "matchedNonempty": 40,
+            "recall": 0.774112,
+            "recovery": 0.518919,
+            "byVisit": {
+              "1": 27,
+              "3": 60,
+              "6": 79,
+              "12": 95,
+              "24": 96
+            },
+            "linkedMAE": {
+              "mae": 0.2578,
+              "metres": 2.14373
+            }
+          },
+          "auto": {
+            "hits": 305,
+            "false": 0,
+            "recovered": 96,
+            "matched": 52,
+            "exact": 0,
+            "graph": 86,
+            "changes": 181,
+            "assignments": 334,
+            "fusion": 121,
+            "avg": {
+              "visits": 6.46512,
+              "cost": 122420.11163,
+              "steps": 10.01163,
+              "mobile": 2.33721,
+              "channels": 33997.32558,
+              "hydraulic": 16384.0,
+              "readings": 187905.30233,
+              "repeats": 0.0,
+              "time": 463.04651
+            },
+            "states": {
+              "uncertain": 16,
+              "partial": 70
+            },
+            "reachable": 86,
+            "active": 36,
+            "wrong": 0,
+            "matchedNonempty": 40,
+            "recall": 0.774112,
+            "recovery": 0.518919,
+            "byVisit": {
+              "1": 28,
+              "3": 60,
+              "6": 82,
+              "12": 95,
+              "24": 96
+            },
+            "linkedMAE": {
+              "mae": 0.2578,
+              "metres": 2.14373
+            }
+          }
+        }
+      },
+      "1.5x": {
+        "n": 86,
+        "withFault": 76,
+        "truth": 404,
+        "offline": 195,
+        "arms": {
+          "paired": {
+            "hits": 209,
+            "false": 0,
+            "recovered": 0,
+            "matched": 21,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 6.16279,
+              "cost": 112954.61395,
+              "steps": 9.16279,
+              "mobile": 0.0,
+              "channels": 31368.40698,
+              "hydraulic": 0.0,
+              "readings": 94151.36047,
+              "repeats": 0.0,
+              "time": 103.95349
+            },
+            "states": {
+              "partial": 66,
+              "uncertain": 20
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 11,
+            "recall": 0.517327,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.28454,
+              "metres": 3.07962
+            }
+          },
+          "adaptive": {
+            "hits": 283,
+            "false": 0,
+            "recovered": 74,
+            "matched": 35,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 0,
+            "avg": {
+              "visits": 7.77907,
+              "cost": 171944.44884,
+              "steps": 11.77907,
+              "mobile": 1.61628,
+              "channels": 47752.40698,
+              "hydraulic": 16384.0,
+              "readings": 229211.27907,
+              "repeats": 0.0,
+              "time": 483.34884
+            },
+            "states": {
+              "partial": 70,
+              "uncertain": 16
+            },
+            "reachable": 86,
+            "active": 30,
+            "wrong": 0,
+            "matchedNonempty": 25,
+            "recall": 0.700495,
+            "recovery": 0.379487,
+            "byVisit": {
+              "1": 22,
+              "3": 44,
+              "6": 59,
+              "12": 70,
+              "24": 74
+            },
+            "linkedMAE": {
+              "mae": 0.43255,
+              "metres": 3.1372
+            }
+          },
+          "graph": {
+            "hits": 291,
+            "false": 0,
+            "recovered": 82,
+            "matched": 40,
+            "exact": 0,
+            "graph": 86,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.84884,
+              "cost": 171949.36977,
+              "steps": 12.84884,
+              "mobile": 2.68605,
+              "channels": 47752.40698,
+              "hydraulic": 16384.0,
+              "readings": 229218.76744,
+              "repeats": 0.0,
+              "time": 496.18605
+            },
+            "states": {
+              "partial": 71,
+              "uncertain": 15
+            },
+            "reachable": 86,
+            "active": 32,
+            "wrong": 0,
+            "matchedNonempty": 30,
+            "recall": 0.720297,
+            "recovery": 0.420513,
+            "byVisit": {
+              "1": 21,
+              "3": 39,
+              "6": 59,
+              "12": 73,
+              "24": 82
+            },
+            "linkedMAE": {
+              "mae": 0.43206,
+              "metres": 3.12361
+            }
+          },
+          "hybrid": {
+            "hits": 308,
+            "false": 0,
+            "recovered": 99,
+            "matched": 49,
+            "exact": 0,
+            "graph": 86,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 125,
+            "avg": {
+              "visits": 8.76744,
+              "cost": 171948.99535,
+              "steps": 12.76744,
+              "mobile": 2.60465,
+              "channels": 47752.40698,
+              "hydraulic": 16384.0,
+              "readings": 229218.19767,
+              "repeats": 0.0,
+              "time": 495.2093
+            },
+            "states": {
+              "partial": 72,
+              "uncertain": 14
+            },
+            "reachable": 86,
+            "active": 38,
+            "wrong": 0,
+            "matchedNonempty": 39,
+            "recall": 0.762376,
+            "recovery": 0.507692,
+            "byVisit": {
+              "1": 29,
+              "3": 61,
+              "6": 81,
+              "12": 93,
+              "24": 99
+            },
+            "linkedMAE": {
+              "mae": 0.43412,
+              "metres": 3.12025
+            }
+          },
+          "auto": {
+            "hits": 308,
+            "false": 0,
+            "recovered": 99,
+            "matched": 48,
+            "exact": 0,
+            "graph": 86,
+            "changes": 217,
+            "assignments": 375,
+            "fusion": 126,
+            "avg": {
+              "visits": 8.72093,
+              "cost": 171948.7814,
+              "steps": 12.72093,
+              "mobile": 2.55814,
+              "channels": 47752.40698,
+              "hydraulic": 16384.0,
+              "readings": 229217.87209,
+              "repeats": 0.0,
+              "time": 494.65116
+            },
+            "states": {
+              "partial": 72,
+              "uncertain": 14
+            },
+            "reachable": 86,
+            "active": 37,
+            "wrong": 0,
+            "matchedNonempty": 38,
+            "recall": 0.762376,
+            "recovery": 0.507692,
+            "byVisit": {
+              "1": 29,
+              "3": 61,
+              "6": 80,
+              "12": 94,
+              "24": 99
+            },
+            "linkedMAE": {
+              "mae": 0.43997,
+              "metres": 3.12139
+            }
+          }
+        }
+      },
+      "2x": {
+        "n": 84,
+        "withFault": 74,
+        "truth": 386,
+        "offline": 192,
+        "arms": {
+          "paired": {
+            "hits": 194,
+            "false": 0,
+            "recovered": 0,
+            "matched": 23,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 15.28571,
+              "cost": 115996.31429,
+              "steps": 18.28571,
+              "mobile": 0.0,
+              "channels": 32201.66667,
+              "hydraulic": 0.0,
+              "readings": 96715.0,
+              "repeats": 0.0,
+              "time": 213.42857
+            },
+            "states": {
+              "uncertain": 25,
+              "partial": 59
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 13,
+            "recall": 0.502591,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.42459,
+              "metres": 4.3113
+            }
+          },
+          "adaptive": {
+            "hits": 266,
+            "false": 0,
+            "recovered": 72,
+            "matched": 37,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 168,
+            "fusion": 0,
+            "avg": {
+              "visits": 10.22619,
+              "cost": 174964.9119,
+              "steps": 15.17857,
+              "mobile": 2.09524,
+              "channels": 48588.29762,
+              "hydraulic": 16384.0,
+              "readings": 231737.28571,
+              "repeats": 2.63095,
+              "time": 522.2381
+            },
+            "states": {
+              "uncertain": 17,
+              "partial": 67
+            },
+            "reachable": 84,
+            "active": 32,
+            "wrong": 0,
+            "matchedNonempty": 27,
+            "recall": 0.689119,
+            "recovery": 0.375,
+            "byVisit": {
+              "1": 23,
+              "3": 37,
+              "6": 59,
+              "12": 64,
+              "24": 72
+            },
+            "linkedMAE": {
+              "mae": 0.5785,
+              "metres": 4.19135
+            }
+          },
+          "graph": {
+            "hits": 276,
+            "false": 0,
+            "recovered": 82,
+            "matched": 40,
+            "exact": 0,
+            "graph": 84,
+            "changes": 0,
+            "assignments": 168,
+            "fusion": 0,
+            "avg": {
+              "visits": 11.77381,
+              "cost": 174972.03095,
+              "steps": 16.72619,
+              "mobile": 3.65476,
+              "channels": 48588.29762,
+              "hydraulic": 16384.0,
+              "readings": 231748.11905,
+              "repeats": 2.63095,
+              "time": 540.80952
+            },
+            "states": {
+              "uncertain": 17,
+              "partial": 67
+            },
+            "reachable": 84,
+            "active": 35,
+            "wrong": 0,
+            "matchedNonempty": 30,
+            "recall": 0.715026,
+            "recovery": 0.427083,
+            "byVisit": {
+              "1": 18,
+              "3": 30,
+              "6": 49,
+              "12": 66,
+              "24": 82
+            },
+            "linkedMAE": {
+              "mae": 0.56855,
+              "metres": 4.14454
+            }
+          },
+          "hybrid": {
+            "hits": 293,
+            "false": 0,
+            "recovered": 99,
+            "matched": 50,
+            "exact": 0,
+            "graph": 84,
+            "changes": 0,
+            "assignments": 168,
+            "fusion": 128,
+            "avg": {
+              "visits": 11.25,
+              "cost": 174969.62143,
+              "steps": 16.20238,
+              "mobile": 3.13095,
+              "channels": 48588.29762,
+              "hydraulic": 16384.0,
+              "readings": 231744.45238,
+              "repeats": 2.63095,
+              "time": 534.52381
+            },
+            "states": {
+              "uncertain": 16,
+              "partial": 68
+            },
+            "reachable": 84,
+            "active": 36,
+            "wrong": 0,
+            "matchedNonempty": 40,
+            "recall": 0.759067,
+            "recovery": 0.515625,
+            "byVisit": {
+              "1": 30,
+              "3": 55,
+              "6": 73,
+              "12": 93,
+              "24": 99
+            },
+            "linkedMAE": {
+              "mae": 0.58444,
+              "metres": 4.20378
+            }
+          },
+          "auto": {
+            "hits": 293,
+            "false": 0,
+            "recovered": 99,
+            "matched": 50,
+            "exact": 0,
+            "graph": 84,
+            "changes": 288,
+            "assignments": 430,
+            "fusion": 128,
+            "avg": {
+              "visits": 11.5119,
+              "cost": 174970.82619,
+              "steps": 16.46429,
+              "mobile": 3.39286,
+              "channels": 48588.29762,
+              "hydraulic": 16384.0,
+              "readings": 231746.28571,
+              "repeats": 2.63095,
+              "time": 537.66667
+            },
+            "states": {
+              "uncertain": 16,
+              "partial": 68
+            },
+            "reachable": 84,
+            "active": 36,
+            "wrong": 0,
+            "matchedNonempty": 40,
+            "recall": 0.759067,
+            "recovery": 0.515625,
+            "byVisit": {
+              "1": 28,
+              "3": 56,
+              "6": 71,
+              "12": 90,
+              "24": 99
+            },
+            "linkedMAE": {
+              "mae": 0.58444,
+              "metres": 4.20378
+            }
+          }
+        }
+      },
+      "50": {
+        "n": 256,
+        "withFault": 224,
+        "truth": 1184,
+        "offline": 572,
+        "arms": {
+          "paired": {
+            "hits": 612,
+            "false": 0,
+            "recovered": 0,
+            "matched": 67,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.47266,
+              "cost": 97314.47578,
+              "steps": 11.32031,
+              "mobile": 0.0,
+              "channels": 27020.97266,
+              "hydraulic": 0.0,
+              "readings": 81125.22656,
+              "repeats": 0.0,
+              "time": 130.14844
+            },
+            "states": {
+              "uncertain": 67,
+              "partial": 189
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 35,
+            "recall": 0.516892,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.29512,
+              "metres": 3.14798
+            }
+          },
+          "adaptive": {
+            "hits": 839,
+            "false": 0,
+            "recovered": 227,
+            "matched": 115,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.19922,
+              "cost": 156298.72578,
+              "steps": 12.35938,
+              "mobile": 2.07422,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216164.30859,
+              "repeats": 0.86328,
+              "time": 489.99219
+            },
+            "states": {
+              "uncertain": 51,
+              "partial": 205
+            },
+            "reachable": 256,
+            "active": 94,
+            "wrong": 0,
+            "matchedNonempty": 83,
+            "recall": 0.708615,
+            "recovery": 0.396853,
+            "byVisit": {
+              "1": 67,
+              "3": 127,
+              "6": 186,
+              "12": 212,
+              "24": 227
+            },
+            "linkedMAE": {
+              "mae": 0.42162,
+              "metres": 3.12049
+            }
+          },
+          "graph": {
+            "hits": 857,
+            "false": 0,
+            "recovered": 245,
+            "matched": 124,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 9.16016,
+              "cost": 156303.14609,
+              "steps": 13.32031,
+              "mobile": 3.03906,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216171.03516,
+              "repeats": 0.86328,
+              "time": 501.52344
+            },
+            "states": {
+              "uncertain": 51,
+              "partial": 205
+            },
+            "reachable": 256,
+            "active": 101,
+            "wrong": 0,
+            "matchedNonempty": 92,
+            "recall": 0.723818,
+            "recovery": 0.428322,
+            "byVisit": {
+              "1": 54,
+              "3": 103,
+              "6": 160,
+              "12": 209,
+              "24": 245
+            },
+            "linkedMAE": {
+              "mae": 0.41847,
+              "metres": 3.11216
+            }
+          },
+          "hybrid": {
+            "hits": 906,
+            "false": 0,
+            "recovered": 294,
+            "matched": 151,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 374,
+            "avg": {
+              "visits": 8.83984,
+              "cost": 156301.67266,
+              "steps": 13.0,
+              "mobile": 2.71875,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216168.79297,
+              "repeats": 0.86328,
+              "time": 497.67969
+            },
+            "states": {
+              "uncertain": 46,
+              "partial": 210
+            },
+            "reachable": 256,
+            "active": 110,
+            "wrong": 0,
+            "matchedNonempty": 119,
+            "recall": 0.765203,
+            "recovery": 0.513986,
+            "byVisit": {
+              "1": 86,
+              "3": 176,
+              "6": 233,
+              "12": 281,
+              "24": 294
+            },
+            "linkedMAE": {
+              "mae": 0.42338,
+              "metres": 3.14192
+            }
+          },
+          "auto": {
+            "hits": 906,
+            "false": 0,
+            "recovered": 294,
+            "matched": 150,
+            "exact": 0,
+            "graph": 256,
+            "changes": 686,
+            "assignments": 1139,
+            "fusion": 375,
+            "avg": {
+              "visits": 8.87891,
+              "cost": 156301.85234,
+              "steps": 13.03906,
+              "mobile": 2.75781,
+              "channels": 43405.83594,
+              "hydraulic": 16384.0,
+              "readings": 216169.06641,
+              "repeats": 0.86328,
+              "time": 498.14844
+            },
+            "states": {
+              "uncertain": 46,
+              "partial": 210
+            },
+            "reachable": 256,
+            "active": 109,
+            "wrong": 0,
+            "matchedNonempty": 118,
+            "recall": 0.765203,
+            "recovery": 0.513986,
+            "byVisit": {
+              "1": 85,
+              "3": 177,
+              "6": 233,
+              "12": 279,
+              "24": 294
+            },
+            "linkedMAE": {
+              "mae": 0.42537,
+              "metres": 3.14231
+            }
+          }
+        }
+      }
+    },
+    "drain": {
+      "all": {
+        "n": 256,
+        "withFault": 224,
+        "truth": 1184,
+        "offline": 588,
+        "arms": {
+          "paired": {
+            "hits": 596,
+            "false": 0,
+            "recovered": 0,
+            "matched": 69,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 13.94922,
+              "cost": 213685.01641,
+              "steps": 16.91406,
+              "mobile": 0.0,
+              "channels": 59339.125,
+              "hydraulic": 0.0,
+              "readings": 381028.86719,
+              "repeats": 0.0,
+              "time": 197.03906
+            },
+            "states": {
+              "uncertain": 105,
+              "partial": 151
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 37,
+            "recall": 0.503378,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.28335,
+              "metres": 3.07731
+            }
+          },
+          "adaptive": {
+            "hits": 676,
+            "false": 0,
+            "recovered": 80,
+            "matched": 81,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 16.89844,
+              "cost": 272690.74219,
+              "steps": 21.29297,
+              "mobile": 10.69531,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516109.60156,
+              "repeats": 2.71094,
+              "time": 596.72656
+            },
+            "states": {
+              "uncertain": 58,
+              "partial": 198
+            },
+            "reachable": 256,
+            "active": 180,
+            "wrong": 0,
+            "matchedNonempty": 49,
+            "recall": 0.570946,
+            "recovery": 0.136054,
+            "byVisit": {
+              "1": 43,
+              "3": 67,
+              "6": 75,
+              "12": 79,
+              "24": 80
+            },
+            "linkedMAE": {
+              "mae": 0.35402,
+              "metres": 3.06568
+            }
+          },
+          "graph": {
+            "hits": 664,
+            "false": 0,
+            "recovered": 68,
+            "matched": 78,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 18.06641,
+              "cost": 272696.11484,
+              "steps": 22.46094,
+              "mobile": 11.87891,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516121.28125,
+              "repeats": 2.71094,
+              "time": 610.74219
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 209,
+            "wrong": 0,
+            "matchedNonempty": 46,
+            "recall": 0.560811,
+            "recovery": 0.115646,
+            "byVisit": {
+              "1": 32,
+              "3": 49,
+              "6": 58,
+              "12": 65,
+              "24": 68
+            },
+            "linkedMAE": {
+              "mae": 0.34322,
+              "metres": 3.0674
+            }
+          },
+          "hybrid": {
+            "hits": 679,
+            "false": 0,
+            "recovered": 83,
+            "matched": 83,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 319,
+            "avg": {
+              "visits": 17.15234,
+              "cost": 272691.91016,
+              "steps": 21.54688,
+              "mobile": 10.96094,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516112.14062,
+              "repeats": 2.71094,
+              "time": 599.77344
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 202,
+            "wrong": 0,
+            "matchedNonempty": 51,
+            "recall": 0.57348,
+            "recovery": 0.141156,
+            "byVisit": {
+              "1": 47,
+              "3": 64,
+              "6": 71,
+              "12": 80,
+              "24": 83
+            },
+            "linkedMAE": {
+              "mae": 0.35391,
+              "metres": 3.06294
+            }
+          },
+          "auto": {
+            "hits": 677,
+            "false": 0,
+            "recovered": 81,
+            "matched": 81,
+            "exact": 0,
+            "graph": 256,
+            "changes": 1922,
+            "assignments": 2421,
+            "fusion": 317,
+            "avg": {
+              "visits": 17.13672,
+              "cost": 272691.83828,
+              "steps": 21.53125,
+              "mobile": 10.94531,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516111.98438,
+              "repeats": 2.71094,
+              "time": 599.58594
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 193,
+            "wrong": 0,
+            "matchedNonempty": 49,
+            "recall": 0.571791,
+            "recovery": 0.137755,
+            "byVisit": {
+              "1": 48,
+              "3": 64,
+              "6": 74,
+              "12": 76,
+              "24": 81
+            },
+            "linkedMAE": {
+              "mae": 0.35118,
+              "metres": 3.05947
+            }
+          }
+        }
+      },
+      "partial": {
+        "n": 256,
+        "withFault": 224,
+        "truth": 1184,
+        "offline": 588,
+        "arms": {
+          "paired": {
+            "hits": 596,
+            "false": 0,
+            "recovered": 0,
+            "matched": 69,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 13.94922,
+              "cost": 213685.01641,
+              "steps": 16.91406,
+              "mobile": 0.0,
+              "channels": 59339.125,
+              "hydraulic": 0.0,
+              "readings": 381028.86719,
+              "repeats": 0.0,
+              "time": 197.03906
+            },
+            "states": {
+              "uncertain": 105,
+              "partial": 151
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 37,
+            "recall": 0.503378,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.28335,
+              "metres": 3.07731
+            }
+          },
+          "adaptive": {
+            "hits": 676,
+            "false": 0,
+            "recovered": 80,
+            "matched": 81,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 16.89844,
+              "cost": 272690.74219,
+              "steps": 21.29297,
+              "mobile": 10.69531,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516109.60156,
+              "repeats": 2.71094,
+              "time": 596.72656
+            },
+            "states": {
+              "uncertain": 58,
+              "partial": 198
+            },
+            "reachable": 256,
+            "active": 180,
+            "wrong": 0,
+            "matchedNonempty": 49,
+            "recall": 0.570946,
+            "recovery": 0.136054,
+            "byVisit": {
+              "1": 43,
+              "3": 67,
+              "6": 75,
+              "12": 79,
+              "24": 80
+            },
+            "linkedMAE": {
+              "mae": 0.35402,
+              "metres": 3.06568
+            }
+          },
+          "graph": {
+            "hits": 664,
+            "false": 0,
+            "recovered": 68,
+            "matched": 78,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 18.06641,
+              "cost": 272696.11484,
+              "steps": 22.46094,
+              "mobile": 11.87891,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516121.28125,
+              "repeats": 2.71094,
+              "time": 610.74219
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 209,
+            "wrong": 0,
+            "matchedNonempty": 46,
+            "recall": 0.560811,
+            "recovery": 0.115646,
+            "byVisit": {
+              "1": 32,
+              "3": 49,
+              "6": 58,
+              "12": 65,
+              "24": 68
+            },
+            "linkedMAE": {
+              "mae": 0.34322,
+              "metres": 3.0674
+            }
+          },
+          "hybrid": {
+            "hits": 679,
+            "false": 0,
+            "recovered": 83,
+            "matched": 83,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 319,
+            "avg": {
+              "visits": 17.15234,
+              "cost": 272691.91016,
+              "steps": 21.54688,
+              "mobile": 10.96094,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516112.14062,
+              "repeats": 2.71094,
+              "time": 599.77344
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 202,
+            "wrong": 0,
+            "matchedNonempty": 51,
+            "recall": 0.57348,
+            "recovery": 0.141156,
+            "byVisit": {
+              "1": 47,
+              "3": 64,
+              "6": 71,
+              "12": 80,
+              "24": 83
+            },
+            "linkedMAE": {
+              "mae": 0.35391,
+              "metres": 3.06294
+            }
+          },
+          "auto": {
+            "hits": 677,
+            "false": 0,
+            "recovered": 81,
+            "matched": 81,
+            "exact": 0,
+            "graph": 256,
+            "changes": 1922,
+            "assignments": 2421,
+            "fusion": 317,
+            "avg": {
+              "visits": 17.13672,
+              "cost": 272691.83828,
+              "steps": 21.53125,
+              "mobile": 10.94531,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516111.98438,
+              "repeats": 2.71094,
+              "time": 599.58594
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 193,
+            "wrong": 0,
+            "matchedNonempty": 49,
+            "recall": 0.571791,
+            "recovery": 0.137755,
+            "byVisit": {
+              "1": 48,
+              "3": 64,
+              "6": 74,
+              "12": 76,
+              "24": 81
+            },
+            "linkedMAE": {
+              "mae": 0.35118,
+              "metres": 3.05947
+            }
+          }
+        }
+      },
+      "faulted": {
+        "n": 224,
+        "withFault": 224,
+        "truth": 1184,
+        "offline": 588,
+        "arms": {
+          "paired": {
+            "hits": 596,
+            "false": 0,
+            "recovered": 0,
+            "matched": 37,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 14.77232,
+              "cost": 214273.91518,
+              "steps": 17.74107,
+              "mobile": 0.0,
+              "channels": 59501.65625,
+              "hydraulic": 0.0,
+              "readings": 381524.69196,
+              "repeats": 0.0,
+              "time": 206.95536
+            },
+            "states": {
+              "partial": 151,
+              "uncertain": 73
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 37,
+            "recall": 0.503378,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.28335,
+              "metres": 3.07731
+            }
+          },
+          "adaptive": {
+            "hits": 676,
+            "false": 0,
+            "recovered": 80,
+            "matched": 49,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 448,
+            "fusion": 0,
+            "avg": {
+              "visits": 17.3125,
+              "cost": 273277.99643,
+              "steps": 21.70536,
+              "mobile": 10.66071,
+              "channels": 75888.43304,
+              "hydraulic": 16384.0,
+              "readings": 516601.79911,
+              "repeats": 2.77679,
+              "time": 601.67857
+            },
+            "states": {
+              "partial": 198,
+              "uncertain": 26
+            },
+            "reachable": 224,
+            "active": 158,
+            "wrong": 0,
+            "matchedNonempty": 49,
+            "recall": 0.570946,
+            "recovery": 0.136054,
+            "byVisit": {
+              "1": 43,
+              "3": 67,
+              "6": 75,
+              "12": 79,
+              "24": 80
+            },
+            "linkedMAE": {
+              "mae": 0.35402,
+              "metres": 3.06568
+            }
+          },
+          "graph": {
+            "hits": 664,
+            "false": 0,
+            "recovered": 68,
+            "matched": 46,
+            "exact": 0,
+            "graph": 224,
+            "changes": 0,
+            "assignments": 448,
+            "fusion": 0,
+            "avg": {
+              "visits": 18.53125,
+              "cost": 273283.60268,
+              "steps": 22.92411,
+              "mobile": 11.89286,
+              "channels": 75888.43304,
+              "hydraulic": 16384.0,
+              "readings": 516613.98661,
+              "repeats": 2.77679,
+              "time": 616.30357
+            },
+            "states": {
+              "partial": 199,
+              "uncertain": 25
+            },
+            "reachable": 224,
+            "active": 183,
+            "wrong": 0,
+            "matchedNonempty": 46,
+            "recall": 0.560811,
+            "recovery": 0.115646,
+            "byVisit": {
+              "1": 32,
+              "3": 49,
+              "6": 58,
+              "12": 65,
+              "24": 68
+            },
+            "linkedMAE": {
+              "mae": 0.34322,
+              "metres": 3.0674
+            }
+          },
+          "hybrid": {
+            "hits": 679,
+            "false": 0,
+            "recovered": 83,
+            "matched": 51,
+            "exact": 0,
+            "graph": 224,
+            "changes": 0,
+            "assignments": 448,
+            "fusion": 287,
+            "avg": {
+              "visits": 17.52232,
+              "cost": 273278.96161,
+              "steps": 21.91518,
+              "mobile": 10.87946,
+              "channels": 75888.43304,
+              "hydraulic": 16384.0,
+              "readings": 516603.89732,
+              "repeats": 2.77679,
+              "time": 604.19643
+            },
+            "states": {
+              "partial": 199,
+              "uncertain": 25
+            },
+            "reachable": 224,
+            "active": 176,
+            "wrong": 0,
+            "matchedNonempty": 51,
+            "recall": 0.57348,
+            "recovery": 0.141156,
+            "byVisit": {
+              "1": 47,
+              "3": 64,
+              "6": 71,
+              "12": 80,
+              "24": 83
+            },
+            "linkedMAE": {
+              "mae": 0.35391,
+              "metres": 3.06294
+            }
+          },
+          "auto": {
+            "hits": 677,
+            "false": 0,
+            "recovered": 81,
+            "matched": 49,
+            "exact": 0,
+            "graph": 224,
+            "changes": 1712,
+            "assignments": 2147,
+            "fusion": 285,
+            "avg": {
+              "visits": 17.47321,
+              "cost": 273278.73571,
+              "steps": 21.86607,
+              "mobile": 10.83036,
+              "channels": 75888.43304,
+              "hydraulic": 16384.0,
+              "readings": 516603.40625,
+              "repeats": 2.77679,
+              "time": 603.60714
+            },
+            "states": {
+              "partial": 199,
+              "uncertain": 25
+            },
+            "reachable": 224,
+            "active": 166,
+            "wrong": 0,
+            "matchedNonempty": 49,
+            "recall": 0.571791,
+            "recovery": 0.137755,
+            "byVisit": {
+              "1": 48,
+              "3": 64,
+              "6": 74,
+              "12": 76,
+              "24": 81
+            },
+            "linkedMAE": {
+              "mae": 0.35118,
+              "metres": 3.05947
+            }
+          }
+        }
+      },
+      "healthy": {
+        "n": 32,
+        "withFault": 0,
+        "truth": 0,
+        "offline": 0,
+        "arms": {
+          "paired": {
+            "hits": 0,
+            "false": 0,
+            "recovered": 0,
+            "matched": 32,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.1875,
+              "cost": 209562.725,
+              "steps": 11.125,
+              "mobile": 0.0,
+              "channels": 58201.40625,
+              "hydraulic": 0.0,
+              "readings": 377558.09375,
+              "repeats": 0.0,
+              "time": 127.625
+            },
+            "states": {
+              "uncertain": 32
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 0,
+            "recall": null,
+            "recovery": null,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": null,
+              "metres": null
+            }
+          },
+          "adaptive": {
+            "hits": 0,
+            "false": 0,
+            "recovered": 0,
+            "matched": 32,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 14.0,
+              "cost": 268579.9625,
+              "steps": 18.40625,
+              "mobile": 10.9375,
+              "channels": 74587.65625,
+              "hydraulic": 16384.0,
+              "readings": 512664.21875,
+              "repeats": 2.25,
+              "time": 562.0625
+            },
+            "states": {
+              "uncertain": 32
+            },
+            "reachable": 32,
+            "active": 22,
+            "wrong": 0,
+            "matchedNonempty": 0,
+            "recall": null,
+            "recovery": null,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": null,
+              "metres": null
+            }
+          },
+          "graph": {
+            "hits": 0,
+            "false": 0,
+            "recovered": 0,
+            "matched": 32,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 14.8125,
+              "cost": 268583.7,
+              "steps": 19.21875,
+              "mobile": 11.78125,
+              "channels": 74587.65625,
+              "hydraulic": 16384.0,
+              "readings": 512672.34375,
+              "repeats": 2.25,
+              "time": 571.8125
+            },
+            "states": {
+              "uncertain": 32
+            },
+            "reachable": 32,
+            "active": 26,
+            "wrong": 0,
+            "matchedNonempty": 0,
+            "recall": null,
+            "recovery": null,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": null,
+              "metres": null
+            }
+          },
+          "hybrid": {
+            "hits": 0,
+            "false": 0,
+            "recovered": 0,
+            "matched": 32,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 32,
+            "avg": {
+              "visits": 14.5625,
+              "cost": 268582.55,
+              "steps": 18.96875,
+              "mobile": 11.53125,
+              "channels": 74587.65625,
+              "hydraulic": 16384.0,
+              "readings": 512669.84375,
+              "repeats": 2.25,
+              "time": 568.8125
+            },
+            "states": {
+              "uncertain": 32
+            },
+            "reachable": 32,
+            "active": 26,
+            "wrong": 0,
+            "matchedNonempty": 0,
+            "recall": null,
+            "recovery": null,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": null,
+              "metres": null
+            }
+          },
+          "auto": {
+            "hits": 0,
+            "false": 0,
+            "recovered": 0,
+            "matched": 32,
+            "exact": 0,
+            "graph": 32,
+            "changes": 210,
+            "assignments": 274,
+            "fusion": 32,
+            "avg": {
+              "visits": 14.78125,
+              "cost": 268583.55625,
+              "steps": 19.1875,
+              "mobile": 11.75,
+              "channels": 74587.65625,
+              "hydraulic": 16384.0,
+              "readings": 512672.03125,
+              "repeats": 2.25,
+              "time": 571.4375
+            },
+            "states": {
+              "uncertain": 32
+            },
+            "reachable": 32,
+            "active": 27,
+            "wrong": 0,
+            "matchedNonempty": 0,
+            "recall": null,
+            "recovery": null,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": null,
+              "metres": null
+            }
+          }
+        }
+      },
+      "weak": {
+        "n": 98,
+        "withFault": 98,
+        "truth": 624,
+        "offline": 304,
+        "arms": {
+          "paired": {
+            "hits": 320,
+            "false": 0,
+            "recovered": 0,
+            "matched": 16,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 17.05102,
+              "cost": 212879.87143,
+              "steps": 20.02041,
+              "mobile": 0.0,
+              "channels": 59111.5102,
+              "hydraulic": 0.0,
+              "readings": 380377.04082,
+              "repeats": 0.0,
+              "time": 234.30612
+            },
+            "states": {
+              "partial": 69,
+              "uncertain": 29
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 16,
+            "recall": 0.512821,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.24328,
+              "metres": 2.997
+            }
+          },
+          "adaptive": {
+            "hits": 352,
+            "false": 0,
+            "recovered": 32,
+            "matched": 19,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 196,
+            "fusion": 0,
+            "avg": {
+              "visits": 18.94898,
+              "cost": 271882.02245,
+              "steps": 23.39796,
+              "mobile": 10.81633,
+              "channels": 75498.57143,
+              "hydraulic": 16384.0,
+              "readings": 515450.95918,
+              "repeats": 3.06122,
+              "time": 621.87755
+            },
+            "states": {
+              "partial": 92,
+              "uncertain": 6
+            },
+            "reachable": 98,
+            "active": 73,
+            "wrong": 0,
+            "matchedNonempty": 19,
+            "recall": 0.564103,
+            "recovery": 0.105263,
+            "byVisit": {
+              "1": 16,
+              "3": 26,
+              "6": 29,
+              "12": 31,
+              "24": 32
+            },
+            "linkedMAE": {
+              "mae": 0.30434,
+              "metres": 3.00585
+            }
+          },
+          "graph": {
+            "hits": 347,
+            "false": 0,
+            "recovered": 27,
+            "matched": 17,
+            "exact": 0,
+            "graph": 98,
+            "changes": 0,
+            "assignments": 196,
+            "fusion": 0,
+            "avg": {
+              "visits": 20.16327,
+              "cost": 271887.60816,
+              "steps": 24.61224,
+              "mobile": 12.06122,
+              "channels": 75498.57143,
+              "hydraulic": 16384.0,
+              "readings": 515463.10204,
+              "repeats": 3.06122,
+              "time": 636.44898
+            },
+            "states": {
+              "partial": 93,
+              "uncertain": 5
+            },
+            "reachable": 98,
+            "active": 86,
+            "wrong": 0,
+            "matchedNonempty": 17,
+            "recall": 0.55609,
+            "recovery": 0.088816,
+            "byVisit": {
+              "1": 10,
+              "3": 18,
+              "6": 22,
+              "12": 26,
+              "24": 27
+            },
+            "linkedMAE": {
+              "mae": 0.29461,
+              "metres": 3.01744
+            }
+          },
+          "hybrid": {
+            "hits": 352,
+            "false": 0,
+            "recovered": 32,
+            "matched": 19,
+            "exact": 0,
+            "graph": 98,
+            "changes": 0,
+            "assignments": 196,
+            "fusion": 125,
+            "avg": {
+              "visits": 18.93878,
+              "cost": 271881.97551,
+              "steps": 23.38776,
+              "mobile": 10.82653,
+              "channels": 75498.57143,
+              "hydraulic": 16384.0,
+              "readings": 515450.85714,
+              "repeats": 3.06122,
+              "time": 621.7551
+            },
+            "states": {
+              "partial": 93,
+              "uncertain": 5
+            },
+            "reachable": 98,
+            "active": 84,
+            "wrong": 0,
+            "matchedNonempty": 19,
+            "recall": 0.564103,
+            "recovery": 0.105263,
+            "byVisit": {
+              "1": 17,
+              "3": 25,
+              "6": 27,
+              "12": 32,
+              "24": 32
+            },
+            "linkedMAE": {
+              "mae": 0.30434,
+              "metres": 3.00585
+            }
+          },
+          "auto": {
+            "hits": 352,
+            "false": 0,
+            "recovered": 32,
+            "matched": 19,
+            "exact": 0,
+            "graph": 98,
+            "changes": 792,
+            "assignments": 980,
+            "fusion": 125,
+            "avg": {
+              "visits": 18.87755,
+              "cost": 271881.69388,
+              "steps": 23.32653,
+              "mobile": 10.76531,
+              "channels": 75498.57143,
+              "hydraulic": 16384.0,
+              "readings": 515450.2449,
+              "repeats": 3.06122,
+              "time": 621.02041
+            },
+            "states": {
+              "partial": 93,
+              "uncertain": 5
+            },
+            "reachable": 98,
+            "active": 76,
+            "wrong": 0,
+            "matchedNonempty": 19,
+            "recall": 0.564103,
+            "recovery": 0.105263,
+            "byVisit": {
+              "1": 18,
+              "3": 25,
+              "6": 28,
+              "12": 30,
+              "24": 32
+            },
+            "linkedMAE": {
+              "mae": 0.30434,
+              "metres": 3.00585
+            }
+          }
+        }
+      },
+      "single": {
+        "n": 32,
+        "withFault": 32,
+        "truth": 32,
+        "offline": 10,
+        "arms": {
+          "paired": {
+            "hits": 22,
+            "false": 0,
+            "recovered": 0,
+            "matched": 22,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 10.53125,
+              "cost": 215846.95625,
+              "steps": 13.46875,
+              "mobile": 0.0,
+              "channels": 59944.03125,
+              "hydraulic": 0.0,
+              "readings": 382809.40625,
+              "repeats": 0.0,
+              "time": 155.75
+            },
+            "states": {
+              "partial": 18,
+              "uncertain": 14
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 22,
+            "recall": 0.6875,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.26455,
+              "metres": 2.69364
+            }
+          },
+          "adaptive": {
+            "hits": 23,
+            "false": 0,
+            "recovered": 1,
+            "matched": 23,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 11.8125,
+              "cost": 274845.375,
+              "steps": 16.15625,
+              "mobile": 9.0625,
+              "channels": 76330.84375,
+              "hydraulic": 16384.0,
+              "readings": 517836.03125,
+              "repeats": 2.8125,
+              "time": 535.1875
+            },
+            "states": {
+              "partial": 23,
+              "uncertain": 9
+            },
+            "reachable": 32,
+            "active": 20,
+            "wrong": 0,
+            "matchedNonempty": 23,
+            "recall": 0.71875,
+            "recovery": 0.1,
+            "byVisit": {
+              "1": 0,
+              "3": 1,
+              "6": 1,
+              "12": 1,
+              "24": 1
+            },
+            "linkedMAE": {
+              "mae": 0.28609,
+              "metres": 2.85257
+            }
+          },
+          "graph": {
+            "hits": 23,
+            "false": 0,
+            "recovered": 1,
+            "matched": 23,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 14.0,
+              "cost": 274855.4375,
+              "steps": 18.34375,
+              "mobile": 11.25,
+              "channels": 76330.84375,
+              "hydraulic": 16384.0,
+              "readings": 517857.90625,
+              "repeats": 2.8125,
+              "time": 561.4375
+            },
+            "states": {
+              "partial": 23,
+              "uncertain": 9
+            },
+            "reachable": 32,
+            "active": 24,
+            "wrong": 0,
+            "matchedNonempty": 23,
+            "recall": 0.71875,
+            "recovery": 0.1,
+            "byVisit": {
+              "1": 1,
+              "3": 1,
+              "6": 1,
+              "12": 1,
+              "24": 1
+            },
+            "linkedMAE": {
+              "mae": 0.28609,
+              "metres": 2.85257
+            }
+          },
+          "hybrid": {
+            "hits": 23,
+            "false": 0,
+            "recovered": 1,
+            "matched": 23,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 30,
+            "avg": {
+              "visits": 12.84375,
+              "cost": 274850.11875,
+              "steps": 17.1875,
+              "mobile": 10.09375,
+              "channels": 76330.84375,
+              "hydraulic": 16384.0,
+              "readings": 517846.34375,
+              "repeats": 2.8125,
+              "time": 547.5625
+            },
+            "states": {
+              "partial": 23,
+              "uncertain": 9
+            },
+            "reachable": 32,
+            "active": 24,
+            "wrong": 0,
+            "matchedNonempty": 23,
+            "recall": 0.71875,
+            "recovery": 0.1,
+            "byVisit": {
+              "1": 1,
+              "3": 1,
+              "6": 1,
+              "12": 1,
+              "24": 1
+            },
+            "linkedMAE": {
+              "mae": 0.28609,
+              "metres": 2.85257
+            }
+          },
+          "auto": {
+            "hits": 23,
+            "false": 0,
+            "recovered": 1,
+            "matched": 23,
+            "exact": 0,
+            "graph": 32,
+            "changes": 189,
+            "assignments": 252,
+            "fusion": 30,
+            "avg": {
+              "visits": 12.78125,
+              "cost": 274849.83125,
+              "steps": 17.125,
+              "mobile": 10.03125,
+              "channels": 76330.84375,
+              "hydraulic": 16384.0,
+              "readings": 517845.71875,
+              "repeats": 2.8125,
+              "time": 546.8125
+            },
+            "states": {
+              "partial": 23,
+              "uncertain": 9
+            },
+            "reachable": 32,
+            "active": 22,
+            "wrong": 0,
+            "matchedNonempty": 23,
+            "recall": 0.71875,
+            "recovery": 0.1,
+            "byVisit": {
+              "1": 1,
+              "3": 1,
+              "6": 1,
+              "12": 1,
+              "24": 1
+            },
+            "linkedMAE": {
+              "mae": 0.28609,
+              "metres": 2.85257
+            }
+          }
+        }
+      },
+      "double": {
+        "n": 32,
+        "withFault": 32,
+        "truth": 64,
+        "offline": 32,
+        "arms": {
+          "paired": {
+            "hits": 32,
+            "false": 0,
+            "recovered": 0,
+            "matched": 9,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 12.09375,
+              "cost": 216649.06875,
+              "steps": 15.03125,
+              "mobile": 0.0,
+              "channels": 60164.84375,
+              "hydraulic": 0.0,
+              "readings": 383487.46875,
+              "repeats": 0.0,
+              "time": 174.5
+            },
+            "states": {
+              "uncertain": 16,
+              "partial": 16
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 9,
+            "recall": 0.5,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.31031,
+              "metres": 3.54097
+            }
+          },
+          "adaptive": {
+            "hits": 38,
+            "false": 0,
+            "recovered": 6,
+            "matched": 14,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 13.46875,
+              "cost": 275649.71875,
+              "steps": 17.96875,
+              "mobile": 10.125,
+              "channels": 76552.15625,
+              "hydraulic": 16384.0,
+              "readings": 518561.40625,
+              "repeats": 3.3125,
+              "time": 556.625
+            },
+            "states": {
+              "partial": 24,
+              "uncertain": 8
+            },
+            "reachable": 32,
+            "active": 21,
+            "wrong": 0,
+            "matchedNonempty": 14,
+            "recall": 0.59375,
+            "recovery": 0.1875,
+            "byVisit": {
+              "1": 6,
+              "3": 6,
+              "6": 6,
+              "12": 6,
+              "24": 6
+            },
+            "linkedMAE": {
+              "mae": 0.50974,
+              "metres": 3.37758
+            }
+          },
+          "graph": {
+            "hits": 38,
+            "false": 0,
+            "recovered": 6,
+            "matched": 14,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 14.59375,
+              "cost": 275654.89375,
+              "steps": 19.09375,
+              "mobile": 11.28125,
+              "channels": 76552.15625,
+              "hydraulic": 16384.0,
+              "readings": 518572.65625,
+              "repeats": 3.3125,
+              "time": 570.125
+            },
+            "states": {
+              "partial": 24,
+              "uncertain": 8
+            },
+            "reachable": 32,
+            "active": 24,
+            "wrong": 0,
+            "matchedNonempty": 14,
+            "recall": 0.59375,
+            "recovery": 0.1875,
+            "byVisit": {
+              "1": 5,
+              "3": 6,
+              "6": 6,
+              "12": 6,
+              "24": 6
+            },
+            "linkedMAE": {
+              "mae": 0.50974,
+              "metres": 3.37758
+            }
+          },
+          "hybrid": {
+            "hits": 38,
+            "false": 0,
+            "recovered": 6,
+            "matched": 14,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 34,
+            "avg": {
+              "visits": 13.8125,
+              "cost": 275651.3,
+              "steps": 18.3125,
+              "mobile": 10.46875,
+              "channels": 76552.15625,
+              "hydraulic": 16384.0,
+              "readings": 518564.84375,
+              "repeats": 3.3125,
+              "time": 560.75
+            },
+            "states": {
+              "partial": 24,
+              "uncertain": 8
+            },
+            "reachable": 32,
+            "active": 23,
+            "wrong": 0,
+            "matchedNonempty": 14,
+            "recall": 0.59375,
+            "recovery": 0.1875,
+            "byVisit": {
+              "1": 6,
+              "3": 6,
+              "6": 6,
+              "12": 6,
+              "24": 6
+            },
+            "linkedMAE": {
+              "mae": 0.50974,
+              "metres": 3.37758
+            }
+          },
+          "auto": {
+            "hits": 38,
+            "false": 0,
+            "recovered": 6,
+            "matched": 14,
+            "exact": 0,
+            "graph": 32,
+            "changes": 202,
+            "assignments": 266,
+            "fusion": 34,
+            "avg": {
+              "visits": 13.75,
+              "cost": 275651.0125,
+              "steps": 18.25,
+              "mobile": 10.40625,
+              "channels": 76552.15625,
+              "hydraulic": 16384.0,
+              "readings": 518564.21875,
+              "repeats": 3.3125,
+              "time": 560.0
+            },
+            "states": {
+              "partial": 24,
+              "uncertain": 8
+            },
+            "reachable": 32,
+            "active": 23,
+            "wrong": 0,
+            "matchedNonempty": 14,
+            "recall": 0.59375,
+            "recovery": 0.1875,
+            "byVisit": {
+              "1": 6,
+              "3": 6,
+              "6": 6,
+              "12": 6,
+              "24": 6
+            },
+            "linkedMAE": {
+              "mae": 0.50974,
+              "metres": 3.37758
+            }
+          }
+        }
+      },
+      "triple": {
+        "n": 32,
+        "withFault": 32,
+        "truth": 96,
+        "offline": 53,
+        "arms": {
+          "paired": {
+            "hits": 43,
+            "false": 0,
+            "recovered": 0,
+            "matched": 4,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 10.8125,
+              "cost": 209531.6,
+              "steps": 13.75,
+              "mobile": 0.0,
+              "channels": 58189.40625,
+              "hydraulic": 0.0,
+              "readings": 377548.34375,
+              "repeats": 0.0,
+              "time": 159.125
+            },
+            "states": {
+              "uncertain": 9,
+              "partial": 23
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 4,
+            "recall": 0.447917,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.32349,
+              "metres": 2.83774
+            }
+          },
+          "adaptive": {
+            "hits": 51,
+            "false": 0,
+            "recovered": 8,
+            "matched": 6,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 14.75,
+              "cost": 268540.325,
+              "steps": 19.03125,
+              "mobile": 10.90625,
+              "channels": 74575.6875,
+              "hydraulic": 16384.0,
+              "readings": 512628.8125,
+              "repeats": 2.28125,
+              "time": 569.8125
+            },
+            "states": {
+              "uncertain": 5,
+              "partial": 27
+            },
+            "reachable": 32,
+            "active": 24,
+            "wrong": 0,
+            "matchedNonempty": 6,
+            "recall": 0.53125,
+            "recovery": 0.150943,
+            "byVisit": {
+              "1": 5,
+              "3": 8,
+              "6": 8,
+              "12": 8,
+              "24": 8
+            },
+            "linkedMAE": {
+              "mae": 0.45274,
+              "metres": 2.96507
+            }
+          },
+          "graph": {
+            "hits": 48,
+            "false": 0,
+            "recovered": 5,
+            "matched": 5,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 0,
+            "avg": {
+              "visits": 16.4375,
+              "cost": 268548.0875,
+              "steps": 20.71875,
+              "mobile": 12.59375,
+              "channels": 74575.6875,
+              "hydraulic": 16384.0,
+              "readings": 512645.6875,
+              "repeats": 2.28125,
+              "time": 590.0625
+            },
+            "states": {
+              "uncertain": 5,
+              "partial": 27
+            },
+            "reachable": 32,
+            "active": 27,
+            "wrong": 0,
+            "matchedNonempty": 5,
+            "recall": 0.5,
+            "recovery": 0.09434,
+            "byVisit": {
+              "1": 3,
+              "3": 4,
+              "6": 4,
+              "12": 5,
+              "24": 5
+            },
+            "linkedMAE": {
+              "mae": 0.38812,
+              "metres": 2.87401
+            }
+          },
+          "hybrid": {
+            "hits": 51,
+            "false": 0,
+            "recovered": 8,
+            "matched": 6,
+            "exact": 0,
+            "graph": 32,
+            "changes": 0,
+            "assignments": 64,
+            "fusion": 36,
+            "avg": {
+              "visits": 14.25,
+              "cost": 268538.025,
+              "steps": 18.53125,
+              "mobile": 10.40625,
+              "channels": 74575.6875,
+              "hydraulic": 16384.0,
+              "readings": 512623.8125,
+              "repeats": 2.28125,
+              "time": 563.8125
+            },
+            "states": {
+              "uncertain": 5,
+              "partial": 27
+            },
+            "reachable": 32,
+            "active": 24,
+            "wrong": 0,
+            "matchedNonempty": 6,
+            "recall": 0.53125,
+            "recovery": 0.150943,
+            "byVisit": {
+              "1": 6,
+              "3": 6,
+              "6": 7,
+              "12": 7,
+              "24": 8
+            },
+            "linkedMAE": {
+              "mae": 0.45274,
+              "metres": 2.96507
+            }
+          },
+          "auto": {
+            "hits": 50,
+            "false": 0,
+            "recovered": 7,
+            "matched": 5,
+            "exact": 0,
+            "graph": 32,
+            "changes": 224,
+            "assignments": 287,
+            "fusion": 35,
+            "avg": {
+              "visits": 14.4375,
+              "cost": 268538.8875,
+              "steps": 18.71875,
+              "mobile": 10.59375,
+              "channels": 74575.6875,
+              "hydraulic": 16384.0,
+              "readings": 512625.6875,
+              "repeats": 2.28125,
+              "time": 566.0625
+            },
+            "states": {
+              "uncertain": 5,
+              "partial": 27
+            },
+            "reachable": 32,
+            "active": 25,
+            "wrong": 0,
+            "matchedNonempty": 5,
+            "recall": 0.520833,
+            "recovery": 0.132075,
+            "byVisit": {
+              "1": 6,
+              "3": 6,
+              "6": 7,
+              "12": 7,
+              "24": 7
+            },
+            "linkedMAE": {
+              "mae": 0.4202,
+              "metres": 2.93229
+            }
+          }
+        }
+      },
+      "many": {
+        "n": 128,
+        "withFault": 128,
+        "truth": 992,
+        "offline": 493,
+        "arms": {
+          "paired": {
+            "hits": 499,
+            "false": 0,
+            "recovered": 0,
+            "matched": 2,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 17.49219,
+              "cost": 214472.44531,
+              "steps": 20.48438,
+              "mobile": 0.0,
+              "channels": 59553.32812,
+              "hydraulic": 0.0,
+              "readings": 381706.90625,
+              "repeats": 0.0,
+              "time": 239.82812
+            },
+            "states": {
+              "partial": 94,
+              "uncertain": 34
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 2,
+            "recall": 0.503024,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.279,
+              "metres": 3.08513
+            }
+          },
+          "adaptive": {
+            "hits": 564,
+            "false": 0,
+            "recovered": 65,
+            "matched": 6,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 20.28906,
+              "cost": 273477.63906,
+              "steps": 24.69531,
+              "mobile": 11.13281,
+              "channels": 75940.08594,
+              "hydraulic": 16384.0,
+              "readings": 516796.58594,
+              "repeats": 2.75781,
+              "time": 637.53125
+            },
+            "states": {
+              "partial": 124,
+              "uncertain": 4
+            },
+            "reachable": 128,
+            "active": 93,
+            "wrong": 0,
+            "matchedNonempty": 6,
+            "recall": 0.568548,
+            "recovery": 0.131846,
+            "byVisit": {
+              "1": 32,
+              "3": 52,
+              "6": 60,
+              "12": 64,
+              "24": 65
+            },
+            "linkedMAE": {
+              "mae": 0.33737,
+              "metres": 3.06245
+            }
+          },
+          "graph": {
+            "hits": 555,
+            "false": 0,
+            "recovered": 56,
+            "matched": 4,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 21.17188,
+              "cost": 273481.7,
+              "steps": 25.57812,
+              "mobile": 12.03125,
+              "channels": 75940.08594,
+              "hydraulic": 16384.0,
+              "readings": 516805.41406,
+              "repeats": 2.75781,
+              "time": 648.125
+            },
+            "states": {
+              "partial": 125,
+              "uncertain": 3
+            },
+            "reachable": 128,
+            "active": 108,
+            "wrong": 0,
+            "matchedNonempty": 4,
+            "recall": 0.559476,
+            "recovery": 0.11359,
+            "byVisit": {
+              "1": 23,
+              "3": 38,
+              "6": 47,
+              "12": 53,
+              "24": 56
+            },
+            "linkedMAE": {
+              "mae": 0.3303,
+              "metres": 3.07179
+            }
+          },
+          "hybrid": {
+            "hits": 567,
+            "false": 0,
+            "recovered": 68,
+            "matched": 8,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 187,
+            "avg": {
+              "visits": 20.4375,
+              "cost": 273478.32188,
+              "steps": 24.84375,
+              "mobile": 11.29688,
+              "channels": 75940.08594,
+              "hydraulic": 16384.0,
+              "readings": 516798.07031,
+              "repeats": 2.75781,
+              "time": 639.3125
+            },
+            "states": {
+              "partial": 125,
+              "uncertain": 3
+            },
+            "reachable": 128,
+            "active": 105,
+            "wrong": 0,
+            "matchedNonempty": 8,
+            "recall": 0.571573,
+            "recovery": 0.137931,
+            "byVisit": {
+              "1": 34,
+              "3": 51,
+              "6": 57,
+              "12": 66,
+              "24": 68
+            },
+            "linkedMAE": {
+              "mae": 0.33733,
+              "metres": 3.05918
+            }
+          },
+          "auto": {
+            "hits": 566,
+            "false": 0,
+            "recovered": 67,
+            "matched": 7,
+            "exact": 0,
+            "graph": 128,
+            "changes": 1097,
+            "assignments": 1342,
+            "fusion": 186,
+            "avg": {
+              "visits": 20.33594,
+              "cost": 273477.85469,
+              "steps": 24.74219,
+              "mobile": 11.19531,
+              "channels": 75940.08594,
+              "hydraulic": 16384.0,
+              "readings": 516797.05469,
+              "repeats": 2.75781,
+              "time": 638.09375
+            },
+            "states": {
+              "partial": 125,
+              "uncertain": 3
+            },
+            "reachable": 128,
+            "active": 96,
+            "wrong": 0,
+            "matchedNonempty": 7,
+            "recall": 0.570565,
+            "recovery": 0.135903,
+            "byVisit": {
+              "1": 35,
+              "3": 51,
+              "6": 60,
+              "12": 62,
+              "24": 67
+            },
+            "linkedMAE": {
+              "mae": 0.33708,
+              "metres": 3.05776
+            }
+          }
+        }
+      },
+      "known": {
+        "n": 256,
+        "withFault": 224,
+        "truth": 1184,
+        "offline": 588,
+        "arms": {
+          "paired": {
+            "hits": 596,
+            "false": 0,
+            "recovered": 0,
+            "matched": 69,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 13.94922,
+              "cost": 213685.01641,
+              "steps": 16.91406,
+              "mobile": 0.0,
+              "channels": 59339.125,
+              "hydraulic": 0.0,
+              "readings": 381028.86719,
+              "repeats": 0.0,
+              "time": 197.03906
+            },
+            "states": {
+              "uncertain": 105,
+              "partial": 151
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 37,
+            "recall": 0.503378,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.28335,
+              "metres": 3.07731
+            }
+          },
+          "adaptive": {
+            "hits": 676,
+            "false": 0,
+            "recovered": 80,
+            "matched": 81,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 16.89844,
+              "cost": 272690.74219,
+              "steps": 21.29297,
+              "mobile": 10.69531,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516109.60156,
+              "repeats": 2.71094,
+              "time": 596.72656
+            },
+            "states": {
+              "uncertain": 58,
+              "partial": 198
+            },
+            "reachable": 256,
+            "active": 180,
+            "wrong": 0,
+            "matchedNonempty": 49,
+            "recall": 0.570946,
+            "recovery": 0.136054,
+            "byVisit": {
+              "1": 43,
+              "3": 67,
+              "6": 75,
+              "12": 79,
+              "24": 80
+            },
+            "linkedMAE": {
+              "mae": 0.35402,
+              "metres": 3.06568
+            }
+          },
+          "graph": {
+            "hits": 664,
+            "false": 0,
+            "recovered": 68,
+            "matched": 78,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 18.06641,
+              "cost": 272696.11484,
+              "steps": 22.46094,
+              "mobile": 11.87891,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516121.28125,
+              "repeats": 2.71094,
+              "time": 610.74219
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 209,
+            "wrong": 0,
+            "matchedNonempty": 46,
+            "recall": 0.560811,
+            "recovery": 0.115646,
+            "byVisit": {
+              "1": 32,
+              "3": 49,
+              "6": 58,
+              "12": 65,
+              "24": 68
+            },
+            "linkedMAE": {
+              "mae": 0.34322,
+              "metres": 3.0674
+            }
+          },
+          "hybrid": {
+            "hits": 679,
+            "false": 0,
+            "recovered": 83,
+            "matched": 83,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 319,
+            "avg": {
+              "visits": 17.15234,
+              "cost": 272691.91016,
+              "steps": 21.54688,
+              "mobile": 10.96094,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516112.14062,
+              "repeats": 2.71094,
+              "time": 599.77344
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 202,
+            "wrong": 0,
+            "matchedNonempty": 51,
+            "recall": 0.57348,
+            "recovery": 0.141156,
+            "byVisit": {
+              "1": 47,
+              "3": 64,
+              "6": 71,
+              "12": 80,
+              "24": 83
+            },
+            "linkedMAE": {
+              "mae": 0.35391,
+              "metres": 3.06294
+            }
+          },
+          "auto": {
+            "hits": 677,
+            "false": 0,
+            "recovered": 81,
+            "matched": 81,
+            "exact": 0,
+            "graph": 256,
+            "changes": 1922,
+            "assignments": 2421,
+            "fusion": 317,
+            "avg": {
+              "visits": 17.13672,
+              "cost": 272691.83828,
+              "steps": 21.53125,
+              "mobile": 10.94531,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516111.98438,
+              "repeats": 2.71094,
+              "time": 599.58594
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 193,
+            "wrong": 0,
+            "matchedNonempty": 49,
+            "recall": 0.571791,
+            "recovery": 0.137755,
+            "byVisit": {
+              "1": 48,
+              "3": 64,
+              "6": 74,
+              "12": 76,
+              "24": 81
+            },
+            "linkedMAE": {
+              "mae": 0.35118,
+              "metres": 3.05947
+            }
+          }
+        }
+      },
+      "cluster": {
+        "n": 128,
+        "withFault": 112,
+        "truth": 592,
+        "offline": 296,
+        "arms": {
+          "paired": {
+            "hits": 296,
+            "false": 0,
+            "recovered": 0,
+            "matched": 36,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 14.03906,
+              "cost": 213678.51094,
+              "steps": 17.01562,
+              "mobile": 0.0,
+              "channels": 59337.20312,
+              "hydraulic": 0.0,
+              "readings": 381024.0,
+              "repeats": 0.0,
+              "time": 198.23438
+            },
+            "states": {
+              "uncertain": 53,
+              "partial": 75
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 20,
+            "recall": 0.5,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.30699,
+              "metres": 3.01771
+            }
+          },
+          "adaptive": {
+            "hits": 302,
+            "false": 0,
+            "recovered": 6,
+            "matched": 36,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 7.46094,
+              "cost": 272640.55156,
+              "steps": 11.85938,
+              "mobile": 1.27344,
+              "channels": 75723.95312,
+              "hydraulic": 16384.0,
+              "readings": 516009.57812,
+              "repeats": 2.75,
+              "time": 483.51562
+            },
+            "states": {
+              "uncertain": 35,
+              "partial": 93
+            },
+            "reachable": 128,
+            "active": 52,
+            "wrong": 0,
+            "matchedNonempty": 20,
+            "recall": 0.510135,
+            "recovery": 0.02027,
+            "byVisit": {
+              "1": 5,
+              "3": 6,
+              "6": 6,
+              "12": 6,
+              "24": 6
+            },
+            "linkedMAE": {
+              "mae": 0.31314,
+              "metres": 3.00888
+            }
+          },
+          "graph": {
+            "hits": 302,
+            "false": 0,
+            "recovered": 6,
+            "matched": 36,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 8.07812,
+              "cost": 272643.39062,
+              "steps": 12.47656,
+              "mobile": 1.89844,
+              "channels": 75723.95312,
+              "hydraulic": 16384.0,
+              "readings": 516015.75,
+              "repeats": 2.75,
+              "time": 490.92188
+            },
+            "states": {
+              "uncertain": 34,
+              "partial": 94
+            },
+            "reachable": 128,
+            "active": 81,
+            "wrong": 0,
+            "matchedNonempty": 20,
+            "recall": 0.510135,
+            "recovery": 0.02027,
+            "byVisit": {
+              "1": 5,
+              "3": 5,
+              "6": 5,
+              "12": 6,
+              "24": 6
+            },
+            "linkedMAE": {
+              "mae": 0.31314,
+              "metres": 3.00888
+            }
+          },
+          "hybrid": {
+            "hits": 302,
+            "false": 0,
+            "recovered": 6,
+            "matched": 36,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 114,
+            "avg": {
+              "visits": 7.60938,
+              "cost": 272641.23438,
+              "steps": 12.00781,
+              "mobile": 1.42188,
+              "channels": 75723.95312,
+              "hydraulic": 16384.0,
+              "readings": 516011.0625,
+              "repeats": 2.75,
+              "time": 485.29688
+            },
+            "states": {
+              "uncertain": 34,
+              "partial": 94
+            },
+            "reachable": 128,
+            "active": 74,
+            "wrong": 0,
+            "matchedNonempty": 20,
+            "recall": 0.510135,
+            "recovery": 0.02027,
+            "byVisit": {
+              "1": 6,
+              "3": 6,
+              "6": 6,
+              "12": 6,
+              "24": 6
+            },
+            "linkedMAE": {
+              "mae": 0.31314,
+              "metres": 3.00888
+            }
+          },
+          "auto": {
+            "hits": 302,
+            "false": 0,
+            "recovered": 6,
+            "matched": 36,
+            "exact": 0,
+            "graph": 128,
+            "changes": 376,
+            "assignments": 630,
+            "fusion": 114,
+            "avg": {
+              "visits": 7.57812,
+              "cost": 272641.09063,
+              "steps": 11.97656,
+              "mobile": 1.39062,
+              "channels": 75723.95312,
+              "hydraulic": 16384.0,
+              "readings": 516010.75,
+              "repeats": 2.75,
+              "time": 484.92188
+            },
+            "states": {
+              "uncertain": 34,
+              "partial": 94
+            },
+            "reachable": 128,
+            "active": 65,
+            "wrong": 0,
+            "matchedNonempty": 20,
+            "recall": 0.510135,
+            "recovery": 0.02027,
+            "byVisit": {
+              "1": 6,
+              "3": 6,
+              "6": 6,
+              "12": 6,
+              "24": 6
+            },
+            "linkedMAE": {
+              "mae": 0.31314,
+              "metres": 3.00888
+            }
+          }
+        }
+      },
+      "scattered": {
+        "n": 128,
+        "withFault": 112,
+        "truth": 592,
+        "offline": 292,
+        "arms": {
+          "paired": {
+            "hits": 300,
+            "false": 0,
+            "recovered": 0,
+            "matched": 33,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 13.85938,
+              "cost": 213691.52188,
+              "steps": 16.8125,
+              "mobile": 0.0,
+              "channels": 59341.04688,
+              "hydraulic": 0.0,
+              "readings": 381033.73438,
+              "repeats": 0.0,
+              "time": 195.84375
+            },
+            "states": {
+              "uncertain": 52,
+              "partial": 76
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 17,
+            "recall": 0.506757,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.26003,
+              "metres": 3.1361
+            }
+          },
+          "adaptive": {
+            "hits": 374,
+            "false": 0,
+            "recovered": 74,
+            "matched": 45,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 26.33594,
+              "cost": 272740.93281,
+              "steps": 30.72656,
+              "mobile": 20.11719,
+              "channels": 75727.71875,
+              "hydraulic": 16384.0,
+              "readings": 516209.625,
+              "repeats": 2.67188,
+              "time": 709.9375
+            },
+            "states": {
+              "uncertain": 23,
+              "partial": 105
+            },
+            "reachable": 128,
+            "active": 128,
+            "wrong": 0,
+            "matchedNonempty": 29,
+            "recall": 0.631757,
+            "recovery": 0.253425,
+            "byVisit": {
+              "1": 38,
+              "3": 61,
+              "6": 69,
+              "12": 73,
+              "24": 74
+            },
+            "linkedMAE": {
+              "mae": 0.38703,
+              "metres": 3.11155
+            }
+          },
+          "graph": {
+            "hits": 362,
+            "false": 0,
+            "recovered": 62,
+            "matched": 42,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 0,
+            "avg": {
+              "visits": 28.05469,
+              "cost": 272748.83906,
+              "steps": 32.44531,
+              "mobile": 21.85938,
+              "channels": 75727.71875,
+              "hydraulic": 16384.0,
+              "readings": 516226.8125,
+              "repeats": 2.67188,
+              "time": 730.5625
+            },
+            "states": {
+              "uncertain": 23,
+              "partial": 105
+            },
+            "reachable": 128,
+            "active": 128,
+            "wrong": 0,
+            "matchedNonempty": 26,
+            "recall": 0.611486,
+            "recovery": 0.212329,
+            "byVisit": {
+              "1": 27,
+              "3": 44,
+              "6": 53,
+              "12": 59,
+              "24": 62
+            },
+            "linkedMAE": {
+              "mae": 0.36831,
+              "metres": 3.11622
+            }
+          },
+          "hybrid": {
+            "hits": 377,
+            "false": 0,
+            "recovered": 77,
+            "matched": 47,
+            "exact": 0,
+            "graph": 128,
+            "changes": 0,
+            "assignments": 256,
+            "fusion": 205,
+            "avg": {
+              "visits": 26.69531,
+              "cost": 272742.58594,
+              "steps": 31.08594,
+              "mobile": 20.5,
+              "channels": 75727.71875,
+              "hydraulic": 16384.0,
+              "readings": 516213.21875,
+              "repeats": 2.67188,
+              "time": 714.25
+            },
+            "states": {
+              "uncertain": 23,
+              "partial": 105
+            },
+            "reachable": 128,
+            "active": 128,
+            "wrong": 0,
+            "matchedNonempty": 31,
+            "recall": 0.636824,
+            "recovery": 0.263699,
+            "byVisit": {
+              "1": 41,
+              "3": 58,
+              "6": 65,
+              "12": 74,
+              "24": 77
+            },
+            "linkedMAE": {
+              "mae": 0.38657,
+              "metres": 3.10624
+            }
+          },
+          "auto": {
+            "hits": 375,
+            "false": 0,
+            "recovered": 75,
+            "matched": 45,
+            "exact": 0,
+            "graph": 128,
+            "changes": 1546,
+            "assignments": 1791,
+            "fusion": 203,
+            "avg": {
+              "visits": 26.69531,
+              "cost": 272742.58594,
+              "steps": 31.08594,
+              "mobile": 20.5,
+              "channels": 75727.71875,
+              "hydraulic": 16384.0,
+              "readings": 516213.21875,
+              "repeats": 2.67188,
+              "time": 714.25
+            },
+            "states": {
+              "uncertain": 23,
+              "partial": 105
+            },
+            "reachable": 128,
+            "active": 128,
+            "wrong": 0,
+            "matchedNonempty": 29,
+            "recall": 0.633446,
+            "recovery": 0.256849,
+            "byVisit": {
+              "1": 42,
+              "3": 58,
+              "6": 68,
+              "12": 70,
+              "24": 75
+            },
+            "linkedMAE": {
+              "mae": 0.38181,
+              "metres": 3.10022
+            }
+          }
+        }
+      },
+      "1x": {
+        "n": 86,
+        "withFault": 74,
+        "truth": 394,
+        "offline": 204,
+        "arms": {
+          "paired": {
+            "hits": 190,
+            "false": 0,
+            "recovered": 0,
+            "matched": 23,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 3.88372,
+              "cost": 141763.59535,
+              "steps": 6.77907,
+              "mobile": 0.0,
+              "channels": 39373.81395,
+              "hydraulic": 0.0,
+              "readings": 321032.27907,
+              "repeats": 0.0,
+              "time": 75.55814
+            },
+            "states": {
+              "uncertain": 26,
+              "partial": 60
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 11,
+            "recall": 0.482234,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.19411,
+              "metres": 2.01558
+            }
+          },
+          "adaptive": {
+            "hits": 216,
+            "false": 0,
+            "recovered": 26,
+            "matched": 25,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 0,
+            "avg": {
+              "visits": 12.7093,
+              "cost": 200786.59302,
+              "steps": 16.60465,
+              "mobile": 8.82558,
+              "channels": 55757.81395,
+              "hydraulic": 16384.0,
+              "readings": 456172.16279,
+              "repeats": 0.0,
+              "time": 541.46512
+            },
+            "states": {
+              "uncertain": 25,
+              "partial": 61
+            },
+            "reachable": 86,
+            "active": 60,
+            "wrong": 0,
+            "matchedNonempty": 13,
+            "recall": 0.548223,
+            "recovery": 0.127451,
+            "byVisit": {
+              "1": 14,
+              "3": 22,
+              "6": 25,
+              "12": 26,
+              "24": 26
+            },
+            "linkedMAE": {
+              "mae": 0.25301,
+              "metres": 2.05738
+            }
+          },
+          "graph": {
+            "hits": 215,
+            "false": 0,
+            "recovered": 25,
+            "matched": 25,
+            "exact": 0,
+            "graph": 86,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 0,
+            "avg": {
+              "visits": 14.12791,
+              "cost": 200793.1186,
+              "steps": 18.02326,
+              "mobile": 10.24419,
+              "channels": 55757.81395,
+              "hydraulic": 16384.0,
+              "readings": 456186.34884,
+              "repeats": 0.0,
+              "time": 558.48837
+            },
+            "states": {
+              "uncertain": 25,
+              "partial": 61
+            },
+            "reachable": 86,
+            "active": 70,
+            "wrong": 0,
+            "matchedNonempty": 13,
+            "recall": 0.545685,
+            "recovery": 0.122549,
+            "byVisit": {
+              "1": 11,
+              "3": 19,
+              "6": 21,
+              "12": 25,
+              "24": 25
+            },
+            "linkedMAE": {
+              "mae": 0.25367,
+              "metres": 2.05017
+            }
+          },
+          "hybrid": {
+            "hits": 217,
+            "false": 0,
+            "recovered": 27,
+            "matched": 25,
+            "exact": 0,
+            "graph": 86,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 107,
+            "avg": {
+              "visits": 12.54651,
+              "cost": 200785.84419,
+              "steps": 16.44186,
+              "mobile": 8.66279,
+              "channels": 55757.81395,
+              "hydraulic": 16384.0,
+              "readings": 456170.53488,
+              "repeats": 0.0,
+              "time": 539.51163
+            },
+            "states": {
+              "uncertain": 25,
+              "partial": 61
+            },
+            "reachable": 86,
+            "active": 71,
+            "wrong": 0,
+            "matchedNonempty": 13,
+            "recall": 0.550761,
+            "recovery": 0.132353,
+            "byVisit": {
+              "1": 14,
+              "3": 21,
+              "6": 25,
+              "12": 27,
+              "24": 27
+            },
+            "linkedMAE": {
+              "mae": 0.25396,
+              "metres": 2.05344
+            }
+          },
+          "auto": {
+            "hits": 217,
+            "false": 0,
+            "recovered": 27,
+            "matched": 25,
+            "exact": 0,
+            "graph": 86,
+            "changes": 607,
+            "assignments": 777,
+            "fusion": 107,
+            "avg": {
+              "visits": 12.24419,
+              "cost": 200784.45349,
+              "steps": 16.13953,
+              "mobile": 8.36047,
+              "channels": 55757.81395,
+              "hydraulic": 16384.0,
+              "readings": 456167.51163,
+              "repeats": 0.0,
+              "time": 535.88372
+            },
+            "states": {
+              "uncertain": 25,
+              "partial": 61
+            },
+            "reachable": 86,
+            "active": 66,
+            "wrong": 0,
+            "matchedNonempty": 13,
+            "recall": 0.550761,
+            "recovery": 0.132353,
+            "byVisit": {
+              "1": 14,
+              "3": 21,
+              "6": 26,
+              "12": 27,
+              "24": 27
+            },
+            "linkedMAE": {
+              "mae": 0.25396,
+              "metres": 2.05344
+            }
+          }
+        }
+      },
+      "1.5x": {
+        "n": 86,
+        "withFault": 76,
+        "truth": 404,
+        "offline": 200,
+        "arms": {
+          "paired": {
+            "hits": 204,
+            "false": 0,
+            "recovered": 0,
+            "matched": 25,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 6.39535,
+              "cost": 243909.36744,
+              "steps": 9.39535,
+              "mobile": 0.0,
+              "channels": 67744.43023,
+              "hydraulic": 0.0,
+              "readings": 406169.24419,
+              "repeats": 0.0,
+              "time": 106.74419
+            },
+            "states": {
+              "partial": 69,
+              "uncertain": 17
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 15,
+            "recall": 0.50495,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.29358,
+              "metres": 2.97228
+            }
+          },
+          "adaptive": {
+            "hits": 229,
+            "false": 0,
+            "recovered": 25,
+            "matched": 28,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 0,
+            "avg": {
+              "visits": 16.93023,
+              "cost": 302940.22791,
+              "steps": 20.93023,
+              "mobile": 10.53488,
+              "channels": 84128.43023,
+              "hydraulic": 16384.0,
+              "readings": 541324.36047,
+              "repeats": 0.0,
+              "time": 593.16279
+            },
+            "states": {
+              "partial": 70,
+              "uncertain": 16
+            },
+            "reachable": 86,
+            "active": 60,
+            "wrong": 0,
+            "matchedNonempty": 18,
+            "recall": 0.566832,
+            "recovery": 0.125,
+            "byVisit": {
+              "1": 14,
+              "3": 21,
+              "6": 22,
+              "12": 24,
+              "24": 25
+            },
+            "linkedMAE": {
+              "mae": 0.36284,
+              "metres": 2.95912
+            }
+          },
+          "graph": {
+            "hits": 222,
+            "false": 0,
+            "recovered": 18,
+            "matched": 27,
+            "exact": 0,
+            "graph": 86,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 0,
+            "avg": {
+              "visits": 18.30233,
+              "cost": 302946.53953,
+              "steps": 22.30233,
+              "mobile": 11.90698,
+              "channels": 84128.43023,
+              "hydraulic": 16384.0,
+              "readings": 541338.0814,
+              "repeats": 0.0,
+              "time": 609.62791
+            },
+            "states": {
+              "partial": 70,
+              "uncertain": 16
+            },
+            "reachable": 86,
+            "active": 66,
+            "wrong": 0,
+            "matchedNonempty": 17,
+            "recall": 0.549505,
+            "recovery": 0.09,
+            "byVisit": {
+              "1": 9,
+              "3": 12,
+              "6": 15,
+              "12": 16,
+              "24": 18
+            },
+            "linkedMAE": {
+              "mae": 0.33896,
+              "metres": 2.97541
+            }
+          },
+          "hybrid": {
+            "hits": 231,
+            "false": 0,
+            "recovered": 27,
+            "matched": 30,
+            "exact": 0,
+            "graph": 86,
+            "changes": 0,
+            "assignments": 172,
+            "fusion": 105,
+            "avg": {
+              "visits": 17.77907,
+              "cost": 302944.13256,
+              "steps": 21.77907,
+              "mobile": 11.38372,
+              "channels": 84128.43023,
+              "hydraulic": 16384.0,
+              "readings": 541332.84884,
+              "repeats": 0.0,
+              "time": 603.34884
+            },
+            "states": {
+              "partial": 70,
+              "uncertain": 16
+            },
+            "reachable": 86,
+            "active": 63,
+            "wrong": 0,
+            "matchedNonempty": 20,
+            "recall": 0.571782,
+            "recovery": 0.135,
+            "byVisit": {
+              "1": 14,
+              "3": 21,
+              "6": 22,
+              "12": 25,
+              "24": 27
+            },
+            "linkedMAE": {
+              "mae": 0.36199,
+              "metres": 2.96004
+            }
+          },
+          "auto": {
+            "hits": 230,
+            "false": 0,
+            "recovered": 26,
+            "matched": 29,
+            "exact": 0,
+            "graph": 86,
+            "changes": 717,
+            "assignments": 885,
+            "fusion": 104,
+            "avg": {
+              "visits": 17.9186,
+              "cost": 302944.77442,
+              "steps": 21.9186,
+              "mobile": 11.52326,
+              "channels": 84128.43023,
+              "hydraulic": 16384.0,
+              "readings": 541334.24419,
+              "repeats": 0.0,
+              "time": 605.02326
+            },
+            "states": {
+              "partial": 70,
+              "uncertain": 16
+            },
+            "reachable": 86,
+            "active": 63,
+            "wrong": 0,
+            "matchedNonempty": 19,
+            "recall": 0.569307,
+            "recovery": 0.13,
+            "byVisit": {
+              "1": 15,
+              "3": 21,
+              "6": 23,
+              "12": 24,
+              "24": 26
+            },
+            "linkedMAE": {
+              "mae": 0.36148,
+              "metres": 2.95611
+            }
+          }
+        }
+      },
+      "2x": {
+        "n": 84,
+        "withFault": 74,
+        "truth": 386,
+        "offline": 184,
+        "arms": {
+          "paired": {
+            "hits": 202,
+            "false": 0,
+            "recovered": 0,
+            "matched": 21,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 31.9881,
+              "cost": 256374.87381,
+              "steps": 34.9881,
+              "mobile": 0.0,
+              "channels": 71174.36905,
+              "hydraulic": 0.0,
+              "readings": 416714.9881,
+              "repeats": 0.0,
+              "time": 413.85714
+            },
+            "states": {
+              "uncertain": 62,
+              "partial": 22
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 11,
+            "recall": 0.523316,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.35698,
+              "metres": 4.18202
+            }
+          },
+          "adaptive": {
+            "hits": 231,
+            "false": 0,
+            "recovered": 29,
+            "matched": 28,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 168,
+            "fusion": 0,
+            "avg": {
+              "visits": 21.15476,
+              "cost": 315337.18333,
+              "steps": 26.46429,
+              "mobile": 12.77381,
+              "channels": 87566.63095,
+              "hydraulic": 16384.0,
+              "readings": 551659.0119,
+              "repeats": 8.2619,
+              "time": 656.95238
+            },
+            "states": {
+              "partial": 67,
+              "uncertain": 17
+            },
+            "reachable": 84,
+            "active": 60,
+            "wrong": 0,
+            "matchedNonempty": 18,
+            "recall": 0.598446,
+            "recovery": 0.157609,
+            "byVisit": {
+              "1": 15,
+              "3": 24,
+              "6": 28,
+              "12": 29,
+              "24": 29
+            },
+            "linkedMAE": {
+              "mae": 0.43973,
+              "metres": 4.11414
+            }
+          },
+          "graph": {
+            "hits": 227,
+            "false": 0,
+            "recovered": 25,
+            "matched": 26,
+            "exact": 0,
+            "graph": 84,
+            "changes": 0,
+            "assignments": 168,
+            "fusion": 0,
+            "avg": {
+              "visits": 21.85714,
+              "cost": 315340.41429,
+              "steps": 27.16667,
+              "mobile": 13.52381,
+              "channels": 87566.63095,
+              "hydraulic": 16384.0,
+              "readings": 551666.03571,
+              "repeats": 8.2619,
+              "time": 665.38095
+            },
+            "states": {
+              "partial": 68,
+              "uncertain": 16
+            },
+            "reachable": 84,
+            "active": 73,
+            "wrong": 0,
+            "matchedNonempty": 16,
+            "recall": 0.588083,
+            "recovery": 0.13587,
+            "byVisit": {
+              "1": 12,
+              "3": 18,
+              "6": 22,
+              "12": 24,
+              "24": 25
+            },
+            "linkedMAE": {
+              "mae": 0.4322,
+              "metres": 4.12081
+            }
+          },
+          "hybrid": {
+            "hits": 231,
+            "false": 0,
+            "recovered": 29,
+            "matched": 28,
+            "exact": 0,
+            "graph": 84,
+            "changes": 0,
+            "assignments": 168,
+            "fusion": 107,
+            "avg": {
+              "visits": 21.22619,
+              "cost": 315337.5119,
+              "steps": 26.53571,
+              "mobile": 12.88095,
+              "channels": 87566.63095,
+              "hydraulic": 16384.0,
+              "readings": 551659.72619,
+              "repeats": 8.2619,
+              "time": 657.80952
+            },
+            "states": {
+              "partial": 68,
+              "uncertain": 16
+            },
+            "reachable": 84,
+            "active": 68,
+            "wrong": 0,
+            "matchedNonempty": 18,
+            "recall": 0.598446,
+            "recovery": 0.157609,
+            "byVisit": {
+              "1": 19,
+              "3": 22,
+              "6": 24,
+              "12": 28,
+              "24": 29
+            },
+            "linkedMAE": {
+              "mae": 0.43973,
+              "metres": 4.11414
+            }
+          },
+          "auto": {
+            "hits": 230,
+            "false": 0,
+            "recovered": 28,
+            "matched": 27,
+            "exact": 0,
+            "graph": 84,
+            "changes": 598,
+            "assignments": 759,
+            "fusion": 106,
+            "avg": {
+              "visits": 21.34524,
+              "cost": 315338.05952,
+              "steps": 26.65476,
+              "mobile": 13.0,
+              "channels": 87566.63095,
+              "hydraulic": 16384.0,
+              "readings": 551660.91667,
+              "repeats": 8.2619,
+              "time": 659.2381
+            },
+            "states": {
+              "partial": 68,
+              "uncertain": 16
+            },
+            "reachable": 84,
+            "active": 64,
+            "wrong": 0,
+            "matchedNonempty": 17,
+            "recall": 0.595855,
+            "recovery": 0.152174,
+            "byVisit": {
+              "1": 19,
+              "3": 22,
+              "6": 25,
+              "12": 25,
+              "24": 28
+            },
+            "linkedMAE": {
+              "mae": 0.4326,
+              "metres": 4.11201
+            }
+          }
+        }
+      },
+      "50": {
+        "n": 256,
+        "withFault": 224,
+        "truth": 1184,
+        "offline": 588,
+        "arms": {
+          "paired": {
+            "hits": 596,
+            "false": 0,
+            "recovered": 0,
+            "matched": 69,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 0,
+            "fusion": 0,
+            "avg": {
+              "visits": 13.94922,
+              "cost": 213685.01641,
+              "steps": 16.91406,
+              "mobile": 0.0,
+              "channels": 59339.125,
+              "hydraulic": 0.0,
+              "readings": 381028.86719,
+              "repeats": 0.0,
+              "time": 197.03906
+            },
+            "states": {
+              "uncertain": 105,
+              "partial": 151
+            },
+            "reachable": 0,
+            "active": 0,
+            "wrong": 0,
+            "matchedNonempty": 37,
+            "recall": 0.503378,
+            "recovery": 0.0,
+            "byVisit": {
+              "1": 0,
+              "3": 0,
+              "6": 0,
+              "12": 0,
+              "24": 0
+            },
+            "linkedMAE": {
+              "mae": 0.28335,
+              "metres": 3.07731
+            }
+          },
+          "adaptive": {
+            "hits": 676,
+            "false": 0,
+            "recovered": 80,
+            "matched": 81,
+            "exact": 0,
+            "graph": 0,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 16.89844,
+              "cost": 272690.74219,
+              "steps": 21.29297,
+              "mobile": 10.69531,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516109.60156,
+              "repeats": 2.71094,
+              "time": 596.72656
+            },
+            "states": {
+              "uncertain": 58,
+              "partial": 198
+            },
+            "reachable": 256,
+            "active": 180,
+            "wrong": 0,
+            "matchedNonempty": 49,
+            "recall": 0.570946,
+            "recovery": 0.136054,
+            "byVisit": {
+              "1": 43,
+              "3": 67,
+              "6": 75,
+              "12": 79,
+              "24": 80
+            },
+            "linkedMAE": {
+              "mae": 0.35402,
+              "metres": 3.06568
+            }
+          },
+          "graph": {
+            "hits": 664,
+            "false": 0,
+            "recovered": 68,
+            "matched": 78,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 0,
+            "avg": {
+              "visits": 18.06641,
+              "cost": 272696.11484,
+              "steps": 22.46094,
+              "mobile": 11.87891,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516121.28125,
+              "repeats": 2.71094,
+              "time": 610.74219
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 209,
+            "wrong": 0,
+            "matchedNonempty": 46,
+            "recall": 0.560811,
+            "recovery": 0.115646,
+            "byVisit": {
+              "1": 32,
+              "3": 49,
+              "6": 58,
+              "12": 65,
+              "24": 68
+            },
+            "linkedMAE": {
+              "mae": 0.34322,
+              "metres": 3.0674
+            }
+          },
+          "hybrid": {
+            "hits": 679,
+            "false": 0,
+            "recovered": 83,
+            "matched": 83,
+            "exact": 0,
+            "graph": 256,
+            "changes": 0,
+            "assignments": 512,
+            "fusion": 319,
+            "avg": {
+              "visits": 17.15234,
+              "cost": 272691.91016,
+              "steps": 21.54688,
+              "mobile": 10.96094,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516112.14062,
+              "repeats": 2.71094,
+              "time": 599.77344
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 202,
+            "wrong": 0,
+            "matchedNonempty": 51,
+            "recall": 0.57348,
+            "recovery": 0.141156,
+            "byVisit": {
+              "1": 47,
+              "3": 64,
+              "6": 71,
+              "12": 80,
+              "24": 83
+            },
+            "linkedMAE": {
+              "mae": 0.35391,
+              "metres": 3.06294
+            }
+          },
+          "auto": {
+            "hits": 677,
+            "false": 0,
+            "recovered": 81,
+            "matched": 81,
+            "exact": 0,
+            "graph": 256,
+            "changes": 1922,
+            "assignments": 2421,
+            "fusion": 317,
+            "avg": {
+              "visits": 17.13672,
+              "cost": 272691.83828,
+              "steps": 21.53125,
+              "mobile": 10.94531,
+              "channels": 75725.83594,
+              "hydraulic": 16384.0,
+              "readings": 516111.98438,
+              "repeats": 2.71094,
+              "time": 599.58594
+            },
+            "states": {
+              "uncertain": 57,
+              "partial": 199
+            },
+            "reachable": 256,
+            "active": 193,
+            "wrong": 0,
+            "matchedNonempty": 49,
+            "recall": 0.571791,
+            "recovery": 0.137755,
+            "byVisit": {
+              "1": 48,
+              "3": 64,
+              "6": 74,
+              "12": 76,
+              "24": 81
+            },
+            "linkedMAE": {
+              "mae": 0.35118,
+              "metres": 3.05947
+            }
+          }
+        }
+      }
+    }
+  }
+}

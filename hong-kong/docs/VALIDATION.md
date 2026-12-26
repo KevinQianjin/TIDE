@@ -1,7 +1,7 @@
 # 早期全港基線 · Historical Hong Kong baseline
 
-> 本頁保留早期全港模型的驗證數值與開發步驟。新版入口、量測及評分見 [TIDE Adaptive](ADAPTIVE.md)。
-> This historical baseline predates the blind challenge. See [current methods and scores](ADAPTIVE.md).
+> 本頁保留早期全港模型的驗證數值與開發步驟。新版入口、量測及評分見 [自主選模](SELECTION.md)。
+> This historical baseline predates the blind challenge. See [current methods and scores](SELECTION.en.md).
 
 [主頁](../README.md) · [English](../README.en.md) · [資料與假設 / Sources](SOURCES.md) · [各區 / Districts](DISTRICTS.md)
 

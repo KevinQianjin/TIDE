@@ -1,0 +1,53 @@
+{
+  "code": "efb485f3b209b1835513b049c94436500b0cefa6149db845f8373632ab4b159e",
+  "sources": {
+    "app/model_instrument.py": "bda4cf3000fd3253a7bd5021b57fbad74ad492346b4776b2e211bbb70fd8cc3d",
+    "tools/selection_bench.py": "dd67dd6231c14938d53531a8ba35fa59754d1a82ba8ed1a466f5e81b97cfcc3f",
+    "app/challenge_sensor.py": "10600c6832911edeee99d313915a8fdd1f0153072004c02b1378decaadc0a658",
+    "app/blind_engine.py": "10147d2085c855fc8d8ef11662104aa49600477aeaa8f69b8ddfac0ff8e6147a",
+    "app/blind_judge.py": "6b7d04d687898c4eeb1a8482dea8c306471c372553b6a44374f5e4cda326e380",
+    "app/city_plant.py": "fd15ada87ef44e2b0c2de8586e2b7eb6266006693f8b12dcdd296547ab3ca62a"
+  },
+  "repeats": {
+    "network": 24,
+    "stress": 64,
+    "layout": 16,
+    "capacity": 8
+  },
+  "seeds": {
+    "network": 2812594469,
+    "stress": 3966681285,
+    "layout": 4166963437,
+    "capacity": 3753473164
+  },
+  "utc": "2026-12-26T17:54:19.902666+00:00",
+  "version": 3,
+  "arms": {
+    "network": [
+      "paired",
+      "adaptive",
+      "graph",
+      "hybrid",
+      "auto"
+    ],
+    "stress": [
+      "paired",
+      "auto"
+    ],
+    "layout": [
+      "paired",
+      "adaptive",
+      "graph",
+      "hybrid",
+      "auto"
+    ],
+    "capacity": [
+      "paired",
+      "auto"
+    ]
+  },
+  "primary": "With loss of coverage, report point recall, false positives, matched sets, visits and cost. On full coverage, report strict exact set success including abstentions as failures for every noise setting.",
+  "references": "Paired is the earlier instrument-only reference. Adaptive, graph, hybrid and auto share new remote instruments, keyed draws, budgets and prices. Actual visits may differ.",
+  "analysis": "Use within-world contrasts. For the nine partial coverage settings, stratify 4000 paired world bootstrap draws by network, station coverage and count. Report Wilson 95% intervals for strict outcomes at each full-coverage noise setting. Layout and capacity repeat worlds and are separate sensitivity checks.",
+  "stats": "d2d56a8950e4454771e7174242c7ecca089bbd4e3b0aa497ed0201f8e1a24c5e"
+}

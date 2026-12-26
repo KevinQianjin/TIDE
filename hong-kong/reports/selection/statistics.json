@@ -1,0 +1,3114 @@
+{
+  "summary": {
+    "supply": {
+      "partial": {
+        "all": {
+          "n": 1728,
+          "exact": 0,
+          "matched": 865,
+          "wilson": [
+            0.0,
+            0.002218
+          ],
+          "truth": 7992,
+          "hits": 4919,
+          "missed": 3073,
+          "wrong": 0,
+          "offline": 4501,
+          "recovered": 1428,
+          "online": 3491,
+          "onlineHits": 3491,
+          "visits": 8.66146,
+          "actions": 12.67188,
+          "cost": 113043.89479
+        },
+        "0": {
+          "n": 216,
+          "exact": 0,
+          "matched": 216,
+          "wilson": [
+            0.0,
+            0.017474
+          ],
+          "truth": 0,
+          "hits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "offline": 0,
+          "recovered": 0,
+          "online": 0,
+          "onlineHits": 0,
+          "visits": 2.84722,
+          "actions": 6.74537,
+          "cost": 112968.79722
+        },
+        "1": {
+          "n": 216,
+          "exact": 0,
+          "matched": 130,
+          "wilson": [
+            0.0,
+            0.017474
+          ],
+          "truth": 216,
+          "hits": 130,
+          "missed": 86,
+          "wrong": 0,
+          "offline": 115,
+          "recovered": 29,
+          "online": 101,
+          "onlineHits": 101,
+          "visits": 3.22222,
+          "actions": 7.11574,
+          "cost": 112991.20556
+        },
+        "2": {
+          "n": 216,
+          "exact": 0,
+          "matched": 119,
+          "wilson": [
+            0.0,
+            0.017474
+          ],
+          "truth": 432,
+          "hits": 276,
+          "missed": 156,
+          "wrong": 0,
+          "offline": 233,
+          "recovered": 77,
+          "online": 199,
+          "onlineHits": 199,
+          "visits": 4.88889,
+          "actions": 8.86111,
+          "cost": 113010.98889
+        },
+        "3": {
+          "n": 216,
+          "exact": 0,
+          "matched": 98,
+          "wilson": [
+            0.0,
+            0.017474
+          ],
+          "truth": 648,
+          "hits": 397,
+          "missed": 251,
+          "wrong": 0,
+          "offline": 363,
+          "recovered": 112,
+          "online": 285,
+          "onlineHits": 285,
+          "visits": 5.97685,
+          "actions": 10.01389,
+          "cost": 113006.01019
+        },
+        "4+": {
+          "n": 864,
+          "exact": 0,
+          "matched": 302,
+          "wilson": [
+            0.0,
+            0.004426
+          ],
+          "truth": 6696,
+          "hits": 4116,
+          "missed": 2580,
+          "wrong": 0,
+          "offline": 3790,
+          "recovered": 1210,
+          "online": 2906,
+          "onlineHits": 2906,
+          "visits": 13.08912,
+          "actions": 17.15972,
+          "cost": 113093.53912
+        },
+        "weak": {
+          "n": 708,
+          "exact": 0,
+          "matched": 264,
+          "wilson": [
+            0.0,
+            0.005397
+          ],
+          "truth": 4227,
+          "hits": 2493,
+          "missed": 1734,
+          "wrong": 0,
+          "offline": 2431,
+          "recovered": 697,
+          "online": 1796,
+          "onlineHits": 1796,
+          "visits": 9.90819,
+          "actions": 13.94209,
+          "cost": 113852.06751
+        }
+      },
+      "paired": {
+        "cases": 1728,
+        "truth": 7992,
+        "arms": {
+          "paired": {
+            "recall": {
+              "value": 0.436812,
+              "interval": [
+                0.429555,
+                0.444072
+              ]
+            },
+            "matched": {
+              "value": 0.346065,
+              "interval": [
+                0.333912,
+                0.357639
+              ]
+            },
+            "visits": {
+              "value": 7.383102,
+              "interval": [
+                7.115148,
+                7.667274
+              ]
+            },
+            "cost": {
+              "value": 83986.126852,
+              "interval": [
+                82705.52649,
+                85279.556939
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "adaptive": {
+            "recall": {
+              "value": 0.571071,
+              "interval": [
+                0.559056,
+                0.583462
+              ]
+            },
+            "matched": {
+              "value": 0.429398,
+              "interval": [
+                0.414352,
+                0.444444
+              ]
+            },
+            "visits": {
+              "value": 8.571759,
+              "interval": [
+                8.297454,
+                8.848409
+              ]
+            },
+            "cost": {
+              "value": 113043.482176,
+              "interval": [
+                111624.073501,
+                114412.308967
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "graph": {
+            "recall": {
+              "value": 0.547297,
+              "interval": [
+                0.536286,
+                0.558183
+              ]
+            },
+            "matched": {
+              "value": 0.426505,
+              "interval": [
+                0.412616,
+                0.439815
+              ]
+            },
+            "visits": {
+              "value": 8.506366,
+              "interval": [
+                8.235532,
+                8.778385
+              ]
+            },
+            "cost": {
+              "value": 113043.181366,
+              "interval": [
+                111624.4766,
+                114412.393678
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "hybrid": {
+            "recall": {
+              "value": 0.615616,
+              "interval": [
+                0.601226,
+                0.630384
+              ]
+            },
+            "matched": {
+              "value": 0.498264,
+              "interval": [
+                0.482639,
+                0.514468
+              ]
+            },
+            "visits": {
+              "value": 8.606481,
+              "interval": [
+                8.336227,
+                8.884274
+              ]
+            },
+            "cost": {
+              "value": 113043.641898,
+              "interval": [
+                111624.846956,
+                114412.833912
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "auto": {
+            "recall": {
+              "value": 0.61549,
+              "interval": [
+                0.601348,
+                0.630255
+              ]
+            },
+            "matched": {
+              "value": 0.500579,
+              "interval": [
+                0.484954,
+                0.516782
+              ]
+            },
+            "visits": {
+              "value": 8.661458,
+              "interval": [
+                8.387138,
+                8.947367
+              ]
+            },
+            "cost": {
+              "value": 113043.894792,
+              "interval": [
+                111624.986047,
+                114413.072772
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "difference": {
+          "paired": {
+            "recall": {
+              "value": 0.178679,
+              "interval": [
+                0.165165,
+                0.192568
+              ]
+            },
+            "matched": {
+              "value": 0.154514,
+              "interval": [
+                0.138889,
+                0.170139
+              ]
+            },
+            "visits": {
+              "value": 1.278356,
+              "interval": [
+                0.968721,
+                1.585663
+              ]
+            },
+            "cost": {
+              "value": 29057.76794,
+              "interval": [
+                28537.828189,
+                29584.6898
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "adaptive": {
+            "recall": {
+              "value": 0.044419,
+              "interval": [
+                0.038413,
+                0.050676
+              ]
+            },
+            "matched": {
+              "value": 0.071181,
+              "interval": [
+                0.059028,
+                0.082769
+              ]
+            },
+            "visits": {
+              "value": 0.089699,
+              "interval": [
+                -0.150492,
+                0.337399
+              ]
+            },
+            "cost": {
+              "value": 0.412616,
+              "interval": [
+                -0.692263,
+                1.552034
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "graph": {
+            "recall": {
+              "value": 0.068193,
+              "interval": [
+                0.060811,
+                0.075576
+              ]
+            },
+            "matched": {
+              "value": 0.074074,
+              "interval": [
+                0.0625,
+                0.085648
+              ]
+            },
+            "visits": {
+              "value": 0.155093,
+              "interval": [
+                -0.013325,
+                0.328154
+              ]
+            },
+            "cost": {
+              "value": 0.713426,
+              "interval": [
+                -0.061293,
+                1.509508
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "hybrid": {
+            "recall": {
+              "value": -0.000125,
+              "interval": [
+                -0.001752,
+                0.001376
+              ]
+            },
+            "matched": {
+              "value": 0.002315,
+              "interval": [
+                0.000579,
+                0.00463
+              ]
+            },
+            "visits": {
+              "value": 0.054977,
+              "interval": [
+                0.019676,
+                0.092593
+              ]
+            },
+            "cost": {
+              "value": 0.252894,
+              "interval": [
+                0.090509,
+                0.425926
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "stress": {
+        "paired": {
+          "1x": {
+            "all": {
+              "n": 512,
+              "exact": 512,
+              "matched": 512,
+              "wilson": [
+                0.992553,
+                1.0
+              ],
+              "truth": 2368,
+              "hits": 2368,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2368,
+              "visits": 6.79492,
+              "actions": 9.53125,
+              "cost": 126908.70742
+            },
+            "0": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 2.04688,
+              "actions": 4.0625,
+              "cost": 126823.18437
+            },
+            "1": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 2.04688,
+              "actions": 4.0625,
+              "cost": 126808.10938
+            },
+            "2": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 3.10938,
+              "actions": 6.03125,
+              "cost": 126863.28438
+            },
+            "3": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 4.39062,
+              "actions": 7.35938,
+              "cost": 126843.47188
+            },
+            "4+": {
+              "n": 256,
+              "exact": 256,
+              "matched": 256,
+              "wilson": [
+                0.985216,
+                1.0
+              ],
+              "truth": 1984,
+              "hits": 1984,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1984,
+              "visits": 10.69141,
+              "actions": 13.68359,
+              "cost": 126982.90234
+            },
+            "weak": {
+              "n": 220,
+              "exact": 220,
+              "matched": 220,
+              "wilson": [
+                0.982838,
+                1.0
+              ],
+              "truth": 1361,
+              "hits": 1361,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1361,
+              "onlineHits": 1361,
+              "visits": 8.55909,
+              "actions": 11.46364,
+              "cost": 126953.62455
+            }
+          },
+          "1.5x": {
+            "all": {
+              "n": 512,
+              "exact": 510,
+              "matched": 512,
+              "wilson": [
+                0.985871,
+                0.998928
+              ],
+              "truth": 2368,
+              "hits": 2368,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2368,
+              "visits": 11.06445,
+              "actions": 14.06445,
+              "cost": 225961.61211
+            },
+            "0": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 2.67188,
+              "actions": 5.67188,
+              "cost": 225911.10938
+            },
+            "1": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 2.48438,
+              "actions": 5.48438,
+              "cost": 225908.67188
+            },
+            "2": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 4.76562,
+              "actions": 7.76562,
+              "cost": 225923.83438
+            },
+            "3": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 6.76562,
+              "actions": 9.76562,
+              "cost": 225933.25937
+            },
+            "4+": {
+              "n": 256,
+              "exact": 254,
+              "matched": 256,
+              "wilson": [
+                0.971967,
+                0.997855
+              ],
+              "truth": 1984,
+              "hits": 1984,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1984,
+              "visits": 17.95703,
+              "actions": 20.95703,
+              "cost": 226004.00547
+            },
+            "weak": {
+              "n": 220,
+              "exact": 218,
+              "matched": 220,
+              "wilson": [
+                0.967465,
+                0.997503
+              ],
+              "truth": 1361,
+              "hits": 1361,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1361,
+              "onlineHits": 1361,
+              "visits": 14.27273,
+              "actions": 17.27273,
+              "cost": 225980.79091
+            }
+          },
+          "2x": {
+            "all": {
+              "n": 512,
+              "exact": 416,
+              "matched": 511,
+              "wilson": [
+                0.77641,
+                0.843935
+              ],
+              "truth": 2368,
+              "hits": 2368,
+              "missed": 0,
+              "wrong": 1,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2368,
+              "visits": 27.2207,
+              "actions": 30.2207,
+              "cost": 234720.12227
+            },
+            "0": {
+              "n": 64,
+              "exact": 47,
+              "matched": 64,
+              "wilson": [
+                0.615171,
+                0.827036
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 13.5625,
+              "actions": 16.5625,
+              "cost": 234646.54375
+            },
+            "1": {
+              "n": 64,
+              "exact": 61,
+              "matched": 64,
+              "wilson": [
+                0.871003,
+                0.983931
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 15.85938,
+              "actions": 18.85938,
+              "cost": 234651.09063
+            },
+            "2": {
+              "n": 64,
+              "exact": 58,
+              "matched": 64,
+              "wilson": [
+                0.810171,
+                0.956322
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 20.25,
+              "actions": 23.25,
+              "cost": 234698.34375
+            },
+            "3": {
+              "n": 64,
+              "exact": 54,
+              "matched": 64,
+              "wilson": [
+                0.735719,
+                0.912852
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 22.23438,
+              "actions": 25.23438,
+              "cost": 234675.18438
+            },
+            "4+": {
+              "n": 256,
+              "exact": 196,
+              "matched": 255,
+              "wilson": [
+                0.710043,
+                0.813353
+              ],
+              "truth": 1984,
+              "hits": 1984,
+              "missed": 0,
+              "wrong": 1,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1984,
+              "visits": 36.46484,
+              "actions": 39.46484,
+              "cost": 234772.45391
+            },
+            "weak": {
+              "n": 220,
+              "exact": 181,
+              "matched": 220,
+              "wilson": [
+                0.766854,
+                0.867524
+              ],
+              "truth": 1361,
+              "hits": 1361,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1361,
+              "onlineHits": 1361,
+              "visits": 32.05,
+              "actions": 35.05,
+              "cost": 234754.06273
+            }
+          }
+        },
+        "auto": {
+          "1x": {
+            "all": {
+              "n": 512,
+              "exact": 512,
+              "matched": 512,
+              "wilson": [
+                0.992553,
+                1.0
+              ],
+              "truth": 2368,
+              "hits": 2368,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2368,
+              "visits": 6.79492,
+              "actions": 9.53125,
+              "cost": 126908.70742
+            },
+            "0": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 2.04688,
+              "actions": 4.0625,
+              "cost": 126823.18437
+            },
+            "1": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 2.04688,
+              "actions": 4.0625,
+              "cost": 126808.10938
+            },
+            "2": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 3.10938,
+              "actions": 6.03125,
+              "cost": 126863.28438
+            },
+            "3": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 4.39062,
+              "actions": 7.35938,
+              "cost": 126843.47188
+            },
+            "4+": {
+              "n": 256,
+              "exact": 256,
+              "matched": 256,
+              "wilson": [
+                0.985216,
+                1.0
+              ],
+              "truth": 1984,
+              "hits": 1984,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1984,
+              "visits": 10.69141,
+              "actions": 13.68359,
+              "cost": 126982.90234
+            },
+            "weak": {
+              "n": 220,
+              "exact": 220,
+              "matched": 220,
+              "wilson": [
+                0.982838,
+                1.0
+              ],
+              "truth": 1361,
+              "hits": 1361,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1361,
+              "onlineHits": 1361,
+              "visits": 8.55909,
+              "actions": 11.46364,
+              "cost": 126953.62455
+            }
+          },
+          "1.5x": {
+            "all": {
+              "n": 512,
+              "exact": 510,
+              "matched": 512,
+              "wilson": [
+                0.985871,
+                0.998928
+              ],
+              "truth": 2368,
+              "hits": 2368,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2368,
+              "visits": 11.06445,
+              "actions": 14.06445,
+              "cost": 225961.61211
+            },
+            "0": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 2.67188,
+              "actions": 5.67188,
+              "cost": 225911.10938
+            },
+            "1": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 2.48438,
+              "actions": 5.48438,
+              "cost": 225908.67188
+            },
+            "2": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 4.76562,
+              "actions": 7.76562,
+              "cost": 225923.83438
+            },
+            "3": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 6.76562,
+              "actions": 9.76562,
+              "cost": 225933.25937
+            },
+            "4+": {
+              "n": 256,
+              "exact": 254,
+              "matched": 256,
+              "wilson": [
+                0.971967,
+                0.997855
+              ],
+              "truth": 1984,
+              "hits": 1984,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1984,
+              "visits": 17.95703,
+              "actions": 20.95703,
+              "cost": 226004.00547
+            },
+            "weak": {
+              "n": 220,
+              "exact": 218,
+              "matched": 220,
+              "wilson": [
+                0.967465,
+                0.997503
+              ],
+              "truth": 1361,
+              "hits": 1361,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1361,
+              "onlineHits": 1361,
+              "visits": 14.27273,
+              "actions": 17.27273,
+              "cost": 225980.79091
+            }
+          },
+          "2x": {
+            "all": {
+              "n": 512,
+              "exact": 464,
+              "matched": 511,
+              "wilson": [
+                0.87789,
+                0.92856
+              ],
+              "truth": 2368,
+              "hits": 2368,
+              "missed": 0,
+              "wrong": 1,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2368,
+              "visits": 14.4668,
+              "actions": 19.58789,
+              "cost": 234740.62617
+            },
+            "0": {
+              "n": 64,
+              "exact": 55,
+              "matched": 64,
+              "wilson": [
+                0.753837,
+                0.924214
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 4.10938,
+              "actions": 9.21875,
+              "cost": 234650.14062
+            },
+            "1": {
+              "n": 64,
+              "exact": 62,
+              "matched": 64,
+              "wilson": [
+                0.893027,
+                0.991388
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 3.20312,
+              "actions": 8.26562,
+              "cost": 234644.90313
+            },
+            "2": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 6.07812,
+              "actions": 11.25,
+              "cost": 234694.69062
+            },
+            "3": {
+              "n": 64,
+              "exact": 62,
+              "matched": 64,
+              "wilson": [
+                0.893027,
+                0.991388
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 8.84375,
+              "actions": 14.0,
+              "cost": 234681.93125
+            },
+            "4+": {
+              "n": 256,
+              "exact": 221,
+              "matched": 255,
+              "wilson": [
+                0.815795,
+                0.900026
+              ],
+              "truth": 1984,
+              "hits": 1984,
+              "missed": 0,
+              "wrong": 1,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1984,
+              "visits": 23.375,
+              "actions": 28.49219,
+              "cost": 234813.33594
+            },
+            "weak": {
+              "n": 220,
+              "exact": 198,
+              "matched": 220,
+              "wilson": [
+                0.85324,
+                0.933031
+              ],
+              "truth": 1361,
+              "hits": 1361,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1361,
+              "onlineHits": 1361,
+              "visits": 18.59091,
+              "actions": 23.71364,
+              "cost": 234781.84
+            }
+          }
+        }
+      },
+      "estimateMAE": 0.019545,
+      "layout": {
+        "cluster": {
+          "paired": {
+            "n": 128,
+            "exact": 0,
+            "matched": 38,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 325,
+            "missed": 267,
+            "wrong": 0,
+            "offline": 267,
+            "recovered": 0,
+            "online": 325,
+            "onlineHits": 325,
+            "visits": 8.69531,
+            "actions": 11.53125,
+            "cost": 97317.84844
+          },
+          "adaptive": {
+            "n": 128,
+            "exact": 0,
+            "matched": 38,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 328,
+            "missed": 264,
+            "wrong": 0,
+            "offline": 267,
+            "recovered": 3,
+            "online": 325,
+            "onlineHits": 325,
+            "visits": 7.625,
+            "actions": 11.77344,
+            "cost": 156298.33438
+          },
+          "graph": {
+            "n": 128,
+            "exact": 0,
+            "matched": 38,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 326,
+            "missed": 266,
+            "wrong": 0,
+            "offline": 267,
+            "recovered": 1,
+            "online": 325,
+            "onlineHits": 325,
+            "visits": 6.83594,
+            "actions": 10.98438,
+            "cost": 156294.70469
+          },
+          "hybrid": {
+            "n": 128,
+            "exact": 0,
+            "matched": 39,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 332,
+            "missed": 260,
+            "wrong": 0,
+            "offline": 267,
+            "recovered": 7,
+            "online": 325,
+            "onlineHits": 325,
+            "visits": 6.76562,
+            "actions": 10.91406,
+            "cost": 156294.38125
+          },
+          "auto": {
+            "n": 128,
+            "exact": 0,
+            "matched": 39,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 333,
+            "missed": 259,
+            "wrong": 0,
+            "offline": 267,
+            "recovered": 8,
+            "online": 325,
+            "onlineHits": 325,
+            "visits": 6.80469,
+            "actions": 10.95312,
+            "cost": 156294.56094
+          }
+        },
+        "scattered": {
+          "paired": {
+            "n": 128,
+            "exact": 0,
+            "matched": 29,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 287,
+            "missed": 305,
+            "wrong": 0,
+            "offline": 305,
+            "recovered": 0,
+            "online": 287,
+            "onlineHits": 287,
+            "visits": 8.25,
+            "actions": 11.10938,
+            "cost": 97311.10312
+          },
+          "adaptive": {
+            "n": 128,
+            "exact": 0,
+            "matched": 77,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 511,
+            "missed": 81,
+            "wrong": 0,
+            "offline": 305,
+            "recovered": 224,
+            "online": 287,
+            "onlineHits": 287,
+            "visits": 8.77344,
+            "actions": 12.94531,
+            "cost": 156299.11719
+          },
+          "graph": {
+            "n": 128,
+            "exact": 0,
+            "matched": 86,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 531,
+            "missed": 61,
+            "wrong": 0,
+            "offline": 305,
+            "recovered": 244,
+            "online": 287,
+            "onlineHits": 287,
+            "visits": 11.48438,
+            "actions": 15.65625,
+            "cost": 156311.5875
+          },
+          "hybrid": {
+            "n": 128,
+            "exact": 0,
+            "matched": 112,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 574,
+            "missed": 18,
+            "wrong": 0,
+            "offline": 305,
+            "recovered": 287,
+            "online": 287,
+            "onlineHits": 287,
+            "visits": 10.91406,
+            "actions": 15.08594,
+            "cost": 156308.96406
+          },
+          "auto": {
+            "n": 128,
+            "exact": 0,
+            "matched": 111,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 573,
+            "missed": 19,
+            "wrong": 0,
+            "offline": 305,
+            "recovered": 286,
+            "online": 287,
+            "onlineHits": 287,
+            "visits": 10.95312,
+            "actions": 15.125,
+            "cost": 156309.14375
+          }
+        }
+      }
+    },
+    "drain": {
+      "partial": {
+        "all": {
+          "n": 1728,
+          "exact": 0,
+          "matched": 620,
+          "wilson": [
+            0.0,
+            0.002218
+          ],
+          "truth": 7992,
+          "hits": 3761,
+          "missed": 4231,
+          "wrong": 0,
+          "offline": 4532,
+          "recovered": 301,
+          "online": 3460,
+          "onlineHits": 3460,
+          "visits": 12.93461,
+          "actions": 17.18461,
+          "cost": 220993.14711
+        },
+        "0": {
+          "n": 216,
+          "exact": 0,
+          "matched": 216,
+          "wilson": [
+            0.0,
+            0.017474
+          ],
+          "truth": 0,
+          "hits": 0,
+          "missed": 0,
+          "wrong": 0,
+          "offline": 0,
+          "recovered": 0,
+          "online": 0,
+          "onlineHits": 0,
+          "visits": 9.68056,
+          "actions": 13.88426,
+          "cost": 221000.18056
+        },
+        "1": {
+          "n": 216,
+          "exact": 0,
+          "matched": 96,
+          "wilson": [
+            0.0,
+            0.017474
+          ],
+          "truth": 216,
+          "hits": 96,
+          "missed": 120,
+          "wrong": 0,
+          "offline": 126,
+          "recovered": 6,
+          "online": 90,
+          "onlineHits": 90,
+          "visits": 9.93519,
+          "actions": 14.18056,
+          "cost": 220902.98519
+        },
+        "2": {
+          "n": 216,
+          "exact": 0,
+          "matched": 66,
+          "wilson": [
+            0.0,
+            0.017474
+          ],
+          "truth": 432,
+          "hits": 190,
+          "missed": 242,
+          "wrong": 0,
+          "offline": 246,
+          "recovered": 4,
+          "online": 186,
+          "onlineHits": 186,
+          "visits": 10.11574,
+          "actions": 14.39352,
+          "cost": 220995.59907
+        },
+        "3": {
+          "n": 216,
+          "exact": 0,
+          "matched": 69,
+          "wilson": [
+            0.0,
+            0.017474
+          ],
+          "truth": 648,
+          "hits": 320,
+          "missed": 328,
+          "wrong": 0,
+          "offline": 348,
+          "recovered": 20,
+          "online": 300,
+          "onlineHits": 300,
+          "visits": 11.59259,
+          "actions": 15.8287,
+          "cost": 220929.92593
+        },
+        "4+": {
+          "n": 864,
+          "exact": 0,
+          "matched": 173,
+          "wilson": [
+            0.0,
+            0.004426
+          ],
+          "truth": 6696,
+          "hits": 3155,
+          "missed": 3541,
+          "wrong": 0,
+          "offline": 3812,
+          "recovered": 271,
+          "online": 2884,
+          "onlineHits": 2884,
+          "visits": 15.53819,
+          "actions": 19.79745,
+          "cost": 221029.12153
+        },
+        "weak": {
+          "n": 644,
+          "exact": 0,
+          "matched": 151,
+          "wilson": [
+            0.0,
+            0.00593
+          ],
+          "truth": 3870,
+          "hits": 1798,
+          "missed": 2072,
+          "wrong": 0,
+          "offline": 2203,
+          "recovered": 131,
+          "online": 1667,
+          "onlineHits": 1667,
+          "visits": 14.20342,
+          "actions": 18.48758,
+          "cost": 224591.60031
+        }
+      },
+      "paired": {
+        "cases": 1728,
+        "truth": 7992,
+        "arms": {
+          "paired": {
+            "recall": {
+              "value": 0.432933,
+              "interval": [
+                0.425551,
+                0.440318
+              ]
+            },
+            "matched": {
+              "value": 0.335648,
+              "interval": [
+                0.324074,
+                0.346644
+              ]
+            },
+            "visits": {
+              "value": 13.087963,
+              "interval": [
+                12.300333,
+                13.888889
+              ]
+            },
+            "cost": {
+              "value": 184587.67963,
+              "interval": [
+                181814.18342,
+                187360.007066
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.000579,
+              "interval": [
+                0.0,
+                0.001736
+              ]
+            }
+          },
+          "adaptive": {
+            "recall": {
+              "value": 0.470345,
+              "interval": [
+                0.462087,
+                0.478478
+              ]
+            },
+            "matched": {
+              "value": 0.359375,
+              "interval": [
+                0.347801,
+                0.371528
+              ]
+            },
+            "visits": {
+              "value": 12.778935,
+              "interval": [
+                12.381901,
+                13.196759
+              ]
+            },
+            "cost": {
+              "value": 220992.431019,
+              "interval": [
+                218163.403119,
+                223792.706858
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "graph": {
+            "recall": {
+              "value": 0.465215,
+              "interval": [
+                0.457082,
+                0.473223
+              ]
+            },
+            "matched": {
+              "value": 0.357639,
+              "interval": [
+                0.346065,
+                0.369792
+              ]
+            },
+            "visits": {
+              "value": 13.07581,
+              "interval": [
+                12.668967,
+                13.499421
+              ]
+            },
+            "cost": {
+              "value": 220993.796644,
+              "interval": [
+                218164.601435,
+                223793.941976
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "hybrid": {
+            "recall": {
+              "value": 0.47022,
+              "interval": [
+                0.461962,
+                0.478353
+              ]
+            },
+            "matched": {
+              "value": 0.358796,
+              "interval": [
+                0.347222,
+                0.37037
+              ]
+            },
+            "visits": {
+              "value": 12.843171,
+              "interval": [
+                12.434606,
+                13.265668
+              ]
+            },
+            "cost": {
+              "value": 220992.726505,
+              "interval": [
+                218163.834303,
+                223792.739135
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "auto": {
+            "recall": {
+              "value": 0.470596,
+              "interval": [
+                0.462337,
+                0.478729
+              ]
+            },
+            "matched": {
+              "value": 0.358796,
+              "interval": [
+                0.347222,
+                0.37037
+              ]
+            },
+            "visits": {
+              "value": 12.934606,
+              "interval": [
+                12.51331,
+                13.365741
+              ]
+            },
+            "cost": {
+              "value": 220993.147106,
+              "interval": [
+                218163.915162,
+                223793.547862
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        },
+        "difference": {
+          "paired": {
+            "recall": {
+              "value": 0.037663,
+              "interval": [
+                0.032908,
+                0.042417
+              ]
+            },
+            "matched": {
+              "value": 0.023148,
+              "interval": [
+                0.016782,
+                0.030093
+              ]
+            },
+            "visits": {
+              "value": -0.153356,
+              "interval": [
+                -0.935301,
+                0.641233
+              ]
+            },
+            "cost": {
+              "value": 36405.467477,
+              "interval": [
+                35823.19526,
+                36994.620104
+              ]
+            },
+            "falsePerCase": {
+              "value": -0.000579,
+              "interval": [
+                -0.001736,
+                0.0
+              ]
+            }
+          },
+          "adaptive": {
+            "recall": {
+              "value": 0.00025,
+              "interval": [
+                -0.000375,
+                0.001001
+              ]
+            },
+            "matched": {
+              "value": -0.000579,
+              "interval": [
+                -0.001736,
+                0.0
+              ]
+            },
+            "visits": {
+              "value": 0.155671,
+              "interval": [
+                0.064815,
+                0.247685
+              ]
+            },
+            "cost": {
+              "value": 0.716088,
+              "interval": [
+                0.298148,
+                1.139352
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "graph": {
+            "recall": {
+              "value": 0.00538,
+              "interval": [
+                0.003504,
+                0.007257
+              ]
+            },
+            "matched": {
+              "value": 0.001157,
+              "interval": [
+                -0.000593,
+                0.003472
+              ]
+            },
+            "visits": {
+              "value": -0.141204,
+              "interval": [
+                -0.288788,
+                0.01101
+              ]
+            },
+            "cost": {
+              "value": -0.649537,
+              "interval": [
+                -1.328423,
+                0.050645
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          },
+          "hybrid": {
+            "recall": {
+              "value": 0.000375,
+              "interval": [
+                -0.000125,
+                0.001001
+              ]
+            },
+            "matched": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            },
+            "visits": {
+              "value": 0.091435,
+              "interval": [
+                -0.041088,
+                0.224537
+              ]
+            },
+            "cost": {
+              "value": 0.420602,
+              "interval": [
+                -0.189005,
+                1.03287
+              ]
+            },
+            "falsePerCase": {
+              "value": 0.0,
+              "interval": [
+                0.0,
+                0.0
+              ]
+            }
+          }
+        }
+      },
+      "stress": {
+        "paired": {
+          "1x": {
+            "all": {
+              "n": 512,
+              "exact": 511,
+              "matched": 511,
+              "wilson": [
+                0.989021,
+                0.999655
+              ],
+              "truth": 2368,
+              "hits": 2364,
+              "missed": 4,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2364,
+              "visits": 6.86914,
+              "actions": 9.85742,
+              "cost": 283260.79648
+            },
+            "0": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 2.03125,
+              "actions": 5.0,
+              "cost": 283149.5125
+            },
+            "1": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 2.09375,
+              "actions": 5.03125,
+              "cost": 283205.15
+            },
+            "2": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 3.15625,
+              "actions": 6.15625,
+              "cost": 283204.6375
+            },
+            "3": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 4.375,
+              "actions": 7.375,
+              "cost": 283286.8
+            },
+            "4+": {
+              "n": 256,
+              "exact": 255,
+              "matched": 255,
+              "wilson": [
+                0.978209,
+                0.99931
+              ],
+              "truth": 1984,
+              "hits": 1980,
+              "missed": 4,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1980,
+              "visits": 10.82422,
+              "actions": 13.82422,
+              "cost": 283310.06797
+            },
+            "weak": {
+              "n": 199,
+              "exact": 198,
+              "matched": 198,
+              "wilson": [
+                0.972089,
+                0.999112
+              ],
+              "truth": 1218,
+              "hits": 1214,
+              "missed": 4,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1218,
+              "onlineHits": 1214,
+              "visits": 8.59296,
+              "actions": 11.58794,
+              "cost": 283270.84824
+            }
+          },
+          "1.5x": {
+            "all": {
+              "n": 512,
+              "exact": 507,
+              "matched": 512,
+              "wilson": [
+                0.977346,
+                0.995822
+              ],
+              "truth": 2368,
+              "hits": 2368,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2368,
+              "visits": 11.85352,
+              "actions": 14.85352,
+              "cost": 488410.54336
+            },
+            "0": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 2.98438,
+              "actions": 5.98438,
+              "cost": 488350.52187
+            },
+            "1": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 3.1875,
+              "actions": 6.1875,
+              "cost": 488362.93125
+            },
+            "2": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 5.28125,
+              "actions": 8.28125,
+              "cost": 488362.8875
+            },
+            "3": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 7.73438,
+              "actions": 10.73438,
+              "cost": 488387.10938
+            },
+            "4+": {
+              "n": 256,
+              "exact": 251,
+              "matched": 256,
+              "wilson": [
+                0.955102,
+                0.991629
+              ],
+              "truth": 1984,
+              "hits": 1984,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1984,
+              "visits": 18.91016,
+              "actions": 21.91016,
+              "cost": 488455.22422
+            },
+            "weak": {
+              "n": 199,
+              "exact": 195,
+              "matched": 199,
+              "wilson": [
+                0.949466,
+                0.992156
+              ],
+              "truth": 1218,
+              "hits": 1218,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1218,
+              "onlineHits": 1218,
+              "visits": 15.00503,
+              "actions": 18.00503,
+              "cost": 488430.4603
+            }
+          },
+          "2x": {
+            "all": {
+              "n": 512,
+              "exact": 89,
+              "matched": 506,
+              "wilson": [
+                0.143464,
+                0.20905
+              ],
+              "truth": 2368,
+              "hits": 2368,
+              "missed": 0,
+              "wrong": 6,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2368,
+              "visits": 67.81641,
+              "actions": 70.81641,
+              "cost": 521971.37578
+            },
+            "0": {
+              "n": 64,
+              "exact": 9,
+              "matched": 63,
+              "wilson": [
+                0.075786,
+                0.246163
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 1,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 53.45312,
+              "actions": 56.45312,
+              "cost": 521861.13438
+            },
+            "1": {
+              "n": 64,
+              "exact": 16,
+              "matched": 62,
+              "wilson": [
+                0.160149,
+                0.368163
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 2,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 57.125,
+              "actions": 60.125,
+              "cost": 521866.55
+            },
+            "2": {
+              "n": 64,
+              "exact": 11,
+              "matched": 64,
+              "wilson": [
+                0.098777,
+                0.282132
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 59.76562,
+              "actions": 62.76562,
+              "cost": 521891.91563
+            },
+            "3": {
+              "n": 64,
+              "exact": 11,
+              "matched": 64,
+              "wilson": [
+                0.098777,
+                0.282132
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 62.09375,
+              "actions": 65.09375,
+              "cost": 522014.50625
+            },
+            "4+": {
+              "n": 256,
+              "exact": 42,
+              "matched": 253,
+              "wilson": [
+                0.123728,
+                0.21433
+              ],
+              "truth": 1984,
+              "hits": 1984,
+              "missed": 0,
+              "wrong": 3,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1984,
+              "visits": 77.52344,
+              "actions": 80.52344,
+              "cost": 522034.225
+            },
+            "weak": {
+              "n": 199,
+              "exact": 34,
+              "matched": 196,
+              "wilson": [
+                0.124918,
+                0.229258
+              ],
+              "truth": 1218,
+              "hits": 1218,
+              "missed": 0,
+              "wrong": 3,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1218,
+              "onlineHits": 1218,
+              "visits": 72.20101,
+              "actions": 75.20101,
+              "cost": 521998.33769
+            }
+          }
+        },
+        "auto": {
+          "1x": {
+            "all": {
+              "n": 512,
+              "exact": 511,
+              "matched": 511,
+              "wilson": [
+                0.989021,
+                0.999655
+              ],
+              "truth": 2368,
+              "hits": 2364,
+              "missed": 4,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2364,
+              "visits": 6.86914,
+              "actions": 9.85742,
+              "cost": 283260.79648
+            },
+            "0": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 2.03125,
+              "actions": 5.0,
+              "cost": 283149.5125
+            },
+            "1": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 2.09375,
+              "actions": 5.03125,
+              "cost": 283205.15
+            },
+            "2": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 3.15625,
+              "actions": 6.15625,
+              "cost": 283204.6375
+            },
+            "3": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 4.375,
+              "actions": 7.375,
+              "cost": 283286.8
+            },
+            "4+": {
+              "n": 256,
+              "exact": 255,
+              "matched": 255,
+              "wilson": [
+                0.978209,
+                0.99931
+              ],
+              "truth": 1984,
+              "hits": 1980,
+              "missed": 4,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1980,
+              "visits": 10.82422,
+              "actions": 13.82422,
+              "cost": 283310.06797
+            },
+            "weak": {
+              "n": 199,
+              "exact": 198,
+              "matched": 198,
+              "wilson": [
+                0.972089,
+                0.999112
+              ],
+              "truth": 1218,
+              "hits": 1214,
+              "missed": 4,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1218,
+              "onlineHits": 1214,
+              "visits": 8.59296,
+              "actions": 11.58794,
+              "cost": 283270.84824
+            }
+          },
+          "1.5x": {
+            "all": {
+              "n": 512,
+              "exact": 507,
+              "matched": 512,
+              "wilson": [
+                0.977346,
+                0.995822
+              ],
+              "truth": 2368,
+              "hits": 2368,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2368,
+              "visits": 11.85352,
+              "actions": 14.85352,
+              "cost": 488410.54336
+            },
+            "0": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 2.98438,
+              "actions": 5.98438,
+              "cost": 488350.52187
+            },
+            "1": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 3.1875,
+              "actions": 6.1875,
+              "cost": 488362.93125
+            },
+            "2": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 5.28125,
+              "actions": 8.28125,
+              "cost": 488362.8875
+            },
+            "3": {
+              "n": 64,
+              "exact": 64,
+              "matched": 64,
+              "wilson": [
+                0.943376,
+                1.0
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 7.73438,
+              "actions": 10.73438,
+              "cost": 488387.10938
+            },
+            "4+": {
+              "n": 256,
+              "exact": 251,
+              "matched": 256,
+              "wilson": [
+                0.955102,
+                0.991629
+              ],
+              "truth": 1984,
+              "hits": 1984,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1984,
+              "visits": 18.91016,
+              "actions": 21.91016,
+              "cost": 488455.22422
+            },
+            "weak": {
+              "n": 199,
+              "exact": 195,
+              "matched": 199,
+              "wilson": [
+                0.949466,
+                0.992156
+              ],
+              "truth": 1218,
+              "hits": 1218,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1218,
+              "onlineHits": 1218,
+              "visits": 15.00503,
+              "actions": 18.00503,
+              "cost": 488430.4603
+            }
+          },
+          "2x": {
+            "all": {
+              "n": 512,
+              "exact": 412,
+              "matched": 512,
+              "wilson": [
+                0.768132,
+                0.836705
+              ],
+              "truth": 2368,
+              "hits": 2368,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 2368,
+              "onlineHits": 2368,
+              "visits": 14.91016,
+              "actions": 20.53711,
+              "cost": 521859.39297
+            },
+            "0": {
+              "n": 64,
+              "exact": 51,
+              "matched": 64,
+              "wilson": [
+                0.682864,
+                0.877266
+              ],
+              "truth": 0,
+              "hits": 0,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 0,
+              "onlineHits": 0,
+              "visits": 4.26562,
+              "actions": 9.9375,
+              "cost": 521734.65937
+            },
+            "1": {
+              "n": 64,
+              "exact": 62,
+              "matched": 64,
+              "wilson": [
+                0.893027,
+                0.991388
+              ],
+              "truth": 64,
+              "hits": 64,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 64,
+              "onlineHits": 64,
+              "visits": 3.64062,
+              "actions": 9.1875,
+              "cost": 521726.32812
+            },
+            "2": {
+              "n": 64,
+              "exact": 59,
+              "matched": 64,
+              "wilson": [
+                0.829805,
+                0.966169
+              ],
+              "truth": 128,
+              "hits": 128,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 128,
+              "onlineHits": 128,
+              "visits": 6.375,
+              "actions": 12.0,
+              "cost": 521758.2
+            },
+            "3": {
+              "n": 64,
+              "exact": 56,
+              "matched": 64,
+              "wilson": [
+                0.772254,
+                0.935278
+              ],
+              "truth": 192,
+              "hits": 192,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 192,
+              "onlineHits": 192,
+              "visits": 9.10938,
+              "actions": 14.79688,
+              "cost": 521888.90313
+            },
+            "4+": {
+              "n": 256,
+              "exact": 184,
+              "matched": 256,
+              "wilson": [
+                0.660753,
+                0.770279
+              ],
+              "truth": 1984,
+              "hits": 1984,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1984,
+              "onlineHits": 1984,
+              "visits": 23.97266,
+              "actions": 29.59375,
+              "cost": 521941.76328
+            },
+            "weak": {
+              "n": 199,
+              "exact": 148,
+              "matched": 199,
+              "wilson": [
+                0.678846,
+                0.79936
+              ],
+              "truth": 1218,
+              "hits": 1218,
+              "missed": 0,
+              "wrong": 0,
+              "offline": 0,
+              "recovered": 0,
+              "online": 1218,
+              "onlineHits": 1218,
+              "visits": 19.1407,
+              "actions": 24.75377,
+              "cost": 521894.55176
+            }
+          }
+        }
+      },
+      "estimateMAE": 0.014774,
+      "layout": {
+        "cluster": {
+          "paired": {
+            "n": 128,
+            "exact": 0,
+            "matched": 36,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 296,
+            "missed": 296,
+            "wrong": 0,
+            "offline": 296,
+            "recovered": 0,
+            "online": 296,
+            "onlineHits": 296,
+            "visits": 14.03906,
+            "actions": 17.01562,
+            "cost": 213678.51094
+          },
+          "adaptive": {
+            "n": 128,
+            "exact": 0,
+            "matched": 36,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 302,
+            "missed": 290,
+            "wrong": 0,
+            "offline": 296,
+            "recovered": 6,
+            "online": 296,
+            "onlineHits": 296,
+            "visits": 7.46094,
+            "actions": 11.85938,
+            "cost": 272640.55156
+          },
+          "graph": {
+            "n": 128,
+            "exact": 0,
+            "matched": 36,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 302,
+            "missed": 290,
+            "wrong": 0,
+            "offline": 296,
+            "recovered": 6,
+            "online": 296,
+            "onlineHits": 296,
+            "visits": 8.07812,
+            "actions": 12.47656,
+            "cost": 272643.39062
+          },
+          "hybrid": {
+            "n": 128,
+            "exact": 0,
+            "matched": 36,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 302,
+            "missed": 290,
+            "wrong": 0,
+            "offline": 296,
+            "recovered": 6,
+            "online": 296,
+            "onlineHits": 296,
+            "visits": 7.60938,
+            "actions": 12.00781,
+            "cost": 272641.23438
+          },
+          "auto": {
+            "n": 128,
+            "exact": 0,
+            "matched": 36,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 302,
+            "missed": 290,
+            "wrong": 0,
+            "offline": 296,
+            "recovered": 6,
+            "online": 296,
+            "onlineHits": 296,
+            "visits": 7.57812,
+            "actions": 11.97656,
+            "cost": 272641.09063
+          }
+        },
+        "scattered": {
+          "paired": {
+            "n": 128,
+            "exact": 0,
+            "matched": 33,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 300,
+            "missed": 292,
+            "wrong": 0,
+            "offline": 292,
+            "recovered": 0,
+            "online": 300,
+            "onlineHits": 300,
+            "visits": 13.85938,
+            "actions": 16.8125,
+            "cost": 213691.52188
+          },
+          "adaptive": {
+            "n": 128,
+            "exact": 0,
+            "matched": 45,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 374,
+            "missed": 218,
+            "wrong": 0,
+            "offline": 292,
+            "recovered": 74,
+            "online": 300,
+            "onlineHits": 300,
+            "visits": 26.33594,
+            "actions": 30.72656,
+            "cost": 272740.93281
+          },
+          "graph": {
+            "n": 128,
+            "exact": 0,
+            "matched": 42,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 362,
+            "missed": 230,
+            "wrong": 0,
+            "offline": 292,
+            "recovered": 62,
+            "online": 300,
+            "onlineHits": 300,
+            "visits": 28.05469,
+            "actions": 32.44531,
+            "cost": 272748.83906
+          },
+          "hybrid": {
+            "n": 128,
+            "exact": 0,
+            "matched": 47,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 377,
+            "missed": 215,
+            "wrong": 0,
+            "offline": 292,
+            "recovered": 77,
+            "online": 300,
+            "onlineHits": 300,
+            "visits": 26.69531,
+            "actions": 31.08594,
+            "cost": 272742.58594
+          },
+          "auto": {
+            "n": 128,
+            "exact": 0,
+            "matched": 45,
+            "wilson": [
+              0.0,
+              0.029137
+            ],
+            "truth": 592,
+            "hits": 375,
+            "missed": 217,
+            "wrong": 0,
+            "offline": 292,
+            "recovered": 75,
+            "online": 300,
+            "onlineHits": 300,
+            "visits": 26.69531,
+            "actions": 31.08594,
+            "cost": 272742.58594
+          }
+        }
+      }
+    }
+  },
+  "seed": 8435251,
+  "draws": 4000,
+  "interval": 0.95,
+  "conditioning": [
+    "mode",
+    "pct",
+    "count"
+  ],
+  "comparison": "auto minus comparator on partial coverage",
+  "code": "d2d56a8950e4454771e7174242c7ecca089bbd4e3b0aa497ed0201f8e1a24c5e"
+}

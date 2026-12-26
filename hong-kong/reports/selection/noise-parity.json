@@ -1,0 +1,16 @@
+{
+  "original": "845b6ce6ad76b4062303a2af023bd0230d4022c1c66dc4ba6e6266c859e30fdd",
+  "archive": "7c261e99b05d42a30b7156ca1dada9e8c412696378a9330257f6ce4bbf8b6fdd",
+  "code": {
+    "app/station_feed.py": "82ba6559891dabb21be18e2a4c3d6f81d73be14b32aa0b630c730f188ff5f9bf",
+    "app/challenge_sensor.py": "10600c6832911edeee99d313915a8fdd1f0153072004c02b1378decaadc0a658",
+    "app/blind_limits.py": "36946bdeac7129c86f7f128c6728aeafae44283db13c1ba028cddc2950bd4314",
+    "tools/noise_check.py": "b858e72406e889f603a11860538ece3b4defa61b3e1c2cc216cbf3a3f076dd90",
+    "app/blind_engine.py": "10147d2085c855fc8d8ef11662104aa49600477aeaa8f69b8ddfac0ff8e6147a",
+    "app/blind_judge.py": "6b7d04d687898c4eeb1a8482dea8c306471c372553b6a44374f5e4cda326e380",
+    "tools/noise_replay.py": "a4e40fa773c819f47d9c34309770c842551e45641c6ff9095d53f08a8fcdf15e"
+  },
+  "records": "c2ea95a3aae10d0a54ab3b55b86329c84a0de357a30176e287e833bcc4b73fca",
+  "cases": 144,
+  "mode": "Recomputed with current explanation code and original paired policy"
+}

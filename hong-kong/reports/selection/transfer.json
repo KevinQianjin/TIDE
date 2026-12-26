@@ -1,0 +1,22 @@
+{
+  "anchor": 0.73,
+  "cutoff": 0.12,
+  "scipy": "1.18.0",
+  "numpy": "2.4.6",
+  "pairs": 1901260,
+  "sources": 116318,
+  "sensors": 122914,
+  "length": 21848984,
+  "checked": {
+    "sources": 96,
+    "pairs": 1519,
+    "maxRelative": 0.0004848721814513863
+  },
+  "files": {
+    "data/adaptive/drain-transfer.npz": "33ee6484d7a490ffe11eb3e1f6f1ebdac55c0baf0bbc6b5c5d001c7fdcf892c9",
+    "tools/build_transfer.py": "2cdd56254220f4e21488f3c85ecb35cfb8e7f9dfac68d3093dc749e89a13ca91",
+    "app/model_field.py": "6898181ae618ae9a7205b753ee699d5c6dde241fe6350a14f4f47c1cbe34904c",
+    "app/hydraulic_rank.py": "e37216e47e4718c7a1fd86ae5173be9961edac2fd66a1d7da5938be5c1e608d9",
+    "app/rating_rank.py": "cff4387b0984c7a438554c1e9638cd23292e4bca76d749ec03b7d6a8e745996a"
+  }
+}

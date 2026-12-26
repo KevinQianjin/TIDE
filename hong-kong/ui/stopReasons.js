@@ -40,8 +40,21 @@ export function reasonText(row, en, links = []) {
       )
     case 'coverage':
       return L(
-        fmt(row.stations) + ' 個測站未回應，' + fmt(row.links) + ' 段沒有讀數，無法排除其他異常。',
-        fmt(row.stations) + ' stations did not respond. ' + fmt(row.links) + ' links remain unchecked.',
+        fmt(row.stations) + ' 個測站未回應，' + fmt(row.links) + ' 段初查缺測，無法排除其他異常。',
+        fmt(row.stations) +
+          ' stations did not respond. ' +
+          fmt(row.links) +
+          ' links lacked first-scan readings.',
+      )
+    case 'mobile-cap':
+      return L(
+        '已用盡 ' + limit + ' 次補測，覆蓋 ' + count + ' 處，其他缺測段仍待確認。',
+        'All ' + limit + ' mobile readings were used across ' + count + ' locations. Gaps remain.',
+      )
+    case 'mobile-open':
+      return L(
+        '仍有 ' + count + ' 處到場讀數未能排除微弱異常。',
+        'Inconclusive mobile readings at ' + count + ' locations cannot exclude a weak fault.',
       )
     case 'sparse':
       return L(

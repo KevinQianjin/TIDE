@@ -1,0 +1,49 @@
+{
+  "meaning": "Nominal whitened response norm from all other stations, without delay, quantisation or the observation cap. Synthetic single blockage at each link. No observed labels or test scores.",
+  "links": 135248,
+  "levels": [
+    1,
+    4,
+    10,
+    50
+  ],
+  "noise": 1,
+  "grade": 100,
+  "excluded": "both links of silent station",
+  "file": "bcbd35ba6041b67e0c821f9daf5ba72a44ad84a843b0296faf91dddd849f774c",
+  "methods": {
+    "tools/sensitivity.py": "17f321ac23e5d58dcf1791fc6f349eb1afaaf9ceab3a8a929b0b7ad29ca08ed9",
+    "app/model_instrument.py": "bda4cf3000fd3253a7bd5021b57fbad74ad492346b4776b2e211bbb70fd8cc3d",
+    "app/model_field.py": "6898181ae618ae9a7205b753ee699d5c6dde241fe6350a14f4f47c1cbe34904c"
+  },
+  "statistics": {
+    "1": {
+      "median": 0.07253,
+      "p90": 0.39289,
+      "below1": 134988,
+      "below3": 135248,
+      "atLeast5": 0
+    },
+    "4": {
+      "median": 0.29528,
+      "p90": 1.60868,
+      "below1": 101870,
+      "below3": 133879,
+      "atLeast5": 67
+    },
+    "10": {
+      "median": 0.76783,
+      "p90": 4.22508,
+      "below1": 71417,
+      "below3": 107688,
+      "atLeast5": 8357
+    },
+    "50": {
+      "median": 5.32143,
+      "p90": 31.7984,
+      "below1": 40242,
+      "below3": 59533,
+      "atLeast5": 68495
+    }
+  }
+}

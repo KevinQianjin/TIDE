@@ -1,6 +1,7 @@
 // This dedicated worker has no sockets, HTTP, local storage or display code.
 // The document signs the integer packet, keeping the private signing key separate.
 import { measure } from './blindDevice'
+import { fieldRead } from './modelInstrument'
 let device
 self.onmessage = ({ data }) => {
   try {
@@ -10,7 +11,7 @@ self.onmessage = ({ data }) => {
     }
     if (!device) throw Error('NO_DEVICE')
     const { mode, rig, q } = device
-    const packet = measure(
+    const packet = (data.request.site === -6 ? fieldRead : measure)(
       mode,
       rig,
       q,

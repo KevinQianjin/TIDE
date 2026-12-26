@@ -7,7 +7,7 @@ import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "TIDE-AI"
-ARCHIVE = "TIDE-Adaptive-HK-v4.zip"
+ARCHIVE = "TIDE-Autonomous-HK-v5.zip"
 
 
 def selected():
@@ -82,6 +82,7 @@ def selected():
         "citychallenge.cjs",
         "citylayout.cjs",
         "device_check.cjs",
+        "field_check.cjs",
         "route_check.cjs",
         "scene_check.cjs",
         "package.json",

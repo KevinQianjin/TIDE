@@ -287,7 +287,7 @@ def snapshot_data():
 
 
 class MapHandler(Handler):
-    server_version = "TIDE/4"
+    server_version = "TIDE/5"
 
     def reader(self):
         parts = urlsplit(self.path)
@@ -418,7 +418,7 @@ class Local(ThreadingHTTPServer):
 
 def launch():
     sys.modules.setdefault("metropolis", sys.modules[__name__])
-    parser = argparse.ArgumentParser(description="TIDE HK 2D - integrated Hong Kong")
+    parser = argparse.ArgumentParser(description="TIDE Hong Kong v5 - autonomous water network diagnosis")
     parser.add_argument("--port", type=int, default=PORT)
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--test-records", action="store_true", help=argparse.SUPPRESS)
@@ -448,7 +448,7 @@ def launch():
         chamber.INSTANCE = "display-" + str(srv.server_port)
     url = f"http://127.0.0.1:{srv.server_port}/"
     print(
-        "TIDE Adaptive  /  Hong Kong   |   "
+        "TIDE Hong Kong v5   |   "
         + url
         + "\nHong Kong blind diagnosis. Close this window or press Ctrl+C to stop.",
         flush=True,

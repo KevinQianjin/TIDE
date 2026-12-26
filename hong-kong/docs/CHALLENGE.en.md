@@ -11,6 +11,16 @@
 5. The observer exits and the judge saves the signed lock. Once the forecast is sealed, preview the 30-minute hydraulic impact and the intervention alternatives. The flood view keeps the map and camera. The left panel summarises impact and the right panel shows measurement evidence.
 6. On the judge device, use **Save receipt** and retain that JSON independently. Select **Reveal answer**. Inspect hits, misses, false alarms and estimated position errors. Applying an intervention and rechecking the simulated network require a verified opening.
 
+## Watch the model choose its inspections
+
+Try **37% availability and 1.5× noise**. Press **Standard inspection** again. The panel reports what the instruments returned. Compare these estimates with the sealed settings after the reveal.
+
+- **Responding** counts stations. **Network reach** counts responding links and their immediate neighbours. A nearby signal can guide a visit. It cannot establish a fault.
+- **Estimated noise** comes from the first readings and can differ slightly from the judge's chosen setting. Compare runs with similar availability and different spatial coverage.
+- Open an evidence entry to see the local strategy, assignments across hydraulic groups, changes of strategy, mean lag and number of distinct epochs. Buffered duplicates count once. The change proxy includes real changes in water flow.
+- **Mobile inspection** means a link missed the first survey. A hydraulic change at responding stations can prompt an independent measurement there. The cap is three visits per link. The 24 mobile readings count toward the overall 204 actions.
+- Graph scores order inspections. The **Model selection** page in the PDF summarises the decisions. The verification bundle includes every step in `Decisions.jsonl`.
+
 ## Find silent stations
 
 After the first valid regional readings arrive, choose **No reply** to toggle the missing stations. The number counts stations. Select a cluster to zoom in, then a slashed marker to inspect its ID and the dashed links it covers. Step through stations with the arrows. A station covers one or two links. Missing observations alone cannot establish a fault. The control disappears when all stations reply.

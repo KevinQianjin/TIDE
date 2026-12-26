@@ -1,4 +1,7 @@
-# 香港實景版的驗證紀錄 · Hong Kong validation
+# 香港實景版歷史基線 · Hong Kong baseline
+
+> 此頁保留第 4 版及更早版本的驗證結果。第 5 版新增水力量測與流動查證，請看[自主選模實測](SELECTION.md)。<br>
+> These are historical results for the paired protocol through v4. See the [v5 evaluation](SELECTION.en.md) for the new hydraulic channels and mobile checks.
 
 [中文指南](../README.md) · [English guide](../README.en.md) · [評委操作](CHALLENGE.md) · [Sources](SOURCES.md) · [Recorded trials](../reports/adaptive/)
 

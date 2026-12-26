@@ -4,9 +4,9 @@
     "ui/cityWorld.js": "352c89b7dfdc923dce0314f5afae1eb2c220ba4bbda59a5b47d3e0943848385f",
     "ui/cityatlas.js": "be8bacd1b6183776c3f7bfaa60dc3892766bb2735390c77814c3f38d8e362677",
     "ui/blindCustody.js": "5fa046491335f5f0587cfb07a2d0ae0707cebdf61ec9b77fcf622cb9cd3c4755",
-    "app/blind_judge.py": "990e19ff1313e59f6a76a09b4eed74fd10d76fd6c46eaa7b819196f1f5e7757b",
-    "app/blind_room.py": "1fbd2257f97dbb58487d12b53ecb212de6d5e60c6eb66119b62d9a098cb50f53",
-    "app/blind_verify.py": "d7b7387206de270acd480295ee2767b9e1c6127b63019b0b173515dad2e5c3c1",
+    "app/blind_judge.py": "6b7d04d687898c4eeb1a8482dea8c306471c372553b6a44374f5e4cda326e380",
+    "app/blind_room.py": "dcbb82daf78d2d8207d02694271a4a664c879ad275d6bcec492e95945ef9e586",
+    "app/blind_verify.py": "1adb5f82845ed596c9d3bf619f6dfafd55afa2dc1e68bd4c904afba1a7e21c47",
     "tools/route_check.cjs": "1a1bb4673b2020df08f7e24a99bdb76e7ed2c551a9da769cb22b1336e1b0de83"
   },
   "rows": [

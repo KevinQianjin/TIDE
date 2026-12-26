@@ -2,16 +2,16 @@
 
 <p align="center"><strong>A world model for urban water networks</strong><br>Where is the fault underground? How would fixing it now change the street in 30 minutes?</p>
 
-<p align="center"><a href="README.md">繁體中文</a> · <strong>English</strong> · <a href="https://github.com/KevinQianjin/TIDE/releases/tag/editions-2026.12">Downloads and release notes</a></p>
+<p align="center"><a href="README.md">繁體中文</a> · <strong>English</strong> · <a href="https://github.com/KevinQianjin/TIDE/releases/tag/autonomous-2026.12">Downloads and release notes</a></p>
 
 Place one or more hidden faults on the map. TIDE decides where to inspect from noisy measurements, commits to a diagnosis and simulates the effects of different interventions. Both editions cover water leaks, blocked storm drains, a 30-minute forecast and a check after treatment. **Each download runs independently.**
 
 | What you want to try | Windows x64 download | Run after extracting |
 | --- | --- | --- |
-| Watch a burst main, street flooding and recovery | **[Virtual City · 83 MB](https://github.com/KevinQianjin/TIDE/releases/download/editions-2026.12/TIDE-Virtual-City-Windows-x64.zip)** | `virtual-city\START-EN.bat` |
-| Set a blind challenge across Hong Kong's 18 districts | **[Hong Kong · 401 MB](https://github.com/KevinQianjin/TIDE/releases/download/editions-2026.12/TIDE-Hong-Kong-Windows-x64.zip)** | `TIDE-AI\START.bat` |
+| Watch a burst main, street flooding and recovery | **[Virtual City · 83 MB](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/TIDE-Virtual-City-Windows-x64.zip)** | `virtual-city\START-EN.bat` |
+| Set a blind challenge across Hong Kong's 18 districts | **[Hong Kong · 433 MB](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/TIDE-Hong-Kong-Windows-x64.zip)** | `TIDE-AI\START.bat` |
 
-Extract the entire ZIP, keep the console open and use Chrome or Edge with WebGL 2. Both editions offer English and Traditional Chinese and include data for an offline demo. [Check the SHA-256 digests](https://github.com/KevinQianjin/TIDE/releases/download/editions-2026.12/SHA256SUMS.txt)
+Extract the entire ZIP, keep the console open and use Chrome or Edge with WebGL 2. Both editions offer English and Traditional Chinese and include data for an offline demo. [Check the SHA-256 digests](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/SHA256SUMS.txt)
 
 ## 01　Virtual City
 
@@ -31,6 +31,12 @@ Runs on Windows 10 or 11 x64. Use `START.bat` for Traditional Chinese.
 
 ![Victoria Harbour by day, Central by night, stormwater forecasting and leak localisation](hong-kong/docs/hong-kong.gif)
 
+**New in Hong Kong v5** · Press **Standard inspection** once. The observer reads what stations actually send, chooses a strategy for each connected part of the network and requests mobile checks where the evidence warrants them. The judge can see why it changed strategy and replay the signed decision after reveal.
+
+With every station responding at standard noise, **512 of 512** supply cases and **511 of 512** drainage cases passed strict verification in synthetic blind trials. When stations go silent, TIDE reports verified faults alongside the areas it could not check.
+
+[See a live inspection](hong-kong/docs/model-selection-en.png) · [Training, paired trials and limitations](hong-kong/docs/SELECTION.en.md)
+
 **Can a correct answer still leave gaps in the evidence?** The judge chooses existing routes across districts and sets a severity for each fault. Try 99% sensor availability. After the diagnosis locks, inspect silent stations and preview the consequences before revealing the answer.
 
 - **Map** · Explore public building and terrain data in 3D across all 18 districts. Switch to 2D for precise route selection without changing areas.
@@ -40,7 +46,7 @@ Runs on Windows 10 or 11 x64. Use `START.bat` for Traditional Chinese.
 
 Requires Windows 11 x64 with AppContainer support. A second window is enough for a demo. Use a separate trusted judge computer for independent evaluation.
 
-**[Hong Kong walkthrough](hong-kong/README.en.md)** · [Judge guide](hong-kong/docs/CHALLENGE.en.md) · [Results and limits](hong-kong/docs/ADAPTIVE.md) · [Map sources](hong-kong/docs/SOURCES.md) · [Source](hong-kong/)
+**[Hong Kong walkthrough](hong-kong/README.en.md)** · [Judge guide](hong-kong/docs/CHALLENGE.en.md) · [Earlier baseline](hong-kong/docs/ADAPTIVE.md) · [Map sources](hong-kong/docs/SOURCES.md) · [Source](hong-kong/)
 
 ## Scope and source setup
 

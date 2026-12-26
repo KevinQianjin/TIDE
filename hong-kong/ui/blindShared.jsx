@@ -1,4 +1,5 @@
 import { limits, reasonText } from './stopReasons'
+import { ModelEvidence } from './modelEvidence'
 import { Waves as Flow, Wrench as Service } from 'lucide-react'
 import React, { useState } from 'react'
 import {
@@ -322,6 +323,7 @@ export function Prediction({ s, en, data, go, privateView = false, water, onOutl
       ) : (
         <>
           <Counts p={p} s={s} en={en} />
+          <ModelEvidence selection={p.selection} en={en} compact />
           <b className="row spread">
             {status}
             <strong>
@@ -468,6 +470,7 @@ export function Comparison({ s, en, data, go, veil, setVeil, selected, water, on
           {L('誤報', 'false alarms')}
         </p>
       )}
+      {s.report && !water && <ModelEvidence selection={s.report.selection} en={en} compact />}
       {sparse && (
         <p>{L('稀疏感測只支持局部結論。', 'Sparse sensing supports local conclusions only.')}</p>
       )}
@@ -478,7 +481,10 @@ export function Comparison({ s, en, data, go, veil, setVeil, selected, water, on
           ) : (
             <>
               {fmt(JSON.parse(s.prediction).unknown)}
-              {L(' 段缺測，未達全網確認標準。', ' links unobserved. Full coverage unconfirmed.')}
+              {L(
+                ' 段初查缺測，未達全網確認標準。',
+                ' links missed the first scan. Full coverage unconfirmed.',
+              )}
               {v.verified && v.offlineMisses != null && val.missed > 0 && !alt && (
                 <>
                   {' '}

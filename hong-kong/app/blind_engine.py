@@ -42,6 +42,7 @@ PUBLIC_FIELDS = (
     "rankUpdates",
     "method",
     "localConfidence",
+    "selection",
 )
 LIMIT = 204
 
@@ -58,12 +59,16 @@ def ask(report):
 
 
 def reading_count(mode, site, raw):
+    if site == -6 and raw:
+        # Three independent gauges and the distinct pressure/flow epochs.
+        # IDs, lag, grade and repeated buffered samples are not readings.
+        return 9 * (len(raw) // WIDTH) - 2 * sum(raw[1::WIDTH])
     if site == -1 and raw and raw[0] == MASKED:
         return len(raw) - sizes(mode, len(arrays(mode + "_survey")["pairs"]), raw)[1]
     return len(raw)
 
 
-def check_packet(mode, profile, request, values):
+def check_packet(mode, profile, request, values, *, selection=False):
     require(type(values) is list and all(type(q) is int for q in values), "Integer array only")
     i = request["site"]
     target = request["ask"]
@@ -71,6 +76,14 @@ def check_packet(mode, profile, request, values):
     n = len(d["scale"])
     k = len(d["pairs"])
     drain = mode == "drain"
+    if i == -6:
+        require(selection and profile == "adaptive", "Unrequested hydraulic sweep")
+        from model_field import check_targets, unpack_field
+
+        check_targets(mode, target)
+        if values:
+            unpack_field(mode, target, values)
+        return
     if not values:
         return
     if profile == "sparse":
@@ -87,7 +100,9 @@ def check_packet(mode, profile, request, values):
             decode([i] + values[10:], mode)
         return
     if i >= 0:
-        require(i < n and not target and len(values) == (10 if drain else 7), "Unexpected visit width")
+        require(
+            i < n and not target and len(values) == (10 if drain else 7), "Unexpected visit width"
+        )
         require(max(map(abs, values[:3])) <= 10000 and all(0 <= u <= 300000 for u in values[3:7]))
         require(all(0 <= u <= 2200 for u in values[7:]))
     else:
@@ -101,7 +116,9 @@ def check_packet(mode, profile, request, values):
             require(not target)
         else:
             ids = target if i == -2 else [row[0] for row in target]
-            require(len(set(ids)) == len(ids) and 0 < len(ids) <= k and min(ids) >= 0 and max(ids) < k)
+            require(
+                len(set(ids)) == len(ids) and 0 < len(ids) <= k and min(ids) >= 0 and max(ids) < k
+            )
             expected = 3 * len(ids)
         require(len(values) == expected and max(map(abs, values)) <= 10000, "Unexpected meter data")
 
@@ -148,15 +165,17 @@ def prediction(report, steps, readings, proof):
         meters=report.get("meters"),
         unknown=report.get("unknown"),
         isolation=proof,
+        **({"selection": report["selection"]} if "selection" in report else {}),
     )
 
 
 class Broker:
-    def __init__(self, mode, profile, *, legacy=False):
+    def __init__(self, mode, profile, *, legacy=False, selection=False):
         require(profile in ("adaptive", "sparse", "monitor") and mode in ("drain", "supply"))
         self.mode = mode
         self.profile = profile
-        self.worker = Session(mode, profile, legacy=legacy)
+        self.selection = selection
+        self.worker = Session(mode, profile, legacy=legacy, selection=selection)
         self.report = public(self.worker.report)
         self.request = ask(self.worker.report)
         self.visits = Counter()
@@ -170,7 +189,7 @@ class Broker:
     def submit(self, raw):
         req = self.request
         require(req and not self.locked and self.actions < LIMIT, "Observer closed")
-        check_packet(self.mode, self.profile, req, raw)
+        check_packet(self.mode, self.profile, req, raw, selection=self.selection)
         i = req["site"]
         count = reading_count(self.mode, i, raw)
         prev = self.report
@@ -202,6 +221,12 @@ class Broker:
                 unknown=prev.get("unknown", prev["links"]),
                 last=None,
             )
+            if "selection" in row:
+                row["selection"] = dict(
+                    row["selection"],
+                    reason="interrupted" if self.actions else "empty",
+                    stage="stopped",
+                )
             self.request = None
         after = evidence(row, i)
         if not self.request:
@@ -240,10 +265,16 @@ class Broker:
                     detail["reverseCandidates"] = self.request["ask"]
                 elif self.request and self.request["site"] == -5:
                     detail["monitorPending"] = True
-            detail["sampleStations"] = list(range(min(k // 3, 3))) if i in (-1, -5) else req["ask"][:3]
+            detail["sampleStations"] = (
+                list(range(min(k // 3, 3))) if i in (-1, -5) else req["ask"][:3]
+            )
             if i == -1 and raw[0] == MASKED:
                 detail["sampleStations"] = raw[1:4]
                 detail["observedStations"] = raw[1 : 1 + row["available"]]
+        elif raw and i == -6:
+            detail["sample"] = raw[:WIDTH]
+            detail["hydraulicStations"] = len(req["ask"])
+            detail["distinctEpochs"] = 3 * len(req["ask"]) - sum(raw[1::WIDTH])
         elif raw and i == -4:
             # Publish the set of observed IDs. Do not infer an unobserved "clear" region.
             detail["observed"] = np.asarray(raw, dtype=np.int64)[::WIDTH].tolist()

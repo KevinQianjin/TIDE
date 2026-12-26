@@ -94,6 +94,7 @@ def check_truth(room, mode, profile, truth, seal, second, epoch_head, stopped, *
 def replay_inputs(mode, profile, truth, observations):
     """Regenerate the private apparatus only after the signed receipt and opening."""
     from challenge_sensor import JudgeDevice
+    from model_instrument import read_device
 
     first = truth["first"]
     second = truth["second"]
@@ -118,7 +119,7 @@ def replay_inputs(mode, profile, truth, observations):
             )
         elif j == 1 and second:
             apparatus = JudgeDevice(mode, second["world"], second["salt"], profile)
-        expected = apparatus.read(row["request"], j)
+        expected = read_device(apparatus, row["request"], j)
         require(len(expected) == len(actual), "Wrong measurement count")
         if expected != actual:
             for a, b in zip(expected, actual):
@@ -233,7 +234,8 @@ def grade(
     )
     if exp == "off":
         require(
-            len(observations) == 1 and not observations[0]["values"], "Off must apply to every reading"
+            len(observations) == 1 and not observations[0]["values"],
+            "Off must apply to every reading",
         )
     primary = truth["second"]["world"] if truth["second"] else truth["first"]["a"]
     out = score(mode, prediction, primary)

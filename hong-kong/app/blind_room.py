@@ -134,7 +134,8 @@ class Room:
             server=self.signer.public,
             mode=mode,
             hardware=hardware,
-            observer=fingerprint(),
+            observer=fingerprint(selection=True),
+            modelPolicy="hydraulic-routing-v1",
             links=len(arrays(mode)["a"]),
             network=digest((CITY / (mode + ".json.gz")).read_bytes()),
             created=ms(),
@@ -173,7 +174,7 @@ class Room:
             if verb == "start":
                 require(self.state == "sealed", "Not ready to start")
                 try:
-                    self.engine = Broker(self.mode, self.profile)
+                    self.engine = Broker(self.mode, self.profile, selection=True)
                     self.state = "running"
                     self.start = ms()
                     self.record(
@@ -232,9 +233,7 @@ class Room:
                 self.record(verb, body, signature)
             elif verb == "seal":
                 require(
-                    self.state == "paired"
-                    and type(body) is dict
-                    and set(body) == {"seal", "monitor"}
+                    self.state == "paired" and type(body) is dict and set(body) == {"seal", "monitor"}
                 )
                 require(
                     type(body["monitor"]) is bool
@@ -260,17 +259,13 @@ class Room:
                 require(self.state == "running" and not self.paused and self.engine is not None)
                 self.measure(body, signature)
             elif verb == "ack":
-                require(
-                    self.state == "locked" and type(body) is dict and set(body) == {"prediction"}
-                )
+                require(self.state == "locked" and type(body) is dict and set(body) == {"prediction"})
                 require(body["prediction"] == request_hash(self.locked))
                 self.state = "received"
                 self.ack = self.record(verb, body, signature)
                 # No judge secret has arrived. The planner gets only sealed decisions and numeric observations.
                 self.computing = {"stage": "queue"}
-                threading.Thread(
-                    target=self.predict, name="TIDE sealed outlook", daemon=True
-                ).start()
+                threading.Thread(target=self.predict, name="TIDE sealed outlook", daemon=True).start()
             elif verb == "reveal":
                 require(
                     self.state == "received"
@@ -316,9 +311,7 @@ class Room:
         plan = None
 
         def progress(plan=None, ordinal=0, total=0, stage="queue", minute=None):
-            self.computing = dict(
-                plan=plan, ordinal=ordinal, total=total, stage=stage, minute=minute
-            )
+            self.computing = dict(plan=plan, ordinal=ordinal, total=total, stage=stage, minute=minute)
 
         try:
             if self.locked["readings"]:
@@ -361,7 +354,7 @@ class Room:
         # without showing an answer or generating a replacement prediction.
         from blind_engine import check_packet
 
-        check_packet(self.mode, self.profile, req, values)
+        check_packet(self.mode, self.profile, req, values, selection=True)
         try:
             decision = engine.submit(values)
             observation = dict(index=len(self.observations), request=req, values=values)
@@ -426,9 +419,7 @@ class Room:
                 runtime=dict(self.engine.worker.proof) if self.engine else None,
             )
             if self.locked:
-                view["lock"] = next(
-                    e for e in reversed(self.events) if e["header"]["verb"] == "lock"
-                )
+                view["lock"] = next(e for e in reversed(self.events) if e["header"]["verb"] == "lock")
             if judge and self.station_replies is not None:
                 view["stationReplies"] = self.station_replies
             if not judge:

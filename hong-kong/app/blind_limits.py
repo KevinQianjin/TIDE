@@ -53,7 +53,10 @@ def negative_checks(mode, rows, points):
         if fit > limit:
             failures.append(
                 dict(
-                    site=i, visits=len(samples), score=round(float(fit), 6), limit=round(float(limit), 6)
+                    site=i,
+                    visits=len(samples),
+                    score=round(float(fit), 6),
+                    limit=round(float(limit), 6),
                 )
             )
     return failures
@@ -75,6 +78,16 @@ def explain(mode, profile, report, observations):
         else:
             conditions.append(
                 dict(kind="coverage", stations=report["meters"] - report["available"], links=missing)
+            )
+    selection = report.get("selection") or {}
+    if selection.get("extra", 0) and missing:
+        if selection["extra"] >= selection["limit"]:
+            conditions.append(
+                dict(kind="mobile-cap", limit=selection["limit"], count=selection.get("checked", 0))
+            )
+        if report.get("ambiguous"):
+            conditions.append(
+                dict(kind="mobile-open", count=len(report["ambiguous"]), site=report["ambiguous"][0])
             )
     if conditions and (
         report["status"] == "partial" or not observations[-1]["values"] or profile == "sparse"

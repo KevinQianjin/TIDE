@@ -239,7 +239,13 @@ def prepare_profile(name, sid):
 
 class Process:
     def __init__(self, folder, name, mode, kind):
-        if mode not in ("drain", "supply") or kind not in ("adaptive", "sparse", "monitor"):
+        if mode not in ("drain", "supply") or kind not in (
+            "adaptive",
+            "sparse",
+            "monitor",
+            "auto",
+            "field",
+        ):
             raise ValueError("Observer choice")
         self.job = None
         self.proc = None
@@ -269,7 +275,18 @@ class Process:
         env = c.create_unicode_buffer("\0".join(k + "=" + vars[k] for k in sorted(vars)) + "\0\0")
         line = c.create_unicode_buffer(
             subprocess.list2cmdline(
-                [str(exe), "-I", "-B", "-X", "utf8", "-u", "-m", "blind_worker", mode, kind]
+                [
+                    str(exe),
+                    "-I",
+                    "-B",
+                    "-X",
+                    "utf8",
+                    "-u",
+                    "-m",
+                    "model_worker" if kind in ("auto", "field") else "blind_worker",
+                    mode,
+                    kind,
+                ]
             )
         )
         with LAUNCH, identity(name) as sid, contextlib.ExitStack() as guard:
@@ -311,7 +328,18 @@ class Process:
                 limits.sizes[0] = 2 * 1024**3
                 ok(job_set(self.job, 9, ref(limits), c.sizeof(limits)))
                 flags = 0x08000000 | 0x00080000 | 0x00000400 | 0x00000004
-                params = (str(exe), line, None, None, True, flags, env, str(folder), ref(start), ref(info))
+                params = (
+                    str(exe),
+                    line,
+                    None,
+                    None,
+                    True,
+                    flags,
+                    env,
+                    str(folder),
+                    ref(start),
+                    ref(info),
+                )
                 self.profile = prepare_profile(name, sid)
                 OWNED.add(self)
                 ok(create(*params))

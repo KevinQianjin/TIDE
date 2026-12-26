@@ -58,7 +58,7 @@
     }
   ],
   "sources": {
-    "app/blind_verify.py": "d7b7387206de270acd480295ee2767b9e1c6127b63019b0b173515dad2e5c3c1",
-    "tools/check_openings.py": "14eebc17575b9d4c5ffbb0a7b7c9aaac3807eea65945d3b9d287b35f67007efa"
+    "app/blind_verify.py": "1adb5f82845ed596c9d3bf619f6dfafd55afa2dc1e68bd4c904afba1a7e21c47",
+    "tools/check_openings.py": "79134e9dc24c57dd1fe2bfe2c82e7d64af394550a73854288653196e37fca361"
   }
 }

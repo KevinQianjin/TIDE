@@ -88,7 +88,7 @@ export function Judge({ info, ui }) {
     [forecast, openForecast] = useState(false)
   const [focus, setFocus] = useState(null),
     [veil, setVeil] = useState('merged')
-  const [data, bad] = useAtlas(s?.common.mode)
+  const [data, bad] = useAtlas(s?.common.mode, s?.common?.hardware === 'adaptive')
   const v = vault.current
   const [evidence, waterSlot] = useState(null)
   const state = s?.state,

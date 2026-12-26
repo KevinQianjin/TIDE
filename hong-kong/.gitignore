@@ -20,6 +20,7 @@ TIDE-lock-*.json
 /runtime/
 /data/city/
 /data/physics/
+/data/adaptive/drain-transfer.npz
 /data/HongKong.mbtiles
 /data/index.sqlite
 /web/atlas.bin

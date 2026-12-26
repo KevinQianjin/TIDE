@@ -167,9 +167,9 @@ def history(room):
 
 
 def dependencies(mode, sparse):
-    yield from files()
+    yield from files(selection=True)
     yield "app/legacy/station_feed.py"
-    modules = """blind_engine blind_limits blind_judge blind_verify chamber lowbox receipts challenge_sensor city_plant weather outlook_packet"""
+    modules = """model_instrument blind_engine blind_limits blind_judge blind_verify chamber lowbox receipts challenge_sensor city_plant weather outlook_packet"""
     if sparse:
         modules += """ sparse_plant telemetry local_hydraulics field_plant storage_wave city_rain
                    city_wave city_surface city_water city_native drain supply"""
@@ -217,7 +217,7 @@ def artifact(room, kind):
         else:
             meta = s["common"]
             require(
-                meta["observer"] in (fingerprint(), fingerprint(True)),
+                meta["observer"] in (fingerprint(), fingerprint(True), fingerprint(selection=True)),
                 "Use the matching observer release",
             )
             pdf = artifact(room, "pdf")
