@@ -1,0 +1,19 @@
+{
+  "wntr": {
+    "source": "https://files.pythonhosted.org/packages/f8/f2/85f896c1b9eebb49e73337f4f88f060b20351e9f0d4640134b1f5229e09c/wntr-1.5.0-cp313-cp313-win_amd64.whl",
+    "sha256": "5f87ce6ebe7869cb65848dc4a73d9dcf42c91a984cfebe4d57e24aeaca7ba764",
+    "package": "wntr-1.5.0-cp313-cp313-win_amd64.whl"
+  },
+  "swmm": {
+    "source": "https://files.pythonhosted.org/packages/59/be/48a70a62de1ebeb1c2c099290853ac141ca757c2207c9170b335561abd8a/swmm_toolkit-0.17.0-cp39-abi3-win_amd64.whl",
+    "sha256": "a8a5a3e5e282d8660fb268f41a87d0da5c3cbed8fae12545ca9fa89a4324187b",
+    "package": "swmm_toolkit-0.17.0-cp39-abi3-win_amd64.whl"
+  },
+  "maplibre-gl": {
+    "source": "https://registry.npmjs.org/maplibre-gl/-/maplibre-gl-6.23.1.tgz",
+    "integrity": "sha512-9vAWeyIugeEHxp64//YDmnQmM7jEBzpxrw6iZVqwYrDo8BSz1/9H5Dy3OzlaizwDVaZEXP5pf3BvNHZOlkMm9Q=="
+  },
+  "epanet22.dll": "87fd7456a0b3ada99938e3e581b487248d9312f87a0e00eef56575169159e01d",
+  "swmm5.dll": "8e898b7ecd63145b450c3264522ce095d28cc0ae175805fa104dddcf486cee06",
+  "swmm-output.dll": "99c314328704092a9b3e0cdf44ed80d6c43cc51990628cf4c336b5785f5444ff"
+}

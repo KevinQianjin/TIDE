@@ -1,0 +1,19 @@
+{
+  "name": "tide-hk-ui",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node bundle-blind.cjs"
+  },
+  "dependencies": {
+    "@noble/hashes": "1.8.0",
+    "lucide-react": "0.551.0",
+    "qrcode-generator": "1.4.4",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "tweetnacl": "1.0.3"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

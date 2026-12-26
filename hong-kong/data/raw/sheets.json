@@ -1,0 +1,1353 @@
+[
+ {
+  "name": "1-SE-D",
+  "bytes": 4290593,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T1-SE-D&productFormat=FGDB",
+  "sha256": "308e05030f998dc11a5f6568388c4ec0c62ea735a647df4f2f310af6508aeb16",
+  "revision": 1795046400000
+ },
+ {
+  "name": "10-NE-A",
+  "bytes": 5797587,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-NE-A&productFormat=FGDB",
+  "sha256": "28c8dc470c03ab37175350950b8dee4d37a09c167e0c4ae733b78a2c6f713485",
+  "revision": 1795046400000
+ },
+ {
+  "name": "10-NE-B",
+  "bytes": 7737367,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-NE-B&productFormat=FGDB",
+  "sha256": "37d0a22368284ee639135215bd6ed9cffcffb20750b7630f68c41c4385af2071",
+  "revision": 1796256000000
+ },
+ {
+  "name": "10-NE-C",
+  "bytes": 5212712,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-NE-C&productFormat=FGDB",
+  "sha256": "6935954e4b203094db89102bf049f2e9826ce7ba3e5d00f5f26fb176c8522a14",
+  "revision": 1795046400000
+ },
+ {
+  "name": "10-NE-D",
+  "bytes": 4455929,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-NE-D&productFormat=FGDB",
+  "sha256": "8cc3a1d44786ecf772681786f4adff5d32519f25c915032c2b82e526f5ff496f",
+  "revision": 1795046400000
+ },
+ {
+  "name": "10-NW-A",
+  "bytes": 4337924,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-NW-A&productFormat=FGDB",
+  "sha256": "64337aa8f91c9a2d6f7a8bcff81bafcd92629d3989ddbc241fbec8a6e7e3d0c9",
+  "revision": 1796256000000
+ },
+ {
+  "name": "10-NW-B",
+  "bytes": 5075630,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-NW-B&productFormat=FGDB",
+  "sha256": "9568039b72e451bcef28bf7c5fb534fecfd846a361322929ce7fcf42b11eada4",
+  "revision": 1795046400000
+ },
+ {
+  "name": "10-NW-C",
+  "bytes": 5427425,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-NW-C&productFormat=FGDB",
+  "sha256": "2096d0261e424aceb90572e8b343957096a64ecd74348e2dcdd73f94bb06c0d0",
+  "revision": 1796256000000
+ },
+ {
+  "name": "10-NW-D",
+  "bytes": 6899468,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-NW-D&productFormat=FGDB",
+  "sha256": "c8dc47a43ec073128fab9cbb7681d8c8869ec78d80b56390c6b0fca2701000bc",
+  "revision": 1795046400000
+ },
+ {
+  "name": "10-SE-A",
+  "bytes": 4587321,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-SE-A&productFormat=FGDB",
+  "sha256": "e116cc0b884ec84f4208f187ce3f981145d62621d0958508287cd5eb95a0a9a8",
+  "revision": 1795046400000
+ },
+ {
+  "name": "10-SE-B",
+  "bytes": 4398333,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-SE-B&productFormat=FGDB",
+  "sha256": "b4ff051184d0520859050160f210042396623cfc9bf39426d094d14bd433c0a1",
+  "revision": 1795046400000
+ },
+ {
+  "name": "10-SE-C",
+  "bytes": 4624805,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-SE-C&productFormat=FGDB",
+  "sha256": "deacde85daadb92919c291f441811802ed7825c4429814dbb6b065e3401b741b",
+  "revision": 1795046400000
+ },
+ {
+  "name": "10-SW-A",
+  "bytes": 6559965,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-SW-A&productFormat=FGDB",
+  "sha256": "92b7ebb592236b438ec316b01be07621de624253f7c2c54b7684875a0c45644d",
+  "revision": 1796256000000
+ },
+ {
+  "name": "10-SW-B",
+  "bytes": 6340671,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-SW-B&productFormat=FGDB",
+  "sha256": "b69524b8d2a4e8600047cd6ef0c4df251b45a693af9deedeb4ab510353eea186",
+  "revision": 1796256000000
+ },
+ {
+  "name": "10-SW-C",
+  "bytes": 6777650,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-SW-C&productFormat=FGDB",
+  "sha256": "4405f5b5d577b425ce246b1db70047780fc6759c57cbc5a9fd613e6266306366",
+  "revision": 1796256000000
+ },
+ {
+  "name": "10-SW-D",
+  "bytes": 5312111,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T10-SW-D&productFormat=FGDB",
+  "sha256": "5e9a1a07a1bdfb37562aa9ccddb2ffbf7610c468779ee59ed821c8be0bd1305b",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-NE-A",
+  "bytes": 10068245,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-NE-A&productFormat=FGDB",
+  "sha256": "7e4fe47bda65c724b8616b98cd104c2d247f0a90954fbbe24b66ec6b0d8a882e",
+  "revision": 1795046400000
+ },
+ {
+  "name": "11-NE-B",
+  "bytes": 8073858,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-NE-B&productFormat=FGDB",
+  "sha256": "8b161aa244af91332f906e66a2b62d69a74692f20b5615ecbef8e5614a92369b",
+  "revision": 1795046400000
+ },
+ {
+  "name": "11-NE-C",
+  "bytes": 8596614,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-NE-C&productFormat=FGDB",
+  "sha256": "87a444887bb16ba40a7dd421c240acc795eb2b57d2ee3312aa9e4704aa60f094",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-NE-D",
+  "bytes": 10796438,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-NE-D&productFormat=FGDB",
+  "sha256": "b5eb609bde062e7394171730b7f79b18bb54f6a78c2a5cc457870951e22d2222",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-NW-A",
+  "bytes": 8169852,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-NW-A&productFormat=FGDB",
+  "sha256": "3a39a2357e0b822879fb3ebb083e13e60eeb0fa1c0dfc9da47b89207fd45554d",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-NW-B",
+  "bytes": 11341713,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-NW-B&productFormat=FGDB",
+  "sha256": "05f7ce28fe145bff9f9150d08fcfc8f75730245920e755ef7c5431758d52db1c",
+  "revision": 1795046400000
+ },
+ {
+  "name": "11-NW-C",
+  "bytes": 5139891,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-NW-C&productFormat=FGDB",
+  "sha256": "16cbb0931a8c9c2e25d99b73b6d8bad5d319f9a2c156a7eb3d927a2c97317ce2",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-NW-D",
+  "bytes": 12402900,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-NW-D&productFormat=FGDB",
+  "sha256": "c3b7c152064464bf23a83e3a2936260cc826330a3c6d2e8ffb332bcb4ae6746e",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-SE-A",
+  "bytes": 9204659,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-SE-A&productFormat=FGDB",
+  "sha256": "d55cf38a5e299cf868222190c02b62cec72b5c3b6d4e4c752f5568d57d7fc469",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-SE-B",
+  "bytes": 7176447,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-SE-B&productFormat=FGDB",
+  "sha256": "3e257f15da90607c05c6fc3421e4f12887db87d549d03d6244f23d71e4e305be",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-SE-C",
+  "bytes": 6579262,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-SE-C&productFormat=FGDB",
+  "sha256": "1419fe0952f109b5d98757928e134c5b748afe16b48ce2a4b7a86a02832b0499",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-SE-D",
+  "bytes": 7648132,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-SE-D&productFormat=FGDB",
+  "sha256": "09ef3b2106bf0841f509b130e2756e8ac213abc396340ed42842e7a96e054871",
+  "revision": 1795046400000
+ },
+ {
+  "name": "11-SW-A",
+  "bytes": 8351982,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-SW-A&productFormat=FGDB",
+  "sha256": "a65f8d178434e0da1a1d434a3161ee3b212c235557fdf00b739de76d433b57d9",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-SW-B",
+  "bytes": 9754828,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-SW-B&productFormat=FGDB",
+  "sha256": "4877b9cf4422a4a319d966726bfeb1744842b9661ea4fbe5b6a2c40914cdc84a",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-SW-C",
+  "bytes": 7980513,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-SW-C&productFormat=FGDB",
+  "sha256": "30ddfd81ad952c9653c90c4c4efb21013d251f41f432370bbd653145248415ed",
+  "revision": 1796256000000
+ },
+ {
+  "name": "11-SW-D",
+  "bytes": 9536847,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T11-SW-D&productFormat=FGDB",
+  "sha256": "18c23c354d8a105f706792f65abf9f3905c6f795dab408b7f69c6768591fcc0d",
+  "revision": 1796256000000
+ },
+ {
+  "name": "12-NE-A",
+  "bytes": 5221551,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-NE-A&productFormat=FGDB",
+  "sha256": "37992278488f830a1a367269f754b6a5b817a1f95913be142613c1525f9ca856",
+  "revision": 1791676800000
+ },
+ {
+  "name": "12-NE-B",
+  "bytes": 4378682,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-NE-B&productFormat=FGDB",
+  "sha256": "fdc7eb3ddc629e7c0cd379cbd71980dd42d8e803348e14b4e426976b64d199bc",
+  "revision": 1791676800000
+ },
+ {
+  "name": "12-NE-C",
+  "bytes": 4646141,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-NE-C&productFormat=FGDB",
+  "sha256": "fcdefd046529c00513499dd5f9d6d3c718dea1b16e79aae95d61be4a9e699c21",
+  "revision": 1791676800000
+ },
+ {
+  "name": "12-NE-D",
+  "bytes": 4277604,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-NE-D&productFormat=FGDB",
+  "sha256": "68de78a6bb14200fdab2f7ed893eaa4b8d1936f329c9ced9d4f6197758e9eb39",
+  "revision": 1791676800000
+ },
+ {
+  "name": "12-NW-A",
+  "bytes": 5192184,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-NW-A&productFormat=FGDB",
+  "sha256": "32c3a4fd8103dcf801f88e943076fcf75071272ae2ef3478a6b8635fd06efb74",
+  "revision": 1795046400000
+ },
+ {
+  "name": "12-NW-B",
+  "bytes": 5063431,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-NW-B&productFormat=FGDB",
+  "sha256": "84ef81a24bb752b9aca66354b26c0af16e9373392d1dccb611c3dacf51493719",
+  "revision": 1791676800000
+ },
+ {
+  "name": "12-NW-C",
+  "bytes": 7880550,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-NW-C&productFormat=FGDB",
+  "sha256": "a79ed0d55032359316e20012d519313fe5ff239a05555db48963998a4d2f210e",
+  "revision": 1795046400000
+ },
+ {
+  "name": "12-NW-D",
+  "bytes": 4810014,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-NW-D&productFormat=FGDB",
+  "sha256": "536f4744838e8528a5b1c8fe87a1ba85b00396d5dab89f1dfa7fc57b9968f8fa",
+  "revision": 1791676800000
+ },
+ {
+  "name": "12-SE-A",
+  "bytes": 4242669,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-SE-A&productFormat=FGDB",
+  "sha256": "2941f2a91e69042fe7ad5015d001673baf3d434471dcf6a339bf721422b2b77f",
+  "revision": 1790467200000
+ },
+ {
+  "name": "12-SE-C",
+  "bytes": 4454559,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-SE-C&productFormat=FGDB",
+  "sha256": "eda903d2dbb852b66f87e3d0021bd945f4905419763babf17fd5e47a460ccbe8",
+  "revision": 1790467200000
+ },
+ {
+  "name": "12-SW-A",
+  "bytes": 6508521,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-SW-A&productFormat=FGDB",
+  "sha256": "5f25718091d17aac31ffa3897924a5ca0dbd772b6cb0c91279016235332b48e1",
+  "revision": 1795046400000
+ },
+ {
+  "name": "12-SW-B",
+  "bytes": 4880365,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-SW-B&productFormat=FGDB",
+  "sha256": "4d7e51bc1f0e483119afc98929883e41e79e60c864756c62195b03e5025e8d88",
+  "revision": 1792627200000
+ },
+ {
+  "name": "12-SW-C",
+  "bytes": 5226286,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-SW-C&productFormat=FGDB",
+  "sha256": "5aef87b24e02af1941fcbd46b4629653364f8053d528473bcf1dfbaeb8c287f4",
+  "revision": 1795046400000
+ },
+ {
+  "name": "12-SW-D",
+  "bytes": 4775965,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T12-SW-D&productFormat=FGDB",
+  "sha256": "e4e0ea51d8e4908d03da393f44138dbd84f02d309fbc91ced80d0b144ad4ccd0",
+  "revision": 1795046400000
+ },
+ {
+  "name": "13-NE-A",
+  "bytes": 6301092,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-NE-A&productFormat=FGDB",
+  "sha256": "50751eec4f91a2086486b567e3b927627f4bcc9775d7207a90c85377981baa4f",
+  "revision": 1791676800000
+ },
+ {
+  "name": "13-NE-B",
+  "bytes": 5903161,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-NE-B&productFormat=FGDB",
+  "sha256": "4758e5f1dab12dacad59bfd282afb05edc65fb2017ec7f379857fc480ea3e5e1",
+  "revision": 1796256000000
+ },
+ {
+  "name": "13-NE-C",
+  "bytes": 5022027,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-NE-C&productFormat=FGDB",
+  "sha256": "774a0267d64c90c6cf885b54a4f0bd3d7b0c3d2f6532d48e6d9126d810825880",
+  "revision": 1791676800000
+ },
+ {
+  "name": "13-NE-D",
+  "bytes": 4267851,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-NE-D&productFormat=FGDB",
+  "sha256": "fffb3b12c58157b00f2a55c5879a9cff03c09712f5592ac8bcfa8e6991f86b02",
+  "revision": 1787788800000
+ },
+ {
+  "name": "13-NW-A",
+  "bytes": 5220307,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-NW-A&productFormat=FGDB",
+  "sha256": "e5b8d3c7cba1649481ab71b2d66b31d628977259d65c7ac06827bc519fdd0334",
+  "revision": 1788998400000
+ },
+ {
+  "name": "13-NW-B",
+  "bytes": 6625961,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-NW-B&productFormat=FGDB",
+  "sha256": "f254167ac744072e9d3e08287243b99e3d4ef4ad8642d423e186ee45ac27b627",
+  "revision": 1792627200000
+ },
+ {
+  "name": "13-NW-C",
+  "bytes": 5069563,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-NW-C&productFormat=FGDB",
+  "sha256": "6aff949e644ebb8e4d8f7988f52cec0d26cdfb64e889415737b96316dfe5f02d",
+  "revision": 1787788800000
+ },
+ {
+  "name": "13-NW-D",
+  "bytes": 4898231,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-NW-D&productFormat=FGDB",
+  "sha256": "b7b7e38e12e152d00f89387dc59a974d931675edaba7a0280ec706d10141f414",
+  "revision": 1787788800000
+ },
+ {
+  "name": "13-SE-A",
+  "bytes": 4649129,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-SE-A&productFormat=FGDB",
+  "sha256": "aa27a1352a3cccd65ece25258365c4fa5caf9aefc1446c6e9b3d59a9f7785de1",
+  "revision": 1791676800000
+ },
+ {
+  "name": "13-SE-C",
+  "bytes": 4577061,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-SE-C&productFormat=FGDB",
+  "sha256": "260b6f55a65227bc780ba7c6bcb8ba5f1e3a81a2581918883d3f36b149eab0f9",
+  "revision": 1791676800000
+ },
+ {
+  "name": "13-SE-D",
+  "bytes": 4275603,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-SE-D&productFormat=FGDB",
+  "sha256": "f1d695f99af06bfaa9ae31406ce77a22ecb20471f1989cc49a618fb605343cb8",
+  "revision": 1796256000000
+ },
+ {
+  "name": "13-SW-B",
+  "bytes": 4250947,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T13-SW-B&productFormat=FGDB",
+  "sha256": "339e9783a5eb2ef050cc16d310a06b38b6362bc2faa31627c272792715cc8487",
+  "revision": 1788998400000
+ },
+ {
+  "name": "14-NE-A",
+  "bytes": 4319889,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T14-NE-A&productFormat=FGDB",
+  "sha256": "f07e3ff201907ce1a188fe241e8cafa0e1993b43d14dcf60fd6f2e1f7a432e1d",
+  "revision": 1791676800000
+ },
+ {
+  "name": "14-NE-B",
+  "bytes": 5203819,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T14-NE-B&productFormat=FGDB",
+  "sha256": "166263c302e1ecaabdde7cca5e1f511644d13d742bdf8caf02a3801d2c96a5ac",
+  "revision": 1795046400000
+ },
+ {
+  "name": "14-NE-C",
+  "bytes": 4249825,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T14-NE-C&productFormat=FGDB",
+  "sha256": "60fc8186f49463d6d8fb9b162e92b03217759525bc81f5f0cbc1bd6f9476d77d",
+  "revision": 1791676800000
+ },
+ {
+  "name": "14-NE-D",
+  "bytes": 4618440,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T14-NE-D&productFormat=FGDB",
+  "sha256": "e391d2641e9f79353449cca7f3729980461a6fe6081eadd9298c7fd0156a8fbe",
+  "revision": 1795046400000
+ },
+ {
+  "name": "14-NW-A",
+  "bytes": 6086210,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T14-NW-A&productFormat=FGDB",
+  "sha256": "277dcaad05da8c6859880b528bdecde53086a40c86a2b6d609bf8ba400a5a580",
+  "revision": 1796256000000
+ },
+ {
+  "name": "14-NW-B",
+  "bytes": 4839799,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T14-NW-B&productFormat=FGDB",
+  "sha256": "97b4827ffe4c47a757f0a1c9d02256835d5db80ec4b3550205ae70b0d8c8d277",
+  "revision": 1795046400000
+ },
+ {
+  "name": "14-NW-C",
+  "bytes": 5181066,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T14-NW-C&productFormat=FGDB",
+  "sha256": "0eb73b3e4c8e8bf5bfdf61c6219e732509c887964728b7f63e7941fd2e4c7fca",
+  "revision": 1795046400000
+ },
+ {
+  "name": "14-NW-D",
+  "bytes": 6151760,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T14-NW-D&productFormat=FGDB",
+  "sha256": "3906bdca144fd6238e17acf8d516787340cca96a9712b1d88d1c23da578a9f21",
+  "revision": 1795046400000
+ },
+ {
+  "name": "14-SE-B",
+  "bytes": 4304761,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T14-SE-B&productFormat=FGDB",
+  "sha256": "34bf47ac9c6a80608ddd68d0ea472589cb2d1140c88741e5f7e99163e8916e6b",
+  "revision": 1795046400000
+ },
+ {
+  "name": "14-SW-A",
+  "bytes": 4501215,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T14-SW-A&productFormat=FGDB",
+  "sha256": "c8875b6f9c039f56d260660152019d65fe7cfc311a12e9974d32c06864adf450",
+  "revision": 1795046400000
+ },
+ {
+  "name": "15-NE-A",
+  "bytes": 6737156,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T15-NE-A&productFormat=FGDB",
+  "sha256": "0a864fa7f20735b444a3f5f30598536da9c51931579904d3bd51a93985a03bb4",
+  "revision": 1796256000000
+ },
+ {
+  "name": "15-NE-B",
+  "bytes": 6585789,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T15-NE-B&productFormat=FGDB",
+  "sha256": "a74f4f9bb26e245fee8cd28edb2786ddf75d4f6f88668fffec03ca66c9deebdb",
+  "revision": 1792627200000
+ },
+ {
+  "name": "15-NE-C",
+  "bytes": 6082644,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T15-NE-C&productFormat=FGDB",
+  "sha256": "5a56ed80bb2e1f3691a2cb429385af8cb29669094f2a0e7fa5dce49de3441193",
+  "revision": 1790467200000
+ },
+ {
+  "name": "15-NE-D",
+  "bytes": 4991602,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T15-NE-D&productFormat=FGDB",
+  "sha256": "ca29ffc9d0a1316a5d2d7498d81202c7c9681502e2bace265472ba5723c38fa1",
+  "revision": 1790467200000
+ },
+ {
+  "name": "15-NW-A",
+  "bytes": 5231862,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T15-NW-A&productFormat=FGDB",
+  "sha256": "558b0367acd7c944c6f6acb87201bdc22241219e633c6d885fdabe3b9dc9666e",
+  "revision": 1795046400000
+ },
+ {
+  "name": "15-NW-B",
+  "bytes": 6404480,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T15-NW-B&productFormat=FGDB",
+  "sha256": "21a0a5c16297aa3b9f924c87595d161c8d8dd8baf9ea1cd38e7bd70fb649c1d9",
+  "revision": 1796256000000
+ },
+ {
+  "name": "15-NW-C",
+  "bytes": 5907892,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T15-NW-C&productFormat=FGDB",
+  "sha256": "daa78d5d232105013849e7ac93ff9eec98966a7c3956388fbf128f888cdef46d",
+  "revision": 1795046400000
+ },
+ {
+  "name": "15-NW-D",
+  "bytes": 4468304,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T15-NW-D&productFormat=FGDB",
+  "sha256": "a10b08f89f273db4103e9025462dcf6f9da99e207d22da3aacddb8746a6f4637",
+  "revision": 1795046400000
+ },
+ {
+  "name": "15-SE-B",
+  "bytes": 4905162,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T15-SE-B&productFormat=FGDB",
+  "sha256": "a53a8864f9ffa0e9f3d65ce515df8182ed7ccf0f20bf08df874b5da47fa09950",
+  "revision": 1791676800000
+ },
+ {
+  "name": "15-SE-D",
+  "bytes": 4753284,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T15-SE-D&productFormat=FGDB",
+  "sha256": "6e1c69bf9a646e8c118412552ac8d62191e130df7531931ce2017a0afea8c94b",
+  "revision": 1791676800000
+ },
+ {
+  "name": "15-SW-A",
+  "bytes": 5048054,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T15-SW-A&productFormat=FGDB",
+  "sha256": "2195eb52ec072e7a11552733cc1b50d8471793670d1535fd1ecacb0fe0b46bd2",
+  "revision": 1795046400000
+ },
+ {
+  "name": "16-NW-A",
+  "bytes": 4540009,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T16-NW-A&productFormat=FGDB",
+  "sha256": "3f0da3755378e590262c32d86c03dbeb0a931f5f8fed28d761c40f45415ce934",
+  "revision": 1795046400000
+ },
+ {
+  "name": "16-SW-A",
+  "bytes": 4807240,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T16-SW-A&productFormat=FGDB",
+  "sha256": "bdbb01d16021fd7a47b6b75c509965ba542859d7266e916e0bc42ef964e14c2d",
+  "revision": 1774483200000
+ },
+ {
+  "name": "16-SW-B",
+  "bytes": 4401884,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T16-SW-B&productFormat=FGDB",
+  "sha256": "48721e701575b746f7f834ae7481202a8351a7edb576cd1b989a0da2062816b5",
+  "revision": 1774483200000
+ },
+ {
+  "name": "16-SW-C",
+  "bytes": 4465056,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T16-SW-C&productFormat=FGDB",
+  "sha256": "9d16182a8e86be35bbbe337da36fc8ebfa6f1250deddaee1001523739860931c",
+  "revision": 1774483200000
+ },
+ {
+  "name": "17-NW-A",
+  "bytes": 4474324,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T17-NW-A&productFormat=FGDB",
+  "sha256": "ec180d6ff8e40a8e68db7d0c5c908d60fa5ff02fca3e5611bb430ed239906724",
+  "revision": 1791676800000
+ },
+ {
+  "name": "17-NW-C",
+  "bytes": 4634557,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T17-NW-C&productFormat=FGDB",
+  "sha256": "b5f058912874fa5d20124aa431496da02d6044cc8f93ede24359736ddf870de6",
+  "revision": 1791676800000
+ },
+ {
+  "name": "17-SW-C",
+  "bytes": 4301536,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T17-SW-C&productFormat=FGDB",
+  "sha256": "7b2f76721db3596e6092a9f68093647c442bba57d4c0efdbdee5265386f08cac",
+  "revision": 1775692800000
+ },
+ {
+  "name": "2-NE-C",
+  "bytes": 4468215,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T2-NE-C&productFormat=FGDB",
+  "sha256": "bfd769d47efb35b1fd3c566feabe746f6af2ddb5074a451c9c93559e536d05ca",
+  "revision": 1796256000000
+ },
+ {
+  "name": "2-NE-D",
+  "bytes": 5895053,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T2-NE-D&productFormat=FGDB",
+  "sha256": "1ccc8ed017ed17c93ebe27539877be77826d66c55c58c5673547b28460c0a96d",
+  "revision": 1796256000000
+ },
+ {
+  "name": "2-SE-A",
+  "bytes": 6774427,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T2-SE-A&productFormat=FGDB",
+  "sha256": "4992b9dd6ffbe04259a04de992289698fbc7513bb5d062f68c7c687893bd78df",
+  "revision": 1796256000000
+ },
+ {
+  "name": "2-SE-B",
+  "bytes": 7895151,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T2-SE-B&productFormat=FGDB",
+  "sha256": "3913b838289be644cda4ff2fa4ddeb1cea842cc859ca2c04641b4da97428b564",
+  "revision": 1796256000000
+ },
+ {
+  "name": "2-SE-C",
+  "bytes": 10058503,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T2-SE-C&productFormat=FGDB",
+  "sha256": "5f862ac1f835e6256bca4d404f09bd8b54cc96fa37c5a8638d7fbcd6c4cc41ed",
+  "revision": 1796256000000
+ },
+ {
+  "name": "2-SE-D",
+  "bytes": 6929472,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T2-SE-D&productFormat=FGDB",
+  "sha256": "c7514073802df48fdc3c0f06bdf5b125ac7c129fdbf5e9f09810beafb86f219a",
+  "revision": 1796256000000
+ },
+ {
+  "name": "2-SW-B",
+  "bytes": 4536646,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T2-SW-B&productFormat=FGDB",
+  "sha256": "488b8759a260bbc4a9da59cf0178a47ed399169de63a6799179b85ed3b925a43",
+  "revision": 1795046400000
+ },
+ {
+  "name": "2-SW-C",
+  "bytes": 6337987,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T2-SW-C&productFormat=FGDB",
+  "sha256": "84de17364e02828686076bb75fc15c956d962bef4b50d169efe3944ff5715df1",
+  "revision": 1795046400000
+ },
+ {
+  "name": "2-SW-D",
+  "bytes": 5673500,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T2-SW-D&productFormat=FGDB",
+  "sha256": "7f6b5d78d34f199a8ba541e0eb78e99fa74e5ef9357302cff9a12569b916c26c",
+  "revision": 1795046400000
+ },
+ {
+  "name": "3-NE-A",
+  "bytes": 5436816,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-NE-A&productFormat=FGDB",
+  "sha256": "e3281b9520fb3c24bfc10c379c891ac347989f7dc84ccd54443c0a193e0ec0e6",
+  "revision": 1795046400000
+ },
+ {
+  "name": "3-NE-B",
+  "bytes": 4620957,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-NE-B&productFormat=FGDB",
+  "sha256": "7d2d796a856489e36847624522a327de98867e9963a23abfe0c4c1a1e0b10342",
+  "revision": 1791676800000
+ },
+ {
+  "name": "3-NE-C",
+  "bytes": 6325440,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-NE-C&productFormat=FGDB",
+  "sha256": "6c43210fbd5b518e3b4f36e2cc3748a2c03d8f08a82a6a39a438b28628950e14",
+  "revision": 1795046400000
+ },
+ {
+  "name": "3-NE-D",
+  "bytes": 5927145,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-NE-D&productFormat=FGDB",
+  "sha256": "a2283c0323b197bbdd84d339799be8bb9fe5c56ae43c953268af40eee641caa0",
+  "revision": 1788998400000
+ },
+ {
+  "name": "3-NW-A",
+  "bytes": 4415379,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-NW-A&productFormat=FGDB",
+  "sha256": "a37f6fe53e94128052c547c17c38209674e1381c3bb856642460b9b1c4fa881f",
+  "revision": 1796256000000
+ },
+ {
+  "name": "3-NW-B",
+  "bytes": 5548384,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-NW-B&productFormat=FGDB",
+  "sha256": "55955b01cfb43318a266322cb2d2afd38cbd2084118a14b98ca804f992e8cf1b",
+  "revision": 1796256000000
+ },
+ {
+  "name": "3-NW-C",
+  "bytes": 6917500,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-NW-C&productFormat=FGDB",
+  "sha256": "fb3bffb0ab9eb502ba21190bd695e2407e365ba5c07244fe78f73de68ea8c553",
+  "revision": 1796256000000
+ },
+ {
+  "name": "3-NW-D",
+  "bytes": 6895947,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-NW-D&productFormat=FGDB",
+  "sha256": "a3d9f3df4df43c171893222a367d95dd4a6853bcb44b9a8cdb21f80b5625e48a",
+  "revision": 1796256000000
+ },
+ {
+  "name": "3-SE-A",
+  "bytes": 6222075,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-SE-A&productFormat=FGDB",
+  "sha256": "49cedbc9eae7881609d575444b4f59c8dc6928669c6b7ac603077e01d22b10d0",
+  "revision": 1795046400000
+ },
+ {
+  "name": "3-SE-B",
+  "bytes": 6552956,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-SE-B&productFormat=FGDB",
+  "sha256": "2c1d4fe06239d0b650950693e6dc29fa95b3b51cf00bea2eeddb247cd61867f1",
+  "revision": 1790467200000
+ },
+ {
+  "name": "3-SE-C",
+  "bytes": 7052231,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-SE-C&productFormat=FGDB",
+  "sha256": "b8d668f3b1460656ea4b34b0ef559974755cac2c6db9beb4074487f9acf821c3",
+  "revision": 1793836800000
+ },
+ {
+  "name": "3-SE-D",
+  "bytes": 5529681,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-SE-D&productFormat=FGDB",
+  "sha256": "b8fb65782779bd7d5cdb17ededbb79366c1083e16b164704c14110dc4db9b2b7",
+  "revision": 1792627200000
+ },
+ {
+  "name": "3-SW-A",
+  "bytes": 10001978,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-SW-A&productFormat=FGDB",
+  "sha256": "e5923296dbdbe669ed9e5929a533c785feec9ea526401d7084c88c4e23b7689f",
+  "revision": 1796256000000
+ },
+ {
+  "name": "3-SW-B",
+  "bytes": 7473753,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-SW-B&productFormat=FGDB",
+  "sha256": "5f9263786dda9e258dd287fe40cf518f7c00ad9402fab29c4c70fcd5c859ed68",
+  "revision": 1796256000000
+ },
+ {
+  "name": "3-SW-C",
+  "bytes": 7637626,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-SW-C&productFormat=FGDB",
+  "sha256": "dc62d27d0280608e1c41e2c4b598f34bb9fccb3486fc27cb5894340e62156c94",
+  "revision": 1796256000000
+ },
+ {
+  "name": "3-SW-D",
+  "bytes": 7102689,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T3-SW-D&productFormat=FGDB",
+  "sha256": "31121387f168e1034204d665c1b6f480eddbade9dc916069879dd3c5d51ec758",
+  "revision": 1796256000000
+ },
+ {
+  "name": "4-NW-A",
+  "bytes": 4674031,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T4-NW-A&productFormat=FGDB",
+  "sha256": "8d372d73134eec6f1b89b59117c366be2de54124fca6929bb8eb536a8c403349",
+  "revision": 1792627200000
+ },
+ {
+  "name": "4-NW-B",
+  "bytes": 4467654,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T4-NW-B&productFormat=FGDB",
+  "sha256": "7aa21049568a9076a6431e59e8e39c9d5d1b9f7f47b591eb0129cd2f858cf543",
+  "revision": 1785369600000
+ },
+ {
+  "name": "4-NW-C",
+  "bytes": 5016392,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T4-NW-C&productFormat=FGDB",
+  "sha256": "bc01eae46b5329dd12b7630854085f052fc30c967a9a6d541fb23ff74ef248cd",
+  "revision": 1788998400000
+ },
+ {
+  "name": "4-NW-D",
+  "bytes": 4689589,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T4-NW-D&productFormat=FGDB",
+  "sha256": "931f94296d3f273affbd28bf3ed6612974819929e5559ef535618b7671a0cf67",
+  "revision": 1788998400000
+ },
+ {
+  "name": "4-SE-A",
+  "bytes": 4468349,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T4-SE-A&productFormat=FGDB",
+  "sha256": "82147f7407b16addf304819447712fa774ff3bac0ea0ee2ae226735b8f8d3847",
+  "revision": 1775692800000
+ },
+ {
+  "name": "4-SE-C",
+  "bytes": 4872121,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T4-SE-C&productFormat=FGDB",
+  "sha256": "ea307b6960233e5ae08e53c78c84ebac6ee2573e5c8e0bc34b8d7ec82d5aaf44",
+  "revision": 1795046400000
+ },
+ {
+  "name": "4-SE-D",
+  "bytes": 4256913,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T4-SE-D&productFormat=FGDB",
+  "sha256": "6f29b56cb34e408ec847d88b59e2a8bf127af856bd5ddb316da3005925ac7c55",
+  "revision": 1783036800000
+ },
+ {
+  "name": "4-SW-A",
+  "bytes": 5869486,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T4-SW-A&productFormat=FGDB",
+  "sha256": "c7bf00769de33a771a9ff6778b9f77dec8776f94b6b10ca3d5c0a91230d55807",
+  "revision": 1790467200000
+ },
+ {
+  "name": "4-SW-B",
+  "bytes": 5365640,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T4-SW-B&productFormat=FGDB",
+  "sha256": "e875f113b89551f3dfda07c718dd441feb4b66cf37111f43ba8b09c94e99d63b",
+  "revision": 1788998400000
+ },
+ {
+  "name": "4-SW-C",
+  "bytes": 4982764,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T4-SW-C&productFormat=FGDB",
+  "sha256": "8a93c022a2d4470f76d25e7363985e075f6c280ac047ba4e4055eb2880145920",
+  "revision": 1791676800000
+ },
+ {
+  "name": "4-SW-D",
+  "bytes": 4958757,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T4-SW-D&productFormat=FGDB",
+  "sha256": "ba13dce159842e9e3c612a31dcfc18e3d7b9bc77a22672933ff3d4cba2a39ef3",
+  "revision": 1792627200000
+ },
+ {
+  "name": "5-NE-B",
+  "bytes": 5093737,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T5-NE-B&productFormat=FGDB",
+  "sha256": "6cc6e2574f5125f0236e8560d8cc4d01d4ce2c2c7960d3354b7a3fbca55a7c96",
+  "revision": 1795046400000
+ },
+ {
+  "name": "5-NE-C",
+  "bytes": 5273320,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T5-NE-C&productFormat=FGDB",
+  "sha256": "b074750f5f6921d1a8f56752508265db327c0d7966d129a6feadb9ead1cf5096",
+  "revision": 1791676800000
+ },
+ {
+  "name": "5-NE-D",
+  "bytes": 6607476,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T5-NE-D&productFormat=FGDB",
+  "sha256": "679c2352d4edaebc93c9e127063285adf22784a724ed98f64a278137008501ed",
+  "revision": 1795046400000
+ },
+ {
+  "name": "5-SE-A",
+  "bytes": 6236822,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T5-SE-A&productFormat=FGDB",
+  "sha256": "c49c7987ee042ddfb8d93abaf2d43b5739f6f389ef136b33426e19e7ef26ba21",
+  "revision": 1791676800000
+ },
+ {
+  "name": "5-SE-B",
+  "bytes": 7625436,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T5-SE-B&productFormat=FGDB",
+  "sha256": "1a3132cf152563705282c43362e0fa166720079f7e842f20ada11ae0aad33d85",
+  "revision": 1795046400000
+ },
+ {
+  "name": "5-SE-C",
+  "bytes": 5276335,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T5-SE-C&productFormat=FGDB",
+  "sha256": "7390a1b572493ca86896715114a572b26b5bd42ea910496c4622ac3595ae6ae7",
+  "revision": 1791676800000
+ },
+ {
+  "name": "5-SE-D",
+  "bytes": 6466504,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T5-SE-D&productFormat=FGDB",
+  "sha256": "b421d6a37eff3d46e7f53e0c93a6b620892446aa1865b83edcf1762a25da1ddc",
+  "revision": 1795046400000
+ },
+ {
+  "name": "5-SW-B",
+  "bytes": 4242987,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T5-SW-B&productFormat=FGDB",
+  "sha256": "88a842ece38000bfd7994f3465daa4f662f9016f64cbb78f4a45b65dec897817",
+  "revision": 1785369600000
+ },
+ {
+  "name": "5-SW-D",
+  "bytes": 4488677,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T5-SW-D&productFormat=FGDB",
+  "sha256": "74b571c065ea5525b2f82ffbfe664b0504b261c5718307ae4dce53e2ff00aab6",
+  "revision": 1785369600000
+ },
+ {
+  "name": "6-NE-A",
+  "bytes": 8627955,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-NE-A&productFormat=FGDB",
+  "sha256": "316e27b13730bccae889922f1beaf572e29bdc8109440c2aa38e5461547dd234",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-NE-B",
+  "bytes": 7580042,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-NE-B&productFormat=FGDB",
+  "sha256": "6926f21d87efe26904a54815bdd757c0941074d3599aa2359a7e947f5c3e2cd9",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-NE-C",
+  "bytes": 8220381,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-NE-C&productFormat=FGDB",
+  "sha256": "6a1991efaab4ed2f3a200bbc62a0dfa1eddc92d9c5fbaec7eaf1e0558cbe98cc",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-NE-D",
+  "bytes": 7646480,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-NE-D&productFormat=FGDB",
+  "sha256": "36912f7f3b49e7de8ecada21abc0c81f6c7469efb46be32143ebdde7254471a2",
+  "revision": 1795046400000
+ },
+ {
+  "name": "6-NW-A",
+  "bytes": 8194292,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-NW-A&productFormat=FGDB",
+  "sha256": "05f3a1cccdb270eddedb64c8239d8633b13a96b27cb77b12f8c6b635d65b7cce",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-NW-B",
+  "bytes": 10260781,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-NW-B&productFormat=FGDB",
+  "sha256": "c60c042b0373521f0ff6efbfd9ffebac5635bd9c465966ef420247018461f51e",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-NW-C",
+  "bytes": 8887519,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-NW-C&productFormat=FGDB",
+  "sha256": "2b6c0f4bc6c6f8bf04d90cc4a29d54941ec909c9b5927fe4cafc77a815acd8c5",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-NW-D",
+  "bytes": 8777530,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-NW-D&productFormat=FGDB",
+  "sha256": "ea6284c9e225d818e1ec9eab66545013d81528c3d8869ce65766d547b974fff4",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-SE-A",
+  "bytes": 6546702,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-SE-A&productFormat=FGDB",
+  "sha256": "9ebbb24926218aa0e52f1dfecd41c2f920745dceb2ae7ded7ec7fdeb0e20bd6e",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-SE-B",
+  "bytes": 7060252,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-SE-B&productFormat=FGDB",
+  "sha256": "4ebab57f11fbf5d5740e9175c55cde1ceb6122aa5ba0855b49d03ed8f17e2a7c",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-SE-C",
+  "bytes": 7468529,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-SE-C&productFormat=FGDB",
+  "sha256": "a8d38a0c30eb84a7d139ceea7bd7b1187beb134077a7d1a24f171e44ec515c50",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-SE-D",
+  "bytes": 8540570,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-SE-D&productFormat=FGDB",
+  "sha256": "17645fbcb9b98ab33725b05aca6568327e4aaffeee855b6d066842d0d598be01",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-SW-A",
+  "bytes": 8228563,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-SW-A&productFormat=FGDB",
+  "sha256": "8479c335fa5d26c081c074f1aef23b9e0553dd4e1f06d3c0029ed2fb78a22661",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-SW-B",
+  "bytes": 6904972,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-SW-B&productFormat=FGDB",
+  "sha256": "ae1e4631cb4eb482d0330986510b2607cd34809a38e368575a3380b0467795e5",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-SW-C",
+  "bytes": 6731921,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-SW-C&productFormat=FGDB",
+  "sha256": "0fff93aff6cfa4372d563a6451011d1ed626858e689f2758a86a34fcd24c23bc",
+  "revision": 1796256000000
+ },
+ {
+  "name": "6-SW-D",
+  "bytes": 7082985,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T6-SW-D&productFormat=FGDB",
+  "sha256": "b65a370eca647cd79407cf79970b1b2af7d3197d586dc271b0884e62e2d1500d",
+  "revision": 1796256000000
+ },
+ {
+  "name": "7-NE-A",
+  "bytes": 6018300,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-NE-A&productFormat=FGDB",
+  "sha256": "84ce9fd30968a3ecc36de7dac76b4db3f38ba83852bc503953e68c3613c6a59e",
+  "revision": 1791676800000
+ },
+ {
+  "name": "7-NE-B",
+  "bytes": 4674885,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-NE-B&productFormat=FGDB",
+  "sha256": "cbd095aee7990eff0700780f371e41822f3140b0b71d41cb8bc03853c58f4560",
+  "revision": 1795046400000
+ },
+ {
+  "name": "7-NE-C",
+  "bytes": 8060316,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-NE-C&productFormat=FGDB",
+  "sha256": "21bb7351a2d21aff2638f6c5bfeee5f8b92f9c8da0ba57a1397bf2078266690c",
+  "revision": 1795046400000
+ },
+ {
+  "name": "7-NE-D",
+  "bytes": 7826114,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-NE-D&productFormat=FGDB",
+  "sha256": "970ef910fa928b0608bdb7fb53b3ecf85a69d192a01bf6dfeb1c992f721b4269",
+  "revision": 1795046400000
+ },
+ {
+  "name": "7-NW-A",
+  "bytes": 7643569,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-NW-A&productFormat=FGDB",
+  "sha256": "174c40bfe05be542b5fe1298f9863c5e9131c6ada15b282157a02f49b6228aa5",
+  "revision": 1795046400000
+ },
+ {
+  "name": "7-NW-B",
+  "bytes": 9304414,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-NW-B&productFormat=FGDB",
+  "sha256": "de60f329511a7f4b8f64858311afb15f9f9536c572bf97ea589d81b0f6e8dcfc",
+  "revision": 1793836800000
+ },
+ {
+  "name": "7-NW-C",
+  "bytes": 6226631,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-NW-C&productFormat=FGDB",
+  "sha256": "86e0329f50fb4d7bb44189670a11eb62482a8433b046062228c3d79a6fdb7dff",
+  "revision": 1795046400000
+ },
+ {
+  "name": "7-NW-D",
+  "bytes": 6696679,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-NW-D&productFormat=FGDB",
+  "sha256": "bc9464b81b235910277c700ae6b0b0e99af377ab3b251456e673dc7cfba1180c",
+  "revision": 1791676800000
+ },
+ {
+  "name": "7-SE-A",
+  "bytes": 9415729,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-SE-A&productFormat=FGDB",
+  "sha256": "ab0dc4adb027d9216e6effea079f404a493fd5797a9f657dda7cad40a67a3d92",
+  "revision": 1795046400000
+ },
+ {
+  "name": "7-SE-B",
+  "bytes": 6645927,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-SE-B&productFormat=FGDB",
+  "sha256": "62a40a16f36e4c69d0d3dee45bd0c5d2cd1884929665e780f316131d1fe11d4f",
+  "revision": 1795046400000
+ },
+ {
+  "name": "7-SE-C",
+  "bytes": 8266491,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-SE-C&productFormat=FGDB",
+  "sha256": "95724a7f8dab3bd17a5e6de839bb15820e86fe4228034196c663cc8a6993eb8f",
+  "revision": 1795046400000
+ },
+ {
+  "name": "7-SE-D",
+  "bytes": 7029089,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-SE-D&productFormat=FGDB",
+  "sha256": "ba58c19e21f02a261e85ea3a9cb9746754a22cad1e02b86fd84128b3ffd5e422",
+  "revision": 1791676800000
+ },
+ {
+  "name": "7-SW-A",
+  "bytes": 6439906,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-SW-A&productFormat=FGDB",
+  "sha256": "c271f31ddb62d3076490a2ee0afb458cc811e5d0a36099a308638edc23b6d943",
+  "revision": 1796256000000
+ },
+ {
+  "name": "7-SW-B",
+  "bytes": 7061478,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-SW-B&productFormat=FGDB",
+  "sha256": "ec8c61ba4b35342556d629fc49160115a3247f24889b14e66080ecb6a8f90211",
+  "revision": 1791676800000
+ },
+ {
+  "name": "7-SW-C",
+  "bytes": 11444499,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-SW-C&productFormat=FGDB",
+  "sha256": "9151292e61f6b5523f2e5d4b3e154b669f88c6ae67ee5fc08fab83c606fc9129",
+  "revision": 1796256000000
+ },
+ {
+  "name": "7-SW-D",
+  "bytes": 10216018,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T7-SW-D&productFormat=FGDB",
+  "sha256": "23376f91157924abd0a0a8d2f10b3887a645f353aee90488a1625bb7664e0715",
+  "revision": 1791676800000
+ },
+ {
+  "name": "8-NE-A",
+  "bytes": 5136650,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-NE-A&productFormat=FGDB",
+  "sha256": "a28b3aee7c54edd32de5b4f83846adc82ff51dcc71417aa5ae9fd4c32fc512d6",
+  "revision": 1795046400000
+ },
+ {
+  "name": "8-NE-B",
+  "bytes": 4451034,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-NE-B&productFormat=FGDB",
+  "sha256": "27d02e223c3bd469ded3fc8f1915d8ea569ef434576dad3b29b2f526d6506e77",
+  "revision": 1774483200000
+ },
+ {
+  "name": "8-NE-C",
+  "bytes": 5939541,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-NE-C&productFormat=FGDB",
+  "sha256": "ff6f500123c2f98e48299c66f814991a456200dbe1de47515d3209a328080c13",
+  "revision": 1795046400000
+ },
+ {
+  "name": "8-NE-D",
+  "bytes": 5752861,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-NE-D&productFormat=FGDB",
+  "sha256": "2363c9616cb4effdf25d401324435ba035f22faaa029d1df465400209d89da68",
+  "revision": 1774483200000
+ },
+ {
+  "name": "8-NW-A",
+  "bytes": 4931877,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-NW-A&productFormat=FGDB",
+  "sha256": "cb153da42f6578732895bfcd69081c03c46bb8bf0f39b5b0ef64e530bfe5ff86",
+  "revision": 1791676800000
+ },
+ {
+  "name": "8-NW-B",
+  "bytes": 5951656,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-NW-B&productFormat=FGDB",
+  "sha256": "01555aa4f01a32117b3377b92f3afaf8cd3e3ba31d31e49c1493cb6fb0307eb3",
+  "revision": 1795046400000
+ },
+ {
+  "name": "8-NW-C",
+  "bytes": 5973707,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-NW-C&productFormat=FGDB",
+  "sha256": "2948eca450f8ce2840db6663cdb1e0342300624e77cfdc375eb73a21bc7b22fa",
+  "revision": 1795046400000
+ },
+ {
+  "name": "8-NW-D",
+  "bytes": 6030190,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-NW-D&productFormat=FGDB",
+  "sha256": "efe105c8195ebb5e41c197c218d5f1be282978683a115e51f790adc347cf6854",
+  "revision": 1795046400000
+ },
+ {
+  "name": "8-SE-A",
+  "bytes": 6000250,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-SE-A&productFormat=FGDB",
+  "sha256": "a751569897e91a3cc5e4f5113106762fe0e0365e0b14554261b56c94793fa3c4",
+  "revision": 1795046400000
+ },
+ {
+  "name": "8-SE-B",
+  "bytes": 4782897,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-SE-B&productFormat=FGDB",
+  "sha256": "44c34c36b842427366aeaea74ebd899c94ed56bf51aa80ec0bfc14fc28f4ccd7",
+  "revision": 1793836800000
+ },
+ {
+  "name": "8-SE-C",
+  "bytes": 5492720,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-SE-C&productFormat=FGDB",
+  "sha256": "ccba65f89c8358f1637fa9784fb10cff989f94b1ca5be3401ee5492562ac52ee",
+  "revision": 1795046400000
+ },
+ {
+  "name": "8-SE-D",
+  "bytes": 5145052,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-SE-D&productFormat=FGDB",
+  "sha256": "84294b6a59f4d1327f408e103e6a459fdd535a418926a71a2635cab5135a54b6",
+  "revision": 1796256000000
+ },
+ {
+  "name": "8-SW-A",
+  "bytes": 6726573,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-SW-A&productFormat=FGDB",
+  "sha256": "bc9f7df9686eddce4f209a07b8a476defaaee4693d23bbf90ba31f06d47ec3af",
+  "revision": 1791676800000
+ },
+ {
+  "name": "8-SW-B",
+  "bytes": 6413973,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-SW-B&productFormat=FGDB",
+  "sha256": "71fbee60b0e4d85ed69422fb460385db50af49a25bab74abf63771aab4178e72",
+  "revision": 1795046400000
+ },
+ {
+  "name": "8-SW-C",
+  "bytes": 5859556,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-SW-C&productFormat=FGDB",
+  "sha256": "edb1781e1a2559b15c12e1f85fb7e16d0222aae560394f0f47fc20966f63551d",
+  "revision": 1791676800000
+ },
+ {
+  "name": "8-SW-D",
+  "bytes": 5316967,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T8-SW-D&productFormat=FGDB",
+  "sha256": "2a44fb4aa2c862a01ed464c385628a251979ef805dd3922fc86764dbb9d49be1",
+  "revision": 1791676800000
+ },
+ {
+  "name": "9-NE-A",
+  "bytes": 4344641,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-NE-A&productFormat=FGDB",
+  "sha256": "4dab2ee4ee86179736ad547fd744ea0f21c3274919c26af2f861a5affe21f383",
+  "revision": 1796256000000
+ },
+ {
+  "name": "9-NE-B",
+  "bytes": 4312581,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-NE-B&productFormat=FGDB",
+  "sha256": "4572254b44564acb86c7701816bacbcc804ba0104820400c8087551989286be8",
+  "revision": 1796256000000
+ },
+ {
+  "name": "9-NE-C",
+  "bytes": 4759540,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-NE-C&productFormat=FGDB",
+  "sha256": "796d9686bcbbfcd9f5a828dec3aaef0f79905579b52f489070b9b0a1363e4f66",
+  "revision": 1796256000000
+ },
+ {
+  "name": "9-NE-D",
+  "bytes": 5383893,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-NE-D&productFormat=FGDB",
+  "sha256": "2db2213c7062f5e43192f3adbd6a4a5fe4834ea9a149f28a068438a9afe28878",
+  "revision": 1796256000000
+ },
+ {
+  "name": "9-NW-B",
+  "bytes": 4408648,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-NW-B&productFormat=FGDB",
+  "sha256": "a0219ecd236c09ab9baa499720372994eec1b0f56ff43a364731a02c34197325",
+  "revision": 1795046400000
+ },
+ {
+  "name": "9-NW-D",
+  "bytes": 4373448,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-NW-D&productFormat=FGDB",
+  "sha256": "42e2f59c00c19407558b25465772b9ff46b26f07f5ca0635d2394b3884436c14",
+  "revision": 1795046400000
+ },
+ {
+  "name": "9-SE-A",
+  "bytes": 6040784,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-SE-A&productFormat=FGDB",
+  "sha256": "0801bf38da94c23d43df89370e59a7fcab12eeb4a300115c73cf01be05b3f13f",
+  "revision": 1796256000000
+ },
+ {
+  "name": "9-SE-B",
+  "bytes": 7562802,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-SE-B&productFormat=FGDB",
+  "sha256": "e27492427eaaf30bb82ba616088de0e739898d7b91421719e4ffbb4568d6deac",
+  "revision": 1796256000000
+ },
+ {
+  "name": "9-SE-C",
+  "bytes": 6492785,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-SE-C&productFormat=FGDB",
+  "sha256": "0a50f3f902d74b20ebc1944877826e522770b9b1aa14acd9907014391434cc2d",
+  "revision": 1796256000000
+ },
+ {
+  "name": "9-SE-D",
+  "bytes": 6415380,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-SE-D&productFormat=FGDB",
+  "sha256": "80156aedee2e1592ec0e41df6c3359481db63441bb60530f4a3e7bfc0d62541f",
+  "revision": 1796256000000
+ },
+ {
+  "name": "9-SW-A",
+  "bytes": 4270773,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-SW-A&productFormat=FGDB",
+  "sha256": "780807325dcd6a1ba1f7f9f804229a8f812ba13b06aa589259e74cb4e7594e33",
+  "revision": 1791676800000
+ },
+ {
+  "name": "9-SW-B",
+  "bytes": 4674401,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-SW-B&productFormat=FGDB",
+  "sha256": "8b74ced47d0e40e5411d8b6c574067fadbca9353de6540cb4480f7ff43f08a5d",
+  "revision": 1795046400000
+ },
+ {
+  "name": "9-SW-C",
+  "bytes": 4648346,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-SW-C&productFormat=FGDB",
+  "sha256": "549765ef7ac02ee1dad9f20edc1eae794f3c087fcc2ba6265e6ac494ad2b4796",
+  "revision": 1796256000000
+ },
+ {
+  "name": "9-SW-D",
+  "bytes": 6546251,
+  "url": "https://open.hkmapservice.gov.hk/OpenData/directDownload?productName=iB5000&sheetName=T9-SW-D&productFormat=FGDB",
+  "sha256": "9988b2e3c3f629e8975cdb39f041a4bd5b7578f1f24e013e0cdd79c4da897ac9",
+  "revision": 1796256000000
+ }
+]

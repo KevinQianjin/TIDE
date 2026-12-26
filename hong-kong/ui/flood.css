@@ -1,0 +1,789 @@
+/* Water is a projection over the existing challenge, not a second map. */
+.stage[data-water='open'] {
+  --field-width: calc(100vw - var(--sidebar) - var(--gap) - 6px);
+  --water-width: clamp(274px, 21vw, 312px);
+  --water-base: var(--bottom);
+  --water-top: calc(var(--top) + 64px);
+}
+.stage[data-water='open'] .map-tools {
+  left: auto;
+  right: calc(100% - var(--field-width) + 10px);
+  top: calc(var(--water-top) + 60px);
+  z-index: 4;
+}
+.stage[data-water='open'] .result .forecast-open[aria-expanded='true'] {
+  background: var(--tide-key);
+  border: 1px solid var(--tide-line);
+  box-shadow: none;
+  color: var(--tide-tint);
+  font-size: 13px;
+}
+.stage[data-water='open'] .forecast-open svg:last-child:not(:only-child) {
+  transform: rotate(180deg);
+}
+.water-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  color: var(--tide-ink);
+  font-variant-numeric: tabular-nums;
+  --ink-blue: var(--tide-tint);
+  --fg: var(--tide-ink);
+  --surface: var(--paper);
+  --mid: var(--tide-muted);
+  --line: var(--tide-line);
+  --soft: var(--tide-key);
+  --subtle: var(--tide-key);
+}
+.water-layer > * {
+  pointer-events: auto;
+}
+.water-shade {
+  display: none;
+}
+.water-card,
+.water-chip,
+.water-mini,
+.water-time {
+  position: absolute;
+}
+.water-card,
+.water-chip {
+  left: var(--gap);
+  top: var(--water-top);
+}
+.water-chip,
+.water-mini {
+  font-size: 13px;
+  font-weight: 700;
+  gap: 6px;
+  border-radius: 22px;
+  padding: 0 13px;
+  min-height: 39px;
+  color: var(--tide-tint);
+}
+.water-mini {
+  bottom: var(--water-base);
+  left: var(--gap);
+  display: flex;
+  align-items: center;
+}
+.water-card {
+  display: flex;
+  flex-direction: column;
+  width: var(--water-width);
+  max-width: calc(100vw - var(--gap) * 2);
+  max-height: calc(100dvh - var(--water-top) - 72px);
+  border-radius: 25px;
+  padding: 0;
+  overflow: hidden;
+}
+.water-card:not([data-section='overview']) {
+  width: clamp(305px, 27vw, 398px);
+}
+.water-title {
+  display: flex;
+  align-items: center;
+  padding: 12px 10px 8px 16px;
+  min-height: 52px;
+  gap: 6px;
+  flex-shrink: 0;
+}
+.water-title > svg {
+  color: var(--tide-tint);
+}
+.water-title h2 {
+  font-size: 17px;
+  letter-spacing: -0.025em;
+  line-height: 1.24;
+  flex: 1;
+  margin: 0;
+  min-width: 0;
+}
+.water-title .icon-btn,
+.water-actions .icon-btn {
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  color: var(--tide-muted);
+  background: var(--tide-key);
+}
+.water-title .icon-btn svg {
+  width: 16px;
+  height: 16px;
+}
+.water-body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+  min-height: 0;
+  padding: 2px 16px 16px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--tide-line) transparent;
+}
+.water-body > * {
+  flex-shrink: 0;
+  min-width: 0;
+  max-width: 100%;
+}
+.water-body h4,
+.water-body p {
+  margin: 0;
+}
+.water-body p,
+.water-body small,
+.water-hero span {
+  color: var(--tide-muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+.water-body small.warn,
+.water-body p.warn {
+  color: var(--warn);
+}
+.water-body .row,
+.water-body .link {
+  gap: 5px;
+}
+.water-body .link,
+.water-body .plain {
+  color: var(--tide-tint);
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 710;
+  min-height: 30px;
+}
+.water-hero {
+  border-block: 1px solid var(--tide-line);
+  padding: 11px 0 10px;
+}
+.water-hero strong,
+.water-hero span {
+  font-size: 12px;
+  font-weight: 680;
+}
+.water-hero strong {
+  color: var(--tide-tint);
+}
+.water-value {
+  margin: 5px 0 0;
+  font-size: clamp(25px, 2vw, 32px);
+  line-height: 1.15;
+  letter-spacing: -0.055em;
+  font-weight: 800;
+  color: var(--tide-tint);
+}
+.water-layer .water-value small {
+  display: inline;
+  font-size: 17px;
+  color: inherit;
+  font-weight: 680;
+}
+.water-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 8px;
+}
+.water-stats small {
+  font-weight: 625;
+  font-size: 11px;
+  display: block;
+}
+.water-stats b {
+  display: block;
+  font-size: 15px;
+  line-height: 1.4;
+  margin-top: 2px;
+  letter-spacing: -0.03em;
+}
+.water-stats em {
+  font-size: 11px;
+  font-style: normal;
+  color: var(--tide-muted);
+}
+.depth-key {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 3px;
+  font-size: 11px;
+  color: var(--tide-muted);
+  font-weight: 660;
+}
+.depth-key i {
+  flex: 1;
+  height: 7px;
+  border-radius: 8px;
+  background: linear-gradient(
+    90deg,
+    #55dcef,
+    #28c0ff 4%,
+    #0083f6 16%,
+    #1d52e6 36%,
+    #3436d3 64%,
+    #3018a0
+  );
+}
+.water-probe {
+  margin-block: -5px;
+  font-size: 12px;
+}
+.water-probe button:first-child {
+  font-weight: 720;
+}
+.water-tools {
+  display: grid;
+  grid-auto-columns: 1fr;
+  grid-auto-flow: column;
+  min-width: 0;
+  gap: 4px;
+}
+.water-tools button {
+  font-size: 11px;
+  font-weight: 715;
+  gap: 3px;
+  min-height: 35px;
+  min-width: 0;
+  border-radius: 13px;
+  background: var(--tide-key);
+  color: var(--tide-tint);
+}
+.water-advice,
+.water-check {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  min-width: 0;
+  border-top: 1px solid var(--tide-line);
+  padding-top: 11px;
+}
+.water-advice small,
+.water-advice b {
+  display: block;
+}
+.water-advice b {
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 770;
+}
+.water-body .action {
+  min-height: 42px;
+  border-radius: 16px;
+  font-size: 14px;
+  line-height: 1.25;
+}
+.water-actions {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.water-actions .action {
+  flex: 1 1 0;
+  min-width: 0;
+  width: auto;
+  padding: 8px 6px;
+}
+.water-actions .icon-btn {
+  height: 40px;
+  min-width: 40px;
+}
+.water-actions span {
+  background: var(--tide-key);
+  font-size: 13px;
+  font-weight: 680;
+  min-height: 41px;
+  border-radius: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  flex: 1;
+}
+.water-body .water-fine {
+  font-size: 11px;
+  text-align: center;
+}
+.water-body .fact,
+.water-body .check-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  align-items: baseline;
+  border-bottom: 1px solid var(--tide-line);
+  padding-bottom: 8px;
+  font-size: 12px;
+}
+.water-body .fact span {
+  color: var(--tide-muted);
+}
+.water-body .fact b,
+.water-body .check-row > span:last-child {
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.water-body .stack {
+  display: grid;
+  gap: 3px;
+  text-align: left;
+}
+.water-body .stack small {
+  font-size: 10.6px;
+}
+.water-body .city-table {
+  display: grid;
+  gap: 4px;
+}
+.water-body .plan-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) repeat(2, minmax(0, 1fr)) 0.5fr;
+  gap: 4px;
+  font-size: 11px;
+  padding: 7px 6px;
+  border-radius: 12px;
+  align-items: center;
+  text-align: right;
+}
+.water-body .head-row {
+  color: var(--tide-muted);
+  padding-block: 3px;
+}
+.water-body .head-row span:first-child {
+  text-align: left;
+}
+.water-body .plan-grid span {
+  overflow-wrap: anywhere;
+}
+.water-body .plan-grid[aria-pressed='true'] {
+  background: var(--tide-key);
+  color: var(--tide-tint);
+}
+.water-body .evo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 9px;
+  font-size: 13px;
+}
+.water-body .evo-caption,
+.water-body .evo-selection,
+.water-body .evo-caption span,
+.water-body .evo-tabs,
+.water-body .evo-values,
+.water-body .evo-values > div > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+}
+.water-body .evo-selection select {
+  min-width: 0;
+  flex: 1;
+}
+.water-body .evo-tabs {
+  background: var(--tide-key);
+  border-radius: 14px;
+  padding: 3px;
+}
+.water-body .evo-tabs button {
+  flex: 1;
+  font-size: 11px;
+  min-height: 31px;
+  border-radius: 12px;
+}
+.water-body .evo-tabs button[aria-pressed='true'],
+.water-body .evo-preview {
+  background: var(--brand);
+  color: white;
+}
+.water-body .evo-preview {
+  min-height: 40px;
+  border-radius: 14px;
+}
+.water-body .evo-values > div {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 6px;
+  align-items: center;
+  padding: 7px 6px;
+  background: var(--tide-key);
+  border-radius: 10px;
+}
+.water-body .evo-values select {
+  width: 100%;
+  font-size: 11px;
+  padding: 4px 1px;
+}
+.water-body .evo-values > div > span {
+  font-size: 11px;
+  min-height: 26px;
+}
+.water-body .evo-values > div strong {
+  font-size: 15px;
+}
+.water-body .evo-values > div small {
+  font-size: 10px;
+}
+.water-body .evo-plot {
+  width: 100%;
+  touch-action: none;
+  cursor: crosshair;
+}
+.water-time.frost {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  left: calc(var(--field-width) * 0.5);
+  bottom: var(--water-base);
+  transform: translateX(-50%);
+  min-height: 76px;
+  width: min(520px, calc(var(--field-width) - 70px));
+  padding: 7px 17px;
+  border-radius: 24px;
+}
+.water-play {
+  width: 38px;
+  height: 38px;
+  flex: none;
+  background: var(--brand);
+  color: #fff;
+  border-radius: 50%;
+}
+.water-curve {
+  min-width: 0;
+  flex: 1;
+  padding-inline: 6px;
+}
+.water-plot {
+  height: 31px;
+  width: 100%;
+  cursor: crosshair;
+  touch-action: none;
+  position: relative;
+  color: var(--tide-tint);
+  border-bottom: 1px solid var(--tide-line);
+}
+.water-plot svg {
+  height: 100%;
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.water-plot i {
+  position: absolute;
+  width: 2px;
+  top: 0;
+  bottom: -4px;
+  border-radius: 2px;
+  background: currentColor;
+  pointer-events: none;
+  transform: translateX(-50%);
+  box-shadow: 0 0 0 1px #ffffff99;
+}
+.water-plot i:after {
+  content: '';
+  position: absolute;
+  bottom: -1px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  border: 2px solid white;
+  left: 50%;
+  transform: translateX(-50%);
+  box-shadow: 0 1px 5px #12305138;
+}
+.water-ticks {
+  display: flex;
+  position: relative;
+  height: 23px;
+}
+.water-ticks button {
+  position: absolute;
+  top: 1px;
+  height: 24px;
+  font-size: 11px;
+  font-weight: 675;
+  color: var(--tide-muted);
+  padding: 0;
+  width: 34px;
+  translate: -50%;
+}
+.water-ticks button[aria-current='true'] {
+  color: var(--tide-tint);
+}
+.water-when {
+  display: grid;
+  text-align: right;
+  gap: 2px;
+  min-width: 76px;
+}
+.water-when b {
+  font-size: 14px;
+}
+.water-when span {
+  font-size: 11px;
+  color: var(--tide-muted);
+}
+@media (min-width: 1101px) {
+  .water-card {
+    max-height: calc(100dvh - var(--water-top) - 120px);
+  }
+}
+@media (max-width: 1100px), (max-height: 560px) {
+  .water-shade {
+    display: block;
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 30, 48, 0.08);
+    cursor: default;
+  }
+  .water-layer[data-folded='no'] {
+    z-index: 11;
+  }
+  .water-card,
+  .water-card:not([data-section='overview']) {
+    width: min(344px, calc(100vw - 52px));
+    max-height: calc(100dvh - var(--water-top) - var(--bottom));
+    z-index: 3;
+    box-shadow: var(--tide-shadow);
+  }
+  .water-layer[data-folded='no'] .water-time {
+    visibility: hidden;
+  }
+  .stage[data-water='open'] .map-name {
+    display: none;
+  }
+}
+@media (max-width: 800px) and (min-height: 531px), (max-width: 800px) and (orientation: portrait) {
+  .stage[data-water='open'] {
+    --field-width: 100vw;
+    --water-base: calc(var(--pad, 365px) + 7px);
+    --water-top: calc(var(--top) + 54px);
+  }
+  .stage[data-water='open'] .map-tools {
+    right: var(--gap);
+    top: calc(var(--water-top) + 65px);
+  }
+  .water-card {
+    top: var(--water-top);
+  }
+  .water-chip {
+    font-size: 12px;
+    min-height: 35px;
+  }
+  .water-time.frost {
+    width: calc(100% - 2 * var(--gap));
+    gap: 10px;
+    padding: 3px 11px;
+    min-height: 60px;
+    border-radius: 19px;
+  }
+  .water-time .water-when {
+    min-width: 57px;
+    max-width: 76px;
+  }
+  .water-when b {
+    font-size: 12px;
+  }
+  .water-when span {
+    font-size: 10px;
+    white-space: nowrap;
+  }
+  .water-time .water-curve {
+    padding-inline: 4px;
+  }
+  .water-play {
+    width: 32px;
+    height: 32px;
+  }
+  .water-plot {
+    height: 24px;
+  }
+  .water-ticks button {
+    font-size: 10px;
+    width: min(32px, 17%);
+  }
+  .stage.live[data-water='open'] .dock {
+    max-height: min(56dvh, calc(100dvh - 265px));
+  }
+  .stage[data-water='open'] .panel .result .list:not(:has(> button:nth-child(5))) {
+    max-height: 98px;
+  }
+  .stage[data-water='open'] .panel .result .scores {
+    max-height: 92px;
+  }
+}
+@media (max-width: 800px) and (max-height: 530px) and (orientation: landscape) {
+  .stage[data-water='open'] {
+    --field-width: 55vw;
+    --water-top: 63px;
+  }
+  .water-time.frost {
+    width: calc(var(--field-width) - 18px);
+    padding: 5px 10px;
+    gap: 12px;
+    min-height: 55px;
+  }
+  .water-play {
+    width: 31px;
+    height: 31px;
+  }
+  .water-when {
+    min-width: 50px;
+  }
+  .water-when span {
+    display: none;
+  }
+  .water-plot {
+    height: 21px;
+  }
+  .water-layer .water-card {
+    top: 14px;
+    bottom: 14px;
+    max-height: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .water-card {
+    animation: flood-open 0.23s ease-out;
+  }
+  @keyframes flood-open {
+    from {
+      opacity: 0;
+      translate: -10px 0;
+    }
+    to {
+      opacity: 1;
+      translate: none;
+    }
+  }
+}
+
+/* Fold beside the chart so that the drawer handle never covers the close-up. */
+.water-short {
+  display: none;
+}
+@media (max-width: 800px) and (min-height: 531px), (max-width: 800px) and (orientation: portrait) {
+  .water-layer {
+    --handle: clamp(52px, 15vw, 61px);
+  }
+  .water-layer:has(.water-time) .water-chip {
+    width: var(--handle);
+    min-height: 60px;
+    left: var(--gap);
+    top: auto;
+    bottom: var(--water-base);
+    padding: 3px 1px;
+    flex-direction: column;
+    gap: 3px;
+    justify-content: center;
+    align-items: center;
+    border-radius: 19px;
+  }
+  .water-layer:has(.water-time) .water-chip .water-full,
+  .water-layer:has(.water-time) .water-chip svg:last-child {
+    display: none;
+  }
+  .water-layer:has(.water-time) .water-chip .water-short {
+    display: block;
+    font-size: 11px;
+  }
+  .water-layer[data-folded='yes'] .water-time.frost {
+    left: calc(var(--gap) + var(--handle) + 7px);
+    width: calc(100% - 2 * var(--gap) - var(--handle) - 7px);
+    transform: none;
+    gap: 9px;
+  }
+  .water-layer .water-when span {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
+  }
+}
+@media (max-width: 369px) {
+  .water-layer .water-ticks button:nth-child(even) {
+    display: none;
+  }
+  .water-layer[data-folded='yes'] .water-time.frost {
+    gap: 7px;
+    padding-inline: 8px;
+  }
+  .water-layer .water-time .water-when {
+    min-width: 49px;
+  }
+  .water-layer .water-time .water-when span {
+    font-size: 9px;
+  }
+}
+@media (min-width: 1101px) and (min-height: 561px) {
+  .water-layer[data-folded='no'] .water-when span {
+    display: none;
+  }
+  .water-layer[data-folded='no'] .water-when {
+    min-width: 58px;
+  }
+}
+
+/* Evidence is part of the existing diagnosis drawer on both devices. */
+.stage .evidence-slot {
+  min-width: 0;
+  width: 100%;
+}
+.stage .evidence-slot .water-record {
+  padding: 9px 1px 5px;
+  overflow: visible;
+  width: 100%;
+  gap: 10px;
+  --line: var(--tide-line);
+  --mid: var(--tide-muted);
+  --fg: var(--tide-ink);
+}
+.stage .evidence-slot .water-record h4 {
+  font-size: 13px;
+  line-height: 1.4;
+  margin: 5px 0 1px;
+}
+.stage .evidence-slot .water-record .fact b {
+  flex-shrink: 1;
+  max-width: 62%;
+}
+.stage .evidence-slot .water-record .check-row {
+  gap: 6px;
+}
+.stage .evidence-slot .water-record .check-row .stack {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.stage .evidence-slot .water-record .check-row > span:last-child {
+  max-width: 42%;
+  font-size: 11px;
+}
+.stage .evidence-slot .water-record button {
+  color: var(--tide-tint);
+  font-size: 12px;
+  min-width: 0;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.stage .evidence-slot .water-record .finder-result {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 42px;
+  align-items: center;
+  background: var(--tide-key);
+  border-radius: 13px;
+  padding: 7px 10px;
+}
+.stage .evidence-slot .water-record .finder-result > button {
+  display: flex;
+  justify-content: space-between;
+  flex: 1;
+}
+.stage .evidence-slot .water-record .finder-result small {
+  font-size: 11px;
+}

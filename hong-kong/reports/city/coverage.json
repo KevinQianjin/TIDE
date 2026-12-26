@@ -1,0 +1,426 @@
+{
+  "areas": [
+    {
+      "name": [
+        "中西區",
+        "Central and Western District"
+      ],
+      "code": "A",
+      "point": [
+        114.15824,
+        22.28132
+      ],
+      "drain": {
+        "id": "SWD7045125",
+        "metres": 2.75,
+        "count": 12962
+      },
+      "supply": {
+        "id": "W31310",
+        "metres": 8.81,
+        "count": 2761
+      }
+    },
+    {
+      "name": [
+        "灣仔區",
+        "Wan Chai District"
+      ],
+      "code": "B",
+      "point": [
+        114.1731,
+        22.27898
+      ],
+      "drain": {
+        "id": "SWD7017867",
+        "metres": 2.28,
+        "count": 8304
+      },
+      "supply": {
+        "id": "W31919",
+        "metres": 3.24,
+        "count": 1896
+      }
+    },
+    {
+      "name": [
+        "東區",
+        "Eastern District"
+      ],
+      "code": "C",
+      "point": [
+        114.21836,
+        22.28551
+      ],
+      "drain": {
+        "id": "SWD7049374",
+        "metres": 49.89,
+        "count": 7067
+      },
+      "supply": {
+        "id": "W30214",
+        "metres": 22.43,
+        "count": 1780
+      }
+    },
+    {
+      "name": [
+        "南區",
+        "Southern District"
+      ],
+      "code": "D",
+      "point": [
+        114.15509,
+        22.25141
+      ],
+      "drain": {
+        "id": "SWD7042914",
+        "metres": 134.64,
+        "count": 5263
+      },
+      "supply": {
+        "id": "W35813",
+        "metres": 64.35,
+        "count": 2714
+      }
+    },
+    {
+      "name": [
+        "油尖旺區",
+        "Yau Tsim Mong District"
+      ],
+      "code": "E",
+      "point": [
+        114.17149,
+        22.3201
+      ],
+      "drain": {
+        "id": "SWD4012814",
+        "metres": 6.26,
+        "count": 9751
+      },
+      "supply": {
+        "id": "W24671",
+        "metres": 7.45,
+        "count": 2239
+      }
+    },
+    {
+      "name": [
+        "深水埗區",
+        "Sham Shui Po District"
+      ],
+      "code": "F",
+      "point": [
+        114.16144,
+        22.32918
+      ],
+      "drain": {
+        "id": "SMD4006562",
+        "metres": 3.91,
+        "count": 7234
+      },
+      "supply": {
+        "id": "W22701",
+        "metres": 7.79,
+        "count": 2029
+      }
+    },
+    {
+      "name": [
+        "九龍城區",
+        "Kowloon City District"
+      ],
+      "code": "G",
+      "point": [
+        114.18946,
+        22.32961
+      ],
+      "drain": {
+        "id": "SWD4041700",
+        "metres": 14.86,
+        "count": 8292
+      },
+      "supply": {
+        "id": "W22767",
+        "metres": 15.2,
+        "count": 2338
+      }
+    },
+    {
+      "name": [
+        "黃大仙區",
+        "Wong Tai Sin District"
+      ],
+      "code": "H",
+      "point": [
+        114.19407,
+        22.34178
+      ],
+      "drain": {
+        "id": "SWD4093904",
+        "metres": 40.97,
+        "count": 3396
+      },
+      "supply": {
+        "id": "W20541",
+        "metres": 9.23,
+        "count": 1250
+      }
+    },
+    {
+      "name": [
+        "觀塘區",
+        "Kwun Tong District"
+      ],
+      "code": "J",
+      "point": [
+        114.22241,
+        22.31133
+      ],
+      "drain": {
+        "id": "SWD4116380",
+        "metres": 1.44,
+        "count": 7506
+      },
+      "supply": {
+        "id": "W26578",
+        "metres": 15.11,
+        "count": 2331
+      }
+    },
+    {
+      "name": [
+        "荃灣區",
+        "Tsuen Wan District"
+      ],
+      "code": "K",
+      "point": [
+        114.10724,
+        22.37444
+      ],
+      "drain": {
+        "id": "SWD4104346",
+        "metres": 30.83,
+        "count": 5237
+      },
+      "supply": {
+        "id": "W15827",
+        "metres": 26.98,
+        "count": 2578
+      }
+    },
+    {
+      "name": [
+        "屯門區",
+        "Tuen Mun District"
+      ],
+      "code": "L",
+      "point": [
+        113.97523,
+        22.39381
+      ],
+      "drain": {
+        "id": "SWD1026545",
+        "metres": 14.98,
+        "count": 7727
+      },
+      "supply": {
+        "id": "W12887",
+        "metres": 28.22,
+        "count": 4495
+      }
+    },
+    {
+      "name": [
+        "元朗區",
+        "Yuen Long District"
+      ],
+      "code": "M",
+      "point": [
+        114.0287,
+        22.4448
+      ],
+      "drain": {
+        "id": "SWD1031267",
+        "metres": 2.87,
+        "count": 13995
+      },
+      "supply": {
+        "id": "W07384",
+        "metres": 13.66,
+        "count": 9397
+      }
+    },
+    {
+      "name": [
+        "北區",
+        "North District"
+      ],
+      "code": "N",
+      "point": [
+        114.12702,
+        22.50439
+      ],
+      "drain": {
+        "id": "SWD1001730",
+        "metres": 7.93,
+        "count": 10504
+      },
+      "supply": {
+        "id": "W01780",
+        "metres": 21.19,
+        "count": 5509
+      }
+    },
+    {
+      "name": [
+        "大埔區",
+        "Tai Po District"
+      ],
+      "code": "P",
+      "point": [
+        114.16541,
+        22.4502
+      ],
+      "drain": {
+        "id": "SHP1003300",
+        "metres": 26.01,
+        "count": 5969
+      },
+      "supply": {
+        "id": "W06603",
+        "metres": 42.34,
+        "count": 4297
+      }
+    },
+    {
+      "name": [
+        "西貢區",
+        "Sai Kung District"
+      ],
+      "code": "Q",
+      "point": [
+        114.27352,
+        22.38215
+      ],
+      "drain": {
+        "id": "SBP4009140",
+        "metres": 0.73,
+        "count": 4742
+      },
+      "supply": {
+        "id": "W14331",
+        "metres": 10.45,
+        "count": 4485
+      }
+    },
+    {
+      "name": [
+        "沙田區",
+        "Sha Tin District"
+      ],
+      "code": "R",
+      "point": [
+        114.18939,
+        22.38199
+      ],
+      "drain": {
+        "id": "SWD4056980",
+        "metres": 60.05,
+        "count": 7112
+      },
+      "supply": {
+        "id": "W14341",
+        "metres": 57.09,
+        "count": 4632
+      }
+    },
+    {
+      "name": [
+        "葵青區",
+        "Kwai Tsing District"
+      ],
+      "code": "S",
+      "point": [
+        114.12854,
+        22.36268
+      ],
+      "drain": {
+        "id": "SWD4028425",
+        "metres": 0.18,
+        "count": 6071
+      },
+      "supply": {
+        "id": "W18068",
+        "metres": 0.06,
+        "count": 2622
+      }
+    },
+    {
+      "name": [
+        "離島區",
+        "Islands District"
+      ],
+      "code": "T",
+      "point": [
+        113.94081,
+        22.28873
+      ],
+      "drain": {
+        "id": "SMD7006800",
+        "metres": 7.87,
+        "count": 4116
+      },
+      "supply": {
+        "id": "W29503",
+        "metres": 7.83,
+        "count": 5356
+      }
+    }
+  ],
+  "checks": {
+    "drain": {
+      "fullScans": 168,
+      "duplicates": 0
+    },
+    "supply": {
+      "fullScans": 168,
+      "duplicates": 0
+    }
+  },
+  "rain": {
+    "HKO": {
+      "samples": 1160,
+      "checks": 2048,
+      "maxDiff": 0.0
+    },
+    "archive4": {
+      "samples": 1160,
+      "checks": 2048,
+      "maxDiff": 0.0
+    },
+    "archive": {
+      "samples": 1160,
+      "checks": 2048,
+      "maxDiff": 0.0
+    },
+    "archive2": {
+      "samples": 1160,
+      "checks": 2048,
+      "maxDiff": 0.0
+    },
+    "archive3": {
+      "samples": 1160,
+      "checks": 2048,
+      "maxDiff": 0.0
+    },
+    "gauge": {
+      "samples": 35,
+      "checks": 2048,
+      "maxDiff": 0.0
+    }
+  },
+  "serviceReservoirs": 179,
+  "roundtripMetres": 0.0007869854485639435
+}

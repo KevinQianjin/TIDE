@@ -1,0 +1,17 @@
+# Files in SHA256SUMS.txt must keep their original bytes on all platforms.
+* -text whitespace=cr-at-eol
+*.png binary
+*.gif binary
+*.webp binary
+*.npz binary
+*.gz binary
+*.woff2 binary
+*.dll binary
+*.bin binary
+web/vendor/** linguist-vendored=true
+web/*.js linguist-generated=true
+web/*.css linguist-generated=true
+web/*.json linguist-generated=true
+ui/glass/** linguist-vendored=true
+data/** linguist-generated=true
+reports/** linguist-generated=true

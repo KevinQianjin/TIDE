@@ -8,7 +8,7 @@ Use a writable folder on Windows 10 or 11 x64 with Windows PowerShell, `tar.exe`
 
 ## 驗證 · Verification
 
-Run these in the repository root. Only the optional browser tests and frontend development require Node.js.
+Run these in the `virtual-city` directory. Only the optional browser tests and frontend development require Node.js.
 
 | Command | Purpose |
 | --- | --- |
@@ -23,7 +23,7 @@ Run these in the repository root. Only the optional browser tests and frontend d
 
 雨水渠預設為完整查證（`pulsed`）。`--drain-policy original` 重播上一次精密量測版本，`--drain-policy limited` 僅用於比較提早停查的取捨。各版本皆把未確定的案例計為失敗。詳見[驗收報告](../reports/economy-validation.md)。
 
-Run the following from the project root after the first launch. Each evaluation compares its output with the committed results. The 20,000-case evaluation also runs the previous fixtures and independent controls. No GPU is required.
+Run the following from the `virtual-city` directory after the first launch. Each evaluation compares its output with the committed results. The 20,000-case evaluation also runs the previous fixtures and independent controls. No GPU is required.
 
 ```powershell
 $env:OPENBLAS_NUM_THREADS="1"
@@ -57,7 +57,7 @@ npm test
 npm run build
 ```
 
-For a Python development environment, activate a virtual environment with Python 3.11+ and run these commands from the repository root.
+For a Python development environment, activate a virtual environment with Python 3.11+ and run these commands from the `virtual-city` directory.
 
 ```sh
 python -m pip install -r requirements.txt

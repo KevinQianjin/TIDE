@@ -1,0 +1,209 @@
+/* The slash means no initial return, independent of the diagnosis colour. */
+.station-symbols {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+.station-symbol {
+  pointer-events: auto;
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  min-width: 24px;
+  height: 24px;
+  padding: 0 4px;
+  transform: translate(-50%, -50%);
+  border: 1.5px solid #fff;
+  border-radius: 20px;
+  box-shadow: 0 1px 5px #102b4d40;
+  background: #344962ef;
+  color: #fff;
+  font-size: 11px;
+  font-weight: 790;
+  line-height: 1;
+}
+.station-symbol.active {
+  pointer-events: none;
+  width: 30px;
+  height: 30px;
+  background: #163650;
+  border: 2px solid white;
+  box-shadow:
+    0 0 0 5px #8ccfff80,
+    0 2px 7px #0e294db0;
+}
+.station-symbol.many {
+  padding: 0 7px;
+}
+.station-symbol::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+}
+.station-symbol:focus-visible,
+.stage .station-symbols .station-symbol:hover {
+  background: #172b40;
+  box-shadow:
+    0 0 0 4px #ffffff8c,
+    0 3px 8px #162d544d;
+}
+.dark .station-symbol {
+  background: #294359f7;
+  border-color: #d6e7f1;
+}
+.station-controls.frost {
+  position: absolute;
+  top: calc(var(--top) + 58px);
+  left: var(--gap);
+  z-index: 6;
+  border-radius: 19px;
+  line-height: 1.35;
+  max-width: calc(100% - 24px);
+}
+.station-controls button {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 24px;
+  min-width: 30px;
+  min-height: 30px;
+  font-size: 12px;
+  color: var(--tide-ink);
+  font-weight: 700;
+}
+.station-controls .station-toggle {
+  min-height: 35px;
+  padding: 5px 12px;
+  gap: 7px;
+}
+.station-controls button:hover {
+  background: var(--tide-key);
+}
+.station-toggle[aria-pressed='false'] {
+  color: var(--tide-muted);
+}
+.station-controls b {
+  font-weight: 800;
+}
+.station-detail {
+  padding: 7px 10px 10px;
+  width: 244px;
+  max-width: 100%;
+  font-size: 12px;
+}
+.station-detail .station-address,
+.station-head,
+.station-route {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  padding-inline: 2px;
+}
+.station-head {
+  gap: 6px;
+  font-size: 13px;
+}
+.station-detail .station-address span,
+.station-head b {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.station-detail small {
+  display: block;
+  color: var(--tide-muted);
+  font-size: 10.5px;
+  padding: 1px 2px 0;
+}
+.station-route {
+  gap: 5px;
+  margin: 3px 0;
+}
+.station-route button {
+  font-size: 11px;
+  flex: 1;
+  background: var(--tide-key);
+  padding-inline: 6px;
+}
+.stage .station-controls .station-route button[aria-pressed='true'] {
+  color: white;
+  background: #364c63;
+}
+.station-address span {
+  font-weight: 680;
+}
+.blind-map:has(.station-detail) .fault-lens {
+  visibility: hidden;
+}
+.blind-map .map-tools {
+  z-index: 3;
+}
+.stage[data-water='open'] .station-controls {
+  left: calc(var(--water-width) + var(--gap) + 12px);
+  top: var(--water-top);
+}
+@media (max-width: 800px) and (min-height: 531px), (max-width: 800px) and (orientation: portrait) {
+  .stage .station-controls.frost {
+    top: auto;
+    bottom: calc(var(--pad, 365px) + 7px);
+    left: var(--gap);
+  }
+  .stage .station-toggle {
+    min-height: 30px;
+    font-size: 11px;
+    padding: 4px 9px;
+  }
+  .stage .field:has(.station-controls) .legend {
+    display: none;
+  }
+  .stage .field:has(.station-detail) .map-name {
+    display: none;
+  }
+  .stage .station-controls:has(.station-detail) {
+    top: calc(var(--top) + 53px);
+    bottom: auto;
+  }
+  .stage .station-detail {
+    width: min(227px, calc(100vw - 84px));
+    padding: 5px 8px 7px;
+  }
+  .stage .station-detail small {
+    font-size: 10px;
+  }
+  .stage[data-water='open'] .station-controls.frost {
+    top: calc(var(--water-top) + 158px);
+    bottom: auto;
+    left: auto;
+    right: var(--gap);
+  }
+  .stage[data-water='open'] .station-toggle {
+    min-width: 38px;
+    min-height: 38px;
+  }
+  .stage[data-water='open'] .station-toggle span,
+  .stage[data-water='open'] .station-toggle svg:last-child {
+    display: none;
+  }
+  .stage[data-water='open'] .station-controls:has(.station-detail) {
+    top: var(--water-top);
+    right: 62px;
+    left: auto;
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .stage .station-controls.frost {
+    top: auto;
+    bottom: 24px;
+    left: var(--gap);
+  }
+  .stage .station-controls:has(.station-detail) {
+    left: 66px;
+  }
+}

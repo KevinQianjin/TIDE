@@ -1,0 +1,57 @@
+{
+  "implementation": "b4ecd15f5a0bc87a359311346b11e180cf08716dcedd94f11b157733c0846054",
+  "independent": "10600c6832911edeee99d313915a8fdd1f0153072004c02b1378decaadc0a658",
+  "matched": {
+    "supply": 597595,
+    "drain": 5388669
+  },
+  "stress": {
+    "supply": {
+      "150": 142138,
+      "200": 142138
+    },
+    "drain": {
+      "150": 866008,
+      "200": 866008
+    }
+  },
+  "percentages": [
+    0,
+    1,
+    8,
+    25,
+    37,
+    50,
+    75,
+    99,
+    100
+  ],
+  "bulletins": [
+    "archive3",
+    "archive",
+    "gauge",
+    "archive4"
+  ],
+  "publicSignatures": [
+    {
+      "mode": "supply",
+      "count": 597595,
+      "stress": {
+        "150": 142138,
+        "200": 142138
+      },
+      "public": "269bb51072a2f5f651ef5cbfaac9a8b0b5c8c1f7736afaa119b98f5ae9493ea4",
+      "signature": "7f3a9e3d003a91c7c7bab6245a2cd8eaae609c14407ad2f5ac6faf0722107867b2a2c52730ee4aed5a2107126ecbab51c4994eb0593f2ae869bffb15bacce209"
+    },
+    {
+      "mode": "drain",
+      "count": 5388669,
+      "stress": {
+        "150": 866008,
+        "200": 866008
+      },
+      "public": "a080ea8e60c12c69ba65f6d382412d87737eb2a13efb5b981450f7b754ff97be",
+      "signature": "3ccb268e9b61417d65b39a5529eafbb70a86c088d96addd01aaa8c97b1e6c10bef1348148c43014defd6a914de72fa995eb98ca653d76d184b268326cce57b0a"
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "mode": "supply",
+  "seed": 2026122602,
+  "sha256": "efbf77ae87f4b4a27a6fabcb1ffafd945de69656ede42b59b528683444cc7a03",
+  "groups": {
+    "none": {
+      "cases": 320,
+      "exact": 319,
+      "accuracy": 99.6875,
+      "ci": [
+        98.2514,
+        99.9448
+      ],
+      "visits": 2.0062,
+      "visitsMax": 3,
+      "stations": 31355,
+      "sweeps": 2,
+      "eventsMean": 4.006,
+      "uncertain": 1,
+      "falsePositives": 0,
+      "missed": 0,
+      "elapsedMs": 85.211
+    },
+    "one": {
+      "cases": 640,
+      "exact": 640,
+      "accuracy": 100.0,
+      "ci": [
+        99.4034,
+        100.0
+      ],
+      "visits": 2.0016,
+      "visitsMax": 3,
+      "stations": 31355,
+      "sweeps": 2,
+      "eventsMean": 4.002,
+      "uncertain": 0,
+      "falsePositives": 0,
+      "missed": 0,
+      "elapsedMs": 89.238,
+      "xyMedianM": 1.882,
+      "xyP95M": 3.997,
+      "severityMAE": 0.205
+    },
+    "two": {
+      "cases": 640,
+      "exact": 640,
+      "accuracy": 100.0,
+      "ci": [
+        99.4034,
+        100.0
+      ],
+      "visits": 4.0031,
+      "visitsMax": 5,
+      "stations": 31355,
+      "sweeps": 2,
+      "eventsMean": 6.003,
+      "uncertain": 0,
+      "falsePositives": 0,
+      "missed": 0,
+      "elapsedMs": 97.279,
+      "xyMedianM": 1.996,
+      "xyP95M": 4.056,
+      "severityMAE": 0.213
+    },
+    "three": {
+      "cases": 640,
+      "exact": 640,
+      "accuracy": 100.0,
+      "ci": [
+        99.4034,
+        100.0
+      ],
+      "visits": 6.0047,
+      "visitsMax": 8,
+      "stations": 31355,
+      "sweeps": 2,
+      "eventsMean": 8.005,
+      "uncertain": 0,
+      "falsePositives": 0,
+      "missed": 0,
+      "elapsedMs": 91.899,
+      "xyMedianM": 1.978,
+      "xyP95M": 4.019,
+      "severityMAE": 0.21
+    },
+    "many": {
+      "cases": 640,
+      "exact": 640,
+      "accuracy": 100.0,
+      "ci": [
+        99.4034,
+        100.0
+      ],
+      "visits": 15.5344,
+      "visitsMax": 25,
+      "stations": 31355,
+      "sweeps": 2,
+      "eventsMean": 17.534,
+      "uncertain": 0,
+      "falsePositives": 0,
+      "missed": 0,
+      "elapsedMs": 103.119,
+      "xyMedianM": 1.962,
+      "xyP95M": 4.12,
+      "severityMAE": 0.212
+    },
+    "paired": {
+      "cases": 320,
+      "exact": 320,
+      "accuracy": 100.0,
+      "ci": [
+        98.8138,
+        100.0
+      ],
+      "visits": 7.0094,
+      "visitsMax": 8,
+      "stations": 31355,
+      "sweeps": 2,
+      "eventsMean": 9.009,
+      "uncertain": 0,
+      "falsePositives": 0,
+      "missed": 0,
+      "elapsedMs": 91.46,
+      "xyMedianM": 1.948,
+      "xyP95M": 4.147,
+      "severityMAE": 0.178
+    },
+    "weak": {
+      "cases": 640,
+      "exact": 640,
+      "accuracy": 100.0,
+      "ci": [
+        99.4034,
+        100.0
+      ],
+      "visits": 8.9438,
+      "visitsMax": 17,
+      "stations": 31355,
+      "sweeps": 2,
+      "eventsMean": 10.944,
+      "uncertain": 0,
+      "falsePositives": 0,
+      "missed": 0,
+      "elapsedMs": 104.137,
+      "xyMedianM": 1.975,
+      "xyP95M": 4.145,
+      "severityMAE": 0.038
+    },
+    "crowd": {
+      "cases": 20,
+      "exact": 20,
+      "accuracy": 100.0,
+      "ci": [
+        83.8875,
+        100.0
+      ],
+      "visits": 192.2,
+      "visitsMax": 193,
+      "stations": 31355,
+      "sweeps": 2,
+      "eventsMean": 194.2,
+      "uncertain": 0,
+      "falsePositives": 0,
+      "missed": 0,
+      "elapsedMs": 920.828,
+      "xyMedianM": 2.021,
+      "xyP95M": 3.973,
+      "severityMAE": 0.205
+    },
+    "random": {
+      "cases": 2560,
+      "exact": 2560,
+      "accuracy": 100.0,
+      "ci": [
+        99.8502,
+        100.0
+      ],
+      "visits": 6.8859,
+      "visitsMax": 25,
+      "stations": 31355,
+      "sweeps": 2,
+      "eventsMean": 8.886,
+      "uncertain": 0,
+      "falsePositives": 0,
+      "missed": 0,
+      "elapsedMs": 95.384,
+      "xyMedianM": 1.963,
+      "xyP95M": 4.074,
+      "severityMAE": 0.211
+    },
+    "all": {
+      "cases": 3860,
+      "exact": 3859,
+      "accuracy": 99.9741,
+      "ci": [
+        99.8534,
+        99.9954
+      ],
+      "visits": 7.793,
+      "visitsMax": 193,
+      "stations": 31355,
+      "sweeps": 2,
+      "eventsMean": 9.793,
+      "uncertain": 1,
+      "falsePositives": 0,
+      "missed": 0,
+      "elapsedMs": 99.944,
+      "xyMedianM": 1.971,
+      "xyP95M": 4.088,
+      "severityMAE": 0.174
+    }
+  }
+}

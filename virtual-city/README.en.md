@@ -1,4 +1,4 @@
-<h1 align="center">TIDE</h1>
+<h1 align="center">TIDE · Virtual City</h1>
 
 <p align="center"><strong>An urban water network world model</strong><br>Find hidden faults in a 3D harbour city and forecast the next 30 minutes of flooding.</p>
 
@@ -6,7 +6,7 @@
 
 <p align="center"><img src="docs/media/tide.gif" alt="The harbour at dusk, a district scan, a burst pipe, an overflowing drain and the street after clearance"></p>
 
-**[Download for Windows](https://github.com/KevinQianjin/TIDE/archive/refs/heads/main.zip)** · [Quick start](#quick-start) · [Flood case study](#one-storm-two-outcomes) · [How it works](#how-the-model-chooses-its-next-check) · [Benchmarks](#benchmarks)
+**[Download for Windows](https://github.com/KevinQianjin/TIDE/releases/download/editions-2026.12/TIDE-Virtual-City-Windows-x64.zip)** · [Quick start](#quick-start) · [Flood case study](#one-storm-two-outcomes) · [How it works](#how-the-model-chooses-its-next-check) · [Benchmarks](#benchmarks)
 
 **If a crew clears D10 now, how deep will the water be on this street in 15 minutes?**
 
@@ -18,7 +18,9 @@ You place leaks or blockages on the map. The AI uses noisy measurements to decid
 
 ## Quick start
 
-1. Extract the whole ZIP on Windows 10 or 11 x64. Run **`START-EN.bat`**. The first launch unpacks Python and its dependencies locally. The application works offline.
+Run commands from the `virtual-city` folder. [Compare both editions](https://github.com/KevinQianjin/TIDE/blob/main/README.en.md) · [Hong Kong edition](https://github.com/KevinQianjin/TIDE/blob/main/hong-kong/README.en.md)
+
+1. Extract the whole ZIP on Windows 10 or 11 x64. Open the `virtual-city` folder and run **`START-EN.bat`**. The first launch unpacks Python and its dependencies locally. The application works offline.
 2. Leave the terminal open. Use Chrome or Edge with WebGL 2. If the browser does not open automatically, copy the local URL printed in the terminal.
 3. Select **Supply** or **Drains**, place faults on the map and press **Start AI check** once. Pause at any time. Once the model locates a fault, select its marker for a street-level view.
 

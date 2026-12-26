@@ -1,0 +1,239 @@
+{
+  "seed": 306112262965,
+  "strata": [
+    [
+      1,
+      4
+    ],
+    [
+      5,
+      9
+    ],
+    [
+      10,
+      14
+    ],
+    [
+      15,
+      34
+    ]
+  ],
+  "perGroup": 512,
+  "sha256": "9fe97c3e4a399cdcd7f49865fa65c84dae05ed5c4b36ba5dcae3db4ded82e345",
+  "tables": {
+    "drain": {
+      "1-4": {
+        "cases": 512,
+        "exact": 512,
+        "accuracy": 100.0,
+        "ci": [
+          99.2553,
+          100.0
+        ],
+        "visits": 8.7988,
+        "visitsMax": 16,
+        "stations": 67624,
+        "sweeps": 2,
+        "eventsMean": 10.799,
+        "uncertain": 0,
+        "falsePositives": 0,
+        "missed": 0,
+        "elapsedMs": 382.164,
+        "xyMedianM": 2.017,
+        "xyP95M": 4.191,
+        "severityMAE": 0.042
+      },
+      "5-9": {
+        "cases": 512,
+        "exact": 512,
+        "accuracy": 100.0,
+        "ci": [
+          99.2553,
+          100.0
+        ],
+        "visits": 9.0684,
+        "visitsMax": 17,
+        "stations": 67624,
+        "sweeps": 2,
+        "eventsMean": 11.068,
+        "uncertain": 0,
+        "falsePositives": 0,
+        "missed": 0,
+        "elapsedMs": 381.803,
+        "xyMedianM": 1.976,
+        "xyP95M": 4.24,
+        "severityMAE": 0.043
+      },
+      "10-14": {
+        "cases": 512,
+        "exact": 512,
+        "accuracy": 100.0,
+        "ci": [
+          99.2553,
+          100.0
+        ],
+        "visits": 8.5684,
+        "visitsMax": 18,
+        "stations": 67624,
+        "sweeps": 2,
+        "eventsMean": 10.568,
+        "uncertain": 0,
+        "falsePositives": 0,
+        "missed": 0,
+        "elapsedMs": 369.358,
+        "xyMedianM": 2.017,
+        "xyP95M": 4.113,
+        "severityMAE": 0.056
+      },
+      "15-34": {
+        "cases": 512,
+        "exact": 512,
+        "accuracy": 100.0,
+        "ci": [
+          99.2553,
+          100.0
+        ],
+        "visits": 9.4434,
+        "visitsMax": 17,
+        "stations": 67624,
+        "sweeps": 2,
+        "eventsMean": 11.443,
+        "uncertain": 0,
+        "falsePositives": 0,
+        "missed": 0,
+        "elapsedMs": 370.224,
+        "xyMedianM": 1.959,
+        "xyP95M": 4.088,
+        "severityMAE": 0.087
+      },
+      "all": {
+        "cases": 2048,
+        "exact": 2048,
+        "accuracy": 100.0,
+        "ci": [
+          99.8128,
+          100.0
+        ],
+        "visits": 8.9697,
+        "visitsMax": 18,
+        "stations": 67624,
+        "sweeps": 2,
+        "eventsMean": 10.97,
+        "uncertain": 0,
+        "falsePositives": 0,
+        "missed": 0,
+        "elapsedMs": 375.887,
+        "xyMedianM": 1.993,
+        "xyP95M": 4.158,
+        "severityMAE": 0.057
+      }
+    },
+    "supply": {
+      "1-4": {
+        "cases": 512,
+        "exact": 512,
+        "accuracy": 100.0,
+        "ci": [
+          99.2553,
+          100.0
+        ],
+        "visits": 8.9707,
+        "visitsMax": 16,
+        "stations": 31355,
+        "sweeps": 2,
+        "eventsMean": 10.971,
+        "uncertain": 0,
+        "falsePositives": 0,
+        "missed": 0,
+        "elapsedMs": 135.02,
+        "xyMedianM": 2.042,
+        "xyP95M": 4.158,
+        "severityMAE": 0.039
+      },
+      "5-9": {
+        "cases": 512,
+        "exact": 512,
+        "accuracy": 100.0,
+        "ci": [
+          99.2553,
+          100.0
+        ],
+        "visits": 8.7031,
+        "visitsMax": 16,
+        "stations": 31355,
+        "sweeps": 2,
+        "eventsMean": 10.703,
+        "uncertain": 0,
+        "falsePositives": 0,
+        "missed": 0,
+        "elapsedMs": 134.868,
+        "xyMedianM": 1.942,
+        "xyP95M": 4.199,
+        "severityMAE": 0.043
+      },
+      "10-14": {
+        "cases": 512,
+        "exact": 512,
+        "accuracy": 100.0,
+        "ci": [
+          99.2553,
+          100.0
+        ],
+        "visits": 9.6289,
+        "visitsMax": 16,
+        "stations": 31355,
+        "sweeps": 2,
+        "eventsMean": 11.629,
+        "uncertain": 0,
+        "falsePositives": 0,
+        "missed": 0,
+        "elapsedMs": 130.542,
+        "xyMedianM": 1.943,
+        "xyP95M": 4.208,
+        "severityMAE": 0.052
+      },
+      "15-34": {
+        "cases": 512,
+        "exact": 509,
+        "accuracy": 99.4141,
+        "ci": [
+          98.2916,
+          99.8005
+        ],
+        "visits": 9.1484,
+        "visitsMax": 18,
+        "stations": 31355,
+        "sweeps": 2,
+        "eventsMean": 11.148,
+        "uncertain": 3,
+        "falsePositives": 0,
+        "missed": 0,
+        "elapsedMs": 128.675,
+        "xyMedianM": 2.029,
+        "xyP95M": 4.105,
+        "severityMAE": 0.077
+      },
+      "all": {
+        "cases": 2048,
+        "exact": 2045,
+        "accuracy": 99.8535,
+        "ci": [
+          99.5702,
+          99.9502
+        ],
+        "visits": 9.1128,
+        "visitsMax": 18,
+        "stations": 31355,
+        "sweeps": 2,
+        "eventsMean": 11.113,
+        "uncertain": 3,
+        "falsePositives": 0,
+        "missed": 0,
+        "elapsedMs": 132.276,
+        "xyMedianM": 1.986,
+        "xyP95M": 4.163,
+        "severityMAE": 0.053
+      }
+    }
+  }
+}

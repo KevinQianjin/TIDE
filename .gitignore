@@ -1,0 +1,10 @@
+# Local editor and operating system files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.env
+.env.*
+*.log
+*.tmp
+__pycache__/
+node_modules/

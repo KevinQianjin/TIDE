@@ -1,0 +1,170 @@
+[
+  {
+    "count": 3,
+    "rain": 90,
+    "laterals": 0,
+    "baseline": 6.2772,
+    "rows": [
+      {
+        "action": "jet",
+        "incremental": 0.4589,
+        "direct": 5.4175,
+        "ledgerRelative": 3.926962126626866e-15,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      },
+      {
+        "action": "rod",
+        "incremental": 0.2801,
+        "direct": 5.3481,
+        "ledgerRelative": 4.222070145700405e-15,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      },
+      {
+        "action": "pump",
+        "incremental": 0.1791,
+        "direct": 5.6956,
+        "ledgerRelative": 4.222070145700405e-15,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      }
+    ],
+    "frames": 31,
+    "changedComponents": 3,
+    "surfaceReuses": 3,
+    "fallback": ""
+  },
+  {
+    "count": 18,
+    "rain": 65,
+    "laterals": 8,
+    "baseline": 4.2353,
+    "rows": [
+      {
+        "action": "jet",
+        "incremental": 3.5584,
+        "direct": 4.1724,
+        "ledgerRelative": 4.52507249005775e-15,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      },
+      {
+        "action": "rod",
+        "incremental": 0.5663,
+        "direct": 4.1554,
+        "ledgerRelative": 3.965533658281985e-15,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      },
+      {
+        "action": "pump",
+        "incremental": 0.6143,
+        "direct": 4.011,
+        "ledgerRelative": 3.965533658281985e-15,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      }
+    ],
+    "frames": 31,
+    "changedComponents": 18,
+    "surfaceReuses": 3,
+    "fallback": ""
+  },
+  {
+    "count": 4,
+    "rain": 0,
+    "laterals": 2,
+    "baseline": 1.1277,
+    "rows": [
+      {
+        "action": "jet",
+        "incremental": 0.2949,
+        "direct": 1.1512,
+        "ledgerRelative": 0.0,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      },
+      {
+        "action": "rod",
+        "incremental": 0.2822,
+        "direct": 1.559,
+        "ledgerRelative": 0.0,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      },
+      {
+        "action": "pump",
+        "incremental": 0.2016,
+        "direct": 1.1452,
+        "ledgerRelative": 0.0,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      }
+    ],
+    "frames": 31,
+    "changedComponents": 4,
+    "surfaceReuses": 3,
+    "fallback": ""
+  },
+  {
+    "count": 96,
+    "rain": 220,
+    "laterals": 84,
+    "baseline": 17.136,
+    "rows": [
+      {
+        "action": "jet",
+        "incremental": 18.5663,
+        "direct": 16.9447,
+        "ledgerRelative": 2.1088420270116644e-14,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      },
+      {
+        "action": "rod",
+        "incremental": 3.7069,
+        "direct": 16.8208,
+        "ledgerRelative": 1.177008788538204e-14,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      },
+      {
+        "action": "pump",
+        "incremental": 2.0433,
+        "direct": 17.13,
+        "ledgerRelative": 1.177008788538204e-14,
+        "equalSpills": true,
+        "equalStates": true,
+        "equalGround": true,
+        "frameDifferences": {}
+      }
+    ],
+    "frames": 31,
+    "changedComponents": 86,
+    "surfaceReuses": 3,
+    "fallback": ""
+  }
+]

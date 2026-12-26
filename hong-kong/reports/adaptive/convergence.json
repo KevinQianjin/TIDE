@@ -1,0 +1,903 @@
+{
+  "source": "Unaltered SWMM 5.2.4",
+  "thresholdPercent": 0.1,
+  "cases": [
+    {
+      "site": "SWD7009289",
+      "runs": {
+        "paper": {
+          "error": 1.7696565389633179,
+          "steps": 3960,
+          "warnings": 1
+        },
+        "fixed-1.35-0.25": {
+          "error": 1.7628295421600342,
+          "steps": 7920,
+          "warnings": 1
+        },
+        "fixed-1.35-0.0625": {
+          "error": 1.760666847229004,
+          "steps": 31680,
+          "warnings": 1
+        },
+        "fixed-1.35-0.015625": {
+          "error": 1.7793867588043213,
+          "steps": 126720,
+          "warnings": 1
+        },
+        "fixed-0.05-0.25": {
+          "error": -0.08096383512020111,
+          "steps": 7920,
+          "warnings": 1
+        },
+        "fixed-0.05-0.0625": {
+          "error": -0.08088419586420059,
+          "steps": 31680,
+          "warnings": 1
+        },
+        "fixed-0.05-0.015625": {
+          "error": -0.0829930528998375,
+          "steps": 126720,
+          "warnings": 1
+        },
+        "std": {
+          "error": 1.7695499658584595,
+          "steps": 4607,
+          "warnings": 1
+        },
+        "tight": {
+          "error": 1.7586551904678345,
+          "steps": 4606,
+          "warnings": 1
+        },
+        "shaft": {
+          "error": 1.0896306037902832,
+          "steps": 4574,
+          "warnings": 1
+        },
+        "slot": {
+          "error": 7.029049873352051,
+          "steps": 4621,
+          "warnings": 1
+        },
+        "slope": {
+          "error": 1.7695497274398804,
+          "steps": 4607,
+          "warnings": 1
+        },
+        "inertia": {
+          "error": 1.7664107084274292,
+          "steps": 4604,
+          "warnings": 1
+        },
+        "small": {
+          "error": -0.07146241515874863,
+          "steps": 4629,
+          "warnings": 1
+        }
+      }
+    },
+    {
+      "site": "SBP4026389",
+      "runs": {
+        "paper": {
+          "error": 2.3135738372802734,
+          "steps": 3960,
+          "warnings": 2
+        },
+        "fixed-1.35-0.25": {
+          "error": 2.352433919906616,
+          "steps": 7920,
+          "warnings": 2
+        },
+        "fixed-1.35-0.0625": {
+          "error": 2.3735296726226807,
+          "steps": 31680,
+          "warnings": 2
+        },
+        "fixed-1.35-0.015625": {
+          "error": 2.421344041824341,
+          "steps": 126720,
+          "warnings": 2
+        },
+        "fixed-0.05-0.25": {
+          "error": 2.1900582313537598,
+          "steps": 7920,
+          "warnings": 2
+        },
+        "fixed-0.05-0.0625": {
+          "error": 2.28712797164917,
+          "steps": 31680,
+          "warnings": 2
+        },
+        "fixed-0.05-0.015625": {
+          "error": 2.320537567138672,
+          "steps": 126720,
+          "warnings": 2
+        },
+        "std": {
+          "error": 2.3118340969085693,
+          "steps": 3979,
+          "warnings": 2
+        },
+        "tight": {
+          "error": 2.3546440601348877,
+          "steps": 3979,
+          "warnings": 2
+        },
+        "shaft": {
+          "error": 3.060732364654541,
+          "steps": 3979,
+          "warnings": 2
+        },
+        "slot": {
+          "error": 2.520643949508667,
+          "steps": 3979,
+          "warnings": 2
+        },
+        "slope": {
+          "error": 2.3118340969085693,
+          "steps": 3979,
+          "warnings": 2
+        },
+        "inertia": {
+          "error": 2.314014434814453,
+          "steps": 3991,
+          "warnings": 2
+        },
+        "small": {
+          "error": 2.0560312271118164,
+          "steps": 3979,
+          "warnings": 2
+        }
+      }
+    },
+    {
+      "site": "SWD4006484",
+      "runs": {
+        "paper": {
+          "error": 0.15978004038333893,
+          "steps": 3960,
+          "warnings": 1
+        },
+        "fixed-1.35-0.25": {
+          "error": 0.17354914546012878,
+          "steps": 7920,
+          "warnings": 1
+        },
+        "fixed-1.35-0.0625": {
+          "error": 0.21368488669395447,
+          "steps": 31680,
+          "warnings": 1
+        },
+        "fixed-1.35-0.015625": {
+          "error": 0.2260356992483139,
+          "steps": 126720,
+          "warnings": 1
+        },
+        "fixed-0.05-0.25": {
+          "error": 0.04289873689413071,
+          "steps": 7920,
+          "warnings": 1
+        },
+        "fixed-0.05-0.0625": {
+          "error": 0.08623217791318893,
+          "steps": 31680,
+          "warnings": 1
+        },
+        "fixed-0.05-0.015625": {
+          "error": 0.09524727612733841,
+          "steps": 126720,
+          "warnings": 1
+        },
+        "std": {
+          "error": 0.13957710564136505,
+          "steps": 4446,
+          "warnings": 1
+        },
+        "tight": {
+          "error": 0.14015360176563263,
+          "steps": 4446,
+          "warnings": 1
+        },
+        "shaft": {
+          "error": 5.897686004638672,
+          "steps": 4405,
+          "warnings": 1
+        },
+        "slot": {
+          "error": 1.4640860557556152,
+          "steps": 4432,
+          "warnings": 1
+        },
+        "slope": {
+          "error": 0.14481361210346222,
+          "steps": 4443,
+          "warnings": 1
+        },
+        "inertia": {
+          "error": -0.1943751871585846,
+          "steps": 4262,
+          "warnings": 1
+        },
+        "small": {
+          "error": 0.0025045652873814106,
+          "steps": 4445,
+          "warnings": 1
+        }
+      }
+    },
+    {
+      "site": "SWD1022693",
+      "runs": {
+        "paper": {
+          "error": -0.3884150981903076,
+          "steps": 3960,
+          "warnings": 0
+        },
+        "fixed-1.35-0.25": {
+          "error": -0.39002254605293274,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-1.35-0.0625": {
+          "error": -0.3889772593975067,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-1.35-0.015625": {
+          "error": -0.39244115352630615,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "fixed-0.05-0.25": {
+          "error": -0.43925929069519043,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-0.05-0.0625": {
+          "error": -0.4429592192173004,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-0.05-0.015625": {
+          "error": -0.4424299895763397,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "std": {
+          "error": -0.38742220401763916,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "tight": {
+          "error": -0.3853411376476288,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "shaft": {
+          "error": -0.4443463385105133,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "slot": {
+          "error": -0.38742220401763916,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "slope": {
+          "error": -0.3874368369579315,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "inertia": {
+          "error": -0.34758445620536804,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "small": {
+          "error": -0.4388122856616974,
+          "steps": 3961,
+          "warnings": 0
+        }
+      }
+    },
+    {
+      "site": "SWD7061343",
+      "runs": {
+        "paper": {
+          "error": 5.9057817459106445,
+          "steps": 3960,
+          "warnings": 0
+        },
+        "fixed-1.35-0.25": {
+          "error": 5.970361232757568,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-1.35-0.0625": {
+          "error": 6.083320617675781,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-1.35-0.015625": {
+          "error": 6.296713352203369,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "fixed-0.05-0.25": {
+          "error": 5.8628339767456055,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-0.05-0.0625": {
+          "error": 5.992224216461182,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-0.05-0.015625": {
+          "error": 6.141242027282715,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "std": {
+          "error": 5.889298439025879,
+          "steps": 3993,
+          "warnings": 0
+        },
+        "tight": {
+          "error": 5.8559699058532715,
+          "steps": 4000,
+          "warnings": 0
+        },
+        "shaft": {
+          "error": 14.446163177490234,
+          "steps": 4002,
+          "warnings": 0
+        },
+        "slot": {
+          "error": 1.7559125423431396,
+          "steps": 4017,
+          "warnings": 0
+        },
+        "slope": {
+          "error": 5.894525527954102,
+          "steps": 3992,
+          "warnings": 0
+        },
+        "inertia": {
+          "error": 5.866463661193848,
+          "steps": 3992,
+          "warnings": 0
+        },
+        "small": {
+          "error": 5.806789875030518,
+          "steps": 3990,
+          "warnings": 0
+        }
+      }
+    },
+    {
+      "site": "SWD7065691",
+      "runs": {
+        "paper": {
+          "error": 3.554246187210083,
+          "steps": 3960,
+          "warnings": 10
+        },
+        "fixed-1.35-0.25": {
+          "error": 2.7299695014953613,
+          "steps": 7920,
+          "warnings": 10
+        },
+        "fixed-1.35-0.0625": {
+          "error": 4.299755573272705,
+          "steps": 31680,
+          "warnings": 10
+        },
+        "fixed-1.35-0.015625": {
+          "error": 4.28771448135376,
+          "steps": 126720,
+          "warnings": 10
+        },
+        "fixed-0.05-0.25": {
+          "error": 2.1759138107299805,
+          "steps": 7920,
+          "warnings": 10
+        },
+        "fixed-0.05-0.0625": {
+          "error": 2.4272453784942627,
+          "steps": 31680,
+          "warnings": 10
+        },
+        "fixed-0.05-0.015625": {
+          "error": 2.3125057220458984,
+          "steps": 126720,
+          "warnings": 10
+        },
+        "std": {
+          "error": 3.776545524597168,
+          "steps": 10207,
+          "warnings": 10
+        },
+        "tight": {
+          "error": 3.524414539337158,
+          "steps": 10150,
+          "warnings": 10
+        },
+        "shaft": {
+          "error": 4.691898822784424,
+          "steps": 10200,
+          "warnings": 10
+        },
+        "slot": {
+          "error": 4.961878299713135,
+          "steps": 12252,
+          "warnings": 10
+        },
+        "slope": {
+          "error": 3.8260767459869385,
+          "steps": 12353,
+          "warnings": 10
+        },
+        "inertia": {
+          "error": 4.129338264465332,
+          "steps": 9702,
+          "warnings": 10
+        },
+        "small": {
+          "error": 2.2350101470947266,
+          "steps": 10276,
+          "warnings": 10
+        }
+      }
+    },
+    {
+      "site": "SWD7011677",
+      "runs": {
+        "paper": {
+          "error": 4.841606140136719,
+          "steps": 3960,
+          "warnings": 19
+        },
+        "fixed-1.35-0.25": {
+          "error": 4.864112854003906,
+          "steps": 7920,
+          "warnings": 19
+        },
+        "fixed-1.35-0.0625": {
+          "error": 4.838588237762451,
+          "steps": 31680,
+          "warnings": 19
+        },
+        "fixed-1.35-0.015625": {
+          "error": 4.956112384796143,
+          "steps": 126720,
+          "warnings": 19
+        },
+        "fixed-0.05-0.25": {
+          "error": 3.997682571411133,
+          "steps": 7920,
+          "warnings": 19
+        },
+        "fixed-0.05-0.0625": {
+          "error": 3.9761159420013428,
+          "steps": 31680,
+          "warnings": 19
+        },
+        "fixed-0.05-0.015625": {
+          "error": 4.021925926208496,
+          "steps": 126720,
+          "warnings": 19
+        },
+        "std": {
+          "error": 4.846722602844238,
+          "steps": 22381,
+          "warnings": 19
+        },
+        "tight": {
+          "error": 4.842869281768799,
+          "steps": 22330,
+          "warnings": 19
+        },
+        "shaft": {
+          "error": 3.6675961017608643,
+          "steps": 22142,
+          "warnings": 19
+        },
+        "slot": {
+          "error": -2.9222524166107178,
+          "steps": 25713,
+          "warnings": 19
+        },
+        "slope": {
+          "error": 4.8244452476501465,
+          "steps": 22768,
+          "warnings": 19
+        },
+        "inertia": {
+          "error": 5.103702068328857,
+          "steps": 22471,
+          "warnings": 19
+        },
+        "small": {
+          "error": 3.977586507797241,
+          "steps": 22056,
+          "warnings": 19
+        }
+      }
+    },
+    {
+      "site": "SWD4029608",
+      "runs": {
+        "paper": {
+          "error": 0.16172415018081665,
+          "steps": 3960,
+          "warnings": 0
+        },
+        "fixed-1.35-0.25": {
+          "error": 0.1802430897951126,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-1.35-0.0625": {
+          "error": 0.17112568020820618,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-1.35-0.015625": {
+          "error": 0.18742281198501587,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "fixed-0.05-0.25": {
+          "error": 0.15022416412830353,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-0.05-0.0625": {
+          "error": 0.1483970433473587,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-0.05-0.015625": {
+          "error": 0.17701059579849243,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "std": {
+          "error": 0.1820044368505478,
+          "steps": 3964,
+          "warnings": 0
+        },
+        "tight": {
+          "error": 0.13989320397377014,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "shaft": {
+          "error": 13.105537414550781,
+          "steps": 3973,
+          "warnings": 0
+        },
+        "slot": {
+          "error": 4.171169757843018,
+          "steps": 3963,
+          "warnings": 0
+        },
+        "slope": {
+          "error": 0.1820044368505478,
+          "steps": 3964,
+          "warnings": 0
+        },
+        "inertia": {
+          "error": 0.1820736974477768,
+          "steps": 3964,
+          "warnings": 0
+        },
+        "small": {
+          "error": 0.14623607695102692,
+          "steps": 3964,
+          "warnings": 0
+        }
+      }
+    },
+    {
+      "site": "SWD4051081",
+      "runs": {
+        "paper": {
+          "error": 0.7136140465736389,
+          "steps": 3960,
+          "warnings": 0
+        },
+        "fixed-1.35-0.25": {
+          "error": 0.7102750539779663,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-1.35-0.0625": {
+          "error": 0.7141280174255371,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-1.35-0.015625": {
+          "error": 0.7131116390228271,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "fixed-0.05-0.25": {
+          "error": 0.6270766854286194,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-0.05-0.0625": {
+          "error": 0.6294314861297607,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-0.05-0.015625": {
+          "error": 0.62790447473526,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "std": {
+          "error": 0.7089149355888367,
+          "steps": 5255,
+          "warnings": 0
+        },
+        "tight": {
+          "error": 0.700360119342804,
+          "steps": 5258,
+          "warnings": 0
+        },
+        "shaft": {
+          "error": 3.4415524005889893,
+          "steps": 5167,
+          "warnings": 0
+        },
+        "slot": {
+          "error": 1.916626214981079,
+          "steps": 14364,
+          "warnings": 0
+        },
+        "slope": {
+          "error": 0.7089149355888367,
+          "steps": 5255,
+          "warnings": 0
+        },
+        "inertia": {
+          "error": 0.7109293937683105,
+          "steps": 5255,
+          "warnings": 0
+        },
+        "small": {
+          "error": 0.6210055947303772,
+          "steps": 5257,
+          "warnings": 0
+        }
+      }
+    },
+    {
+      "site": "SWD1032220",
+      "runs": {
+        "paper": {
+          "error": 0.3775383532047272,
+          "steps": 3960,
+          "warnings": 0
+        },
+        "fixed-1.35-0.25": {
+          "error": 0.3735881745815277,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-1.35-0.0625": {
+          "error": 0.37427470088005066,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-1.35-0.015625": {
+          "error": 0.37369924783706665,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "fixed-0.05-0.25": {
+          "error": 9.999999974752427e-07,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-0.05-0.0625": {
+          "error": 9.999999974752427e-07,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-0.05-0.015625": {
+          "error": 9.999999974752427e-07,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "std": {
+          "error": 0.3776549696922302,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "tight": {
+          "error": 0.3776549696922302,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "shaft": {
+          "error": 0.27771568298339844,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "slot": {
+          "error": 2.8134889602661133,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "slope": {
+          "error": 0.3776549696922302,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "inertia": {
+          "error": 0.3785378634929657,
+          "steps": 3961,
+          "warnings": 0
+        },
+        "small": {
+          "error": 9.999999974752427e-07,
+          "steps": 3961,
+          "warnings": 0
+        }
+      }
+    },
+    {
+      "site": "SWD4056142",
+      "runs": {
+        "paper": {
+          "error": -0.27112650871276855,
+          "steps": 3960,
+          "warnings": 0
+        },
+        "fixed-1.35-0.25": {
+          "error": -0.26518142223358154,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-1.35-0.0625": {
+          "error": -0.25396451354026794,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-1.35-0.015625": {
+          "error": -0.2509484589099884,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "fixed-0.05-0.25": {
+          "error": -0.2813498079776764,
+          "steps": 7920,
+          "warnings": 0
+        },
+        "fixed-0.05-0.0625": {
+          "error": -0.27413859963417053,
+          "steps": 31680,
+          "warnings": 0
+        },
+        "fixed-0.05-0.015625": {
+          "error": -0.27138015627861023,
+          "steps": 126720,
+          "warnings": 0
+        },
+        "std": {
+          "error": -0.2701312303543091,
+          "steps": 3962,
+          "warnings": 0
+        },
+        "tight": {
+          "error": -0.26110565662384033,
+          "steps": 3963,
+          "warnings": 0
+        },
+        "shaft": {
+          "error": 4.3290486335754395,
+          "steps": 3964,
+          "warnings": 0
+        },
+        "slot": {
+          "error": 1.1151865720748901,
+          "steps": 3963,
+          "warnings": 0
+        },
+        "slope": {
+          "error": -0.2701312303543091,
+          "steps": 3962,
+          "warnings": 0
+        },
+        "inertia": {
+          "error": -0.24379368126392365,
+          "steps": 3963,
+          "warnings": 0
+        },
+        "small": {
+          "error": -0.2967699468135834,
+          "steps": 3962,
+          "warnings": 0
+        }
+      }
+    }
+  ],
+  "summary": {
+    "paper": {
+      "passed": 0,
+      "mean": 1.8597329678860577,
+      "maximum": 5.9057817459106445
+    },
+    "fixed-1.35-0.25": {
+      "passed": 0,
+      "mean": 1.7975060438567942,
+      "maximum": 5.970361232757568
+    },
+    "fixed-1.35-0.0625": {
+      "passed": 0,
+      "mean": 1.952001455155286,
+      "maximum": 6.083320617675781
+    },
+    "fixed-1.35-0.015625": {
+      "passed": 0,
+      "mean": 1.9895390935919501,
+      "maximum": 6.296713352203369
+    },
+    "fixed-0.05-0.25": {
+      "passed": 3,
+      "mean": 1.4407511009531453,
+      "maximum": 5.8628339767456055
+    },
+    "fixed-0.05-0.0625": {
+      "passed": 3,
+      "mean": 1.4858870209738122,
+      "maximum": 5.992224216461182
+    },
+    "fixed-0.05-0.015625": {
+      "passed": 3,
+      "mean": 1.4993797989174233,
+      "maximum": 6.141242027282715
+    },
+    "std": {
+      "passed": 0,
+      "mean": 1.8781505010344766,
+      "maximum": 5.889298439025879
+    },
+    "tight": {
+      "passed": 0,
+      "mean": 1.8491874242370778,
+      "maximum": 5.8559699058532715
+    },
+    "shaft": {
+      "passed": 0,
+      "mean": 4.950173413211649,
+      "maximum": 14.446163177490234
+    },
+    "slot": {
+      "passed": 0,
+      "mean": 2.8234288042241875,
+      "maximum": 7.029049873352051
+    },
+    "slope": {
+      "passed": 0,
+      "mean": 1.8815806697715411,
+      "maximum": 5.894525527954102
+    },
+    "inertia": {
+      "passed": 0,
+      "mean": 1.93065667423335,
+      "maximum": 5.866463661193848
+    },
+    "small": {
+      "passed": 3,
+      "mean": 1.4229281492397376,
+      "maximum": 5.806789875030518
+    }
+  }
+}

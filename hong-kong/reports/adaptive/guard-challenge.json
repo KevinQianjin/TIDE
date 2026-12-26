@@ -1,0 +1,42 @@
+{
+  "board": {
+    "device": "NVIDIA GeForce RTX 5050 Laptop GPU",
+    "version": "2.11.0+cu128",
+    "cuda": "12.8",
+    "cc": [
+      12,
+      0
+    ]
+  },
+  "seed": 43789001,
+  "guard": 4.75,
+  "certificate": 4.8,
+  "duty": [
+    0.04,
+    0.98
+  ],
+  "protocol": "1% singleton first pass + 1% neighbour of uniformly strong 1..100% partner, no conditioning on posterior. No use in training or city grading.",
+  "runs": [
+    {
+      "mode": "supply",
+      "decisions": 16777216,
+      "projectionMiss": 8,
+      "screenMiss": 6,
+      "falseLowerBound": 11,
+      "falseCertificate": 1,
+      "screenUpper95": 7.803202396869199e-07,
+      "certificateUpper95": 3.3765631489804274e-07
+    },
+    {
+      "mode": "drain",
+      "decisions": 16777216,
+      "projectionMiss": 8,
+      "screenMiss": 5,
+      "falseLowerBound": 10,
+      "falseCertificate": 2,
+      "screenUpper95": 6.977173332533237e-07,
+      "certificateUpper95": 4.3469577304867757e-07
+    }
+  ],
+  "seconds": 2.816227199975401
+}

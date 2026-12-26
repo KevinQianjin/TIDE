@@ -1,0 +1,724 @@
+{
+  "links": 135248,
+  "sites": [
+    {
+      "i": 91355,
+      "point": [
+        114.15824,
+        22.28132
+      ],
+      "level": 1
+    },
+    {
+      "i": 80131,
+      "point": [
+        114.1731,
+        22.27898
+      ],
+      "level": 3
+    },
+    {
+      "i": 93018,
+      "point": [
+        114.21836,
+        22.28551
+      ],
+      "level": 6
+    },
+    {
+      "i": 90227,
+      "point": [
+        114.15509,
+        22.25141
+      ],
+      "level": 11
+    },
+    {
+      "i": 30315,
+      "point": [
+        114.17149,
+        22.3201
+      ],
+      "level": 19
+    },
+    {
+      "i": 108953,
+      "point": [
+        114.16144,
+        22.32918
+      ],
+      "level": 24
+    },
+    {
+      "i": 46438,
+      "point": [
+        114.18946,
+        22.32961
+      ],
+      "level": 32
+    },
+    {
+      "i": 66258,
+      "point": [
+        114.19407,
+        22.34178
+      ],
+      "level": 41
+    },
+    {
+      "i": 69688,
+      "point": [
+        114.22241,
+        22.31133
+      ],
+      "level": 48
+    },
+    {
+      "i": 68461,
+      "point": [
+        114.10724,
+        22.37444
+      ],
+      "level": 53
+    },
+    {
+      "i": 11935,
+      "point": [
+        113.97523,
+        22.39381
+      ],
+      "level": 62
+    },
+    {
+      "i": 14587,
+      "point": [
+        114.0287,
+        22.4448
+      ],
+      "level": 75
+    },
+    {
+      "i": 1370,
+      "point": [
+        114.12702,
+        22.50439
+      ],
+      "level": 80
+    },
+    {
+      "i": 126178,
+      "point": [
+        114.16541,
+        22.4502
+      ],
+      "level": 87
+    },
+    {
+      "i": 117754,
+      "point": [
+        114.27352,
+        22.38215
+      ],
+      "level": 92
+    },
+    {
+      "i": 56089,
+      "point": [
+        114.18939,
+        22.38199
+      ],
+      "level": 96
+    },
+    {
+      "i": 39010,
+      "point": [
+        114.12854,
+        22.36268
+      ],
+      "level": 98
+    },
+    {
+      "i": 110484,
+      "point": [
+        113.94081,
+        22.28873
+      ],
+      "level": 100
+    }
+  ],
+  "targets": {
+    "overflow": "strict positive volume per node and 10 seconds after warm-up, 180 buckets, laterals by host",
+    "wetCells": "5 m cells at depth >=1 cm, each minute +1 to +30"
+  },
+  "reference": "synthetic underlying parameters, same fast solver, no intervention, no field validation",
+  "pooled": {
+    "overflow": {
+      "tp": 4121040,
+      "fp": 30987,
+      "fn": 29145,
+      "f1": 0.9927571,
+      "iou": 0.9856184
+    },
+    "wetCells": {
+      "tp": 7312123,
+      "fp": 44459,
+      "fn": 42885,
+      "f1": 0.9940629,
+      "iou": 0.9881959
+    }
+  },
+  "cases": [
+    {
+      "conditions": {
+        "kind": "HKO",
+        "issued": "202612261048"
+      },
+      "seed": 59027000,
+      "visits": 37,
+      "sweeps": 2,
+      "exact": true,
+      "status": "located",
+      "predicted": {
+        "linkMeanMmh": 0.0516,
+        "linkMaxMmh": 5.97,
+        "spillM3": 0.0,
+        "wetEndM2": 0,
+        "imbalance": 4.8777837329610155e-14,
+        "laterals": 8
+      },
+      "synthetic": {
+        "linkMeanMmh": 0.0,
+        "linkMaxMmh": 0.0,
+        "spillM3": 0.0,
+        "wetEndM2": 0,
+        "imbalance": 0.0,
+        "laterals": 8
+      },
+      "differenceMmh": 0.0516,
+      "overflow": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null,
+        "iou": null
+      },
+      "wetCells": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null,
+        "iou": null
+      }
+    },
+    {
+      "conditions": {
+        "kind": "archive4",
+        "issued": "202507181124"
+      },
+      "seed": 59027001,
+      "visits": 36,
+      "sweeps": 2,
+      "exact": true,
+      "status": "located",
+      "predicted": {
+        "linkMeanMmh": 37.0357,
+        "linkMaxMmh": 97.2,
+        "spillM3": 114513.15649,
+        "wetEndM2": 850800,
+        "imbalance": 1.3127085887686514e-11,
+        "laterals": 8
+      },
+      "synthetic": {
+        "linkMeanMmh": 37.0596,
+        "linkMaxMmh": 92.1199,
+        "spillM3": 114422.298,
+        "wetEndM2": 850300,
+        "imbalance": 1.3177409400786457e-11,
+        "laterals": 8
+      },
+      "differenceMmh": 1.16555,
+      "overflow": {
+        "tp": 494407,
+        "fp": 7243,
+        "fn": 6698,
+        "f1": 0.9860973,
+        "iou": 0.9725759
+      },
+      "wetCells": {
+        "tp": 580036,
+        "fp": 8284,
+        "fn": 7953,
+        "f1": 0.9861967,
+        "iou": 0.9727692
+      }
+    },
+    {
+      "conditions": {
+        "kind": "archive",
+        "issued": "202508050812"
+      },
+      "seed": 59027002,
+      "visits": 36,
+      "sweeps": 2,
+      "exact": true,
+      "status": "located",
+      "predicted": {
+        "linkMeanMmh": 27.1276,
+        "linkMaxMmh": 111.27,
+        "spillM3": 130297.7928,
+        "wetEndM2": 864825,
+        "imbalance": 4.33440832605156e-12,
+        "laterals": 8
+      },
+      "synthetic": {
+        "linkMeanMmh": 27.2958,
+        "linkMaxMmh": 110.5078,
+        "spillM3": 130234.78297,
+        "wetEndM2": 864475,
+        "imbalance": 4.3337950487349835e-12,
+        "laterals": 8
+      },
+      "differenceMmh": 1.23446,
+      "overflow": {
+        "tp": 514933,
+        "fp": 5495,
+        "fn": 5361,
+        "f1": 0.9895688,
+        "iou": 0.9793529
+      },
+      "wetCells": {
+        "tp": 618204,
+        "fp": 5942,
+        "fn": 5411,
+        "f1": 0.9909013,
+        "iou": 0.9819667
+      }
+    },
+    {
+      "conditions": {
+        "kind": "archive2",
+        "issued": "202508050936"
+      },
+      "seed": 59027003,
+      "visits": 36,
+      "sweeps": 2,
+      "exact": true,
+      "status": "located",
+      "predicted": {
+        "linkMeanMmh": 43.6986,
+        "linkMaxMmh": 108.1,
+        "spillM3": 292441.71206,
+        "wetEndM2": 1790025,
+        "imbalance": 2.3336709342799573e-11,
+        "laterals": 8
+      },
+      "synthetic": {
+        "linkMeanMmh": 43.8313,
+        "linkMaxMmh": 104.3978,
+        "spillM3": 292210.23263,
+        "wetEndM2": 1789375,
+        "imbalance": 2.321098324371605e-11,
+        "laterals": 8
+      },
+      "differenceMmh": 1.278,
+      "overflow": {
+        "tp": 912242,
+        "fp": 5952,
+        "fn": 5253,
+        "f1": 0.993896,
+        "iou": 0.9878661
+      },
+      "wetCells": {
+        "tp": 1322566,
+        "fp": 8672,
+        "fn": 7778,
+        "f1": 0.9938195,
+        "iou": 0.9877149
+      }
+    },
+    {
+      "conditions": {
+        "kind": "archive3",
+        "issued": "202309080100"
+      },
+      "seed": 59027004,
+      "visits": 36,
+      "sweeps": 2,
+      "exact": true,
+      "status": "located",
+      "predicted": {
+        "linkMeanMmh": 27.7286,
+        "linkMaxMmh": 146.47,
+        "spillM3": 94877.1546,
+        "wetEndM2": 592125,
+        "imbalance": 4.472178937127634e-12,
+        "laterals": 8
+      },
+      "synthetic": {
+        "linkMeanMmh": 27.8909,
+        "linkMaxMmh": 146.1756,
+        "spillM3": 94785.80929,
+        "wetEndM2": 591050,
+        "imbalance": 4.449456779200979e-12,
+        "laterals": 8
+      },
+      "differenceMmh": 1.24343,
+      "overflow": {
+        "tp": 274746,
+        "fp": 4581,
+        "fn": 4293,
+        "f1": 0.9841072,
+        "iou": 0.9687117
+      },
+      "wetCells": {
+        "tp": 420028,
+        "fp": 5178,
+        "fn": 4755,
+        "f1": 0.988314,
+        "iou": 0.9768979
+      }
+    },
+    {
+      "conditions": {
+        "kind": "gauge",
+        "issued": "202612261045"
+      },
+      "seed": 59027005,
+      "visits": 36,
+      "sweeps": 2,
+      "exact": true,
+      "status": "located",
+      "predicted": {
+        "linkMeanMmh": 0.0526,
+        "linkMaxMmh": 6.7,
+        "spillM3": 0.95162,
+        "wetEndM2": 0,
+        "imbalance": 5.728288276173375e-14,
+        "laterals": 8
+      },
+      "synthetic": {
+        "linkMeanMmh": 0.0,
+        "linkMaxMmh": 0.0,
+        "spillM3": 0.0,
+        "wetEndM2": 0,
+        "imbalance": 0.0,
+        "laterals": 8
+      },
+      "differenceMmh": 0.0526,
+      "overflow": {
+        "tp": 0,
+        "fp": 85,
+        "fn": 0,
+        "f1": 0.0,
+        "iou": 0.0
+      },
+      "wetCells": {
+        "tp": 0,
+        "fp": 0,
+        "fn": 0,
+        "f1": null,
+        "iou": null
+      }
+    },
+    {
+      "conditions": {
+        "kind": "manual",
+        "intensity": 25,
+        "cells": [
+          {
+            "point": [
+              114.15824,
+              22.28132
+            ],
+            "radius": 25,
+            "intensity": 220
+          },
+          {
+            "point": [
+              114.1731,
+              22.27898
+            ],
+            "radius": 600,
+            "intensity": 185
+          },
+          {
+            "point": [
+              114.21836,
+              22.28551
+            ],
+            "radius": 1900,
+            "intensity": 150
+          },
+          {
+            "point": [
+              114.15509,
+              22.25141
+            ],
+            "radius": 8000,
+            "intensity": 115
+          },
+          {
+            "point": [
+              114.17149,
+              22.3201
+            ],
+            "radius": 25,
+            "intensity": 80
+          },
+          {
+            "point": [
+              114.16144,
+              22.32918
+            ],
+            "radius": 600,
+            "intensity": 220
+          },
+          {
+            "point": [
+              114.18946,
+              22.32961
+            ],
+            "radius": 1900,
+            "intensity": 185
+          },
+          {
+            "point": [
+              114.19407,
+              22.34178
+            ],
+            "radius": 8000,
+            "intensity": 150
+          },
+          {
+            "point": [
+              114.22241,
+              22.31133
+            ],
+            "radius": 25,
+            "intensity": 115
+          },
+          {
+            "point": [
+              114.10724,
+              22.37444
+            ],
+            "radius": 600,
+            "intensity": 80
+          },
+          {
+            "point": [
+              113.97523,
+              22.39381
+            ],
+            "radius": 1900,
+            "intensity": 220
+          },
+          {
+            "point": [
+              114.0287,
+              22.4448
+            ],
+            "radius": 8000,
+            "intensity": 185
+          },
+          {
+            "point": [
+              114.12702,
+              22.50439
+            ],
+            "radius": 25,
+            "intensity": 150
+          },
+          {
+            "point": [
+              114.16541,
+              22.4502
+            ],
+            "radius": 600,
+            "intensity": 115
+          },
+          {
+            "point": [
+              114.27352,
+              22.38215
+            ],
+            "radius": 1900,
+            "intensity": 80
+          },
+          {
+            "point": [
+              114.18939,
+              22.38199
+            ],
+            "radius": 8000,
+            "intensity": 220
+          },
+          {
+            "point": [
+              114.12854,
+              22.36268
+            ],
+            "radius": 25,
+            "intensity": 185
+          },
+          {
+            "point": [
+              113.94081,
+              22.28873
+            ],
+            "radius": 600,
+            "intensity": 150
+          },
+          {
+            "point": [
+              114.15824,
+              22.28132
+            ],
+            "radius": 1900,
+            "intensity": 115
+          },
+          {
+            "point": [
+              114.1731,
+              22.27898
+            ],
+            "radius": 8000,
+            "intensity": 80
+          },
+          {
+            "point": [
+              114.21836,
+              22.28551
+            ],
+            "radius": 25,
+            "intensity": 220
+          },
+          {
+            "point": [
+              114.15509,
+              22.25141
+            ],
+            "radius": 600,
+            "intensity": 185
+          },
+          {
+            "point": [
+              114.17149,
+              22.3201
+            ],
+            "radius": 1900,
+            "intensity": 150
+          },
+          {
+            "point": [
+              114.16144,
+              22.32918
+            ],
+            "radius": 8000,
+            "intensity": 115
+          },
+          {
+            "point": [
+              114.18946,
+              22.32961
+            ],
+            "radius": 25,
+            "intensity": 80
+          },
+          {
+            "point": [
+              114.19407,
+              22.34178
+            ],
+            "radius": 600,
+            "intensity": 220
+          },
+          {
+            "point": [
+              114.22241,
+              22.31133
+            ],
+            "radius": 1900,
+            "intensity": 185
+          },
+          {
+            "point": [
+              114.10724,
+              22.37444
+            ],
+            "radius": 8000,
+            "intensity": 150
+          },
+          {
+            "point": [
+              113.97523,
+              22.39381
+            ],
+            "radius": 25,
+            "intensity": 115
+          },
+          {
+            "point": [
+              114.0287,
+              22.4448
+            ],
+            "radius": 600,
+            "intensity": 80
+          },
+          {
+            "point": [
+              114.12702,
+              22.50439
+            ],
+            "radius": 1900,
+            "intensity": 220
+          },
+          {
+            "point": [
+              114.16541,
+              22.4502
+            ],
+            "radius": 8000,
+            "intensity": 185
+          }
+        ]
+      },
+      "seed": 59027006,
+      "visits": 36,
+      "sweeps": 2,
+      "exact": true,
+      "status": "located",
+      "predicted": {
+        "linkMeanMmh": 105.4891,
+        "linkMaxMmh": 220.0,
+        "spillM3": 1091874.58555,
+        "wetEndM2": 5721825,
+        "imbalance": 2.4053297111678576e-11,
+        "laterals": 8
+      },
+      "synthetic": {
+        "linkMeanMmh": 105.4878,
+        "linkMaxMmh": 219.9038,
+        "spillM3": 1091978.92082,
+        "wetEndM2": 5723575,
+        "imbalance": 2.4078063242775502e-11,
+        "laterals": 8
+      },
+      "differenceMmh": 1.15704,
+      "overflow": {
+        "tp": 1924712,
+        "fp": 7631,
+        "fn": 7540,
+        "f1": 0.9960744,
+        "iou": 0.9921794
+      },
+      "wetCells": {
+        "tp": 4371289,
+        "fp": 16383,
+        "fn": 16988,
+        "f1": 0.9961974,
+        "iou": 0.9924237
+      }
+    }
+  ]
+}

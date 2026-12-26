@@ -1,0 +1,11 @@
+TIDE control-volume research build
+
+The optional research library uses US EPA Storm Water Management Model
+5.2.4 source with a local change to dynwave.c. See native/control_volume.inc
+and tools/build_wave.py for the extension and the reproducible build steps.
+The source of the upstream solver is https://github.com/USEPA/Stormwater-Management-Model
+at tag v5.2.4. See swmm.txt for the bundled SWMM distribution notice.
+
+The additional volume integration is experimental work in TIDE. It is not
+an official EPA release, endorsement or validation. The results are labelled
+separately from the stock engine. The original solver is retained.

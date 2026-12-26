@@ -1,0 +1,74 @@
+{
+  "source": "https://portal.csdi.gov.hk/csdi-webpage/file-api?dataset_id=landsd_rcd_1637211194312_35158&format=geojson&layer_name=Building",
+  "inputSHA256": "d28c99c30a1a696ed23f4d762d1c4a71e5646cfcb9a89b99bc027ad36de67562",
+  "terrainSHA256": "dcec3fd2f2e17d950a3f7590124c93078ba8f96ab65657ca50c8f4183101f931",
+  "projectionSHA256": "efa5809bd860589153b8bfa9620f030b0434a264aaca1a4629c56fd7f4efc29a",
+  "tile": 256,
+  "bounds": [
+    113.8,
+    22.12,
+    114.53,
+    22.59
+  ],
+  "terrain": {
+    "14": 386,
+    "13": 118,
+    "12": 38,
+    "11": 12,
+    "10": 6,
+    "9": 2,
+    "8": 2,
+    "7": 1
+  },
+  "buildings": {
+    "records": 341716,
+    "measured": 235872,
+    "flat": 105844,
+    "towers": 213378,
+    "podiums": 9068,
+    "onPodium": 11206,
+    "heightMaxDM": 4606,
+    "repaired": 82,
+    "zooms": {
+      "9": {
+        "tiles": 1,
+        "minimumDM": 1150,
+        "records": 1797
+      },
+      "10": {
+        "tiles": 3,
+        "minimumDM": 820,
+        "records": 5935
+      },
+      "11": {
+        "tiles": 7,
+        "minimumDM": 460,
+        "records": 12894
+      },
+      "12": {
+        "tiles": 24,
+        "minimumDM": 180,
+        "records": 33122
+      },
+      "13": {
+        "tiles": 99,
+        "minimumDM": 65,
+        "records": 143497
+      },
+      "14": {
+        "tiles": 329,
+        "minimumDM": 0,
+        "records": 341716
+      }
+    }
+  },
+  "light": {
+    "tiles": 324,
+    "tileSize": 1024,
+    "zoom": 14,
+    "azimuth": 53,
+    "altitude": 56
+  },
+  "bytes": 40985129,
+  "sha256": "ac98ce819bb67f9968db237da01f58ca7519a438fc13e502683493a496fd1cb0"
+}

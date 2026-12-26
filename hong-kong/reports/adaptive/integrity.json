@@ -1,0 +1,64 @@
+{
+  "cases": [
+    {
+      "mode": "supply",
+      "unchanged": true,
+      "forecast": "ready",
+      "rejected": [
+        "public-network",
+        "commitment",
+        "locked-diagnosis",
+        "explanation",
+        "measurement",
+        "request",
+        "decision",
+        "event-order",
+        "judge-ack",
+        "display-event",
+        "frame-hash",
+        "forecast",
+        "minute",
+        "opened-answer",
+        "sealed-noise",
+        "noise-grade",
+        "grade",
+        "receipt-identity",
+        "receipt-seal",
+        "receipt-lock",
+        "receipt-forecast"
+      ]
+    },
+    {
+      "mode": "drain",
+      "unchanged": true,
+      "forecast": "ready",
+      "rejected": [
+        "public-network",
+        "commitment",
+        "locked-diagnosis",
+        "explanation",
+        "measurement",
+        "request",
+        "decision",
+        "event-order",
+        "judge-ack",
+        "display-event",
+        "frame-hash",
+        "forecast",
+        "minute",
+        "opened-answer",
+        "sealed-noise",
+        "noise-grade",
+        "grade",
+        "receipt-identity",
+        "receipt-seal",
+        "receipt-lock",
+        "receipt-forecast"
+      ]
+    }
+  ],
+  "sources": {
+    "app/blind_verify.py": "d7b7387206de270acd480295ee2767b9e1c6127b63019b0b173515dad2e5c3c1",
+    "tools/check_openings.py": "14eebc17575b9d4c5ffbb0a7b7c9aaac3807eea65945d3b9d287b35f67007efa"
+  }
+}

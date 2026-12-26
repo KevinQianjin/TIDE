@@ -1,4 +1,4 @@
-<h1 align="center">TIDE</h1>
+<h1 align="center">TIDE · 虛擬城市版</h1>
 
 <p align="center"><strong>城市水網世界模型</strong><br>在 3D 海港城市尋找地下故障，預演未來 30 分鐘的水浸。</p>
 
@@ -6,7 +6,7 @@
 
 <p align="center"><img src="docs/media/tide.gif" alt="黃昏的海港、分區掃描、地下管網、爆管、沙井溢流及清淤後的街道"></p>
 
-**[下載 Windows 版](https://github.com/KevinQianjin/TIDE/archive/refs/heads/main.zip)**　·　[快速開始](#快速開始)　·　[雨水渠案例](#同一場雨的兩種結果)　·　[推理原理](#模型如何決定下一步)　·　[實測數據](#實測數據)
+**[下載 Windows 版](https://github.com/KevinQianjin/TIDE/releases/download/editions-2026.12/TIDE-Virtual-City-Windows-x64.zip)**　·　[快速開始](#快速開始)　·　[雨水渠案例](#同一場雨的兩種結果)　·　[推理原理](#模型如何決定下一步)　·　[實測數據](#實測數據)
 
 **如果現在疏通 D10，15 分鐘後這條街還有多深的水？**
 
@@ -18,7 +18,9 @@ TIDE 是一款在本機運行的 3D 供排水模擬器。你可以讓同一場�
 
 ## 快速開始
 
-1. 在 Windows 10 或 11 x64 解壓整個 ZIP，雙擊 **`START.bat`**。首次啟動會在本機解壓內附的 Python 和相依套件，可離線運行。
+本指南的所有命令都從 `virtual-city` 目錄執行。[查看兩版比較](https://github.com/KevinQianjin/TIDE#readme) · [香港實景版](https://github.com/KevinQianjin/TIDE/tree/main/hong-kong#readme)
+
+1. 在 Windows 10 或 11 x64 解壓整個 ZIP，開啟 `virtual-city`，雙擊 **`START.bat`**。首次啟動會在本機解壓內附的 Python 和相依套件，可離線運行。
 2. 保留命令視窗，以支援 WebGL 2 的 Chrome 或 Edge 開啟。若瀏覽器未自動開啟，複製命令視窗顯示的本機網址。
 3. 選「供水」或「雨水渠」，在圖上設定異常，按一次 **「開始 AI 檢查」**。途中可暫停，定位後點標記放大街景。
 

@@ -1,0 +1,227 @@
+{
+  "archives": {
+    "drain-trials.jsonl": "cb8078dffaf22dabca245bda416e32392ca8ecc340fe9db63ccfd40bf750c3d0",
+    "supply-trials.jsonl": "efbf77ae87f4b4a27a6fabcb1ffafd945de69656ede42b59b528683444cc7a03",
+    "weak-trials.jsonl": "9fe97c3e4a399cdcd7f49865fa65c84dae05ed5c4b36ba5dcae3db4ded82e345"
+  },
+  "totals": {
+    "supply": 5908,
+    "drain": 5908
+  },
+  "n": 11816,
+  "failures": [
+    {
+      "mode": "supply",
+      "seed": 17787609473417099,
+      "scenario": "none",
+      "n": 0,
+      "status": "uncertain",
+      "visits": 3,
+      "missed": [],
+      "controls": [
+        {
+          "i": 10237,
+          "z": 3.298223939181751,
+          "visits": 3
+        }
+      ],
+      "conflicts": [],
+      "totalRss": 187907.01270523292,
+      "confidence": 1.0,
+      "missedBound": 0.0,
+      "reason": "control_conflict_exhausted"
+    },
+    {
+      "mode": "drain",
+      "seed": 9852106992010360,
+      "scenario": "many",
+      "n": 11,
+      "status": "uncertain",
+      "visits": 16,
+      "missed": [],
+      "controls": [
+        {
+          "i": 83661,
+          "z": -0.8375184975078359,
+          "visits": 1
+        },
+        {
+          "i": 81544,
+          "z": 2.3443425474122184,
+          "visits": 1
+        },
+        {
+          "i": 124011,
+          "z": 4.01251839036408,
+          "visits": 3
+        }
+      ],
+      "conflicts": [],
+      "totalRss": 404053.89079992764,
+      "confidence": 0.9999873,
+      "missedBound": 1.27e-05,
+      "reason": "control_conflict_exhausted"
+    },
+    {
+      "mode": "drain",
+      "seed": 34900945350196156,
+      "scenario": "many",
+      "n": 7,
+      "status": "uncertain",
+      "visits": 13,
+      "missed": [],
+      "controls": [
+        {
+          "i": 968,
+          "z": 0.2273924164942777,
+          "visits": 1
+        },
+        {
+          "i": 79987,
+          "z": 0.32077145394058604,
+          "visits": 1
+        },
+        {
+          "i": 82041,
+          "z": 0.3658331804688732,
+          "visits": 1
+        },
+        {
+          "i": 123847,
+          "z": 3.3202600929444364,
+          "visits": 3
+        }
+      ],
+      "conflicts": [],
+      "totalRss": 406205.14674081217,
+      "confidence": 0.9999979,
+      "missedBound": 2.1e-06,
+      "reason": "control_conflict_exhausted"
+    },
+    {
+      "mode": "drain",
+      "seed": 13653737082360462,
+      "scenario": "weak",
+      "n": 3,
+      "status": "located",
+      "visits": 4,
+      "missed": [
+        {
+          "id": 83663,
+          "level": 1.0,
+          "pair": 11020,
+          "partnerLevels": [
+            0.0,
+            1.0
+          ],
+          "inspected": 0,
+          "admitted": true,
+          "priorScreen": 0.002909331213093778,
+          "posterior": 0.0007623034592824,
+          "raw": [
+            [
+              2.6,
+              4.0,
+              8.5
+            ],
+            [
+              4.5,
+              7.4,
+              7.3
+            ]
+          ]
+        }
+      ],
+      "controls": [
+        {
+          "i": 132806,
+          "z": -0.0019825594458502908,
+          "visits": 1
+        },
+        {
+          "i": 50865,
+          "z": 0.9824519361835132,
+          "visits": 1
+        }
+      ],
+      "conflicts": [],
+      "totalRss": 405765.6764320463,
+      "confidence": 0.9970844,
+      "missedBound": 0.0029156,
+      "reason": "omitted_before_visit"
+    },
+    {
+      "mode": "supply",
+      "seed": 41996667653779179,
+      "scenario": "weak",
+      "n": 6,
+      "status": "uncertain",
+      "visits": 9,
+      "missed": [],
+      "controls": [
+        {
+          "i": 45784,
+          "z": 3.0194779443510154,
+          "visits": 3
+        }
+      ],
+      "conflicts": [],
+      "totalRss": 187070.19285063155,
+      "confidence": 0.9999984,
+      "missedBound": 1.6e-06,
+      "reason": "control_conflict_exhausted"
+    },
+    {
+      "mode": "supply",
+      "seed": 38366393010452085,
+      "scenario": "weak",
+      "n": 4,
+      "status": "uncertain",
+      "visits": 8,
+      "missed": [],
+      "controls": [
+        {
+          "i": 49843,
+          "z": -0.46277587380212865,
+          "visits": 1
+        },
+        {
+          "i": 27403,
+          "z": 3.142739680908613,
+          "visits": 3
+        }
+      ],
+      "conflicts": [],
+      "totalRss": 188528.64993234014,
+      "confidence": 0.9999994,
+      "missedBound": 6e-07,
+      "reason": "control_conflict_exhausted"
+    },
+    {
+      "mode": "supply",
+      "seed": 50661243329094763,
+      "scenario": "weak",
+      "n": 5,
+      "status": "uncertain",
+      "visits": 9,
+      "missed": [],
+      "controls": [
+        {
+          "i": 55141,
+          "z": 1.025404799024495,
+          "visits": 1
+        },
+        {
+          "i": 42149,
+          "z": 3.3323554856388022,
+          "visits": 3
+        }
+      ],
+      "conflicts": [],
+      "totalRss": 188182.52892242177,
+      "confidence": 0.9999993,
+      "missedBound": 7e-07,
+      "reason": "control_conflict_exhausted"
+    }
+  ]
+}

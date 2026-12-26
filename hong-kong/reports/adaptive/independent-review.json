@@ -1,0 +1,579 @@
+{
+  "version": 1,
+  "reviewer": "AGY Neon",
+  "type": "Text-only independent synthetic arithmetic cross-check. No project files, hidden labels, map locations or keys were supplied. Not a score on full networks, not a substitute for isolated replay.",
+  "direct": {
+    "public": "x = [id, public scale, three signed readings in tenths of a millimetre]. Local simulator labels were kept back until response. Review covers classification and an estimated level per host.",
+    "x": [
+      [
+        "1",
+        1.08998,
+        [
+          33,
+          -38,
+          -1
+        ]
+      ],
+      [
+        "2",
+        0.98123,
+        [
+          84,
+          34,
+          -21
+        ]
+      ],
+      [
+        "3",
+        1.03908,
+        [
+          307,
+          558,
+          823
+        ]
+      ],
+      [
+        "4",
+        0.91827,
+        [
+          13,
+          -25,
+          -34
+        ]
+      ],
+      [
+        "5",
+        0.89686,
+        [
+          -33,
+          21,
+          53
+        ]
+      ],
+      [
+        "6",
+        0.9418,
+        [
+          -57,
+          -62,
+          -7
+        ]
+      ],
+      [
+        "7",
+        1.09491,
+        [
+          2544,
+          3796,
+          4976
+        ]
+      ],
+      [
+        "8",
+        1.10057,
+        [
+          338,
+          605,
+          805
+        ]
+      ],
+      [
+        "9",
+        0.88133,
+        [
+          206,
+          327,
+          453
+        ]
+      ],
+      [
+        "10",
+        1.04852,
+        [
+          -18,
+          11,
+          -2
+        ]
+      ],
+      [
+        "11",
+        0.91973,
+        [
+          2262,
+          3398,
+          4591
+        ]
+      ],
+      [
+        "12",
+        0.95713,
+        [
+          -4,
+          -2,
+          -12
+        ]
+      ],
+      [
+        "13",
+        1.00622,
+        [
+          2400,
+          3540,
+          4838
+        ]
+      ],
+      [
+        "14",
+        1.03837,
+        [
+          155,
+          373,
+          561
+        ]
+      ],
+      [
+        "15",
+        1.11923,
+        [
+          -50,
+          9,
+          45
+        ]
+      ],
+      [
+        "16",
+        0.93387,
+        [
+          208,
+          300,
+          523
+        ]
+      ],
+      [
+        "17",
+        1.07032,
+        [
+          1589,
+          2470,
+          3342
+        ]
+      ],
+      [
+        "18",
+        1.06419,
+        [
+          -27,
+          14,
+          0
+        ]
+      ]
+    ],
+    "truth": [
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      92,
+      5,
+      3,
+      0,
+      92,
+      0,
+      92,
+      3,
+      0,
+      3,
+      45,
+      0
+    ],
+    "estimates": [
+      0,
+      0,
+      5,
+      0,
+      0,
+      0,
+      92,
+      5,
+      3,
+      0,
+      93,
+      0,
+      92,
+      3,
+      0,
+      3,
+      46,
+      0
+    ],
+    "presenceMatches": 18,
+    "exactLevels": 16
+  },
+  "monitor": {
+    "public": "x = [id, initial triple, second triple]. The two synthetic triples were rounded to 0.1 mm. Nominal scale 1, partner severity 0, independent draw indices 0 and 1. Reviewer given the >6.7 station rule, triples only. Other columns added after the response. This is not a network-wide detection rate.",
+    "samples": [
+      {
+        "x": [
+          1,
+          [
+            68,
+            -5,
+            -15
+          ],
+          [
+            38,
+            -26,
+            -12
+          ]
+        ],
+        "levels": [
+          0,
+          0
+        ],
+        "z": 0.91161,
+        "exceeds": false,
+        "detectedByReviewer": false
+      },
+      {
+        "x": [
+          2,
+          [
+            174,
+            297,
+            447
+          ],
+          [
+            52,
+            118,
+            163
+          ]
+        ],
+        "levels": [
+          3,
+          1
+        ],
+        "z": 8.86203,
+        "exceeds": true,
+        "detectedByReviewer": true
+      },
+      {
+        "x": [
+          3,
+          [
+            2127,
+            2616,
+            3700
+          ],
+          [
+            2056,
+            2637,
+            3685
+          ]
+        ],
+        "levels": [
+          75,
+          75
+        ],
+        "z": 1.87432,
+        "exceeds": false,
+        "detectedByReviewer": false
+      },
+      {
+        "x": [
+          4,
+          [
+            2456,
+            3099,
+            4339
+          ],
+          [
+            2499,
+            3129,
+            4256
+          ]
+        ],
+        "levels": [
+          98,
+          97
+        ],
+        "z": 2.43576,
+        "exceeds": false,
+        "detectedByReviewer": false
+      },
+      {
+        "x": [
+          5,
+          [
+            899,
+            1092,
+            1631
+          ],
+          [
+            854,
+            1113,
+            1599
+          ]
+        ],
+        "levels": [
+          19,
+          19
+        ],
+        "z": 1.46573,
+        "exceeds": false,
+        "detectedByReviewer": false
+      },
+      {
+        "x": [
+          6,
+          [
+            1011,
+            1347,
+            1947
+          ],
+          [
+            1056,
+            1419,
+            2048
+          ]
+        ],
+        "levels": [
+          25,
+          27
+        ],
+        "z": 3.2737,
+        "exceeds": false,
+        "detectedByReviewer": false
+      },
+      {
+        "x": [
+          7,
+          [
+            21,
+            13,
+            -5
+          ],
+          [
+            1770,
+            2385,
+            3320
+          ]
+        ],
+        "levels": [
+          0,
+          60
+        ],
+        "z": 110.23635,
+        "exceeds": true,
+        "detectedByReviewer": true
+      },
+      {
+        "x": [
+          8,
+          [
+            793,
+            996,
+            1457
+          ],
+          [
+            746,
+            979,
+            1425
+          ]
+        ],
+        "levels": [
+          16,
+          16
+        ],
+        "z": 1.47243,
+        "exceeds": false,
+        "detectedByReviewer": false
+      },
+      {
+        "x": [
+          9,
+          [
+            -25,
+            74,
+            -37
+          ],
+          [
+            132,
+            180,
+            309
+          ]
+        ],
+        "levels": [
+          0,
+          2
+        ],
+        "z": 9.78693,
+        "exceeds": true,
+        "detectedByReviewer": true
+      },
+      {
+        "x": [
+          10,
+          [
+            2515,
+            3152,
+            4361
+          ],
+          [
+            2507,
+            3132,
+            4391
+          ]
+        ],
+        "levels": [
+          100,
+          100
+        ],
+        "z": 0.91632,
+        "exceeds": false,
+        "detectedByReviewer": false
+      },
+      {
+        "x": [
+          11,
+          [
+            1773,
+            2167,
+            3145
+          ],
+          [
+            2273,
+            2795,
+            3947
+          ]
+        ],
+        "levels": [
+          55,
+          84
+        ],
+        "z": 28.15325,
+        "exceeds": true,
+        "detectedByReviewer": true
+      },
+      {
+        "x": [
+          12,
+          [
+            69,
+            81,
+            122
+          ],
+          [
+            -60,
+            2,
+            -5
+          ]
+        ],
+        "levels": [
+          1,
+          0
+        ],
+        "z": 4.90042,
+        "exceeds": false,
+        "detectedByReviewer": false
+      },
+      {
+        "x": [
+          13,
+          [
+            108,
+            87,
+            168
+          ],
+          [
+            60,
+            115,
+            202
+          ]
+        ],
+        "levels": [
+          1,
+          1
+        ],
+        "z": 1.61632,
+        "exceeds": false,
+        "detectedByReviewer": false
+      },
+      {
+        "x": [
+          14,
+          [
+            2395,
+            2911,
+            4080
+          ],
+          [
+            29,
+            -47,
+            7
+          ]
+        ],
+        "levels": [
+          90,
+          0
+        ],
+        "z": 138.00016,
+        "exceeds": true,
+        "detectedByReviewer": true
+      },
+      {
+        "x": [
+          15,
+          [
+            570,
+            805,
+            1192
+          ],
+          [
+            2108,
+            2683,
+            3728
+          ]
+        ],
+        "levels": [
+          12,
+          75
+        ],
+        "z": 87.09824,
+        "exceeds": true,
+        "detectedByReviewer": true
+      },
+      {
+        "x": [
+          16,
+          [
+            27,
+            11,
+            -5
+          ],
+          [
+            -2,
+            20,
+            3
+          ]
+        ],
+        "levels": [
+          0,
+          0
+        ],
+        "z": 0.77907,
+        "exceeds": false,
+        "detectedByReviewer": false
+      }
+    ],
+    "calculationMatches": 16,
+    "actualChanges": 9,
+    "thresholdHits": 6,
+    "misses": [
+      4,
+      6,
+      12
+    ]
+  }
+}

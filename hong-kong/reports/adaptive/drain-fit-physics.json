@@ -1,0 +1,874 @@
+{
+  "split": "fit",
+  "mode": "drain",
+  "count": 96,
+  "valid": 96,
+  "maxError": 0.03187914937734604,
+  "seed": 17326151,
+  "rows": [
+    {
+      "j": 0,
+      "seed": 838291739938637,
+      "n": 32,
+      "maxError": 0.02141364850103855,
+      "ok": true,
+      "seconds": 3.512,
+      "signal": "20bf19074cfe3751d4e1a684d4258ac356302f97631b6791dc33ac6c77ee6890"
+    },
+    {
+      "j": 1,
+      "seed": 440448811097630,
+      "n": 64,
+      "maxError": 0.016905251890420914,
+      "ok": true,
+      "seconds": 23.2442,
+      "signal": "036fab1cc3bb404528b61ca62b18fe7d4dfa69a085262a9f5471ec84f894fc69"
+    },
+    {
+      "j": 2,
+      "seed": 809575458777656,
+      "n": 96,
+      "maxError": 0.024628130719065666,
+      "ok": true,
+      "seconds": 18.7287,
+      "signal": "6c6db778b098395ef5ebbd637c1be24765a121b6ee3ae52326cf42f159fc78fb"
+    },
+    {
+      "j": 3,
+      "seed": 546292514749834,
+      "n": 96,
+      "maxError": 0.01936759427189827,
+      "ok": true,
+      "seconds": 30.6306,
+      "signal": "c28ff4ae499444a50d352dbb5ee2f26ad042cf01b73f63137348dd8717ab8be4"
+    },
+    {
+      "j": 4,
+      "seed": 274461289984209,
+      "n": 32,
+      "maxError": 0.01529572531580925,
+      "ok": true,
+      "seconds": 10.2665,
+      "signal": "582096c0c2e23cfb4da7c2f8d5ae4a82bd603fc17b507875f5d36b9ae75dd260"
+    },
+    {
+      "j": 5,
+      "seed": 187705255649884,
+      "n": 64,
+      "maxError": 0.019045019522309303,
+      "ok": true,
+      "seconds": 18.4898,
+      "signal": "bfd5082500251525282ca550beb453dc9c2d2b74fee8ad2ed7514060af2d1809"
+    },
+    {
+      "j": 6,
+      "seed": 447889462176710,
+      "n": 96,
+      "maxError": 0.02147495001554489,
+      "ok": true,
+      "seconds": 20.5554,
+      "signal": "1de1b8294be505de6adc0c1c3074fc79a3862f7981af215889e5f7f50ea3c760"
+    },
+    {
+      "j": 7,
+      "seed": 322248783820039,
+      "n": 96,
+      "maxError": 0.018394835293293,
+      "ok": true,
+      "seconds": 34.1739,
+      "signal": "728c2bac5178c002e73569c2e21652b644bfa78ded97a6184a508ec612c55997"
+    },
+    {
+      "j": 8,
+      "seed": 592928595190610,
+      "n": 32,
+      "maxError": 0.017617851495742798,
+      "ok": true,
+      "seconds": 4.6874,
+      "signal": "28bca94abb99dfea22df17c8560197baf3020c79ec98fa7ddce022d9045a47cf"
+    },
+    {
+      "j": 9,
+      "seed": 670384554029526,
+      "n": 64,
+      "maxError": 0.02124253660440445,
+      "ok": true,
+      "seconds": 14.6153,
+      "signal": "a52cc5eb5c10d83d6dc6f67a7c2bccfecb9d3ff29c4f844e3255b84865530e1c"
+    },
+    {
+      "j": 10,
+      "seed": 477779369908546,
+      "n": 96,
+      "maxError": 0.02007897198200226,
+      "ok": true,
+      "seconds": 37.4684,
+      "signal": "e83f033568acad245f95bf0326a1632c563e8c5d3a9e05bf0d188a4c406cb6b7"
+    },
+    {
+      "j": 11,
+      "seed": 513882051165794,
+      "n": 96,
+      "maxError": 0.020082678645849228,
+      "ok": true,
+      "seconds": 29.8217,
+      "signal": "dc274fe54fb13cdf8d8ea8cfccff92209d5d78f873d5bbf8db02e4ed332b7be4"
+    },
+    {
+      "j": 12,
+      "seed": 989596139868028,
+      "n": 32,
+      "maxError": 0.023301659151911736,
+      "ok": true,
+      "seconds": 11.2719,
+      "signal": "46ab1f3585cd1b5a4a42e77a51441a86dd4dcb8f314efba1f80d6029c35b0052"
+    },
+    {
+      "j": 13,
+      "seed": 508544884627743,
+      "n": 64,
+      "maxError": 0.019776755943894386,
+      "ok": true,
+      "seconds": 16.31,
+      "signal": "23fb9499bcc54c61b48c2f9c2d726f2a00f9f47e730f762e208466c07ce6eaff"
+    },
+    {
+      "j": 14,
+      "seed": 897035783996350,
+      "n": 96,
+      "maxError": 0.021181968972086906,
+      "ok": true,
+      "seconds": 51.8343,
+      "signal": "168d8a57b7d03648c4fb7916f273c39bb0262adda255cd0f49edaa4ffd6f2f8b"
+    },
+    {
+      "j": 15,
+      "seed": 650325278070167,
+      "n": 96,
+      "maxError": 0.018221858888864517,
+      "ok": true,
+      "seconds": 27.9436,
+      "signal": "9aef1e6576222c8d6862a7d759395d54b8e6fc0896070e20486fb9cb1e237afb"
+    },
+    {
+      "j": 16,
+      "seed": 713856273191840,
+      "n": 32,
+      "maxError": 0.03187914937734604,
+      "ok": true,
+      "seconds": 9.1618,
+      "signal": "90756a810f0bd1299cce6d23b927b42a0beadd46a25c22dfc191f210ef476ba2"
+    },
+    {
+      "j": 17,
+      "seed": 634650392916352,
+      "n": 64,
+      "maxError": 0.024308308959007263,
+      "ok": true,
+      "seconds": 9.8568,
+      "signal": "695e6cda199df203f92a70c4c86b2f150ed4d978d2abdc7edfb42e08ac32c484"
+    },
+    {
+      "j": 18,
+      "seed": 285460364687983,
+      "n": 96,
+      "maxError": 0.022165236994624138,
+      "ok": true,
+      "seconds": 25.6881,
+      "signal": "6bd9b34a09546778aecbd1416231045e17b9fcdbdf105f473027a806c207a939"
+    },
+    {
+      "j": 19,
+      "seed": 806351529780572,
+      "n": 96,
+      "maxError": 0.02147664502263069,
+      "ok": true,
+      "seconds": 21.2788,
+      "signal": "2fe1592fe5daffa0918edfa7359bc86ac924018b52cdf2516605c6980f2d5a05"
+    },
+    {
+      "j": 20,
+      "seed": 342876791873664,
+      "n": 32,
+      "maxError": 0.018735187128186226,
+      "ok": true,
+      "seconds": 4.1929,
+      "signal": "ba72aa9c32c0aefa0248d8b20204ecfd286868d8ce403f3a9f4cb9c2245e78c6"
+    },
+    {
+      "j": 21,
+      "seed": 647104991684777,
+      "n": 64,
+      "maxError": 0.021366054192185402,
+      "ok": true,
+      "seconds": 3.9009,
+      "signal": "f1f405644e4ec01313f4558f812ced04d55b32b25d671da38abf91552f00665b"
+    },
+    {
+      "j": 22,
+      "seed": 659403176082299,
+      "n": 96,
+      "maxError": 0.019414646551012993,
+      "ok": true,
+      "seconds": 17.1446,
+      "signal": "2c40cef51d47612cdd01dfee3d7c2273f5e9706787bde7b426238265841bcda6"
+    },
+    {
+      "j": 23,
+      "seed": 250471857730108,
+      "n": 96,
+      "maxError": 0.021663060411810875,
+      "ok": true,
+      "seconds": 16.0771,
+      "signal": "dca6288bc73007212abc46f7ac3ae37b8e013dcfc873ea5f11ceee7ecbc19dc1"
+    },
+    {
+      "j": 24,
+      "seed": 567335689986775,
+      "n": 32,
+      "maxError": 0.019377736374735832,
+      "ok": true,
+      "seconds": 4.3125,
+      "signal": "156e4a206cb9b0a22727b2e3cad09393ad4794175429a60640e5160712bd1439"
+    },
+    {
+      "j": 25,
+      "seed": 426054488620922,
+      "n": 64,
+      "maxError": 0.022113136947155,
+      "ok": true,
+      "seconds": 11.5573,
+      "signal": "9d0e4cac4964d1287bb0c68ae668d926d51309d372e479e3d14dd411c3948ea9"
+    },
+    {
+      "j": 26,
+      "seed": 236466151426633,
+      "n": 96,
+      "maxError": 0.020449364557862282,
+      "ok": true,
+      "seconds": 16.1161,
+      "signal": "3a53895e5d7fe1dcf95f71174385651d67f99336e42261256faa998468c3cb8d"
+    },
+    {
+      "j": 27,
+      "seed": 910467679390439,
+      "n": 96,
+      "maxError": 0.01540872361510992,
+      "ok": true,
+      "seconds": 14.9935,
+      "signal": "716290999127d5d5545d442f945a7a62142e3f6cded5474d4c5e8e757d6b59fc"
+    },
+    {
+      "j": 28,
+      "seed": 584955405262041,
+      "n": 32,
+      "maxError": 0.019160600379109383,
+      "ok": true,
+      "seconds": 3.7617,
+      "signal": "ecebeca00077b754b8514d3be85d4aaa432df8c10bcba95dbff68f7d58973130"
+    },
+    {
+      "j": 29,
+      "seed": 534065548980650,
+      "n": 64,
+      "maxError": 0.02393953874707222,
+      "ok": true,
+      "seconds": 9.5759,
+      "signal": "fd7e22999ec616a9351cf83adc18291e380a0052f0499723d3cd357998ab678e"
+    },
+    {
+      "j": 30,
+      "seed": 181202174219028,
+      "n": 96,
+      "maxError": 0.018687952309846878,
+      "ok": true,
+      "seconds": 14.8642,
+      "signal": "80ac0cefee65204e2724aa9b483b26a995a4b02528d385a6e0eb377d3e9f4021"
+    },
+    {
+      "j": 31,
+      "seed": 750657039680280,
+      "n": 96,
+      "maxError": 0.021226048469543457,
+      "ok": true,
+      "seconds": 25.4967,
+      "signal": "c0a46f462d127ed3be448190ddd6e0e430cae18d1f065eb418cbdbea55e5e3cf"
+    },
+    {
+      "j": 32,
+      "seed": 162363814209778,
+      "n": 32,
+      "maxError": 0.02941891737282276,
+      "ok": true,
+      "seconds": 7.7689,
+      "signal": "c2967b81e7dfd9472a3fed571abeab10699693b1ebe7ec266313c2c61733761b"
+    },
+    {
+      "j": 33,
+      "seed": 542291404567538,
+      "n": 64,
+      "maxError": 0.023733165115118027,
+      "ok": true,
+      "seconds": 14.1523,
+      "signal": "44bf9fb8ba363960d224d1ced5e73998846e222da7eb287fe48560fc66aabed2"
+    },
+    {
+      "j": 34,
+      "seed": 928993255508112,
+      "n": 96,
+      "maxError": 0.023303087800741196,
+      "ok": true,
+      "seconds": 13.7041,
+      "signal": "5b5d4d56fe2886a29f22bea54484ec915e788af01aee21c725eb50db51450182"
+    },
+    {
+      "j": 35,
+      "seed": 523561999293079,
+      "n": 96,
+      "maxError": 0.024356987327337265,
+      "ok": true,
+      "seconds": 26.3228,
+      "signal": "3ac3b4b31c6a9f48a5f540d19f3c0b86fbfb957ed5fa5ee09338dd793b496194"
+    },
+    {
+      "j": 36,
+      "seed": 560248300521620,
+      "n": 32,
+      "maxError": 0.022006290033459663,
+      "ok": true,
+      "seconds": 2.939,
+      "signal": "2f7673cda988e996ce76c1ae226f672ae1006853d89ca911aba465385ff527cc"
+    },
+    {
+      "j": 37,
+      "seed": 740888988655466,
+      "n": 64,
+      "maxError": 0.024749387055635452,
+      "ok": true,
+      "seconds": 17.9321,
+      "signal": "776a33744c66a984baed5a7f326dfd0b2e6307155a335ca5062a1833882aa1af"
+    },
+    {
+      "j": 38,
+      "seed": 392254362337894,
+      "n": 96,
+      "maxError": 0.024441320449113846,
+      "ok": true,
+      "seconds": 16.6974,
+      "signal": "c8e24aa07fa64f68096a10031d3d9147b832dec72df2c03068e36863efa42031"
+    },
+    {
+      "j": 39,
+      "seed": 795770446686074,
+      "n": 96,
+      "maxError": 0.0208661537617445,
+      "ok": true,
+      "seconds": 29.5413,
+      "signal": "7c9e1853c7a54354310766491f413cd8f2c500478e93f77a35f148b318616045"
+    },
+    {
+      "j": 40,
+      "seed": 653843871034833,
+      "n": 32,
+      "maxError": 0.019903624430298805,
+      "ok": true,
+      "seconds": 3.1936,
+      "signal": "4346cacc846052c7fbfd7fb8ec8e30e240fcc05390d9b5014bb7f01c0e3a7ad9"
+    },
+    {
+      "j": 41,
+      "seed": 802646515847856,
+      "n": 64,
+      "maxError": 0.019886424764990807,
+      "ok": true,
+      "seconds": 14.65,
+      "signal": "878b8c984c13d014b5be95ce84b5888e3951d9d2383eabf5707582b1c73d4164"
+    },
+    {
+      "j": 42,
+      "seed": 172785243731598,
+      "n": 96,
+      "maxError": 0.022086268290877342,
+      "ok": true,
+      "seconds": 19.4219,
+      "signal": "ead55bab36ba92aff885227d6f90b7474962bdf1fee9a8ad62e07887eec1fbde"
+    },
+    {
+      "j": 43,
+      "seed": 617906050456577,
+      "n": 96,
+      "maxError": 0.0189597737044096,
+      "ok": true,
+      "seconds": 22.2844,
+      "signal": "4d6f5743688673dcc6b1e63f2521adcfe319c54d42c0b9ef76472efd2a64977c"
+    },
+    {
+      "j": 44,
+      "seed": 644566839027546,
+      "n": 32,
+      "maxError": 0.01646720990538597,
+      "ok": true,
+      "seconds": 4.4998,
+      "signal": "b842124cc947ed732a1cfcf0493a6e91a4c99f15ad81614d7cbfacb33f7c75ef"
+    },
+    {
+      "j": 45,
+      "seed": 183761614341279,
+      "n": 64,
+      "maxError": 0.021552443504333496,
+      "ok": true,
+      "seconds": 10.5872,
+      "signal": "74abdcbdc90e40725ae7a69ef3f45dde59278212838d5d5c4606bfbda36a8ea4"
+    },
+    {
+      "j": 46,
+      "seed": 215893324139568,
+      "n": 96,
+      "maxError": 0.024229351431131363,
+      "ok": true,
+      "seconds": 35.4029,
+      "signal": "95e407db3c8f13ea14c514593d5f6999670421839dca82909bd5ed822affc324"
+    },
+    {
+      "j": 47,
+      "seed": 371969130125189,
+      "n": 96,
+      "maxError": 0.021903250366449356,
+      "ok": true,
+      "seconds": 21.2475,
+      "signal": "68524fc6cdab8330373897b73f017863478eac6df262e4eb15afb2f19438b5b1"
+    },
+    {
+      "j": 48,
+      "seed": 427842495875420,
+      "n": 32,
+      "maxError": 0.026895657181739807,
+      "ok": true,
+      "seconds": 9.2552,
+      "signal": "7bfc83e055eebad870ef506af9b61417c0812cd20a1abd403471db2ad54bd657"
+    },
+    {
+      "j": 49,
+      "seed": 594539690181658,
+      "n": 64,
+      "maxError": 0.02122812159359455,
+      "ok": true,
+      "seconds": 9.6917,
+      "signal": "1d164293c4b1540e755ae796ab693ad5e88eb54b0424f0d9e62d5adaa85348b8"
+    },
+    {
+      "j": 50,
+      "seed": 934405140115891,
+      "n": 96,
+      "maxError": 0.018704457208514214,
+      "ok": true,
+      "seconds": 28.1317,
+      "signal": "64760a584a349cc937ce21270e96e59923ace0b5ea11ea82cb1b05f73af97549"
+    },
+    {
+      "j": 51,
+      "seed": 752062202542486,
+      "n": 96,
+      "maxError": 0.021392550319433212,
+      "ok": true,
+      "seconds": 25.579,
+      "signal": "b331baeef916f78505de6de7a82efa5306d9ec374761623c4c40273a77be4a53"
+    },
+    {
+      "j": 52,
+      "seed": 346323316727164,
+      "n": 32,
+      "maxError": 0.015812544152140617,
+      "ok": true,
+      "seconds": 3.3152,
+      "signal": "9024fa1b5aac86c194b409ac6790200ea3f88ab3990191da5f27704924f673ed"
+    },
+    {
+      "j": 53,
+      "seed": 499918132341658,
+      "n": 64,
+      "maxError": 0.0249333418905735,
+      "ok": true,
+      "seconds": 10.6139,
+      "signal": "5d4a58a7efbca8f60811d5f22a8c956b209e98daea7e12939bc9c0b2ab3782f0"
+    },
+    {
+      "j": 54,
+      "seed": 463979068984324,
+      "n": 96,
+      "maxError": 0.021980343386530876,
+      "ok": true,
+      "seconds": 17.7419,
+      "signal": "e6673a663034cb17e2950c45a198055cbf8e47cf0ccf3ac153e4e1e5f162d381"
+    },
+    {
+      "j": 55,
+      "seed": 675563403979452,
+      "n": 96,
+      "maxError": 0.018806371837854385,
+      "ok": true,
+      "seconds": 10.1267,
+      "signal": "43c104678801febf166bc2613ff9efe93da7308b845b5081e57ced1ff2b15232"
+    },
+    {
+      "j": 56,
+      "seed": 308027496514140,
+      "n": 32,
+      "maxError": 0.01838781125843525,
+      "ok": true,
+      "seconds": 4.4499,
+      "signal": "bc4ec886923b44a1ba49fd5bd5a27ab6f720dbb35875bba1eb2af2ffd04c364a"
+    },
+    {
+      "j": 57,
+      "seed": 354023306298330,
+      "n": 64,
+      "maxError": 0.02095077745616436,
+      "ok": true,
+      "seconds": 6.0917,
+      "signal": "65940a8c242d865b039329483921b34b73f1b55198f5e5d43c7ffb6254227f8f"
+    },
+    {
+      "j": 58,
+      "seed": 278874274997516,
+      "n": 96,
+      "maxError": 0.019564878195524216,
+      "ok": true,
+      "seconds": 19.976,
+      "signal": "c20ff3e73577bb341bace2b09e38584983a649f5a640c513955e55072da28ab8"
+    },
+    {
+      "j": 59,
+      "seed": 594898547251695,
+      "n": 96,
+      "maxError": 0.01980883628129959,
+      "ok": true,
+      "seconds": 11.8866,
+      "signal": "532b2aa3807b22e41b709620b964677498b1baaedc89e9c1db42c18cc1a78f99"
+    },
+    {
+      "j": 60,
+      "seed": 693950646219792,
+      "n": 32,
+      "maxError": 0.027283577248454094,
+      "ok": true,
+      "seconds": 3.4085,
+      "signal": "199dc58fb946ce37f8b9ef95dbf03a5561e802b9160428146846c49de64e31af"
+    },
+    {
+      "j": 61,
+      "seed": 296196736348446,
+      "n": 64,
+      "maxError": 0.02400357834994793,
+      "ok": true,
+      "seconds": 6.7697,
+      "signal": "c51500ec1264e42663215746266631dc6ddcf757449b75d4a080f5ad2cd2d653"
+    },
+    {
+      "j": 62,
+      "seed": 118701384488974,
+      "n": 96,
+      "maxError": 0.022149087861180305,
+      "ok": true,
+      "seconds": 16.3071,
+      "signal": "2d3a70ef6936a2ed93b68969e812612dcc82a3072f26fb95f01cd17f8a17d2b6"
+    },
+    {
+      "j": 63,
+      "seed": 149388960636188,
+      "n": 96,
+      "maxError": 0.018526708707213402,
+      "ok": true,
+      "seconds": 26.1597,
+      "signal": "be4d948870d54ced1cbbed796cffbe1c800fef5884a819d02a0a670f51392e77"
+    },
+    {
+      "j": 64,
+      "seed": 612110035688764,
+      "n": 32,
+      "maxError": 0.015204894356429577,
+      "ok": true,
+      "seconds": 3.4166,
+      "signal": "f5ef6898ad70ecf33ed17be318fef5d8bd0ce1dc5e1ffbb760d0cfe892816524"
+    },
+    {
+      "j": 65,
+      "seed": 309471586109654,
+      "n": 64,
+      "maxError": 0.020523589104413986,
+      "ok": true,
+      "seconds": 5.7627,
+      "signal": "8e16ff96a06d17d4e2d385f297b9543568503c1c3104279cb0e2ea3547fef18a"
+    },
+    {
+      "j": 66,
+      "seed": 135299399140240,
+      "n": 96,
+      "maxError": 0.021588770672678947,
+      "ok": true,
+      "seconds": 18.6599,
+      "signal": "d16fd763bfab4d5e74100a078e4418c9bbe17ed4e0eb187cc537a8d00e43b068"
+    },
+    {
+      "j": 67,
+      "seed": 735347832670939,
+      "n": 96,
+      "maxError": 0.016527730971574783,
+      "ok": true,
+      "seconds": 12.6731,
+      "signal": "139ce01b58c8fe6c36c8fb5f32ccebbb763a003ac40234b694bbda1a3bcd14a2"
+    },
+    {
+      "j": 68,
+      "seed": 556364460988593,
+      "n": 32,
+      "maxError": 0.019466307014226913,
+      "ok": true,
+      "seconds": 3.7447,
+      "signal": "af1bced54686c1e5295566da08bd72b6aa4de42a429a47245f29c78e18fb8837"
+    },
+    {
+      "j": 69,
+      "seed": 499562427829894,
+      "n": 64,
+      "maxError": 0.020356150344014168,
+      "ok": true,
+      "seconds": 12.2573,
+      "signal": "fb60c4f86d39ea9b3f3a8d66887b7538b26896ae46fd7ff30fd77e712011897e"
+    },
+    {
+      "j": 70,
+      "seed": 118866389994824,
+      "n": 96,
+      "maxError": 0.01773112080991268,
+      "ok": true,
+      "seconds": 11.4847,
+      "signal": "0aab85a4b481c92915e45c05cdcd2b17f5b7df7b9d9595161370a444cd4cedbd"
+    },
+    {
+      "j": 71,
+      "seed": 438511768708550,
+      "n": 96,
+      "maxError": 0.015502004884183407,
+      "ok": true,
+      "seconds": 17.4444,
+      "signal": "94a847c251fe7428d9d91a4b7ec28381ac22126332128eec1ed9ec73614f18ef"
+    },
+    {
+      "j": 72,
+      "seed": 832593502158004,
+      "n": 32,
+      "maxError": 0.025640880689024925,
+      "ok": true,
+      "seconds": 5.721,
+      "signal": "59c9a7c080b8a06da075ae36a4f5a145d5e6022c64d41fd9a09fc984c5804165"
+    },
+    {
+      "j": 73,
+      "seed": 653001186028284,
+      "n": 64,
+      "maxError": 0.02194381318986416,
+      "ok": true,
+      "seconds": 7.8788,
+      "signal": "59d7b2f7bab5a172cd02c74347cd774809a6d184fc317c32894bb9ad777f891d"
+    },
+    {
+      "j": 74,
+      "seed": 207533611046535,
+      "n": 96,
+      "maxError": 0.019923895597457886,
+      "ok": true,
+      "seconds": 9.3752,
+      "signal": "ca998ffed190ab56b6d62a270715be304f2db2108af177c4f4bc3c356dccce46"
+    },
+    {
+      "j": 75,
+      "seed": 619673607931026,
+      "n": 96,
+      "maxError": 0.019188664853572845,
+      "ok": true,
+      "seconds": 20.5141,
+      "signal": "c35ef0a5496650a12fb9424ccdc68bace77aa7d7a10824767e903bc7fdee3b42"
+    },
+    {
+      "j": 76,
+      "seed": 733089865634016,
+      "n": 32,
+      "maxError": 0.020562894642353058,
+      "ok": true,
+      "seconds": 3.2443,
+      "signal": "51a6601baca7baf4d0de0bad5cfb352a4118d52453897bd618e4eaadd01575da"
+    },
+    {
+      "j": 77,
+      "seed": 169957385845443,
+      "n": 64,
+      "maxError": 0.01757330819964409,
+      "ok": true,
+      "seconds": 8.608,
+      "signal": "0f0212ef2c2e52cca0bca22fd131add49d24c3adf89c7241637c5ccb18f21605"
+    },
+    {
+      "j": 78,
+      "seed": 346337962550532,
+      "n": 96,
+      "maxError": 0.018305137753486633,
+      "ok": true,
+      "seconds": 9.6046,
+      "signal": "45200d9aba6f10d8a359b925321713d6e4c944ec8b5c7f6ee64f3a41d15359bc"
+    },
+    {
+      "j": 79,
+      "seed": 427073271883569,
+      "n": 96,
+      "maxError": 0.024391163140535355,
+      "ok": true,
+      "seconds": 24.0699,
+      "signal": "8ed7af7290765d4e11704919aa8860f1d6e52a887f0305cc8260a9dd7cd905c4"
+    },
+    {
+      "j": 80,
+      "seed": 971715161431762,
+      "n": 32,
+      "maxError": 0.015641525387763977,
+      "ok": true,
+      "seconds": 3.2337,
+      "signal": "b7f75a8c1794772d783ee94105c75840da30fb772f694a448ce95a6b4fd99855"
+    },
+    {
+      "j": 81,
+      "seed": 658708231148897,
+      "n": 64,
+      "maxError": 0.021489324048161507,
+      "ok": true,
+      "seconds": 11.5521,
+      "signal": "5999acaef4bb45af0011d4bd3faae7ec55163860e9641a97a662b58135e565a4"
+    },
+    {
+      "j": 82,
+      "seed": 277330338715874,
+      "n": 96,
+      "maxError": 0.023068867623806,
+      "ok": true,
+      "seconds": 14.0602,
+      "signal": "990d6eb85fd45a45a2f1fa500b13790c670db10994e52d89faedb9ed5973edb6"
+    },
+    {
+      "j": 83,
+      "seed": 921061309785618,
+      "n": 96,
+      "maxError": 0.018566681072115898,
+      "ok": true,
+      "seconds": 21.5952,
+      "signal": "802b14c18fe92aed894416a3e3673e173a66e7b59997f2aee59b14bfb6245d86"
+    },
+    {
+      "j": 84,
+      "seed": 206179654773683,
+      "n": 32,
+      "maxError": 0.026577988639473915,
+      "ok": true,
+      "seconds": 2.7137,
+      "signal": "43cbef001e5801e9b1d160d9650d6fdd2b4aa79f961595d291b3573e197b5fca"
+    },
+    {
+      "j": 85,
+      "seed": 393178637974710,
+      "n": 64,
+      "maxError": 0.02465466596186161,
+      "ok": true,
+      "seconds": 12.5773,
+      "signal": "a6bb526d66cc4f2f58ec7a734ba65eca5024f29731acbf23f77e2e6dc94343b9"
+    },
+    {
+      "j": 86,
+      "seed": 448510672606976,
+      "n": 96,
+      "maxError": 0.01786244474351406,
+      "ok": true,
+      "seconds": 12.4505,
+      "signal": "70293a404bf31ad688e88a875cb2076c593e392d2d2b913e169f6852f2747ed8"
+    },
+    {
+      "j": 87,
+      "seed": 826533732579899,
+      "n": 96,
+      "maxError": 0.015189895406365395,
+      "ok": true,
+      "seconds": 19.5131,
+      "signal": "b347d4899c6896c260ec551d6daad717ebff3485756a02e937863f22da499840"
+    },
+    {
+      "j": 88,
+      "seed": 513069825157659,
+      "n": 32,
+      "maxError": 0.027197103947401047,
+      "ok": true,
+      "seconds": 4.5672,
+      "signal": "82fb0c33dcf371bf301cc53a8707e4b0e6182abb534c2699ff7c6dc840850877"
+    },
+    {
+      "j": 89,
+      "seed": 545392170887756,
+      "n": 64,
+      "maxError": 0.02332160249352455,
+      "ok": true,
+      "seconds": 14.592,
+      "signal": "0a330e6a3d3f706df4e0952dc800ef44c1c6e16dfb9e2cac46e3084b20e5f79c"
+    },
+    {
+      "j": 90,
+      "seed": 344161437315357,
+      "n": 96,
+      "maxError": 0.022716665640473366,
+      "ok": true,
+      "seconds": 16.5395,
+      "signal": "8a5fe643d41599127aa571ab119f7de965cd2dc3f6bcb4e7a201d0fbf65f041b"
+    },
+    {
+      "j": 91,
+      "seed": 454844476043459,
+      "n": 96,
+      "maxError": 0.019865453243255615,
+      "ok": true,
+      "seconds": 11.2506,
+      "signal": "1dfb2a6b6150e46500b4071eff96498f2357bee311e08da9445676fa1c192161"
+    },
+    {
+      "j": 92,
+      "seed": 587169621277059,
+      "n": 32,
+      "maxError": 0.020799966529011726,
+      "ok": true,
+      "seconds": 4.6249,
+      "signal": "df81e9cd1fd7966a66f7367cb3afbf52d3abfd33bbd64077192a2933632ffa0f"
+    },
+    {
+      "j": 93,
+      "seed": 530720453293585,
+      "n": 64,
+      "maxError": 0.01890755631029606,
+      "ok": true,
+      "seconds": 9.9008,
+      "signal": "5bdb7a50563e7fc146846e72f31c470fd112aa37ef81083c7fff56b8621ecb6e"
+    },
+    {
+      "j": 94,
+      "seed": 603823012185688,
+      "n": 96,
+      "maxError": 0.023272329941391945,
+      "ok": true,
+      "seconds": 18.5468,
+      "signal": "c11ee639e2e14347cad490792315e79ad4b4dea0b48d9e73a1bbf6ad2c5355a4"
+    },
+    {
+      "j": 95,
+      "seed": 252810723959582,
+      "n": 96,
+      "maxError": 0.02047557570040226,
+      "ok": true,
+      "seconds": 18.9912,
+      "signal": "12f65f83c358a8016dd045d62cedf91d2b6c6e152d6a06a1ca3b7b133709e64e"
+    }
+  ]
+}

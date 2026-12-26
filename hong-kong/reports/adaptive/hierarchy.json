@@ -1,0 +1,24 @@
+{
+  "supply": {
+    "links": 62709,
+    "sources": 179,
+    "zones": 179,
+    "groups": 3271,
+    "largest": 48,
+    "interactions": 192226,
+    "sealedLinks": 0,
+    "separated": 0,
+    "boundaryCrossings": 774
+  },
+  "drain": {
+    "links": 135248,
+    "sources": 18030,
+    "zones": 18031,
+    "groups": 20527,
+    "largest": 48,
+    "interactions": 330740,
+    "sealedLinks": 3,
+    "separated": 6584,
+    "boundaryCrossings": 1208
+  }
+}

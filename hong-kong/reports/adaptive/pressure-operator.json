@@ -1,0 +1,9 @@
+{
+  "nodes": 56162,
+  "offDiagonal": 105632,
+  "solver": "public EPANET healthy background, Hazen-Williams tangent",
+  "error": 9.947598300641403e-14,
+  "residual": 7.954418373978811e-12,
+  "checks": 8,
+  "feedCount": 179
+}

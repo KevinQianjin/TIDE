@@ -1,0 +1,1373 @@
+{
+  "seed": 723810521,
+  "sensors": 135248,
+  "samples": 3,
+  "noise": 2.5,
+  "stationsExceedingRunoffThreshold": "predicted rate >1.2 mm/h at a zero-rain host",
+  "perFamily": 16,
+  "tables": {
+    "dry": {
+      "cases": 16,
+      "mae": 1e-05,
+      "rawMae": 0.052954,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0.5625,
+      "rawOverDry": 1904.9375
+    },
+    "light": {
+      "cases": 16,
+      "mae": 0.159248,
+      "rawMae": 1.737821,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0.0,
+      "rawOverDry": 0.0
+    },
+    "uniform": {
+      "cases": 16,
+      "mae": 0.070125,
+      "rawMae": 1.140805,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0.0,
+      "rawOverDry": 0.0
+    },
+    "cells25": {
+      "cases": 16,
+      "mae": 0.00242,
+      "rawMae": 0.053654,
+      "peakMae": 1.30733,
+      "rawPeakMae": 1.30733,
+      "overDry": 69.375,
+      "rawOverDry": 1902.125
+    },
+    "cellsSmall": {
+      "cases": 16,
+      "mae": 0.013175,
+      "rawMae": 0.062092,
+      "peakMae": 1.191969,
+      "rawPeakMae": 1.191969,
+      "overDry": 161.3125,
+      "rawOverDry": 1889.25
+    },
+    "cellsWide": {
+      "cases": 16,
+      "mae": 0.472992,
+      "rawMae": 0.855033,
+      "peakMae": 0.674157,
+      "rawPeakMae": 1.235698,
+      "overDry": 352.0,
+      "rawOverDry": 525.0
+    },
+    "front": {
+      "cases": 16,
+      "mae": 0.295803,
+      "rawMae": 0.519081,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2920.625,
+      "rawOverDry": 1114.0
+    },
+    "steep": {
+      "cases": 16,
+      "mae": 0.667443,
+      "rawMae": 0.641977,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2519.6875,
+      "rawOverDry": 909.1875
+    },
+    "all": {
+      "cases": 128,
+      "mae": 0.210152,
+      "rawMae": 0.632927,
+      "peakMae": 1.057819,
+      "rawPeakMae": 1.244999,
+      "overDry": 752.945312,
+      "rawOverDry": 1030.5625
+    }
+  },
+  "cases": [
+    {
+      "family": "dry",
+      "trial": 0,
+      "mae": 0.0,
+      "rawMae": 0.0552576,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1985
+    },
+    {
+      "family": "dry",
+      "trial": 1,
+      "mae": 0.0,
+      "rawMae": 0.05135093,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1844
+    },
+    {
+      "family": "dry",
+      "trial": 2,
+      "mae": 0.0,
+      "rawMae": 0.05237246,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1889
+    },
+    {
+      "family": "dry",
+      "trial": 3,
+      "mae": 0.0,
+      "rawMae": 0.05418838,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1945
+    },
+    {
+      "family": "dry",
+      "trial": 4,
+      "mae": 6.787e-05,
+      "rawMae": 0.0511436,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 5,
+      "rawOverDry": 1840
+    },
+    {
+      "family": "dry",
+      "trial": 5,
+      "mae": 0.0,
+      "rawMae": 0.05284374,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1909
+    },
+    {
+      "family": "dry",
+      "trial": 6,
+      "mae": 1.346e-05,
+      "rawMae": 0.05336656,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 1,
+      "rawOverDry": 1917
+    },
+    {
+      "family": "dry",
+      "trial": 7,
+      "mae": 2.403e-05,
+      "rawMae": 0.05280699,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2,
+      "rawOverDry": 1893
+    },
+    {
+      "family": "dry",
+      "trial": 8,
+      "mae": 0.0,
+      "rawMae": 0.05181666,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1865
+    },
+    {
+      "family": "dry",
+      "trial": 9,
+      "mae": 0.0,
+      "rawMae": 0.05293394,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1901
+    },
+    {
+      "family": "dry",
+      "trial": 10,
+      "mae": 0.0,
+      "rawMae": 0.05200838,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1872
+    },
+    {
+      "family": "dry",
+      "trial": 11,
+      "mae": 0.0,
+      "rawMae": 0.05206088,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1869
+    },
+    {
+      "family": "dry",
+      "trial": 12,
+      "mae": 0.0,
+      "rawMae": 0.05254458,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1895
+    },
+    {
+      "family": "dry",
+      "trial": 13,
+      "mae": 0.0,
+      "rawMae": 0.05498765,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1984
+    },
+    {
+      "family": "dry",
+      "trial": 14,
+      "mae": 0.0,
+      "rawMae": 0.05157378,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 1856
+    },
+    {
+      "family": "dry",
+      "trial": 15,
+      "mae": 5.671e-05,
+      "rawMae": 0.05601103,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 1,
+      "rawOverDry": 2015
+    },
+    {
+      "family": "light",
+      "trial": 0,
+      "mae": 0.15508735,
+      "rawMae": 1.76898124,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 1,
+      "mae": 0.15278282,
+      "rawMae": 1.69526977,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 2,
+      "mae": 0.27541631,
+      "rawMae": 1.24457818,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 3,
+      "mae": 0.13124826,
+      "rawMae": 1.91611969,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 4,
+      "mae": 0.31981678,
+      "rawMae": 1.56366502,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 5,
+      "mae": 0.10851828,
+      "rawMae": 2.07636419,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 6,
+      "mae": 0.101849,
+      "rawMae": 2.21307878,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 7,
+      "mae": 0.14734534,
+      "rawMae": 1.69530882,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 8,
+      "mae": 0.09155791,
+      "rawMae": 1.80830265,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 9,
+      "mae": 0.14675412,
+      "rawMae": 1.68776845,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 10,
+      "mae": 0.1239901,
+      "rawMae": 1.94005954,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 11,
+      "mae": 0.09125676,
+      "rawMae": 2.03343278,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 12,
+      "mae": 0.26764493,
+      "rawMae": 1.24118657,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 13,
+      "mae": 0.21419052,
+      "rawMae": 1.21325368,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 14,
+      "mae": 0.08748244,
+      "rawMae": 1.81983125,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "light",
+      "trial": 15,
+      "mae": 0.13302569,
+      "rawMae": 1.88794106,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 0,
+      "mae": 0.06813753,
+      "rawMae": 1.14620023,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 1,
+      "mae": 0.06871771,
+      "rawMae": 1.15445746,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 2,
+      "mae": 0.07299055,
+      "rawMae": 1.15187839,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 3,
+      "mae": 0.06991483,
+      "rawMae": 0.99247678,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 4,
+      "mae": 0.06867344,
+      "rawMae": 1.14714043,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 5,
+      "mae": 0.07250944,
+      "rawMae": 1.14869975,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 6,
+      "mae": 0.07248113,
+      "rawMae": 1.1551718,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 7,
+      "mae": 0.07163401,
+      "rawMae": 1.14905059,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 8,
+      "mae": 0.06829122,
+      "rawMae": 1.14882613,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 9,
+      "mae": 0.07145264,
+      "rawMae": 1.15242161,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 10,
+      "mae": 0.07249902,
+      "rawMae": 1.15300927,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 11,
+      "mae": 0.06890711,
+      "rawMae": 1.15073443,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 12,
+      "mae": 0.07096377,
+      "rawMae": 1.14936492,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 13,
+      "mae": 0.068018,
+      "rawMae": 1.15180391,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 14,
+      "mae": 0.06793877,
+      "rawMae": 1.15155793,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "uniform",
+      "trial": 15,
+      "mae": 0.06887661,
+      "rawMae": 1.15008396,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 0,
+      "rawOverDry": 0
+    },
+    {
+      "family": "cells25",
+      "trial": 0,
+      "mae": 0.00325084,
+      "rawMae": 0.05414692,
+      "peakMae": 1.10116554,
+      "rawPeakMae": 1.10116554,
+      "overDry": 100,
+      "rawOverDry": 1921
+    },
+    {
+      "family": "cells25",
+      "trial": 1,
+      "mae": 0.00253525,
+      "rawMae": 0.05366948,
+      "peakMae": 1.45170659,
+      "rawPeakMae": 1.45170659,
+      "overDry": 61,
+      "rawOverDry": 1905
+    },
+    {
+      "family": "cells25",
+      "trial": 2,
+      "mae": 0.00162375,
+      "rawMae": 0.0546045,
+      "peakMae": 1.46386933,
+      "rawPeakMae": 1.46386933,
+      "overDry": 43,
+      "rawOverDry": 1939
+    },
+    {
+      "family": "cells25",
+      "trial": 3,
+      "mae": 0.00210523,
+      "rawMae": 0.05293976,
+      "peakMae": 1.59619588,
+      "rawPeakMae": 1.59619588,
+      "overDry": 39,
+      "rawOverDry": 1861
+    },
+    {
+      "family": "cells25",
+      "trial": 4,
+      "mae": 0.00254081,
+      "rawMae": 0.05583608,
+      "peakMae": 1.10067023,
+      "rawPeakMae": 1.10067023,
+      "overDry": 80,
+      "rawOverDry": 1979
+    },
+    {
+      "family": "cells25",
+      "trial": 5,
+      "mae": 0.00258164,
+      "rawMae": 0.05424915,
+      "peakMae": 1.44725401,
+      "rawPeakMae": 1.44725401,
+      "overDry": 73,
+      "rawOverDry": 1928
+    },
+    {
+      "family": "cells25",
+      "trial": 6,
+      "mae": 0.00128996,
+      "rawMae": 0.05520922,
+      "peakMae": 1.25696661,
+      "rawPeakMae": 1.25696661,
+      "overDry": 37,
+      "rawOverDry": 1965
+    },
+    {
+      "family": "cells25",
+      "trial": 7,
+      "mae": 0.00280603,
+      "rawMae": 0.05325582,
+      "peakMae": 1.36680572,
+      "rawPeakMae": 1.36680572,
+      "overDry": 76,
+      "rawOverDry": 1901
+    },
+    {
+      "family": "cells25",
+      "trial": 8,
+      "mae": 0.0018391,
+      "rawMae": 0.05306061,
+      "peakMae": 1.0916048,
+      "rawPeakMae": 1.0916048,
+      "overDry": 51,
+      "rawOverDry": 1883
+    },
+    {
+      "family": "cells25",
+      "trial": 9,
+      "mae": 0.00214564,
+      "rawMae": 0.05337953,
+      "peakMae": 1.45049864,
+      "rawPeakMae": 1.45049864,
+      "overDry": 64,
+      "rawOverDry": 1891
+    },
+    {
+      "family": "cells25",
+      "trial": 10,
+      "mae": 0.00272203,
+      "rawMae": 0.05429202,
+      "peakMae": 1.39565421,
+      "rawPeakMae": 1.39565421,
+      "overDry": 76,
+      "rawOverDry": 1917
+    },
+    {
+      "family": "cells25",
+      "trial": 11,
+      "mae": 0.00274595,
+      "rawMae": 0.05314933,
+      "peakMae": 1.62248088,
+      "rawPeakMae": 1.62248088,
+      "overDry": 82,
+      "rawOverDry": 1873
+    },
+    {
+      "family": "cells25",
+      "trial": 12,
+      "mae": 0.00226955,
+      "rawMae": 0.0538415,
+      "peakMae": 1.26841757,
+      "rawPeakMae": 1.26841757,
+      "overDry": 71,
+      "rawOverDry": 1911
+    },
+    {
+      "family": "cells25",
+      "trial": 13,
+      "mae": 0.0019282,
+      "rawMae": 0.05198108,
+      "peakMae": 1.23928344,
+      "rawPeakMae": 1.23928344,
+      "overDry": 52,
+      "rawOverDry": 1853
+    },
+    {
+      "family": "cells25",
+      "trial": 14,
+      "mae": 0.00318013,
+      "rawMae": 0.05230147,
+      "peakMae": 1.20439702,
+      "rawPeakMae": 1.20439702,
+      "overDry": 103,
+      "rawOverDry": 1855
+    },
+    {
+      "family": "cells25",
+      "trial": 15,
+      "mae": 0.00315087,
+      "rawMae": 0.05254855,
+      "peakMae": 0.86031334,
+      "rawPeakMae": 0.86031334,
+      "overDry": 102,
+      "rawOverDry": 1852
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 0,
+      "mae": 0.01411203,
+      "rawMae": 0.0606226,
+      "peakMae": 1.14176715,
+      "rawPeakMae": 1.14176715,
+      "overDry": 148,
+      "rawOverDry": 1791
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 1,
+      "mae": 0.01363606,
+      "rawMae": 0.06324134,
+      "peakMae": 1.21357587,
+      "rawPeakMae": 1.21357587,
+      "overDry": 204,
+      "rawOverDry": 1949
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 2,
+      "mae": 0.01558617,
+      "rawMae": 0.06437424,
+      "peakMae": 0.94872014,
+      "rawPeakMae": 0.94872014,
+      "overDry": 218,
+      "rawOverDry": 1910
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 3,
+      "mae": 0.01438691,
+      "rawMae": 0.06323394,
+      "peakMae": 1.6290646,
+      "rawPeakMae": 1.6290646,
+      "overDry": 153,
+      "rawOverDry": 1897
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 4,
+      "mae": 0.00670376,
+      "rawMae": 0.05561299,
+      "peakMae": 0.98128153,
+      "rawPeakMae": 0.98128153,
+      "overDry": 90,
+      "rawOverDry": 1837
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 5,
+      "mae": 0.01259471,
+      "rawMae": 0.06028555,
+      "peakMae": 1.15289445,
+      "rawPeakMae": 1.15289445,
+      "overDry": 152,
+      "rawOverDry": 1850
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 6,
+      "mae": 0.01745501,
+      "rawMae": 0.06615466,
+      "peakMae": 1.02551678,
+      "rawPeakMae": 1.02551678,
+      "overDry": 174,
+      "rawOverDry": 1886
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 7,
+      "mae": 0.01201767,
+      "rawMae": 0.06184731,
+      "peakMae": 1.02404796,
+      "rawPeakMae": 1.02404796,
+      "overDry": 105,
+      "rawOverDry": 1895
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 8,
+      "mae": 0.01302265,
+      "rawMae": 0.06060499,
+      "peakMae": 1.13574149,
+      "rawPeakMae": 1.13574149,
+      "overDry": 197,
+      "rawOverDry": 1869
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 9,
+      "mae": 0.01833178,
+      "rawMae": 0.06575503,
+      "peakMae": 1.08078298,
+      "rawPeakMae": 1.08078298,
+      "overDry": 263,
+      "rawOverDry": 1912
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 10,
+      "mae": 0.01559204,
+      "rawMae": 0.06354639,
+      "peakMae": 1.62423553,
+      "rawPeakMae": 1.62423553,
+      "overDry": 140,
+      "rawOverDry": 1829
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 11,
+      "mae": 0.01662451,
+      "rawMae": 0.0649568,
+      "peakMae": 1.23292752,
+      "rawPeakMae": 1.23292752,
+      "overDry": 201,
+      "rawOverDry": 1901
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 12,
+      "mae": 0.00742447,
+      "rawMae": 0.05978456,
+      "peakMae": 1.13722141,
+      "rawPeakMae": 1.13722141,
+      "overDry": 123,
+      "rawOverDry": 1983
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 13,
+      "mae": 0.01076568,
+      "rawMae": 0.0605876,
+      "peakMae": 1.07928893,
+      "rawPeakMae": 1.07928893,
+      "overDry": 110,
+      "rawOverDry": 1881
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 14,
+      "mae": 0.00910248,
+      "rawMae": 0.0593027,
+      "peakMae": 1.1839957,
+      "rawPeakMae": 1.1839957,
+      "overDry": 120,
+      "rawOverDry": 1899
+    },
+    {
+      "family": "cellsSmall",
+      "trial": 15,
+      "mae": 0.01344585,
+      "rawMae": 0.06355805,
+      "peakMae": 1.48044753,
+      "rawPeakMae": 1.48044753,
+      "overDry": 183,
+      "rawOverDry": 1939
+    },
+    {
+      "family": "cellsWide",
+      "trial": 0,
+      "mae": 0.47013534,
+      "rawMae": 0.98614184,
+      "peakMae": 0.70760535,
+      "rawPeakMae": 0.91348467,
+      "overDry": 60,
+      "rawOverDry": 282
+    },
+    {
+      "family": "cellsWide",
+      "trial": 1,
+      "mae": 0.42709933,
+      "rawMae": 0.832087,
+      "peakMae": 0.64116062,
+      "rawPeakMae": 1.42957422,
+      "overDry": 553,
+      "rawOverDry": 583
+    },
+    {
+      "family": "cellsWide",
+      "trial": 2,
+      "mae": 0.59652498,
+      "rawMae": 1.03354683,
+      "peakMae": 0.75021622,
+      "rawPeakMae": 1.42124721,
+      "overDry": 22,
+      "rawOverDry": 246
+    },
+    {
+      "family": "cellsWide",
+      "trial": 3,
+      "mae": 0.41345017,
+      "rawMae": 0.8253057,
+      "peakMae": 0.59859287,
+      "rawPeakMae": 1.0767688,
+      "overDry": 189,
+      "rawOverDry": 572
+    },
+    {
+      "family": "cellsWide",
+      "trial": 4,
+      "mae": 0.42497041,
+      "rawMae": 1.02782017,
+      "peakMae": 0.74894118,
+      "rawPeakMae": 1.21923501,
+      "overDry": 3,
+      "rawOverDry": 229
+    },
+    {
+      "family": "cellsWide",
+      "trial": 5,
+      "mae": 0.48877852,
+      "rawMae": 0.75420393,
+      "peakMae": 0.82244862,
+      "rawPeakMae": 1.27497658,
+      "overDry": 376,
+      "rawOverDry": 690
+    },
+    {
+      "family": "cellsWide",
+      "trial": 6,
+      "mae": 0.4351201,
+      "rawMae": 0.65984741,
+      "peakMae": 0.66902591,
+      "rawPeakMae": 1.50333655,
+      "overDry": 826,
+      "rawOverDry": 858
+    },
+    {
+      "family": "cellsWide",
+      "trial": 7,
+      "mae": 0.43578329,
+      "rawMae": 0.89939731,
+      "peakMae": 0.41791976,
+      "rawPeakMae": 1.14638035,
+      "overDry": 269,
+      "rawOverDry": 406
+    },
+    {
+      "family": "cellsWide",
+      "trial": 8,
+      "mae": 0.40124872,
+      "rawMae": 0.74619397,
+      "peakMae": 0.58945724,
+      "rawPeakMae": 0.69072347,
+      "overDry": 672,
+      "rawOverDry": 779
+    },
+    {
+      "family": "cellsWide",
+      "trial": 9,
+      "mae": 0.46553457,
+      "rawMae": 0.77346682,
+      "peakMae": 0.67335088,
+      "rawPeakMae": 1.4755788,
+      "overDry": 124,
+      "rawOverDry": 649
+    },
+    {
+      "family": "cellsWide",
+      "trial": 10,
+      "mae": 0.50696918,
+      "rawMae": 0.83515706,
+      "peakMae": 0.91971447,
+      "rawPeakMae": 1.20173539,
+      "overDry": 373,
+      "rawOverDry": 569
+    },
+    {
+      "family": "cellsWide",
+      "trial": 11,
+      "mae": 0.38172949,
+      "rawMae": 0.79435376,
+      "peakMae": 0.51349323,
+      "rawPeakMae": 1.60674254,
+      "overDry": 54,
+      "rawOverDry": 602
+    },
+    {
+      "family": "cellsWide",
+      "trial": 12,
+      "mae": 0.57482028,
+      "rawMae": 0.86760231,
+      "peakMae": 0.70703349,
+      "rawPeakMae": 1.42889172,
+      "overDry": 674,
+      "rawOverDry": 501
+    },
+    {
+      "family": "cellsWide",
+      "trial": 13,
+      "mae": 0.5419544,
+      "rawMae": 0.89532379,
+      "peakMae": 0.6016733,
+      "rawPeakMae": 1.0791264,
+      "overDry": 635,
+      "rawOverDry": 432
+    },
+    {
+      "family": "cellsWide",
+      "trial": 14,
+      "mae": 0.56355327,
+      "rawMae": 0.88598447,
+      "peakMae": 0.70213781,
+      "rawPeakMae": 1.11637561,
+      "overDry": 643,
+      "rawOverDry": 484
+    },
+    {
+      "family": "cellsWide",
+      "trial": 15,
+      "mae": 0.44020283,
+      "rawMae": 0.8640958,
+      "peakMae": 0.72373445,
+      "rawPeakMae": 1.18699652,
+      "overDry": 159,
+      "rawOverDry": 518
+    },
+    {
+      "family": "front",
+      "trial": 0,
+      "mae": 0.11472615,
+      "rawMae": 0.3067232,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 572,
+      "rawOverDry": 1452
+    },
+    {
+      "family": "front",
+      "trial": 1,
+      "mae": 0.38593638,
+      "rawMae": 0.61093385,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 4456,
+      "rawOverDry": 934
+    },
+    {
+      "family": "front",
+      "trial": 2,
+      "mae": 0.62329412,
+      "rawMae": 0.69657156,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 5696,
+      "rawOverDry": 798
+    },
+    {
+      "family": "front",
+      "trial": 3,
+      "mae": 0.20731284,
+      "rawMae": 0.54473917,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 977,
+      "rawOverDry": 1108
+    },
+    {
+      "family": "front",
+      "trial": 4,
+      "mae": 0.1857742,
+      "rawMae": 0.36312982,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2270,
+      "rawOverDry": 1414
+    },
+    {
+      "family": "front",
+      "trial": 5,
+      "mae": 0.27193609,
+      "rawMae": 0.50859492,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 4698,
+      "rawOverDry": 1137
+    },
+    {
+      "family": "front",
+      "trial": 6,
+      "mae": 0.45919214,
+      "rawMae": 0.76634162,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 4721,
+      "rawOverDry": 686
+    },
+    {
+      "family": "front",
+      "trial": 7,
+      "mae": 0.25286526,
+      "rawMae": 0.54832941,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2500,
+      "rawOverDry": 1085
+    },
+    {
+      "family": "front",
+      "trial": 8,
+      "mae": 0.33436351,
+      "rawMae": 0.40071915,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 3784,
+      "rawOverDry": 1280
+    },
+    {
+      "family": "front",
+      "trial": 9,
+      "mae": 0.2495359,
+      "rawMae": 0.42518007,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 3000,
+      "rawOverDry": 1328
+    },
+    {
+      "family": "front",
+      "trial": 10,
+      "mae": 0.36499697,
+      "rawMae": 0.94662255,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 1924,
+      "rawOverDry": 393
+    },
+    {
+      "family": "front",
+      "trial": 11,
+      "mae": 0.10341212,
+      "rawMae": 0.23874839,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 715,
+      "rawOverDry": 1534
+    },
+    {
+      "family": "front",
+      "trial": 12,
+      "mae": 0.42554304,
+      "rawMae": 0.47427105,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 4874,
+      "rawOverDry": 1199
+    },
+    {
+      "family": "front",
+      "trial": 13,
+      "mae": 0.31939688,
+      "rawMae": 0.6248373,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2378,
+      "rawOverDry": 919
+    },
+    {
+      "family": "front",
+      "trial": 14,
+      "mae": 0.29427243,
+      "rawMae": 0.5533884,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2474,
+      "rawOverDry": 1044
+    },
+    {
+      "family": "front",
+      "trial": 15,
+      "mae": 0.14028665,
+      "rawMae": 0.29616285,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 1691,
+      "rawOverDry": 1513
+    },
+    {
+      "family": "steep",
+      "trial": 0,
+      "mae": 0.71596444,
+      "rawMae": 0.69522241,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2087,
+      "rawOverDry": 768
+    },
+    {
+      "family": "steep",
+      "trial": 1,
+      "mae": 0.75802149,
+      "rawMae": 0.73521103,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2014,
+      "rawOverDry": 822
+    },
+    {
+      "family": "steep",
+      "trial": 2,
+      "mae": 0.75627849,
+      "rawMae": 0.74114252,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 1499,
+      "rawOverDry": 721
+    },
+    {
+      "family": "steep",
+      "trial": 3,
+      "mae": 0.60304325,
+      "rawMae": 0.53474245,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 5938,
+      "rawOverDry": 1119
+    },
+    {
+      "family": "steep",
+      "trial": 4,
+      "mae": 0.70901755,
+      "rawMae": 0.69259406,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 1712,
+      "rawOverDry": 799
+    },
+    {
+      "family": "steep",
+      "trial": 5,
+      "mae": 0.60005959,
+      "rawMae": 0.54339911,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 5193,
+      "rawOverDry": 1154
+    },
+    {
+      "family": "steep",
+      "trial": 6,
+      "mae": 0.53026546,
+      "rawMae": 0.48321459,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 3919,
+      "rawOverDry": 1172
+    },
+    {
+      "family": "steep",
+      "trial": 7,
+      "mae": 0.72175963,
+      "rawMae": 0.70504603,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 1666,
+      "rawOverDry": 744
+    },
+    {
+      "family": "steep",
+      "trial": 8,
+      "mae": 0.64232699,
+      "rawMae": 0.61444683,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2750,
+      "rawOverDry": 1002
+    },
+    {
+      "family": "steep",
+      "trial": 9,
+      "mae": 0.6970098,
+      "rawMae": 0.68477769,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 1550,
+      "rawOverDry": 794
+    },
+    {
+      "family": "steep",
+      "trial": 10,
+      "mae": 0.79562201,
+      "rawMae": 0.78534136,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 1247,
+      "rawOverDry": 644
+    },
+    {
+      "family": "steep",
+      "trial": 11,
+      "mae": 0.64687605,
+      "rawMae": 0.6260981,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2184,
+      "rawOverDry": 954
+    },
+    {
+      "family": "steep",
+      "trial": 12,
+      "mae": 0.73474222,
+      "rawMae": 0.72314451,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 1347,
+      "rawOverDry": 748
+    },
+    {
+      "family": "steep",
+      "trial": 13,
+      "mae": 0.48390927,
+      "rawMae": 0.46564444,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 2480,
+      "rawOverDry": 1234
+    },
+    {
+      "family": "steep",
+      "trial": 14,
+      "mae": 0.49070705,
+      "rawMae": 0.46024764,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 3298,
+      "rawOverDry": 1209
+    },
+    {
+      "family": "steep",
+      "trial": 15,
+      "mae": 0.79348806,
+      "rawMae": 0.78135312,
+      "peakMae": null,
+      "rawPeakMae": null,
+      "overDry": 1431,
+      "rawOverDry": 663
+    }
+  ]
+}

@@ -1,0 +1,4000 @@
+{
+  "scope": "In-process paired synthetic check, all stations available",
+  "seed": 530674868,
+  "rows": [
+    {
+      "mode": "supply",
+      "trial": 0,
+      "noisePct": 100,
+      "world": "6e9b2a6e68268901604a0f7a3440fd3d7c86167c5295d14d2fda91ddd0830ac1",
+      "estimated": 100,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 2,
+      "steps": 4,
+      "channels": 35172,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 0,
+      "noisePct": 150,
+      "world": "6e9b2a6e68268901604a0f7a3440fd3d7c86167c5295d14d2fda91ddd0830ac1",
+      "estimated": 150,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 2,
+      "steps": 5,
+      "channels": 62737,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 0,
+      "noisePct": 200,
+      "world": "6e9b2a6e68268901604a0f7a3440fd3d7c86167c5295d14d2fda91ddd0830ac1",
+      "estimated": 200,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 25,
+      "steps": 28,
+      "channels": 65132,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 1,
+      "noisePct": 100,
+      "world": "2b123418e5d7f3e76866ab5999fe2097802b2b6409a778e935e289c8e791a66a",
+      "estimated": 100,
+      "truth": [
+        6285
+      ],
+      "found": [
+        6285
+      ],
+      "status": "located",
+      "visits": 2,
+      "steps": 4,
+      "channels": 35278,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 1,
+      "noisePct": 150,
+      "world": "2b123418e5d7f3e76866ab5999fe2097802b2b6409a778e935e289c8e791a66a",
+      "estimated": 150,
+      "truth": [
+        6285
+      ],
+      "found": [
+        6285
+      ],
+      "status": "located",
+      "visits": 2,
+      "steps": 5,
+      "channels": 62758,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 1,
+      "noisePct": 200,
+      "world": "2b123418e5d7f3e76866ab5999fe2097802b2b6409a778e935e289c8e791a66a",
+      "estimated": 200,
+      "truth": [
+        6285
+      ],
+      "found": [
+        6285
+      ],
+      "status": "located",
+      "visits": 10,
+      "steps": 13,
+      "channels": 65155,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 2,
+      "noisePct": 100,
+      "world": "6446736ec69902506ae7a8d2805652c5f45093e552319c33a4bdcfcfddbb8eda",
+      "estimated": 100,
+      "truth": [
+        25037,
+        53956
+      ],
+      "found": [
+        25037,
+        53956
+      ],
+      "status": "located",
+      "visits": 3,
+      "steps": 6,
+      "channels": 35161,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 2,
+      "noisePct": 150,
+      "world": "6446736ec69902506ae7a8d2805652c5f45093e552319c33a4bdcfcfddbb8eda",
+      "estimated": 150,
+      "truth": [
+        25037,
+        53956
+      ],
+      "found": [
+        25037,
+        53956
+      ],
+      "status": "located",
+      "visits": 4,
+      "steps": 7,
+      "channels": 62748,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 2,
+      "noisePct": 200,
+      "world": "6446736ec69902506ae7a8d2805652c5f45093e552319c33a4bdcfcfddbb8eda",
+      "estimated": 200,
+      "truth": [
+        25037,
+        53956
+      ],
+      "found": [
+        25037,
+        53956
+      ],
+      "status": "located",
+      "visits": 13,
+      "steps": 16,
+      "channels": 65149,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 3,
+      "noisePct": 100,
+      "world": "80fa73323d750a09998852b649c1d5aa7baa79aa3f5d4179dfa968d9cf0a7a67",
+      "estimated": 100,
+      "truth": [
+        40707,
+        46012,
+        48371
+      ],
+      "found": [
+        40707,
+        46012,
+        48371
+      ],
+      "status": "located",
+      "visits": 4,
+      "steps": 7,
+      "channels": 35257,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 3,
+      "noisePct": 150,
+      "world": "80fa73323d750a09998852b649c1d5aa7baa79aa3f5d4179dfa968d9cf0a7a67",
+      "estimated": 150,
+      "truth": [
+        40707,
+        46012,
+        48371
+      ],
+      "found": [
+        40707,
+        46012,
+        48371
+      ],
+      "status": "located",
+      "visits": 6,
+      "steps": 9,
+      "channels": 62756,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 3,
+      "noisePct": 200,
+      "world": "80fa73323d750a09998852b649c1d5aa7baa79aa3f5d4179dfa968d9cf0a7a67",
+      "estimated": 200,
+      "truth": [
+        40707,
+        46012,
+        48371
+      ],
+      "found": [
+        40707,
+        46012,
+        48371
+      ],
+      "status": "located",
+      "visits": 24,
+      "steps": 27,
+      "channels": 65236,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 4,
+      "noisePct": 100,
+      "world": "caa9b1e5a5c19fdb3d0ad3a04745ffa7b24371f10aa704e2f8da235a55df5c6e",
+      "estimated": 100,
+      "truth": [
+        1246,
+        18485,
+        30357,
+        42571
+      ],
+      "found": [
+        1246,
+        18485,
+        30357,
+        42571
+      ],
+      "status": "located",
+      "visits": 6,
+      "steps": 9,
+      "channels": 35344,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 4,
+      "noisePct": 150,
+      "world": "caa9b1e5a5c19fdb3d0ad3a04745ffa7b24371f10aa704e2f8da235a55df5c6e",
+      "estimated": 150,
+      "truth": [
+        1246,
+        18485,
+        30357,
+        42571
+      ],
+      "found": [
+        1246,
+        18485,
+        30357,
+        42571
+      ],
+      "status": "located",
+      "visits": 9,
+      "steps": 12,
+      "channels": 62756,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 4,
+      "noisePct": 200,
+      "world": "caa9b1e5a5c19fdb3d0ad3a04745ffa7b24371f10aa704e2f8da235a55df5c6e",
+      "estimated": 200,
+      "truth": [
+        1246,
+        18485,
+        30357,
+        42571
+      ],
+      "found": [
+        1246,
+        18485,
+        30357,
+        42571
+      ],
+      "status": "located",
+      "visits": 28,
+      "steps": 31,
+      "channels": 65177,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 5,
+      "noisePct": 100,
+      "world": "1113a33031dd3b9d53f4e3db2201d990a8bae1451de31265ee07ca3f289606c5",
+      "estimated": 100,
+      "truth": [
+        1505,
+        12460,
+        15016,
+        43241,
+        59345,
+        61630
+      ],
+      "found": [
+        1505,
+        12460,
+        15016,
+        43241,
+        59345,
+        61630
+      ],
+      "status": "located",
+      "visits": 7,
+      "steps": 10,
+      "channels": 35280,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 5,
+      "noisePct": 150,
+      "world": "1113a33031dd3b9d53f4e3db2201d990a8bae1451de31265ee07ca3f289606c5",
+      "estimated": 150,
+      "truth": [
+        1505,
+        12460,
+        15016,
+        43241,
+        59345,
+        61630
+      ],
+      "found": [
+        1505,
+        12460,
+        15016,
+        43241,
+        59345,
+        61630
+      ],
+      "status": "located",
+      "visits": 16,
+      "steps": 19,
+      "channels": 62752,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 5,
+      "noisePct": 200,
+      "world": "1113a33031dd3b9d53f4e3db2201d990a8bae1451de31265ee07ca3f289606c5",
+      "estimated": 200,
+      "truth": [
+        1505,
+        12460,
+        15016,
+        43241,
+        59345,
+        61630
+      ],
+      "found": [
+        1505,
+        12460,
+        15016,
+        43241,
+        59345,
+        61630
+      ],
+      "status": "located",
+      "visits": 26,
+      "steps": 29,
+      "channels": 65208,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 6,
+      "noisePct": 100,
+      "world": "824b5798b03709530dbcf15bd111472356826488e5c713c7a2a1664353f5e7ac",
+      "estimated": 100,
+      "truth": [
+        1208,
+        2510,
+        7266,
+        11147,
+        15613,
+        17788,
+        39155,
+        40251,
+        44172
+      ],
+      "found": [
+        1208,
+        2510,
+        7266,
+        11147,
+        15613,
+        17788,
+        39155,
+        40251,
+        44172
+      ],
+      "status": "located",
+      "visits": 13,
+      "steps": 16,
+      "channels": 35249,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 6,
+      "noisePct": 150,
+      "world": "824b5798b03709530dbcf15bd111472356826488e5c713c7a2a1664353f5e7ac",
+      "estimated": 150,
+      "truth": [
+        1208,
+        2510,
+        7266,
+        11147,
+        15613,
+        17788,
+        39155,
+        40251,
+        44172
+      ],
+      "found": [
+        1208,
+        2510,
+        7266,
+        11147,
+        15613,
+        17788,
+        39155,
+        40251,
+        44172
+      ],
+      "status": "located",
+      "visits": 18,
+      "steps": 21,
+      "channels": 62755,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 6,
+      "noisePct": 200,
+      "world": "824b5798b03709530dbcf15bd111472356826488e5c713c7a2a1664353f5e7ac",
+      "estimated": 200,
+      "truth": [
+        1208,
+        2510,
+        7266,
+        11147,
+        15613,
+        17788,
+        39155,
+        40251,
+        44172
+      ],
+      "found": [
+        1208,
+        2510,
+        7266,
+        11147,
+        15613,
+        17788,
+        39155,
+        40251,
+        44172
+      ],
+      "status": "located",
+      "visits": 32,
+      "steps": 35,
+      "channels": 65136,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 7,
+      "noisePct": 100,
+      "world": "8830a8f082d8c8b1c791c32f288dd9310d5c2c8e0d1a19346f173f8de73e98dd",
+      "estimated": 100,
+      "truth": [
+        1066,
+        5839,
+        7077,
+        14302,
+        15357,
+        16335,
+        17233,
+        24809,
+        40180,
+        40840,
+        54291,
+        59207
+      ],
+      "found": [
+        1066,
+        5839,
+        7077,
+        14302,
+        15357,
+        16335,
+        17233,
+        24809,
+        40180,
+        40840,
+        54291,
+        59207
+      ],
+      "status": "located",
+      "visits": 18,
+      "steps": 21,
+      "channels": 35332,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 7,
+      "noisePct": 150,
+      "world": "8830a8f082d8c8b1c791c32f288dd9310d5c2c8e0d1a19346f173f8de73e98dd",
+      "estimated": 150,
+      "truth": [
+        1066,
+        5839,
+        7077,
+        14302,
+        15357,
+        16335,
+        17233,
+        24809,
+        40180,
+        40840,
+        54291,
+        59207
+      ],
+      "found": [
+        1066,
+        5839,
+        7077,
+        14302,
+        15357,
+        16335,
+        17233,
+        24809,
+        40180,
+        40840,
+        54291,
+        59207
+      ],
+      "status": "located",
+      "visits": 29,
+      "steps": 32,
+      "channels": 62751,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 7,
+      "noisePct": 200,
+      "world": "8830a8f082d8c8b1c791c32f288dd9310d5c2c8e0d1a19346f173f8de73e98dd",
+      "estimated": 200,
+      "truth": [
+        1066,
+        5839,
+        7077,
+        14302,
+        15357,
+        16335,
+        17233,
+        24809,
+        40180,
+        40840,
+        54291,
+        59207
+      ],
+      "found": [
+        1066,
+        5839,
+        7077,
+        14302,
+        15357,
+        16335,
+        17233,
+        24809,
+        40180,
+        40840,
+        54291,
+        59207
+      ],
+      "status": "uncertain",
+      "visits": 50,
+      "steps": 53,
+      "channels": 65266,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "supply",
+      "trial": 8,
+      "noisePct": 100,
+      "world": "6e9b2a6e68268901604a0f7a3440fd3d7c86167c5295d14d2fda91ddd0830ac1",
+      "estimated": 100,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 2,
+      "steps": 4,
+      "channels": 35253,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 8,
+      "noisePct": 150,
+      "world": "6e9b2a6e68268901604a0f7a3440fd3d7c86167c5295d14d2fda91ddd0830ac1",
+      "estimated": 150,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 2,
+      "steps": 5,
+      "channels": 62762,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 8,
+      "noisePct": 200,
+      "world": "6e9b2a6e68268901604a0f7a3440fd3d7c86167c5295d14d2fda91ddd0830ac1",
+      "estimated": 200,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 11,
+      "steps": 14,
+      "channels": 65226,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 9,
+      "noisePct": 100,
+      "world": "9082f2e1835a925dfe8f05fc5cec63f6c022593196bfae511c4b84fec48d54e2",
+      "estimated": 100,
+      "truth": [
+        57312
+      ],
+      "found": [
+        57312
+      ],
+      "status": "located",
+      "visits": 2,
+      "steps": 4,
+      "channels": 35301,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 9,
+      "noisePct": 150,
+      "world": "9082f2e1835a925dfe8f05fc5cec63f6c022593196bfae511c4b84fec48d54e2",
+      "estimated": 150,
+      "truth": [
+        57312
+      ],
+      "found": [
+        57312
+      ],
+      "status": "located",
+      "visits": 3,
+      "steps": 6,
+      "channels": 62748,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 9,
+      "noisePct": 200,
+      "world": "9082f2e1835a925dfe8f05fc5cec63f6c022593196bfae511c4b84fec48d54e2",
+      "estimated": 200,
+      "truth": [
+        57312
+      ],
+      "found": [
+        57312
+      ],
+      "status": "located",
+      "visits": 19,
+      "steps": 22,
+      "channels": 65261,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 10,
+      "noisePct": 100,
+      "world": "d719de50f853e0792febffb951f0db025c2f81ba48f696d58ada5021542f58ff",
+      "estimated": 100,
+      "truth": [
+        50673,
+        51582
+      ],
+      "found": [
+        50673,
+        51582
+      ],
+      "status": "located",
+      "visits": 3,
+      "steps": 6,
+      "channels": 35227,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 10,
+      "noisePct": 150,
+      "world": "d719de50f853e0792febffb951f0db025c2f81ba48f696d58ada5021542f58ff",
+      "estimated": 150,
+      "truth": [
+        50673,
+        51582
+      ],
+      "found": [
+        50673,
+        51582
+      ],
+      "status": "located",
+      "visits": 4,
+      "steps": 7,
+      "channels": 62743,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 10,
+      "noisePct": 200,
+      "world": "d719de50f853e0792febffb951f0db025c2f81ba48f696d58ada5021542f58ff",
+      "estimated": 200,
+      "truth": [
+        50673,
+        51582
+      ],
+      "found": [
+        50673,
+        51582
+      ],
+      "status": "located",
+      "visits": 13,
+      "steps": 16,
+      "channels": 65192,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 11,
+      "noisePct": 100,
+      "world": "e180c1ee9ea700b97b8f42143c32071e8384aada9f0b23add01024cc032253ab",
+      "estimated": 100,
+      "truth": [
+        25256,
+        26322,
+        61530
+      ],
+      "found": [
+        25256,
+        26322,
+        61530
+      ],
+      "status": "located",
+      "visits": 4,
+      "steps": 7,
+      "channels": 35218,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 11,
+      "noisePct": 150,
+      "world": "e180c1ee9ea700b97b8f42143c32071e8384aada9f0b23add01024cc032253ab",
+      "estimated": 150,
+      "truth": [
+        25256,
+        26322,
+        61530
+      ],
+      "found": [
+        25256,
+        26322,
+        61530
+      ],
+      "status": "located",
+      "visits": 7,
+      "steps": 10,
+      "channels": 62760,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 11,
+      "noisePct": 200,
+      "world": "e180c1ee9ea700b97b8f42143c32071e8384aada9f0b23add01024cc032253ab",
+      "estimated": 200,
+      "truth": [
+        25256,
+        26322,
+        61530
+      ],
+      "found": [
+        25256,
+        26322,
+        61530
+      ],
+      "status": "located",
+      "visits": 25,
+      "steps": 28,
+      "channels": 65116,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 12,
+      "noisePct": 100,
+      "world": "09b26e368411e4149a88fdae108985c18f2de5b71b2cf3b2a50243de999f62c5",
+      "estimated": 100,
+      "truth": [
+        9167,
+        14509,
+        22094,
+        53156
+      ],
+      "found": [
+        9167,
+        14509,
+        22094,
+        53156
+      ],
+      "status": "located",
+      "visits": 5,
+      "steps": 8,
+      "channels": 35230,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 12,
+      "noisePct": 150,
+      "world": "09b26e368411e4149a88fdae108985c18f2de5b71b2cf3b2a50243de999f62c5",
+      "estimated": 150,
+      "truth": [
+        9167,
+        14509,
+        22094,
+        53156
+      ],
+      "found": [
+        9167,
+        14509,
+        22094,
+        53156
+      ],
+      "status": "located",
+      "visits": 10,
+      "steps": 13,
+      "channels": 62733,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 12,
+      "noisePct": 200,
+      "world": "09b26e368411e4149a88fdae108985c18f2de5b71b2cf3b2a50243de999f62c5",
+      "estimated": 200,
+      "truth": [
+        9167,
+        14509,
+        22094,
+        53156
+      ],
+      "found": [
+        9167,
+        14509,
+        22094,
+        53156
+      ],
+      "status": "located",
+      "visits": 19,
+      "steps": 22,
+      "channels": 65158,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 13,
+      "noisePct": 100,
+      "world": "a92cd30ea8cddb2fed9d469aa942b3d59bf8a55fa28e75455e8d05d5d611a274",
+      "estimated": 100,
+      "truth": [
+        6568,
+        13309,
+        26397,
+        38393,
+        44626,
+        55266
+      ],
+      "found": [
+        6568,
+        13309,
+        26397,
+        38393,
+        44626,
+        55266
+      ],
+      "status": "located",
+      "visits": 9,
+      "steps": 12,
+      "channels": 35247,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 13,
+      "noisePct": 150,
+      "world": "a92cd30ea8cddb2fed9d469aa942b3d59bf8a55fa28e75455e8d05d5d611a274",
+      "estimated": 150,
+      "truth": [
+        6568,
+        13309,
+        26397,
+        38393,
+        44626,
+        55266
+      ],
+      "found": [
+        6568,
+        13309,
+        26397,
+        38393,
+        44626,
+        55266
+      ],
+      "status": "located",
+      "visits": 13,
+      "steps": 16,
+      "channels": 62749,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 13,
+      "noisePct": 200,
+      "world": "a92cd30ea8cddb2fed9d469aa942b3d59bf8a55fa28e75455e8d05d5d611a274",
+      "estimated": 200,
+      "truth": [
+        6568,
+        13309,
+        26397,
+        38393,
+        44626,
+        55266
+      ],
+      "found": [
+        6568,
+        13309,
+        26397,
+        38393,
+        44626,
+        55266
+      ],
+      "status": "located",
+      "visits": 25,
+      "steps": 28,
+      "channels": 65120,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 14,
+      "noisePct": 100,
+      "world": "ef50cd9fa07e5e8c641212726a90cc7e3a082d08926428c112a0673c67f641d3",
+      "estimated": 100,
+      "truth": [
+        378,
+        8129,
+        9845,
+        15118,
+        16777,
+        21196,
+        45423,
+        53964,
+        56772
+      ],
+      "found": [
+        378,
+        8129,
+        9845,
+        15118,
+        16777,
+        21196,
+        45423,
+        53964,
+        56772
+      ],
+      "status": "located",
+      "visits": 11,
+      "steps": 14,
+      "channels": 35259,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 14,
+      "noisePct": 150,
+      "world": "ef50cd9fa07e5e8c641212726a90cc7e3a082d08926428c112a0673c67f641d3",
+      "estimated": 150,
+      "truth": [
+        378,
+        8129,
+        9845,
+        15118,
+        16777,
+        21196,
+        45423,
+        53964,
+        56772
+      ],
+      "found": [
+        378,
+        8129,
+        9845,
+        15118,
+        16777,
+        21196,
+        45423,
+        53964,
+        56772
+      ],
+      "status": "located",
+      "visits": 20,
+      "steps": 23,
+      "channels": 62756,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 14,
+      "noisePct": 200,
+      "world": "ef50cd9fa07e5e8c641212726a90cc7e3a082d08926428c112a0673c67f641d3",
+      "estimated": 200,
+      "truth": [
+        378,
+        8129,
+        9845,
+        15118,
+        16777,
+        21196,
+        45423,
+        53964,
+        56772
+      ],
+      "found": [
+        378,
+        8129,
+        9845,
+        15118,
+        16777,
+        21196,
+        45423,
+        53964,
+        56772
+      ],
+      "status": "located",
+      "visits": 36,
+      "steps": 39,
+      "channels": 65156,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 15,
+      "noisePct": 100,
+      "world": "dd7cda89dc556c0534678a6d5ce922fbc6e14879cf2409e7bc18788daf0c74b4",
+      "estimated": 100,
+      "truth": [
+        567,
+        2443,
+        6406,
+        14116,
+        15805,
+        16490,
+        22701,
+        30189,
+        30934,
+        34544,
+        45107,
+        59710
+      ],
+      "found": [
+        567,
+        2443,
+        6406,
+        14116,
+        15805,
+        16490,
+        22701,
+        30189,
+        30934,
+        34544,
+        45107,
+        59710
+      ],
+      "status": "located",
+      "visits": 16,
+      "steps": 19,
+      "channels": 35267,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 15,
+      "noisePct": 150,
+      "world": "dd7cda89dc556c0534678a6d5ce922fbc6e14879cf2409e7bc18788daf0c74b4",
+      "estimated": 150,
+      "truth": [
+        567,
+        2443,
+        6406,
+        14116,
+        15805,
+        16490,
+        22701,
+        30189,
+        30934,
+        34544,
+        45107,
+        59710
+      ],
+      "found": [
+        567,
+        2443,
+        6406,
+        14116,
+        15805,
+        16490,
+        22701,
+        30189,
+        30934,
+        34544,
+        45107,
+        59710
+      ],
+      "status": "located",
+      "visits": 26,
+      "steps": 29,
+      "channels": 62755,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 15,
+      "noisePct": 200,
+      "world": "dd7cda89dc556c0534678a6d5ce922fbc6e14879cf2409e7bc18788daf0c74b4",
+      "estimated": 200,
+      "truth": [
+        567,
+        2443,
+        6406,
+        14116,
+        15805,
+        16490,
+        22701,
+        30189,
+        30934,
+        34544,
+        45107,
+        59710
+      ],
+      "found": [
+        567,
+        2443,
+        6406,
+        14116,
+        15805,
+        16490,
+        22701,
+        30189,
+        30934,
+        34544,
+        45107,
+        59710
+      ],
+      "status": "located",
+      "visits": 52,
+      "steps": 55,
+      "channels": 65190,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 16,
+      "noisePct": 100,
+      "world": "6e9b2a6e68268901604a0f7a3440fd3d7c86167c5295d14d2fda91ddd0830ac1",
+      "estimated": 100,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 2,
+      "steps": 4,
+      "channels": 35258,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 16,
+      "noisePct": 150,
+      "world": "6e9b2a6e68268901604a0f7a3440fd3d7c86167c5295d14d2fda91ddd0830ac1",
+      "estimated": 150,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 3,
+      "steps": 6,
+      "channels": 62748,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 16,
+      "noisePct": 200,
+      "world": "6e9b2a6e68268901604a0f7a3440fd3d7c86167c5295d14d2fda91ddd0830ac1",
+      "estimated": 200,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 19,
+      "steps": 22,
+      "channels": 65163,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 17,
+      "noisePct": 100,
+      "world": "e50e3b8e8315862d85c7810702f8306058c1ecbce8137553a6917f16483372e3",
+      "estimated": 100,
+      "truth": [
+        18576
+      ],
+      "found": [
+        18576
+      ],
+      "status": "located",
+      "visits": 2,
+      "steps": 4,
+      "channels": 35178,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 17,
+      "noisePct": 150,
+      "world": "e50e3b8e8315862d85c7810702f8306058c1ecbce8137553a6917f16483372e3",
+      "estimated": 150,
+      "truth": [
+        18576
+      ],
+      "found": [
+        18576
+      ],
+      "status": "located",
+      "visits": 3,
+      "steps": 6,
+      "channels": 62750,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 17,
+      "noisePct": 200,
+      "world": "e50e3b8e8315862d85c7810702f8306058c1ecbce8137553a6917f16483372e3",
+      "estimated": 200,
+      "truth": [
+        18576
+      ],
+      "found": [
+        18576
+      ],
+      "status": "located",
+      "visits": 11,
+      "steps": 14,
+      "channels": 65193,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 18,
+      "noisePct": 100,
+      "world": "0500d95b4eadb7727c944c0bc72e0c68f18288d81964d1e7b00419d576a71fdd",
+      "estimated": 100,
+      "truth": [
+        30486,
+        35390
+      ],
+      "found": [
+        30486,
+        35390
+      ],
+      "status": "located",
+      "visits": 3,
+      "steps": 6,
+      "channels": 35176,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 18,
+      "noisePct": 150,
+      "world": "0500d95b4eadb7727c944c0bc72e0c68f18288d81964d1e7b00419d576a71fdd",
+      "estimated": 150,
+      "truth": [
+        30486,
+        35390
+      ],
+      "found": [
+        30486,
+        35390
+      ],
+      "status": "located",
+      "visits": 4,
+      "steps": 7,
+      "channels": 62752,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 18,
+      "noisePct": 200,
+      "world": "0500d95b4eadb7727c944c0bc72e0c68f18288d81964d1e7b00419d576a71fdd",
+      "estimated": 200,
+      "truth": [
+        30486,
+        35390
+      ],
+      "found": [
+        30486,
+        35390
+      ],
+      "status": "located",
+      "visits": 27,
+      "steps": 30,
+      "channels": 65207,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 19,
+      "noisePct": 100,
+      "world": "d8048b37c20a6dba54eacbfc7904ce6724b2ee08dce21d4cf7580cbab97c1441",
+      "estimated": 100,
+      "truth": [
+        15871,
+        31215,
+        40712
+      ],
+      "found": [
+        15871,
+        31215,
+        40712
+      ],
+      "status": "located",
+      "visits": 4,
+      "steps": 7,
+      "channels": 35264,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 19,
+      "noisePct": 150,
+      "world": "d8048b37c20a6dba54eacbfc7904ce6724b2ee08dce21d4cf7580cbab97c1441",
+      "estimated": 150,
+      "truth": [
+        15871,
+        31215,
+        40712
+      ],
+      "found": [
+        15871,
+        31215,
+        40712
+      ],
+      "status": "located",
+      "visits": 7,
+      "steps": 10,
+      "channels": 62759,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 19,
+      "noisePct": 200,
+      "world": "d8048b37c20a6dba54eacbfc7904ce6724b2ee08dce21d4cf7580cbab97c1441",
+      "estimated": 200,
+      "truth": [
+        15871,
+        31215,
+        40712
+      ],
+      "found": [
+        15871,
+        31215,
+        40712
+      ],
+      "status": "located",
+      "visits": 23,
+      "steps": 26,
+      "channels": 65157,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 20,
+      "noisePct": 100,
+      "world": "0d3fcf280b8c64710f482ffa13ed2f97fd670b167940f766d12e75372ab4466f",
+      "estimated": 100,
+      "truth": [
+        16399,
+        35151,
+        41583,
+        49137
+      ],
+      "found": [
+        16399,
+        35151,
+        41583,
+        49137
+      ],
+      "status": "located",
+      "visits": 6,
+      "steps": 9,
+      "channels": 35109,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 20,
+      "noisePct": 150,
+      "world": "0d3fcf280b8c64710f482ffa13ed2f97fd670b167940f766d12e75372ab4466f",
+      "estimated": 150,
+      "truth": [
+        16399,
+        35151,
+        41583,
+        49137
+      ],
+      "found": [
+        16399,
+        35151,
+        41583,
+        49137
+      ],
+      "status": "located",
+      "visits": 11,
+      "steps": 14,
+      "channels": 62738,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 20,
+      "noisePct": 200,
+      "world": "0d3fcf280b8c64710f482ffa13ed2f97fd670b167940f766d12e75372ab4466f",
+      "estimated": 200,
+      "truth": [
+        16399,
+        35151,
+        41583,
+        49137
+      ],
+      "found": [
+        16399,
+        35151,
+        41583,
+        49137
+      ],
+      "status": "located",
+      "visits": 20,
+      "steps": 23,
+      "channels": 65105,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 21,
+      "noisePct": 100,
+      "world": "aced0073450a5bb2df4e734eda872a377fc5373ce7fd47b065d33a098f218450",
+      "estimated": 100,
+      "truth": [
+        7769,
+        35706,
+        41286,
+        51442,
+        59807,
+        59882
+      ],
+      "found": [
+        7769,
+        35706,
+        41286,
+        51442,
+        59807,
+        59882
+      ],
+      "status": "located",
+      "visits": 7,
+      "steps": 10,
+      "channels": 35292,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 21,
+      "noisePct": 150,
+      "world": "aced0073450a5bb2df4e734eda872a377fc5373ce7fd47b065d33a098f218450",
+      "estimated": 150,
+      "truth": [
+        7769,
+        35706,
+        41286,
+        51442,
+        59807,
+        59882
+      ],
+      "found": [
+        7769,
+        35706,
+        41286,
+        51442,
+        59807,
+        59882
+      ],
+      "status": "located",
+      "visits": 14,
+      "steps": 17,
+      "channels": 62763,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 21,
+      "noisePct": 200,
+      "world": "aced0073450a5bb2df4e734eda872a377fc5373ce7fd47b065d33a098f218450",
+      "estimated": 200,
+      "truth": [
+        7769,
+        35706,
+        41286,
+        51442,
+        59807,
+        59882
+      ],
+      "found": [
+        7769,
+        35706,
+        41286,
+        51442,
+        59807,
+        59882
+      ],
+      "status": "located",
+      "visits": 22,
+      "steps": 25,
+      "channels": 65173,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 22,
+      "noisePct": 100,
+      "world": "a8fdce2641111afa06f3caeb7780656ec524cd7fc7190dc72aec1779c893fac4",
+      "estimated": 100,
+      "truth": [
+        14789,
+        15799,
+        21297,
+        33405,
+        38749,
+        43280,
+        43585,
+        56642,
+        60641
+      ],
+      "found": [
+        14789,
+        15799,
+        21297,
+        33405,
+        38749,
+        43280,
+        43585,
+        56642,
+        60641
+      ],
+      "status": "located",
+      "visits": 13,
+      "steps": 16,
+      "channels": 35369,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 22,
+      "noisePct": 150,
+      "world": "a8fdce2641111afa06f3caeb7780656ec524cd7fc7190dc72aec1779c893fac4",
+      "estimated": 150,
+      "truth": [
+        14789,
+        15799,
+        21297,
+        33405,
+        38749,
+        43280,
+        43585,
+        56642,
+        60641
+      ],
+      "found": [
+        14789,
+        15799,
+        21297,
+        33405,
+        38749,
+        43280,
+        43585,
+        56642,
+        60641
+      ],
+      "status": "located",
+      "visits": 19,
+      "steps": 22,
+      "channels": 62773,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 22,
+      "noisePct": 200,
+      "world": "a8fdce2641111afa06f3caeb7780656ec524cd7fc7190dc72aec1779c893fac4",
+      "estimated": 200,
+      "truth": [
+        14789,
+        15799,
+        21297,
+        33405,
+        38749,
+        43280,
+        43585,
+        56642,
+        60641
+      ],
+      "found": [
+        14789,
+        15799,
+        21297,
+        33405,
+        38749,
+        43280,
+        43585,
+        56642,
+        60641
+      ],
+      "status": "uncertain",
+      "visits": 42,
+      "steps": 45,
+      "channels": 65190,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "supply",
+      "trial": 23,
+      "noisePct": 100,
+      "world": "64300d5784f115c4e0bc37557a5b06cf26ef011f99d60a33f61940a8c5bb167b",
+      "estimated": 100,
+      "truth": [
+        6904,
+        7847,
+        14176,
+        15001,
+        17459,
+        21579,
+        31031,
+        35321,
+        41415,
+        45466,
+        57910,
+        61711
+      ],
+      "found": [
+        6904,
+        7847,
+        14176,
+        15001,
+        17459,
+        21579,
+        31031,
+        35321,
+        41415,
+        45466,
+        57910,
+        61711
+      ],
+      "status": "located",
+      "visits": 14,
+      "steps": 17,
+      "channels": 35205,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 23,
+      "noisePct": 150,
+      "world": "64300d5784f115c4e0bc37557a5b06cf26ef011f99d60a33f61940a8c5bb167b",
+      "estimated": 150,
+      "truth": [
+        6904,
+        7847,
+        14176,
+        15001,
+        17459,
+        21579,
+        31031,
+        35321,
+        41415,
+        45466,
+        57910,
+        61711
+      ],
+      "found": [
+        6904,
+        7847,
+        14176,
+        15001,
+        17459,
+        21579,
+        31031,
+        35321,
+        41415,
+        45466,
+        57910,
+        61711
+      ],
+      "status": "located",
+      "visits": 29,
+      "steps": 32,
+      "channels": 62763,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "supply",
+      "trial": 23,
+      "noisePct": 200,
+      "world": "64300d5784f115c4e0bc37557a5b06cf26ef011f99d60a33f61940a8c5bb167b",
+      "estimated": 200,
+      "truth": [
+        6904,
+        7847,
+        14176,
+        15001,
+        17459,
+        21579,
+        31031,
+        35321,
+        41415,
+        45466,
+        57910,
+        61711
+      ],
+      "found": [
+        6904,
+        7847,
+        14176,
+        15001,
+        17459,
+        21579,
+        31031,
+        35321,
+        41415,
+        45466,
+        57910,
+        61711
+      ],
+      "status": "located",
+      "visits": 47,
+      "steps": 50,
+      "channels": 65244,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 0,
+      "noisePct": 100,
+      "world": "77a48578666c877ec14eb4ff5285b6678cd3efb6eb99010a07757aa0c517ea24",
+      "estimated": 100,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 2,
+      "steps": 5,
+      "channels": 78474,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 0,
+      "noisePct": 150,
+      "world": "77a48578666c877ec14eb4ff5285b6678cd3efb6eb99010a07757aa0c517ea24",
+      "estimated": 150,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 4,
+      "steps": 7,
+      "channels": 135626,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 0,
+      "noisePct": 200,
+      "world": "77a48578666c877ec14eb4ff5285b6678cd3efb6eb99010a07757aa0c517ea24",
+      "estimated": 200,
+      "truth": [],
+      "found": [],
+      "status": "uncertain",
+      "visits": 47,
+      "steps": 50,
+      "channels": 144874,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 1,
+      "noisePct": 100,
+      "world": "0bf7cb374aff27a303bc2bd1a14a3efc26b15848474c29491f480720785b0a14",
+      "estimated": 100,
+      "truth": [
+        101780
+      ],
+      "found": [
+        101780
+      ],
+      "status": "located",
+      "visits": 2,
+      "steps": 5,
+      "channels": 78761,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 1,
+      "noisePct": 150,
+      "world": "0bf7cb374aff27a303bc2bd1a14a3efc26b15848474c29491f480720785b0a14",
+      "estimated": 150,
+      "truth": [
+        101780
+      ],
+      "found": [
+        101780
+      ],
+      "status": "located",
+      "visits": 2,
+      "steps": 5,
+      "channels": 135650,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 1,
+      "noisePct": 200,
+      "world": "0bf7cb374aff27a303bc2bd1a14a3efc26b15848474c29491f480720785b0a14",
+      "estimated": 200,
+      "truth": [
+        101780
+      ],
+      "found": [
+        101780
+      ],
+      "status": "uncertain",
+      "visits": 72,
+      "steps": 75,
+      "channels": 144918,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 2,
+      "noisePct": 100,
+      "world": "015f86ef938d1a28892ce3207e5c902990560c2aae4af90ad99594ebfdbbbb1e",
+      "estimated": 100,
+      "truth": [
+        3215,
+        17548
+      ],
+      "found": [
+        3215,
+        17548
+      ],
+      "status": "located",
+      "visits": 3,
+      "steps": 6,
+      "channels": 78679,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 2,
+      "noisePct": 150,
+      "world": "015f86ef938d1a28892ce3207e5c902990560c2aae4af90ad99594ebfdbbbb1e",
+      "estimated": 150,
+      "truth": [
+        3215,
+        17548
+      ],
+      "found": [
+        3215,
+        17548
+      ],
+      "status": "located",
+      "visits": 4,
+      "steps": 7,
+      "channels": 135684,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 2,
+      "noisePct": 200,
+      "world": "015f86ef938d1a28892ce3207e5c902990560c2aae4af90ad99594ebfdbbbb1e",
+      "estimated": 200,
+      "truth": [
+        3215,
+        17548
+      ],
+      "found": [
+        3215,
+        17548
+      ],
+      "status": "uncertain",
+      "visits": 56,
+      "steps": 59,
+      "channels": 144853,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 3,
+      "noisePct": 100,
+      "world": "c6f86eb9f449d4c39202fee29c984483c8e78e0df4f68356ddb8c1e1213a3246",
+      "estimated": 100,
+      "truth": [
+        41860,
+        59546,
+        124976
+      ],
+      "found": [
+        41860,
+        59546,
+        124976
+      ],
+      "status": "located",
+      "visits": 4,
+      "steps": 7,
+      "channels": 78632,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 3,
+      "noisePct": 150,
+      "world": "c6f86eb9f449d4c39202fee29c984483c8e78e0df4f68356ddb8c1e1213a3246",
+      "estimated": 150,
+      "truth": [
+        41860,
+        59546,
+        124976
+      ],
+      "found": [
+        41860,
+        59546,
+        124976
+      ],
+      "status": "located",
+      "visits": 7,
+      "steps": 10,
+      "channels": 135647,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 3,
+      "noisePct": 200,
+      "world": "c6f86eb9f449d4c39202fee29c984483c8e78e0df4f68356ddb8c1e1213a3246",
+      "estimated": 200,
+      "truth": [
+        41860,
+        59546,
+        124976
+      ],
+      "found": [
+        41860,
+        59546,
+        124976
+      ],
+      "status": "uncertain",
+      "visits": 65,
+      "steps": 68,
+      "channels": 144834,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 4,
+      "noisePct": 100,
+      "world": "cdc03ae2d7bc0ff0352133557df9def7bcc32c3b9834447afcb4793adb23e9e7",
+      "estimated": 100,
+      "truth": [
+        46407,
+        86939,
+        88246,
+        92833
+      ],
+      "found": [
+        46407,
+        86939,
+        88246,
+        92833
+      ],
+      "status": "located",
+      "visits": 6,
+      "steps": 9,
+      "channels": 78522,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 4,
+      "noisePct": 150,
+      "world": "cdc03ae2d7bc0ff0352133557df9def7bcc32c3b9834447afcb4793adb23e9e7",
+      "estimated": 150,
+      "truth": [
+        46407,
+        86939,
+        88246,
+        92833
+      ],
+      "found": [
+        46407,
+        86939,
+        88246,
+        92833
+      ],
+      "status": "located",
+      "visits": 11,
+      "steps": 14,
+      "channels": 135639,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 4,
+      "noisePct": 200,
+      "world": "cdc03ae2d7bc0ff0352133557df9def7bcc32c3b9834447afcb4793adb23e9e7",
+      "estimated": 200,
+      "truth": [
+        46407,
+        86939,
+        88246,
+        92833
+      ],
+      "found": [
+        46407,
+        86939,
+        88246,
+        92833
+      ],
+      "status": "uncertain",
+      "visits": 59,
+      "steps": 62,
+      "channels": 144798,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 5,
+      "noisePct": 100,
+      "world": "855bbe8cf7486f2e4a44873602317f32155428dfc935d348185cdb4729d51ef7",
+      "estimated": 100,
+      "truth": [
+        34220,
+        49331,
+        72477,
+        83092,
+        83123,
+        100233
+      ],
+      "found": [
+        34220,
+        49331,
+        72477,
+        83092,
+        83123,
+        100233
+      ],
+      "status": "located",
+      "visits": 9,
+      "steps": 12,
+      "channels": 78562,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 5,
+      "noisePct": 150,
+      "world": "855bbe8cf7486f2e4a44873602317f32155428dfc935d348185cdb4729d51ef7",
+      "estimated": 150,
+      "truth": [
+        34220,
+        49331,
+        72477,
+        83092,
+        83123,
+        100233
+      ],
+      "found": [
+        34220,
+        49331,
+        72477,
+        83092,
+        83123,
+        100233
+      ],
+      "status": "located",
+      "visits": 17,
+      "steps": 20,
+      "channels": 135653,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 5,
+      "noisePct": 200,
+      "world": "855bbe8cf7486f2e4a44873602317f32155428dfc935d348185cdb4729d51ef7",
+      "estimated": 200,
+      "truth": [
+        34220,
+        49331,
+        72477,
+        83092,
+        83123,
+        100233
+      ],
+      "found": [
+        34220,
+        49331,
+        72477,
+        83092,
+        83123,
+        100233
+      ],
+      "status": "uncertain",
+      "visits": 74,
+      "steps": 77,
+      "channels": 144842,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 6,
+      "noisePct": 100,
+      "world": "512c6c832448df1ccc74acaf49b74fe01032437878d0008d4e8f256d10532e77",
+      "estimated": 100,
+      "truth": [
+        27497,
+        50905,
+        79296,
+        90827,
+        105842,
+        115647,
+        115841,
+        123625,
+        127295
+      ],
+      "found": [
+        27497,
+        50905,
+        79296,
+        90827,
+        105842,
+        115647,
+        115841,
+        123625,
+        127295
+      ],
+      "status": "located",
+      "visits": 15,
+      "steps": 18,
+      "channels": 78876,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 6,
+      "noisePct": 150,
+      "world": "512c6c832448df1ccc74acaf49b74fe01032437878d0008d4e8f256d10532e77",
+      "estimated": 150,
+      "truth": [
+        27497,
+        50905,
+        79296,
+        90827,
+        105842,
+        115647,
+        115841,
+        123625,
+        127295
+      ],
+      "found": [
+        27497,
+        50905,
+        79296,
+        90827,
+        105842,
+        115647,
+        115841,
+        123625,
+        127295
+      ],
+      "status": "located",
+      "visits": 28,
+      "steps": 31,
+      "channels": 135716,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 6,
+      "noisePct": 200,
+      "world": "512c6c832448df1ccc74acaf49b74fe01032437878d0008d4e8f256d10532e77",
+      "estimated": 200,
+      "truth": [
+        27497,
+        50905,
+        79296,
+        90827,
+        105842,
+        115647,
+        115841,
+        123625,
+        127295
+      ],
+      "found": [
+        27497,
+        50905,
+        79296,
+        90827,
+        105842,
+        115647,
+        115841,
+        123625,
+        127295
+      ],
+      "status": "uncertain",
+      "visits": 64,
+      "steps": 67,
+      "channels": 144878,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 7,
+      "noisePct": 100,
+      "world": "43bbdccbb8a278e981521658956f0783ca5ab6698066ed59f95a16c97e86de90",
+      "estimated": 100,
+      "truth": [
+        6425,
+        15291,
+        35217,
+        39012,
+        54353,
+        89555,
+        94402,
+        102823,
+        108198,
+        108397,
+        121646,
+        122583
+      ],
+      "found": [
+        6425,
+        15291,
+        35217,
+        39012,
+        54353,
+        89555,
+        94402,
+        102823,
+        108198,
+        108397,
+        121646,
+        122583
+      ],
+      "status": "located",
+      "visits": 17,
+      "steps": 20,
+      "channels": 78711,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 7,
+      "noisePct": 150,
+      "world": "43bbdccbb8a278e981521658956f0783ca5ab6698066ed59f95a16c97e86de90",
+      "estimated": 150,
+      "truth": [
+        6425,
+        15291,
+        35217,
+        39012,
+        54353,
+        89555,
+        94402,
+        102823,
+        108198,
+        108397,
+        121646,
+        122583
+      ],
+      "found": [
+        6425,
+        15291,
+        35217,
+        39012,
+        54353,
+        89555,
+        94402,
+        102823,
+        108198,
+        108397,
+        121646,
+        122583
+      ],
+      "status": "located",
+      "visits": 28,
+      "steps": 31,
+      "channels": 135661,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 7,
+      "noisePct": 200,
+      "world": "43bbdccbb8a278e981521658956f0783ca5ab6698066ed59f95a16c97e86de90",
+      "estimated": 200,
+      "truth": [
+        6425,
+        15291,
+        35217,
+        39012,
+        54353,
+        89555,
+        94402,
+        102823,
+        108198,
+        108397,
+        121646,
+        122583
+      ],
+      "found": [
+        6425,
+        15291,
+        35217,
+        39012,
+        54353,
+        89555,
+        94402,
+        102823,
+        108198,
+        108397,
+        121646,
+        122583
+      ],
+      "status": "uncertain",
+      "visits": 88,
+      "steps": 91,
+      "channels": 145016,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 8,
+      "noisePct": 100,
+      "world": "54829845a20a0fafecc2dd978ce5a80438795c912aa7deacabac24f248b8b5e8",
+      "estimated": 100,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 2,
+      "steps": 5,
+      "channels": 78700,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 8,
+      "noisePct": 150,
+      "world": "54829845a20a0fafecc2dd978ce5a80438795c912aa7deacabac24f248b8b5e8",
+      "estimated": 150,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 2,
+      "steps": 5,
+      "channels": 135653,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 8,
+      "noisePct": 200,
+      "world": "54829845a20a0fafecc2dd978ce5a80438795c912aa7deacabac24f248b8b5e8",
+      "estimated": 200,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 46,
+      "steps": 49,
+      "channels": 144932,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 9,
+      "noisePct": 100,
+      "world": "1aec2277fffd595827e507927a23b2609ba2383d6bcb54fa4c823ad3e0dd10f4",
+      "estimated": 100,
+      "truth": [
+        25713
+      ],
+      "found": [
+        25713
+      ],
+      "status": "located",
+      "visits": 2,
+      "steps": 5,
+      "channels": 78627,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 9,
+      "noisePct": 150,
+      "world": "1aec2277fffd595827e507927a23b2609ba2383d6bcb54fa4c823ad3e0dd10f4",
+      "estimated": 150,
+      "truth": [
+        25713
+      ],
+      "found": [
+        25713
+      ],
+      "status": "located",
+      "visits": 2,
+      "steps": 5,
+      "channels": 135626,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 9,
+      "noisePct": 200,
+      "world": "1aec2277fffd595827e507927a23b2609ba2383d6bcb54fa4c823ad3e0dd10f4",
+      "estimated": 200,
+      "truth": [
+        25713
+      ],
+      "found": [
+        25713
+      ],
+      "status": "located",
+      "visits": 65,
+      "steps": 68,
+      "channels": 144907,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 10,
+      "noisePct": 100,
+      "world": "7ea14a0b5829dfe21d6def01cc313ed36c9abef5a95fa37dbf4d851266801793",
+      "estimated": 100,
+      "truth": [
+        118883,
+        134867
+      ],
+      "found": [
+        118883,
+        134867
+      ],
+      "status": "located",
+      "visits": 4,
+      "steps": 7,
+      "channels": 78606,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 10,
+      "noisePct": 150,
+      "world": "7ea14a0b5829dfe21d6def01cc313ed36c9abef5a95fa37dbf4d851266801793",
+      "estimated": 150,
+      "truth": [
+        118883,
+        134867
+      ],
+      "found": [
+        118883,
+        134867
+      ],
+      "status": "located",
+      "visits": 5,
+      "steps": 8,
+      "channels": 135649,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 10,
+      "noisePct": 200,
+      "world": "7ea14a0b5829dfe21d6def01cc313ed36c9abef5a95fa37dbf4d851266801793",
+      "estimated": 200,
+      "truth": [
+        118883,
+        134867
+      ],
+      "found": [
+        118883,
+        134867
+      ],
+      "status": "uncertain",
+      "visits": 70,
+      "steps": 73,
+      "channels": 144971,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 11,
+      "noisePct": 100,
+      "world": "ee01c6a1d31c097ba42ffb69891d1e1d2b94f470d7c5f912657175c5ad34f8a1",
+      "estimated": 100,
+      "truth": [
+        1096,
+        63634,
+        101206
+      ],
+      "found": [
+        1096,
+        63634,
+        101206
+      ],
+      "status": "located",
+      "visits": 4,
+      "steps": 7,
+      "channels": 78602,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 11,
+      "noisePct": 150,
+      "world": "ee01c6a1d31c097ba42ffb69891d1e1d2b94f470d7c5f912657175c5ad34f8a1",
+      "estimated": 150,
+      "truth": [
+        1096,
+        63634,
+        101206
+      ],
+      "found": [
+        1096,
+        63634,
+        101206
+      ],
+      "status": "located",
+      "visits": 6,
+      "steps": 9,
+      "channels": 135668,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 11,
+      "noisePct": 200,
+      "world": "ee01c6a1d31c097ba42ffb69891d1e1d2b94f470d7c5f912657175c5ad34f8a1",
+      "estimated": 200,
+      "truth": [
+        1096,
+        63634,
+        101206
+      ],
+      "found": [
+        1096,
+        63634,
+        101206
+      ],
+      "status": "uncertain",
+      "visits": 68,
+      "steps": 71,
+      "channels": 144724,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 12,
+      "noisePct": 100,
+      "world": "d2c94405f5557be2bfa8bfa753f297596bc01eb52904b84556d65e44ba53d2da",
+      "estimated": 100,
+      "truth": [
+        25175,
+        68030,
+        74800,
+        123315
+      ],
+      "found": [
+        25175,
+        68030,
+        74800,
+        123315
+      ],
+      "status": "located",
+      "visits": 5,
+      "steps": 8,
+      "channels": 78603,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 12,
+      "noisePct": 150,
+      "world": "d2c94405f5557be2bfa8bfa753f297596bc01eb52904b84556d65e44ba53d2da",
+      "estimated": 150,
+      "truth": [
+        25175,
+        68030,
+        74800,
+        123315
+      ],
+      "found": [
+        25175,
+        68030,
+        74800,
+        123315
+      ],
+      "status": "located",
+      "visits": 10,
+      "steps": 13,
+      "channels": 135669,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 12,
+      "noisePct": 200,
+      "world": "d2c94405f5557be2bfa8bfa753f297596bc01eb52904b84556d65e44ba53d2da",
+      "estimated": 200,
+      "truth": [
+        25175,
+        68030,
+        74800,
+        123315
+      ],
+      "found": [
+        25175,
+        68030,
+        74800,
+        123315
+      ],
+      "status": "located",
+      "visits": 68,
+      "steps": 71,
+      "channels": 144851,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 13,
+      "noisePct": 100,
+      "world": "157eb9a4611b5f7542a305892a2aba7efcf903b70eac3c95d8e295d5e3e436c1",
+      "estimated": 100,
+      "truth": [
+        2271,
+        73263,
+        93843,
+        97057,
+        107233,
+        119974
+      ],
+      "found": [
+        2271,
+        73263,
+        93843,
+        97057,
+        107233,
+        119974
+      ],
+      "status": "located",
+      "visits": 9,
+      "steps": 12,
+      "channels": 78755,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 13,
+      "noisePct": 150,
+      "world": "157eb9a4611b5f7542a305892a2aba7efcf903b70eac3c95d8e295d5e3e436c1",
+      "estimated": 150,
+      "truth": [
+        2271,
+        73263,
+        93843,
+        97057,
+        107233,
+        119974
+      ],
+      "found": [
+        2271,
+        73263,
+        93843,
+        97057,
+        107233,
+        119974
+      ],
+      "status": "located",
+      "visits": 14,
+      "steps": 17,
+      "channels": 135661,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 13,
+      "noisePct": 200,
+      "world": "157eb9a4611b5f7542a305892a2aba7efcf903b70eac3c95d8e295d5e3e436c1",
+      "estimated": 200,
+      "truth": [
+        2271,
+        73263,
+        93843,
+        97057,
+        107233,
+        119974
+      ],
+      "found": [
+        2271,
+        73263,
+        93843,
+        97057,
+        107233,
+        119974
+      ],
+      "status": "uncertain",
+      "visits": 82,
+      "steps": 85,
+      "channels": 144898,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 14,
+      "noisePct": 100,
+      "world": "977c5b84aa74cc3152dff02e10aef7887fa1f4f21b970d88ba82d7ec197e49fd",
+      "estimated": 100,
+      "truth": [
+        16123,
+        29060,
+        30797,
+        31141,
+        32436,
+        54051,
+        68237,
+        100074,
+        120492
+      ],
+      "found": [
+        16123,
+        29060,
+        30797,
+        31141,
+        32436,
+        54051,
+        68237,
+        100074,
+        120492
+      ],
+      "status": "located",
+      "visits": 12,
+      "steps": 15,
+      "channels": 78606,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 14,
+      "noisePct": 150,
+      "world": "977c5b84aa74cc3152dff02e10aef7887fa1f4f21b970d88ba82d7ec197e49fd",
+      "estimated": 150,
+      "truth": [
+        16123,
+        29060,
+        30797,
+        31141,
+        32436,
+        54051,
+        68237,
+        100074,
+        120492
+      ],
+      "found": [
+        16123,
+        29060,
+        30797,
+        31141,
+        32436,
+        54051,
+        68237,
+        100074,
+        120492
+      ],
+      "status": "located",
+      "visits": 23,
+      "steps": 26,
+      "channels": 135705,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 14,
+      "noisePct": 200,
+      "world": "977c5b84aa74cc3152dff02e10aef7887fa1f4f21b970d88ba82d7ec197e49fd",
+      "estimated": 200,
+      "truth": [
+        16123,
+        29060,
+        30797,
+        31141,
+        32436,
+        54051,
+        68237,
+        100074,
+        120492
+      ],
+      "found": [
+        16123,
+        29060,
+        30797,
+        31141,
+        32436,
+        54051,
+        68237,
+        100074,
+        120492
+      ],
+      "status": "uncertain",
+      "visits": 96,
+      "steps": 99,
+      "channels": 145018,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 15,
+      "noisePct": 100,
+      "world": "b7311ea0f11f0644783c152a851174a08132c4b561ad89d4b118686158e9a117",
+      "estimated": 100,
+      "truth": [
+        1633,
+        7933,
+        38333,
+        45732,
+        46617,
+        54902,
+        72856,
+        79971,
+        91037,
+        94817,
+        102431,
+        102510
+      ],
+      "found": [
+        1633,
+        7933,
+        38333,
+        45732,
+        46617,
+        54902,
+        72856,
+        79971,
+        91037,
+        94817,
+        102431,
+        102510
+      ],
+      "status": "located",
+      "visits": 16,
+      "steps": 19,
+      "channels": 78631,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 15,
+      "noisePct": 150,
+      "world": "b7311ea0f11f0644783c152a851174a08132c4b561ad89d4b118686158e9a117",
+      "estimated": 150,
+      "truth": [
+        1633,
+        7933,
+        38333,
+        45732,
+        46617,
+        54902,
+        72856,
+        79971,
+        91037,
+        94817,
+        102431,
+        102510
+      ],
+      "found": [
+        1633,
+        7933,
+        38333,
+        45732,
+        46617,
+        54902,
+        72856,
+        79971,
+        91037,
+        94817,
+        102431,
+        102510
+      ],
+      "status": "located",
+      "visits": 33,
+      "steps": 36,
+      "channels": 135664,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 15,
+      "noisePct": 200,
+      "world": "b7311ea0f11f0644783c152a851174a08132c4b561ad89d4b118686158e9a117",
+      "estimated": 200,
+      "truth": [
+        1633,
+        7933,
+        38333,
+        45732,
+        46617,
+        54902,
+        72856,
+        79971,
+        91037,
+        94817,
+        102431,
+        102510
+      ],
+      "found": [
+        1633,
+        7933,
+        38333,
+        45732,
+        46617,
+        54902,
+        72856,
+        79971,
+        91037,
+        94817,
+        102431,
+        102510
+      ],
+      "status": "uncertain",
+      "visits": 105,
+      "steps": 108,
+      "channels": 144742,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 16,
+      "noisePct": 100,
+      "world": "f3c3da87ac4ec98b576298b7af57d1b0a178eac16abe25f937c1614da14f1239",
+      "estimated": 100,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 2,
+      "steps": 5,
+      "channels": 78612,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 16,
+      "noisePct": 150,
+      "world": "f3c3da87ac4ec98b576298b7af57d1b0a178eac16abe25f937c1614da14f1239",
+      "estimated": 150,
+      "truth": [],
+      "found": [],
+      "status": "clear",
+      "visits": 7,
+      "steps": 10,
+      "channels": 135629,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 16,
+      "noisePct": 200,
+      "world": "f3c3da87ac4ec98b576298b7af57d1b0a178eac16abe25f937c1614da14f1239",
+      "estimated": 200,
+      "truth": [],
+      "found": [],
+      "status": "uncertain",
+      "visits": 69,
+      "steps": 72,
+      "channels": 145025,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 17,
+      "noisePct": 100,
+      "world": "f075617b388ea33933210a8b63020c9e92815465b311ecdb799453cd41442174",
+      "estimated": 100,
+      "truth": [
+        126977
+      ],
+      "found": [
+        126977
+      ],
+      "status": "located",
+      "visits": 2,
+      "steps": 5,
+      "channels": 78488,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 17,
+      "noisePct": 150,
+      "world": "f075617b388ea33933210a8b63020c9e92815465b311ecdb799453cd41442174",
+      "estimated": 150,
+      "truth": [
+        126977
+      ],
+      "found": [
+        126977
+      ],
+      "status": "located",
+      "visits": 2,
+      "steps": 5,
+      "channels": 135631,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 17,
+      "noisePct": 200,
+      "world": "f075617b388ea33933210a8b63020c9e92815465b311ecdb799453cd41442174",
+      "estimated": 200,
+      "truth": [
+        126977
+      ],
+      "found": [
+        126977
+      ],
+      "status": "located",
+      "visits": 60,
+      "steps": 63,
+      "channels": 144891,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 18,
+      "noisePct": 100,
+      "world": "0a3d1bb187496968d3e8480a2e2edb825791fa7f6799e774373ca20254bd0cf1",
+      "estimated": 100,
+      "truth": [
+        22139,
+        68671
+      ],
+      "found": [
+        22139,
+        68671
+      ],
+      "status": "located",
+      "visits": 3,
+      "steps": 6,
+      "channels": 78618,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 18,
+      "noisePct": 150,
+      "world": "0a3d1bb187496968d3e8480a2e2edb825791fa7f6799e774373ca20254bd0cf1",
+      "estimated": 150,
+      "truth": [
+        22139,
+        68671
+      ],
+      "found": [
+        22139,
+        68671
+      ],
+      "status": "located",
+      "visits": 5,
+      "steps": 8,
+      "channels": 135641,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 18,
+      "noisePct": 200,
+      "world": "0a3d1bb187496968d3e8480a2e2edb825791fa7f6799e774373ca20254bd0cf1",
+      "estimated": 200,
+      "truth": [
+        22139,
+        68671
+      ],
+      "found": [
+        22139,
+        68671
+      ],
+      "status": "uncertain",
+      "visits": 47,
+      "steps": 50,
+      "channels": 144763,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 19,
+      "noisePct": 100,
+      "world": "066857a13aeeb8e418d50adb186045b444c9c265db46964c66dd814c8e36b5f1",
+      "estimated": 100,
+      "truth": [
+        4722,
+        60132,
+        83755
+      ],
+      "found": [
+        4722,
+        60132,
+        83755
+      ],
+      "status": "located",
+      "visits": 4,
+      "steps": 7,
+      "channels": 78582,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 19,
+      "noisePct": 150,
+      "world": "066857a13aeeb8e418d50adb186045b444c9c265db46964c66dd814c8e36b5f1",
+      "estimated": 150,
+      "truth": [
+        4722,
+        60132,
+        83755
+      ],
+      "found": [
+        4722,
+        60132,
+        83755
+      ],
+      "status": "located",
+      "visits": 9,
+      "steps": 12,
+      "channels": 135640,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 19,
+      "noisePct": 200,
+      "world": "066857a13aeeb8e418d50adb186045b444c9c265db46964c66dd814c8e36b5f1",
+      "estimated": 200,
+      "truth": [
+        4722,
+        60132,
+        83755
+      ],
+      "found": [
+        4722,
+        60132,
+        83755
+      ],
+      "status": "located",
+      "visits": 24,
+      "steps": 27,
+      "channels": 144927,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 20,
+      "noisePct": 100,
+      "world": "57ebbdaab3bc968736de47cab168ce5b890244ebcf5956c3ae49e3f7345b4e6c",
+      "estimated": 100,
+      "truth": [
+        89749,
+        92461,
+        103596,
+        130392
+      ],
+      "found": [
+        89749,
+        92461,
+        103596,
+        130392
+      ],
+      "status": "located",
+      "visits": 5,
+      "steps": 8,
+      "channels": 78740,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 20,
+      "noisePct": 150,
+      "world": "57ebbdaab3bc968736de47cab168ce5b890244ebcf5956c3ae49e3f7345b4e6c",
+      "estimated": 150,
+      "truth": [
+        89749,
+        92461,
+        103596,
+        130392
+      ],
+      "found": [
+        89749,
+        92461,
+        103596,
+        130392
+      ],
+      "status": "located",
+      "visits": 12,
+      "steps": 15,
+      "channels": 135657,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 20,
+      "noisePct": 200,
+      "world": "57ebbdaab3bc968736de47cab168ce5b890244ebcf5956c3ae49e3f7345b4e6c",
+      "estimated": 200,
+      "truth": [
+        89749,
+        92461,
+        103596,
+        130392
+      ],
+      "found": [
+        89749,
+        92461,
+        103596,
+        130392
+      ],
+      "status": "uncertain",
+      "visits": 65,
+      "steps": 68,
+      "channels": 144945,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 21,
+      "noisePct": 100,
+      "world": "c699cc91ca4b7a432e6fc44cc5999ba6d3a2b2a4984785d6b411b1041549ec34",
+      "estimated": 100,
+      "truth": [
+        9148,
+        10614,
+        49202,
+        68650,
+        78755,
+        117113
+      ],
+      "found": [
+        9148,
+        10614,
+        49202,
+        68650,
+        78755,
+        117113
+      ],
+      "status": "located",
+      "visits": 9,
+      "steps": 12,
+      "channels": 78689,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 21,
+      "noisePct": 150,
+      "world": "c699cc91ca4b7a432e6fc44cc5999ba6d3a2b2a4984785d6b411b1041549ec34",
+      "estimated": 150,
+      "truth": [
+        9148,
+        10614,
+        49202,
+        68650,
+        78755,
+        117113
+      ],
+      "found": [
+        9148,
+        10614,
+        49202,
+        68650,
+        78755,
+        117113
+      ],
+      "status": "located",
+      "visits": 16,
+      "steps": 19,
+      "channels": 135671,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 21,
+      "noisePct": 200,
+      "world": "c699cc91ca4b7a432e6fc44cc5999ba6d3a2b2a4984785d6b411b1041549ec34",
+      "estimated": 200,
+      "truth": [
+        9148,
+        10614,
+        49202,
+        68650,
+        78755,
+        117113
+      ],
+      "found": [
+        9148,
+        10614,
+        49202,
+        68650,
+        78755,
+        117113
+      ],
+      "status": "uncertain",
+      "visits": 75,
+      "steps": 78,
+      "channels": 144945,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 22,
+      "noisePct": 100,
+      "world": "f1634ca1cbcf6efedba037c43c90f941b6b70e1aefd76d3b109f63eeedbf9ccb",
+      "estimated": 100,
+      "truth": [
+        149,
+        8102,
+        59768,
+        72889,
+        84635,
+        104307,
+        111899,
+        121996,
+        133054
+      ],
+      "found": [
+        149,
+        8102,
+        59768,
+        72889,
+        84635,
+        104307,
+        111899,
+        121996,
+        133054
+      ],
+      "status": "located",
+      "visits": 15,
+      "steps": 18,
+      "channels": 78667,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 22,
+      "noisePct": 150,
+      "world": "f1634ca1cbcf6efedba037c43c90f941b6b70e1aefd76d3b109f63eeedbf9ccb",
+      "estimated": 150,
+      "truth": [
+        149,
+        8102,
+        59768,
+        72889,
+        84635,
+        104307,
+        111899,
+        121996,
+        133054
+      ],
+      "found": [
+        149,
+        8102,
+        59768,
+        72889,
+        84635,
+        104307,
+        111899,
+        121996,
+        133054
+      ],
+      "status": "located",
+      "visits": 19,
+      "steps": 22,
+      "channels": 135638,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 22,
+      "noisePct": 200,
+      "world": "f1634ca1cbcf6efedba037c43c90f941b6b70e1aefd76d3b109f63eeedbf9ccb",
+      "estimated": 200,
+      "truth": [
+        149,
+        8102,
+        59768,
+        72889,
+        84635,
+        104307,
+        111899,
+        121996,
+        133054
+      ],
+      "found": [
+        149,
+        8102,
+        59768,
+        72889,
+        84635,
+        104307,
+        111899,
+        121996,
+        133054
+      ],
+      "status": "uncertain",
+      "visits": 97,
+      "steps": 100,
+      "channels": 144789,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    },
+    {
+      "mode": "drain",
+      "trial": 23,
+      "noisePct": 100,
+      "world": "778e1e7ffcaadb804ef63abf43eae7ba02eb870956035317dc2b7299b7b9a9ce",
+      "estimated": 100,
+      "truth": [
+        8363,
+        9814,
+        11380,
+        30988,
+        35013,
+        51605,
+        57648,
+        69004,
+        85572,
+        89120,
+        102469,
+        126282
+      ],
+      "found": [
+        8363,
+        9814,
+        11380,
+        30988,
+        35013,
+        51605,
+        57648,
+        69004,
+        85572,
+        89120,
+        102469,
+        126282
+      ],
+      "status": "located",
+      "visits": 14,
+      "steps": 17,
+      "channels": 78744,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 23,
+      "noisePct": 150,
+      "world": "778e1e7ffcaadb804ef63abf43eae7ba02eb870956035317dc2b7299b7b9a9ce",
+      "estimated": 150,
+      "truth": [
+        8363,
+        9814,
+        11380,
+        30988,
+        35013,
+        51605,
+        57648,
+        69004,
+        85572,
+        89120,
+        102469,
+        126282
+      ],
+      "found": [
+        8363,
+        9814,
+        11380,
+        30988,
+        35013,
+        51605,
+        57648,
+        69004,
+        85572,
+        89120,
+        102469,
+        126282
+      ],
+      "status": "located",
+      "visits": 25,
+      "steps": 28,
+      "channels": 135656,
+      "matched": true,
+      "exact": true,
+      "reasons": []
+    },
+    {
+      "mode": "drain",
+      "trial": 23,
+      "noisePct": 200,
+      "world": "778e1e7ffcaadb804ef63abf43eae7ba02eb870956035317dc2b7299b7b9a9ce",
+      "estimated": 200,
+      "truth": [
+        8363,
+        9814,
+        11380,
+        30988,
+        35013,
+        51605,
+        57648,
+        69004,
+        85572,
+        89120,
+        102469,
+        126282
+      ],
+      "found": [
+        8363,
+        9814,
+        11380,
+        30988,
+        35013,
+        51605,
+        57648,
+        69004,
+        85572,
+        89120,
+        102469,
+        126282
+      ],
+      "status": "uncertain",
+      "visits": 98,
+      "steps": 101,
+      "channels": 145114,
+      "matched": true,
+      "exact": false,
+      "reasons": [
+        "repeat"
+      ]
+    }
+  ],
+  "metrics": {
+    "supply": {
+      "100": {
+        "cases": 24,
+        "matched": 24,
+        "exact": 24,
+        "visits": 6.583,
+        "calibrated": 24,
+        "reasons": {}
+      },
+      "150": {
+        "cases": 24,
+        "matched": 24,
+        "exact": 24,
+        "visits": 10.875,
+        "calibrated": 24,
+        "reasons": {}
+      },
+      "200": {
+        "cases": 24,
+        "matched": 24,
+        "exact": 22,
+        "visits": 25.792,
+        "calibrated": 24,
+        "reasons": {
+          "repeat": 2
+        }
+      }
+    },
+    "drain": {
+      "100": {
+        "cases": 24,
+        "matched": 24,
+        "exact": 24,
+        "visits": 6.917,
+        "calibrated": 24,
+        "reasons": {}
+      },
+      "150": {
+        "cases": 24,
+        "matched": 24,
+        "exact": 24,
+        "visits": 12.125,
+        "calibrated": 24,
+        "reasons": {}
+      },
+      "200": {
+        "cases": 24,
+        "matched": 24,
+        "exact": 5,
+        "visits": 69.167,
+        "calibrated": 24,
+        "reasons": {
+          "repeat": 19
+        }
+      }
+    }
+  },
+  "sources": {
+    "app/station_feed.py": "82ba6559891dabb21be18e2a4c3d6f81d73be14b32aa0b630c730f188ff5f9bf",
+    "app/challenge_sensor.py": "10600c6832911edeee99d313915a8fdd1f0153072004c02b1378decaadc0a658",
+    "app/blind_limits.py": "7c261e99b05d42a30b7156ca1dada9e8c412696378a9330257f6ce4bbf8b6fdd",
+    "tools/noise_check.py": "b858e72406e889f603a11860538ece3b4defa61b3e1c2cc216cbf3a3f076dd90"
+  }
+}
