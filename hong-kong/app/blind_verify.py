@@ -82,11 +82,16 @@ def verify_run(folder, replay=True, expected=None, receipt=None, *, verified_inp
     selection = "modelPolicy" in meta
     if selection:
         from model_field import VERSION
+        from six_field import VERSION as V6
+
+        if meta["modelPolicy"] == V6:
+            selection = "six"
+            VERSION = V6
 
         require(
             meta["modelPolicy"] == VERSION
             and meta["version"] == 2
-            and meta["observer"] == fingerprint(selection=True),
+            and meta["observer"] == fingerprint(selection=selection),
             "Unknown model policy",
         )
     legacy = not selection and meta["observer"] != fingerprint()
@@ -206,7 +211,7 @@ def verify_run(folder, replay=True, expected=None, receipt=None, *, verified_inp
                 )
                 require(not stopped and prior["pending"]["site"] == q["site"])
                 check_packet(mode, profile, q, body, selection=selection)
-                if q["site"] == -6:
+                if q["site"] in (-6, -7):
                     require(
                         j == 1 and observations[0]["request"]["site"] == -1, "Unexpected field sweep"
                     )
@@ -272,7 +277,7 @@ def verify_run(folder, replay=True, expected=None, receipt=None, *, verified_inp
                     )
                 )
                 require(prediction["visits"] == sum(visits.values()))
-                if selection and profile != "monitor":
+                if selection and (profile != "monitor" or selection == "six"):
                     require(
                         "selection" in prior and prediction.get("selection") == prior["selection"],
                         "Model choice not bound to lock",

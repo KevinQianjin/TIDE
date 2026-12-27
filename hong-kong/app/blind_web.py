@@ -84,6 +84,13 @@ def field_data(mode):
     return gzip.compress(binary(mode), compresslevel=2, mtime=0)
 
 
+@lru_cache(2)
+def pulse_data(mode):
+    from six_field import calibration
+
+    return gzip.compress(calibration(mode), compresslevel=2, mtime=0)
+
+
 def file_page(h):
     return h.emit((WEB / "tide.html").read_bytes(), "text/html; charset=utf-8")
 
@@ -117,6 +124,10 @@ def read_asset(h, path, q):
         )
     if path == "/api/projection":
         return h.emit((CITY / "projection.json").read_bytes(), "application/json", cached=True)
+    if path == "/blind/excitation":
+        return h.emit(
+            pulse_data(mode_name(q["mode"][0])), "application/octet-stream", gzip=True, cached=True
+        )
     if path == "/blind/field":
         return h.emit(
             field_data(mode_name(q["mode"][0])), "application/octet-stream", gzip=True, cached=True

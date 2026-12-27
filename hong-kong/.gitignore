@@ -29,3 +29,9 @@ TIDE-lock-*.json
 /data/raw/TungShingLei*
 /web/figure3.png
 node_modules/
+
+# v6 hydraulic tensors restored from the verified portable distribution
+/data/autonomy/drain-witness.npz
+/data/autonomy/drain-test.npz
+# Historical reference used by VERIFY.bat
+!/reports/autonomy/v5-originals.zip

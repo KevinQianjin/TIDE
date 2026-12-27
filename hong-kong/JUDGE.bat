@@ -8,7 +8,13 @@ if exist "GET-ASSETS.cmd" (
 if not exist "runtime\python\python.exe" goto incomplete
 if not exist "web\hk-scene.bin" goto incomplete
 if not exist "data\adaptive\drain-transfer.npz" goto incomplete
-title TIDE Private judge workstation
+if not exist "data\autonomy\drain-attention.npz" goto incomplete
+if not exist "data\autonomy\supply-attention.npz" goto incomplete
+if not exist "data\autonomy\supply-stop.npz" goto incomplete
+if not exist "data\autonomy\drain-stop.npz" goto incomplete
+if not exist "data\autonomy\drain-test.npz" goto incomplete
+if not exist "data\autonomy\drain-witness.npz" goto incomplete
+title TIDE v6 Private judge workstation
 if not exist ".run" mkdir ".run"
 set "TEMP=%~dp0.run"
 set "TMP=%TEMP%"
@@ -25,7 +31,6 @@ endlocal
 exit /b 0
 
 :incomplete
-echo Incomplete TIDE Hong Kong installation. Extract the entire Windows package from
-echo https://github.com/KevinQianjin/TIDE/releases/tag/autonomous-2026.12
+echo Incomplete local v6 installation. Please extract the entire TIDE HK v6 Windows package.
 pause
 exit /b 1

@@ -1,94 +1,78 @@
-<h1 align="center">TIDE · Hong Kong</h1>
+<h1 align="center">TIDE · Hong Kong v6</h1>
 
-<p align="center"><strong>One blind challenge across 18 districts</strong><br>The judge holds the answer. The observer identifies faults and previews the next 30 minutes.</p>
+<p align="center"><strong>Set a blind water-network challenge across Hong Kong</strong><br>Keep the answer private. Watch the AI inspect the network, forecast the next 30 minutes and check the effect of a repair.</p>
 
 <p align="center"><a href="README.md">繁體中文</a> · <strong>English</strong></p>
 
-![Victoria Harbour by day, Central by night, a flood preview and a leak close-up](docs/hong-kong.gif)
+![Storm drains and water supply, from Victoria Harbour to Central](docs/hong-kong.gif)
 
-**[Download Hong Kong · Windows x64](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/TIDE-Hong-Kong-Windows-x64.zip)** · [Judge guide](docs/CHALLENGE.en.md) · [Model selection and results](docs/SELECTION.en.md) · [Map sources](docs/SOURCES.md) · [Virtual City](https://github.com/KevinQianjin/TIDE/blob/main/virtual-city/README.en.md)
+**[Start](START.bat)**　·　[Judge guide](docs/CHALLENGE.en.md)　·　[Results](docs/v6-results.html#en)　·　[Four-page PDF](docs/v6-evaluation-en.pdf)　·　[Evaluation](docs/V6.en.md)　·　[Map sources](docs/SOURCES.md)
 
-**Can the observer find every leak and still lack enough evidence?** Set availability to 99%. Once the diagnosis is locked, select **No reply** to see which links lack readings. Ask the judge to reveal the answer. Compare the locations it found with the evidence it had to rule out other faults.
+Three pipes have a fault. The AI has found two. Should it send a crew to look for another one? Follow the search on a single map and inspect the evidence behind each visit. At the start, only the judge knows how many faults to look for.
 
-The map combines public terrain, buildings and storm drain records. **The supply network is a proxy. Faults and readings are simulated.** Right-drag or use two fingers to tilt and rotate. Choose **2D** for precise selection from above and **3D** for context. The close-up keeps a top-down view of the selected route.
+The map covers all 18 districts. The storm-drain network follows **135,248 public links** from the Drainage Services Department. Water supply uses a road and water-facility proxy with 62,709 links, of which 61,743 accept challenges. Faults, instrument readings and flows are simulated. Select links in 2D or inspect terrain and buildings in 3D.
 
-## Run a challenge
+**[Download Hong Kong v6 for Windows](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/TIDE-Hong-Kong-v6-Windows-x64.zip)** · [Download interactive report](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/v6-results.html) · [SHA-256](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/SHA256SUMS.txt)
 
-1. Extract the complete Windows 11 x64 package to a short writable path. Open **TIDE-AI** and run [START.bat](START.bat). Keep the console open. The default is [localhost on port 8900](http://127.0.0.1:8900/). If occupied, use the address printed in the console.
-2. Select **Storm drains** or **Water supply** and create a challenge. Use the second window for a quick demo. For independent judging, use the [separate workstation procedure](docs/CHALLENGE.en.md).
-3. In the judge window, select existing routes on the map. Drag a pin to change its location and set its severity from 1 to 100%. You can search by street or link ID, load an example, or run a clean case. Up to 96 sites can span all 18 districts.
-4. Choose water demand, or set rainfall from an HKO bulletin or a manual field of 0–220 mm/h with up to 32 rain cells. Sensor availability and measurement noise are independent. Start at 100% and 1×.
-5. The judge selects **Seal answer**. Select **Standard inspection** on the display. Pause at any point. Review the locked diagnosis and preview flooding, leakage and intervention options. After the judge reveals the answer and the readings pass verification, apply a simulated intervention and recheck. Stop the console with Ctrl+C.
+A Git checkout restores missing runtime and map files from the verified release on first launch. For offline setup, put the ZIP next to `GET-ASSETS.cmd` and run the launcher again. Open the interactive HTML in a browser after downloading.
 
-![Stormwater forecast, local evidence and the original map before reveal](docs/forecast-before.png)
+## First run
 
-## Try a round with missing sensors
+1. Extract the full ZIP into a short, writable folder on Windows 11 x64. Open `TIDE-HK-v6`, double-click **[START.bat](START.bat)** and keep the console open. The display normally opens on [port 8906](http://127.0.0.1:8906/). If the port is busy, use the URL printed in the console. Maps, models and runtime are included. The application runs without an RTX GPU.
+2. Select **Storm drains** or **Water supply**, then **Create challenge**. For a local demo select **Open judge window**. For independent judging, use two computers as described in the [judge guide](docs/CHALLENGE.en.md).
+3. On the judge map select 0–96 existing links across districts. Set a separate position and severity for each. Try drains `SWD4061772` at 27% and `SWD7061807` at 3%, 90 mm/h rain, 100% station availability and 1× noise. Water supply supports demand changes. Drains support local rain cells and Hong Kong Observatory snapshots.
+4. Select **Seal & start inspection**. Keep the judge window open. The display starts automatically and the AI chooses how to sample and where to visit. Pause, speed up or replay the search. Click a link ID for a close-up.
+5. After the lock, preview the leak or flood forecast. The judge saves a receipt before revealing the answer. Once the case passes verification, apply the simulated recommendation and run a fresh blind check. Press Ctrl+C in the console to stop.
 
-Set availability to **37%** and noise to **1.5×**. Press **Standard inspection** again. The judge keeps the settings private. The observer estimates signal quality from the replies and chooses a strategy for each connected group of links. The panel explains the current choice. Open **Evidence trail** to inspect earlier decisions.
+![Current inspection, confirmed faults and the next action](docs/v6-active-en.png)
 
-![Storm drain investigation showing responding stations, network reach and estimated noise](docs/model-selection-en.png)
+## Try an outage and high noise
 
-- **Responding** measures the share of stations that sent data. **Network reach** counts their links and immediate neighbours. The two percentages can differ sharply.
-- When a station is silent, pressure, flow or water levels nearby can guide a mobile team. The graph model helps choose the next stop. Every reported fault still requires an independent reading at that link.
-- At the same 37% availability, a large contiguous outage can leave a site with no useful witness. Select **No reply** to inspect the gaps.
+Set availability to **37%** and noise to **1.5×**. Select **No reply** to see the gaps. The AI uses hydraulic responses at nearby stations to rank extra visits. A positive diagnosis still requires direct evidence from the link itself. If a whole region is silent, the AI may be unable to narrow the search. At 0% availability it reports no sites and produces no flow forecast.
 
-## Hong Kong v5 results
+Next try **100% availability and 2× noise**. The controller can adjust when it samples. Each visit still buys three level measurements. Open **Inspection evidence** to follow its decisions. You can return to the original forecast after the reveal.
 
-These are synthetic trials conducted after the models were frozen. **Strict success** requires the exact set of faults and sufficient evidence before reveal. The same 512 cases per network ran at three noise levels. A separate study measured **fault recall** across nine partial response levels, with 1,728 cases per network.
+![Forecast and actions on the left, inspection evidence on the right before reveal](docs/v6-forecast-en.png)
 
-| Condition | Supply | Storm drains |
-| --- | ---: | ---: |
-| All responding, 1× strict | 512 / 512 · 100.00% | 511 / 512 · 99.80% |
-| All responding, 1.5× strict | 510 / 512 · 99.61% | 507 / 512 · 99.02% |
-| All responding, 2× strict | 464 / 512 · 90.63% | 412 / 512 · 80.47% |
-| Partial coverage, fault recall | 4,919 / 7,992 · 61.55% | 3,761 / 7,992 · 47.06% |
-| Of which, recovered at silent stations | 1,428 / 4,501 | 301 / 4,532 |
+## Paired v5 and v6 results
 
-With partial coverage, neither network produced a false alert. Every case retained unresolved areas, so strict success was zero. Weak faults at silent stations were particularly difficult. At 1–4% severity, the observer recovered 44 of 452 leaks and 0 of 433 blockages there. Fixed Hybrid had similar overall fault recall to automatic selection.
+Each network has **4,096 fresh cases with full coverage**. Each case has 0, 1, 2, 3, 4, 6, 9 or 12 faults. The same cases run at three noise levels. A strict pass requires the complete set of links, no false positives and enough evidence to conclude before reveal. Empty cases require a correct all-clear. Extra sites count incorrect links. Mean visits include repeats.
 
-**What if exactly half the stations respond?** In another 128 cases per network, scattered outages gave 96.79% fault recall on supply and 63.34% on drains. Clustering the same number of outages reduced recall to 56.25% and 51.01%. Each pair had identical faults and severities.
+<!-- six:results -->
 
-<details>
-<summary>Compare fault recall by station response for the previous release and v5</summary>
+| Condition | v5 | v6 Exact passes | Mean visits · v5 → v6 | v6 Extra sites |
+| --- | ---: | ---: | ---: | ---: |
+| Supply · 1× | 99.95% | 4,095/4,096 · 99.98% | 6.77 → 6.75 | 0 |
+| Supply · 1.5× | 99.61% | 4,093/4,096 · 99.93% | 11.10 → 9.66 | 0 |
+| Supply · 2× | 92.31% | 4,075/4,096 · 99.49% | 14.48 → 11.45 | 0 |
+| Drains · 1× | 99.95% | 4,096/4,096 · 100.00% | 6.83 → 6.81 | 0 |
+| Drains · 1.5× | 99.80% | 4,087/4,096 · 99.78% | 11.84 → 10.20 | 0 |
+| Drains · 2× | 82.45% | 4,080/4,096 · 99.61% | 14.81 → 11.75 | 0 |
 
-![Point recall for supply and drainage at nine partial response levels](docs/response-recall.svg)
+### Partial coverage, scored by fault
 
-Each network has 192 cases per response level, half scattered and half clustered. The two versions saw the same cases. The extra measurements in v5 increased total cost. The 128-case comparison above used a separate set of paired worlds.
+| Network | v6 All-site recall | v5 Recovered in gaps | v6 Recovered in gaps | Mean extra visits · v5 → v6 |
+| --- | ---: | ---: | ---: | ---: |
+| Supply | 5,045/7,992 · 63.13% | 1,426/4,526 · 31.51% | 1,579/4,526 · 34.89% | 2.95 → 4.81 |
+| Drains | 3,857/7,992 · 48.26% | 289/4,534 · 6.37% | 399/4,534 · 8.80% | 7.07 → 1.05 |
 
-</details>
+<!-- /six:results -->
 
-[Breakdowns, costs and training](docs/SELECTION.en.md) · [Verify the release](tools/verify.py) · [Retrain in an independent copy](tools/retrain.py) · [Sample decision log](docs/model-report.png)
+A separate set of 1,728 partial-coverage cases per network covers nine availability levels and two outage layouts. Every partial case scores zero for strict completion. The green **All faults found** check means the locations matched at reveal. Only the **Exact match** shield counts as a strict pass.
 
-## Understand the verdict
+**The separate 96-fault check** used full coverage at 1× and 2×. Both networks passed 8/8 at 1×. At 2× each found 767/768 sites but reached the 204-action limit in every case, scoring 0/8 strict passes.
 
-| Display | Meaning |
-| --- | --- |
-| Diagnosis locked | Evidence is fixed. A short explanation identifies unobserved links, unresolved repeat checks or unmet risk thresholds when relevant. |
-| Green check, All faults found | After reveal, every fault ID matches, with no misses or false alarms. The observer could still have lacked enough evidence for a network-wide conclusion. |
-| Green shield, Exact match | The complete set matches and the observer reached a conclusive result before reveal. This is the strict success criterion. |
-| Missed or extra sites | Inspect each location. Misses belonging to offline stations are identified separately. |
-| No readings | With 0% availability the observer abstains. There is no hydraulic forecast. |
+Open [v6-results.html](docs/v6-results.html#en) locally to compare noise, incident count, weakest fault and equal caps on extra visits. Expand **Action outcomes** and switch between 100% and 37% response to compare recommendations, costs, forecasts and simulated outcomes for the same incident. Select **Higher loss** or **More overflow** to inspect a mistake or trade-off. See the [evaluation](docs/V6.en.md) for original v5 cases, 96 simultaneous faults, costs, failures and confidence intervals.
 
-[Before reveal](docs/coverage-lock.png) · [After reveal, same case](docs/coverage-result.png)
+## Verification and limits
 
-![Leak close-up at Sha Tin Station Circuit and the locked diagnosis](docs/supply-closeup.png)
+- **[VERIFY.bat](VERIFY.bat)** checks local files, restores the original baseline and recomputes scores from the v6 ledgers. It uses a disposable copy in `.run`. To check an individual challenge, use the judge's own saved receipt and that challenge's export.
+- Windows must support temporary AppContainer profiles. The judge retains the private settings and answer until reveal. The solver receives the public network, instrument specification, models and integer readings. Some conditions can be inferred from the response count and signal variation.
+- Archived rainfall works offline. Updating Hong Kong Observatory data requires a connection. Revealed cases are stored locally in `records` and in their exports.
+- **Research demonstration only.** The project does not have as-built water main positions, field telemetry or verified incident labels. Even when using recorded rainfall, these estimates cannot support operational flood warnings, excavation or dispatch.
 
-## Data boundaries
+[Districts](docs/DISTRICTS.md) · [Data inventory](data/sources.csv) · [v5 baseline](docs/SELECTION.en.md) · [v4 baseline](docs/ADAPTIVE.md) · [Earlier validation](docs/VALIDATION.md)
 
-The drainage geometry uses 135,248 public DSD links. Water supply is a road-based proxy with waterworks anchors. Of 62,709 model links, 61,743 are selectable. Territory-wide as-built water main coordinates are unavailable. See [district coverage](docs/DISTRICTS.md) and the [source catalogue](data/sources.csv).
-
-Faults, instruments, inundation, pressure, intervention effects and crew travel are synthetic. Even with HKO rainfall input, this is a research demonstration. Do not rely on its output for flood warnings, excavation or real dispatch decisions.
-
-The package includes Python, hydraulic solvers, maps and the bilingual light/dark interface. Windows must allow temporary AppContainer profiles. Running the demonstration requires no RTX card. Training, browser acceptance and rebuilding use separate development dependencies. Opened records are stored locally in `records`. Exported evidence includes the revealed problem.
-
-[Version 4 baseline](docs/ADAPTIVE.md) · [Historical validation](docs/VALIDATION.md) · [Licences](licenses/) · [繁體中文評委指南](docs/CHALLENGE.md)
-
-## Maps and offline use
-
-[Harbour by day](docs/hong-kong-3d.png) · [Central at night](docs/hong-kong-night.png) · [No reply](docs/quiet-station.png) · [Phone](docs/mobile-station.png)
-
-The Windows download includes the runtime, maps and stored rainfall snapshots. Refreshing HKO weather uses the network. From a Git checkout, run `START.bat` inside `hong-kong`. On first use it downloads the matching ZIP from GitHub, checks its digest and restores the large data files and runtime. For offline setup, place the complete `TIDE-Hong-Kong-Windows-x64.zip` in that directory before launching. Building the geography from scratch requires [additional inputs and tools](docs/SOURCES.md).
-
-[CHEN Qianjin](https://github.com/KevinQianjin) · [TIDE licence](licenses/TIDE.txt) · [Third-party notices](licenses/README.md) · [Compare editions](https://github.com/KevinQianjin/TIDE/blob/main/README.en.md)
+[CHEN Qianjin](https://github.com/KevinQianjin) · [TIDE licence](licenses/TIDE.txt) · [Third-party notices](licenses/README.md)
 
 © The Government of the Hong Kong Special Administrative Region. Data from the Lands Department, Drainage Services Department, Water Supplies Department, Home Affairs Department and Hong Kong Observatory via [DATA.GOV.HK](https://data.gov.hk/en/terms-and-conditions), the [Common Spatial Data Infrastructure (CSDI) Portal](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) and departmental sites. The Government and the respective providers retain the intellectual property rights in their data. Processing, interpretation and simulation are by TIDE. No government endorsement is implied.

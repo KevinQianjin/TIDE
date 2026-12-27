@@ -51,7 +51,7 @@ class ParticleFilter:
         else:
             self.scale = design(mode)[2][i]
 
-    def observe(self, reading):
+    def observe(self, reading, clock=0, dispersion=1.0):
         y = np.asarray(reading, float)
         if y.shape != (3,) or not np.isfinite(y).all():
             raise ValueError("Invalid local measurement")
@@ -63,7 +63,13 @@ class ParticleFilter:
             z = self.white @ (y / self.sensor.base - self.sensor.reference)
             diff = z - self.sensor.prediction[self.level.astype(int)]
         else:
-            diff = (y - direct(self.scale, self.level)) / LOCAL_SIGMA
+            if clock:
+                from six_probe import response
+
+                expected = response(self.scale, self.level, clock)
+            else:
+                expected = direct(self.scale, self.level)
+            diff = (y - expected) / (LOCAL_SIGMA * dispersion)
         err = diff - self.offset[:, None]
         self.logw -= 0.5 * np.sum(err**2, axis=1)
         self.logw -= self.logw.max()
@@ -94,7 +100,7 @@ def assimilate(mode, report, ids):
     for h in report["history"]:
         i = h["site"]
         if i in lookup:
-            lookup[i].observe(h["reading"])
+            lookup[i].observe(h["reading"], h.get("clock", 0), report.get("dispersion", 1.0))
     return np.stack([f.sample() for f in lookup.values()]), [
         dict(i=i, updates=f.updates, ess=round(f.ess, 2), resamples=f.resamples)
         for i, f in lookup.items()
@@ -113,7 +119,7 @@ def interventions(actions, ids):
             0
             if i not in touched
             else 56
-            if name == "jet"
+            if name == "jet" or (name == "tailored" and i not in heavy)
             else 60
             if name == "clamp" or (name == "mixed" and i not in heavy)
             else 100

@@ -1,0 +1,4128 @@
+{
+  "cases": 4224,
+  "seed": 2812594469,
+  "repeat": 24,
+  "source": "synthetic",
+  "arms": [
+    "v5",
+    "v6"
+  ],
+  "code": "309c4935f644e50c72edd7d8ba7cf3b3b01407f4ab147deaeb3329dd2db92b27",
+  "sources": {
+    "app/six_instrument.py": "bba7a7de16e0521793aa74e9a398a9c504273c030a643771327f0508c8b5c9ba",
+    "app/blind_limits.py": "f77f4b008aa7e1cc0772d4d36a4e29d352e166612d40b004e4686ee43c197cd9",
+    "tools/six_bench.py": "1ebe335d12b0b602f960245cbb7ab2b4b443958206da88be96151ba89aa49ba1",
+    "app/challenge_sensor.py": "10600c6832911edeee99d313915a8fdd1f0153072004c02b1378decaadc0a658",
+    "app/model_instrument.py": "bda4cf3000fd3253a7bd5021b57fbad74ad492346b4776b2e211bbb70fd8cc3d",
+    "app/blind_judge.py": "776f7134e765d4e82a5ebdebf301aaac640d5a28f1dc799200872f1aa6779e20",
+    "app/blind_engine.py": "792b744dc8a7b89b25c9548c6ced1e61f8ec47db5076feb73650ff48969feca5",
+    "app/city_plant.py": "fd15ada87ef44e2b0c2de8586e2b7eb6266006693f8b12dcdd296547ab3ca62a",
+    "tools/selection_bench.py": "dd67dd6231c14938d53531a8ba35fa59754d1a82ba8ed1a466f5e81b97cfcc3f",
+    "tools/six_protocol.py": "6ee227a6b8a14c6bf5fcf8bf187c2e17d5ed7fd29bb1397d9f589a81d33331b2",
+    "tools/verify_selection.py": "16822d10693f26825b0930ec18705918bcfa2cdc312ac2095b8c69a37c96f618",
+    "tools/six_stats.py": "3a3bda1fee1ed160c7a1f319d01713c214e6ad995ee95ffff74dfcc8e7864aac",
+    "tools/six_validate.py": "a60448bdf53af7c9d77203bc72a0ed57b08973157fbc6d9d8210ce4852989d8f",
+    "tools/replay_six.py": "4fab76decadd079477732214ea6c90e209c6f45771af0e68d4520e39d87cfb61",
+    "app/six_repeat.py": "6600b1fae72ac3de9cf2f44e13b07a3e44bc6cdf60183faf33e6c9436b816fd6",
+    "app/chamber.py": "c38b48d18edf51c0ac5b5c54b6f2abe55bee9237bef6e9a1e4a30630dfcd897d",
+    "app/lowbox.py": "8a4cd2ddef2b7360cc1ef89772b691251be697cef99dc75ff790a4c902bb5a81",
+    "app/receipts.py": "31169213035062e145b401cb0f9042b25055507d7f5c933516ea9208d36a3d77"
+  },
+  "suite": "placed",
+  "workers": 7,
+  "sha256": "3e2af5cc54edd9fba161f3005c9ae6c569c87b7a6810c8828eab36200acadc84",
+  "metrics": {
+    "supply": {
+      "all": {
+        "v5": {
+          "hits": 5807,
+          "false": 0,
+          "matched": 1081,
+          "exact": 188,
+          "recovered": 1428,
+          "n": 2112,
+          "truth": 9768,
+          "missing": 5389,
+          "visits": 8.07197,
+          "mobile": 2.366004,
+          "cost": 110297.70947,
+          "seconds": 429.941288,
+          "actions": 11.682765,
+          "at": {
+            "1": 394,
+            "2": 617,
+            "4": 904,
+            "8": 1137,
+            "12": 1275,
+            "24": 1428
+          },
+          "failed": {
+            "no-data": 192,
+            "coverage": 1728,
+            "mobile-cap": 82,
+            "mobile-open": 31,
+            "repeat": 16
+          },
+          "states": {
+            "uncertain": 735,
+            "clear": 24,
+            "partial": 1189,
+            "located": 164
+          }
+        },
+        "v6": {
+          "hits": 5956,
+          "false": 0,
+          "matched": 1116,
+          "exact": 192,
+          "recovered": 1577,
+          "n": 2112,
+          "truth": 9768,
+          "missing": 5389,
+          "visits": 8.812973,
+          "mobile": 3.948864,
+          "cost": 110301.118087,
+          "seconds": 438.833333,
+          "actions": 12.423769,
+          "at": {
+            "1": 404,
+            "2": 639,
+            "4": 945,
+            "8": 1212,
+            "12": 1365,
+            "24": 1577
+          },
+          "failed": {
+            "no-data": 192,
+            "coverage": 1728,
+            "mobile-cap": 214,
+            "mobile-open": 28
+          },
+          "states": {
+            "uncertain": 694,
+            "clear": 24,
+            "partial": 1226,
+            "located": 168
+          }
+        }
+      },
+      "silent": {
+        "v5": {
+          "hits": 4919,
+          "false": 0,
+          "matched": 865,
+          "exact": 0,
+          "recovered": 1428,
+          "n": 1728,
+          "truth": 7992,
+          "missing": 4501,
+          "visits": 8.661458,
+          "mobile": 2.891782,
+          "cost": 113043.894792,
+          "seconds": 494.041667,
+          "actions": 12.671875,
+          "at": {
+            "1": 394,
+            "2": 617,
+            "4": 904,
+            "8": 1137,
+            "12": 1275,
+            "24": 1428
+          },
+          "failed": {
+            "coverage": 1728,
+            "mobile-cap": 82,
+            "mobile-open": 31,
+            "repeat": 12
+          },
+          "states": {
+            "uncertain": 539,
+            "partial": 1189
+          }
+        },
+        "v6": {
+          "hits": 5068,
+          "false": 0,
+          "matched": 900,
+          "exact": 0,
+          "recovered": 1577,
+          "n": 1728,
+          "truth": 7992,
+          "missing": 4501,
+          "visits": 9.739583,
+          "mobile": 4.826389,
+          "cost": 113048.854167,
+          "seconds": 506.979167,
+          "actions": 13.75,
+          "at": {
+            "1": 404,
+            "2": 639,
+            "4": 945,
+            "8": 1212,
+            "12": 1365,
+            "24": 1577
+          },
+          "failed": {
+            "coverage": 1728,
+            "mobile-cap": 214,
+            "mobile-open": 28
+          },
+          "states": {
+            "uncertain": 502,
+            "partial": 1226
+          }
+        }
+      },
+      "available-0": {
+        "v5": {
+          "hits": 0,
+          "false": 0,
+          "matched": 24,
+          "exact": 0,
+          "recovered": 0,
+          "n": 192,
+          "truth": 888,
+          "missing": 888,
+          "visits": 0.0,
+          "mobile": 0.0,
+          "cost": 0.0,
+          "seconds": 0.0,
+          "actions": 0.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "no-data": 192
+          },
+          "states": {
+            "uncertain": 192
+          }
+        },
+        "v6": {
+          "hits": 0,
+          "false": 0,
+          "matched": 24,
+          "exact": 0,
+          "recovered": 0,
+          "n": 192,
+          "truth": 888,
+          "missing": 888,
+          "visits": 0.0,
+          "mobile": 0.0,
+          "cost": 0.0,
+          "seconds": 0.0,
+          "actions": 0.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "no-data": 192
+          },
+          "states": {
+            "uncertain": 192
+          }
+        }
+      },
+      "available-1": {
+        "v5": {
+          "hits": 57,
+          "false": 0,
+          "matched": 25,
+          "exact": 0,
+          "recovered": 52,
+          "n": 192,
+          "truth": 888,
+          "missing": 883,
+          "visits": 5.067708,
+          "mobile": 2.223958,
+          "cost": 4224.998958,
+          "seconds": 447.635417,
+          "actions": 8.75,
+          "at": {
+            "1": 13,
+            "2": 18,
+            "4": 34,
+            "8": 42,
+            "12": 47,
+            "24": 52
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 7,
+            "repeat": 2,
+            "mobile-open": 2
+          },
+          "states": {
+            "uncertain": 154,
+            "partial": 38
+          }
+        },
+        "v6": {
+          "hits": 94,
+          "false": 0,
+          "matched": 26,
+          "exact": 0,
+          "recovered": 89,
+          "n": 192,
+          "truth": 888,
+          "missing": 883,
+          "visits": 9.588542,
+          "mobile": 7.333333,
+          "cost": 4245.794792,
+          "seconds": 501.885417,
+          "actions": 13.270833,
+          "at": {
+            "1": 14,
+            "2": 22,
+            "4": 39,
+            "8": 56,
+            "12": 62,
+            "24": 89
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 52,
+            "mobile-open": 5
+          },
+          "states": {
+            "uncertain": 139,
+            "partial": 53
+          }
+        }
+      },
+      "available-5": {
+        "v5": {
+          "hits": 256,
+          "false": 0,
+          "matched": 39,
+          "exact": 0,
+          "recovered": 208,
+          "n": 192,
+          "truth": 888,
+          "missing": 840,
+          "visits": 8.536458,
+          "mobile": 5.6875,
+          "cost": 20994.848958,
+          "seconds": 489.520833,
+          "actions": 12.244792,
+          "at": {
+            "1": 43,
+            "2": 68,
+            "4": 101,
+            "8": 131,
+            "12": 160,
+            "24": 208
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 23,
+            "mobile-open": 7,
+            "repeat": 1
+          },
+          "states": {
+            "uncertain": 92,
+            "partial": 100
+          }
+        },
+        "v6": {
+          "hits": 289,
+          "false": 0,
+          "matched": 48,
+          "exact": 0,
+          "recovered": 241,
+          "n": 192,
+          "truth": 888,
+          "missing": 840,
+          "visits": 10.666667,
+          "mobile": 8.4375,
+          "cost": 21004.647917,
+          "seconds": 515.083333,
+          "actions": 14.375,
+          "at": {
+            "1": 50,
+            "2": 73,
+            "4": 102,
+            "8": 139,
+            "12": 182,
+            "24": 241
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 47,
+            "mobile-open": 8
+          },
+          "states": {
+            "uncertain": 86,
+            "partial": 106
+          }
+        }
+      },
+      "available-10": {
+        "v5": {
+          "hits": 361,
+          "false": 0,
+          "matched": 50,
+          "exact": 0,
+          "recovered": 268,
+          "n": 192,
+          "truth": 888,
+          "missing": 795,
+          "visits": 8.458333,
+          "mobile": 5.489583,
+          "cost": 41971.558333,
+          "seconds": 489.260417,
+          "actions": 12.234375,
+          "at": {
+            "1": 64,
+            "2": 103,
+            "4": 152,
+            "8": 192,
+            "12": 227,
+            "24": 268
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 25,
+            "mobile-open": 7,
+            "repeat": 1
+          },
+          "states": {
+            "uncertain": 82,
+            "partial": 110
+          }
+        },
+        "v6": {
+          "hits": 388,
+          "false": 0,
+          "matched": 58,
+          "exact": 0,
+          "recovered": 295,
+          "n": 192,
+          "truth": 888,
+          "missing": 795,
+          "visits": 9.604167,
+          "mobile": 7.151042,
+          "cost": 41976.829167,
+          "seconds": 503.010417,
+          "actions": 13.380208,
+          "at": {
+            "1": 62,
+            "2": 107,
+            "4": 158,
+            "8": 213,
+            "12": 245,
+            "24": 295
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 38,
+            "mobile-open": 4
+          },
+          "states": {
+            "uncertain": 77,
+            "partial": 115
+          }
+        }
+      },
+      "available-20": {
+        "v5": {
+          "hits": 493,
+          "false": 0,
+          "matched": 80,
+          "exact": 0,
+          "recovered": 289,
+          "n": 192,
+          "truth": 888,
+          "missing": 684,
+          "visits": 8.651042,
+          "mobile": 4.979167,
+          "cost": 83979.982292,
+          "seconds": 493.291667,
+          "actions": 12.598958,
+          "at": {
+            "1": 70,
+            "2": 109,
+            "4": 162,
+            "8": 223,
+            "12": 256,
+            "24": 289
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 20,
+            "repeat": 3,
+            "mobile-open": 7
+          },
+          "states": {
+            "uncertain": 52,
+            "partial": 140
+          }
+        },
+        "v6": {
+          "hits": 508,
+          "false": 0,
+          "matched": 81,
+          "exact": 0,
+          "recovered": 304,
+          "n": 192,
+          "truth": 888,
+          "missing": 684,
+          "visits": 10.140625,
+          "mobile": 7.067708,
+          "cost": 83986.834375,
+          "seconds": 511.166667,
+          "actions": 14.088542,
+          "at": {
+            "1": 69,
+            "2": 109,
+            "4": 169,
+            "8": 228,
+            "12": 260,
+            "24": 304
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 36,
+            "mobile-open": 7
+          },
+          "states": {
+            "uncertain": 51,
+            "partial": 141
+          }
+        }
+      },
+      "available-37": {
+        "v5": {
+          "hits": 592,
+          "false": 0,
+          "matched": 94,
+          "exact": 0,
+          "recovered": 276,
+          "n": 192,
+          "truth": 888,
+          "missing": 572,
+          "visits": 8.572917,
+          "mobile": 3.958333,
+          "cost": 130991.197917,
+          "seconds": 493.65625,
+          "actions": 12.651042,
+          "at": {
+            "1": 70,
+            "2": 118,
+            "4": 176,
+            "8": 230,
+            "12": 255,
+            "24": 276
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 7,
+            "mobile-open": 7,
+            "repeat": 1
+          },
+          "states": {
+            "uncertain": 41,
+            "partial": 151
+          }
+        },
+        "v6": {
+          "hits": 607,
+          "false": 0,
+          "matched": 98,
+          "exact": 0,
+          "recovered": 291,
+          "n": 192,
+          "truth": 888,
+          "missing": 572,
+          "visits": 9.223958,
+          "mobile": 5.265625,
+          "cost": 130994.192708,
+          "seconds": 501.46875,
+          "actions": 13.302083,
+          "at": {
+            "1": 73,
+            "2": 119,
+            "4": 190,
+            "8": 241,
+            "12": 269,
+            "24": 291
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 14,
+            "mobile-open": 3
+          },
+          "states": {
+            "uncertain": 37,
+            "partial": 155
+          }
+        }
+      },
+      "available-50": {
+        "v5": {
+          "hits": 661,
+          "false": 0,
+          "matched": 109,
+          "exact": 0,
+          "recovered": 203,
+          "n": 192,
+          "truth": 888,
+          "missing": 430,
+          "visits": 8.234375,
+          "mobile": 2.15625,
+          "cost": 156448.165625,
+          "seconds": 490.427083,
+          "actions": 12.395833,
+          "at": {
+            "1": 61,
+            "2": 99,
+            "4": 158,
+            "8": 191,
+            "12": 199,
+            "24": 203
+          },
+          "failed": {
+            "coverage": 192,
+            "repeat": 1
+          },
+          "states": {
+            "uncertain": 35,
+            "partial": 157
+          }
+        },
+        "v6": {
+          "hits": 672,
+          "false": 0,
+          "matched": 114,
+          "exact": 0,
+          "recovered": 214,
+          "n": 192,
+          "truth": 888,
+          "missing": 430,
+          "visits": 8.802083,
+          "mobile": 3.520833,
+          "cost": 156450.777083,
+          "seconds": 497.239583,
+          "actions": 12.963542,
+          "at": {
+            "1": 63,
+            "2": 105,
+            "4": 161,
+            "8": 196,
+            "12": 207,
+            "24": 214
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 9
+          },
+          "states": {
+            "uncertain": 33,
+            "partial": 159
+          }
+        }
+      },
+      "available-75": {
+        "v5": {
+          "hits": 783,
+          "false": 0,
+          "matched": 130,
+          "exact": 0,
+          "recovered": 86,
+          "n": 192,
+          "truth": 888,
+          "missing": 191,
+          "visits": 9.640625,
+          "mobile": 1.026042,
+          "cost": 178497.415625,
+          "seconds": 507.927083,
+          "actions": 13.864583,
+          "at": {
+            "1": 43,
+            "2": 64,
+            "4": 78,
+            "8": 83,
+            "12": 86,
+            "24": 86
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-open": 1
+          },
+          "states": {
+            "uncertain": 30,
+            "partial": 162
+          }
+        },
+        "v6": {
+          "hits": 786,
+          "false": 0,
+          "matched": 132,
+          "exact": 0,
+          "recovered": 89,
+          "n": 192,
+          "truth": 888,
+          "missing": 191,
+          "visits": 9.583333,
+          "mobile": 2.145833,
+          "cost": 178497.152083,
+          "seconds": 507.239583,
+          "actions": 13.807292,
+          "at": {
+            "1": 42,
+            "2": 64,
+            "4": 81,
+            "8": 89,
+            "12": 89,
+            "24": 89
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 8,
+            "mobile-open": 1
+          },
+          "states": {
+            "uncertain": 29,
+            "partial": 163
+          }
+        }
+      },
+      "available-90": {
+        "v5": {
+          "hits": 834,
+          "false": 0,
+          "matched": 152,
+          "exact": 0,
+          "recovered": 41,
+          "n": 192,
+          "truth": 888,
+          "missing": 95,
+          "visits": 10.057292,
+          "mobile": 0.369792,
+          "cost": 200173.226042,
+          "seconds": 513.083333,
+          "actions": 14.296875,
+          "at": {
+            "1": 27,
+            "2": 35,
+            "4": 39,
+            "8": 41,
+            "12": 41,
+            "24": 41
+          },
+          "failed": {
+            "coverage": 192,
+            "repeat": 2
+          },
+          "states": {
+            "uncertain": 27,
+            "partial": 165
+          }
+        },
+        "v6": {
+          "hits": 842,
+          "false": 0,
+          "matched": 157,
+          "exact": 0,
+          "recovered": 49,
+          "n": 192,
+          "truth": 888,
+          "missing": 95,
+          "visits": 10.1875,
+          "mobile": 1.796875,
+          "cost": 200173.825,
+          "seconds": 514.645833,
+          "actions": 14.427083,
+          "at": {
+            "1": 27,
+            "2": 36,
+            "4": 40,
+            "8": 45,
+            "12": 46,
+            "24": 49
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 6
+          },
+          "states": {
+            "uncertain": 25,
+            "partial": 167
+          }
+        }
+      },
+      "available-99": {
+        "v5": {
+          "hits": 882,
+          "false": 0,
+          "matched": 186,
+          "exact": 0,
+          "recovered": 5,
+          "n": 192,
+          "truth": 888,
+          "missing": 11,
+          "visits": 10.734375,
+          "mobile": 0.135417,
+          "cost": 200113.659375,
+          "seconds": 521.572917,
+          "actions": 15.010417,
+          "at": {
+            "1": 3,
+            "2": 3,
+            "4": 4,
+            "8": 4,
+            "12": 4,
+            "24": 5
+          },
+          "failed": {
+            "coverage": 192,
+            "repeat": 1
+          },
+          "states": {
+            "uncertain": 26,
+            "partial": 166
+          }
+        },
+        "v6": {
+          "hits": 882,
+          "false": 0,
+          "matched": 186,
+          "exact": 0,
+          "recovered": 5,
+          "n": 192,
+          "truth": 888,
+          "missing": 11,
+          "visits": 9.859375,
+          "mobile": 0.71875,
+          "cost": 200109.634375,
+          "seconds": 511.072917,
+          "actions": 14.135417,
+          "at": {
+            "1": 4,
+            "2": 4,
+            "4": 5,
+            "8": 5,
+            "12": 5,
+            "24": 5
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 4
+          },
+          "states": {
+            "uncertain": 25,
+            "partial": 167
+          }
+        }
+      },
+      "available-100": {
+        "v5": {
+          "hits": 888,
+          "false": 0,
+          "matched": 192,
+          "exact": 188,
+          "recovered": 0,
+          "n": 192,
+          "truth": 888,
+          "missing": 0,
+          "visits": 10.838542,
+          "mobile": 0.0,
+          "cost": 195879.751042,
+          "seconds": 282.979167,
+          "actions": 14.463542,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "repeat": 4
+          },
+          "states": {
+            "clear": 24,
+            "located": 164,
+            "uncertain": 4
+          }
+        },
+        "v6": {
+          "hits": 888,
+          "false": 0,
+          "matched": 192,
+          "exact": 192,
+          "recovered": 0,
+          "n": 192,
+          "truth": 888,
+          "missing": 0,
+          "visits": 9.286458,
+          "mobile": 0.0,
+          "cost": 195872.611458,
+          "seconds": 264.354167,
+          "actions": 12.911458,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 24,
+            "located": 168
+          }
+        }
+      },
+      "full-100": {
+        "v5": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 64,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 6.765625,
+          "mobile": 0.0,
+          "cost": 126909.240625,
+          "seconds": 108.53125,
+          "actions": 9.5,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 56,
+            "clear": 8
+          }
+        },
+        "v6": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 64,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 6.75,
+          "mobile": 0.0,
+          "cost": 126909.16875,
+          "seconds": 108.34375,
+          "actions": 9.484375,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 56,
+            "clear": 8
+          }
+        }
+      },
+      "full-100-0": {
+        "v5": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 2.0,
+          "mobile": 0.0,
+          "cost": 126886.7,
+          "seconds": 44.0,
+          "actions": 4.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8
+          }
+        },
+        "v6": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 2.0,
+          "mobile": 0.0,
+          "cost": 126886.7,
+          "seconds": 44.0,
+          "actions": 4.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8
+          }
+        }
+      },
+      "full-100-1": {
+        "v5": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 2.0,
+          "mobile": 0.0,
+          "cost": 126697.7,
+          "seconds": 44.0,
+          "actions": 4.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 2.0,
+          "mobile": 0.0,
+          "cost": 126697.7,
+          "seconds": 44.0,
+          "actions": 4.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-100-2": {
+        "v5": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 3.125,
+          "mobile": 0.0,
+          "cost": 126952.175,
+          "seconds": 66.25,
+          "actions": 6.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 3.125,
+          "mobile": 0.0,
+          "cost": 126952.175,
+          "seconds": 66.25,
+          "actions": 6.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-100-3": {
+        "v5": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 4.375,
+          "mobile": 0.0,
+          "cost": 126906.625,
+          "seconds": 82.5,
+          "actions": 7.375,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 4.375,
+          "mobile": 0.0,
+          "cost": 126906.625,
+          "seconds": 82.5,
+          "actions": 7.375,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-100-4": {
+        "v5": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 32,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 10.65625,
+          "mobile": 0.0,
+          "cost": 126957.68125,
+          "seconds": 157.875,
+          "actions": 13.65625,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 32
+          }
+        },
+        "v6": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 32,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 10.625,
+          "mobile": 0.0,
+          "cost": 126957.5375,
+          "seconds": 157.5,
+          "actions": 13.625,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 32
+          }
+        }
+      },
+      "full-100-weak": {
+        "v5": {
+          "hits": 156,
+          "false": 0,
+          "matched": 25,
+          "exact": 25,
+          "recovered": 0,
+          "n": 25,
+          "truth": 156,
+          "missing": 0,
+          "visits": 8.56,
+          "mobile": 0.0,
+          "cost": 126967.744,
+          "seconds": 131.52,
+          "actions": 11.44,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 25
+          }
+        },
+        "v6": {
+          "hits": 156,
+          "false": 0,
+          "matched": 25,
+          "exact": 25,
+          "recovered": 0,
+          "n": 25,
+          "truth": 156,
+          "missing": 0,
+          "visits": 8.56,
+          "mobile": 0.0,
+          "cost": 126967.744,
+          "seconds": 131.52,
+          "actions": 11.44,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 25
+          }
+        }
+      },
+      "full-150": {
+        "v5": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 64,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 11.125,
+          "mobile": 0.0,
+          "cost": 225969.45625,
+          "seconds": 163.5,
+          "actions": 14.125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8,
+            "located": 56
+          }
+        },
+        "v6": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 64,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 9.65625,
+          "mobile": 0.0,
+          "cost": 225962.7,
+          "seconds": 145.875,
+          "actions": 12.65625,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8,
+            "located": 56
+          }
+        }
+      },
+      "full-150-0": {
+        "v5": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 3.125,
+          "mobile": 0.0,
+          "cost": 225919.325,
+          "seconds": 67.5,
+          "actions": 6.125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8
+          }
+        },
+        "v6": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 2.0,
+          "mobile": 0.0,
+          "cost": 225914.15,
+          "seconds": 54.0,
+          "actions": 5.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8
+          }
+        }
+      },
+      "full-150-1": {
+        "v5": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 2.5,
+          "mobile": 0.0,
+          "cost": 225894.4,
+          "seconds": 60.0,
+          "actions": 5.5,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 2.0,
+          "mobile": 0.0,
+          "cost": 225892.1,
+          "seconds": 54.0,
+          "actions": 5.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-150-2": {
+        "v5": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 5.0,
+          "mobile": 0.0,
+          "cost": 225932.9,
+          "seconds": 90.0,
+          "actions": 8.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 4.25,
+          "mobile": 0.0,
+          "cost": 225929.45,
+          "seconds": 81.0,
+          "actions": 7.25,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-150-3": {
+        "v5": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 6.75,
+          "mobile": 0.0,
+          "cost": 225939.6,
+          "seconds": 111.0,
+          "actions": 9.75,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 6.0,
+          "mobile": 0.0,
+          "cost": 225936.15,
+          "seconds": 102.0,
+          "actions": 9.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-150-4": {
+        "v5": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 32,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 17.90625,
+          "mobile": 0.0,
+          "cost": 226017.35625,
+          "seconds": 244.875,
+          "actions": 20.90625,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 32
+          }
+        },
+        "v6": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 32,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 15.75,
+          "mobile": 0.0,
+          "cost": 226007.4375,
+          "seconds": 219.0,
+          "actions": 18.75,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 32
+          }
+        }
+      },
+      "full-150-weak": {
+        "v5": {
+          "hits": 106,
+          "false": 0,
+          "matched": 24,
+          "exact": 24,
+          "recovered": 0,
+          "n": 24,
+          "truth": 106,
+          "missing": 0,
+          "visits": 10.291667,
+          "mobile": 0.0,
+          "cost": 225960.991667,
+          "seconds": 153.5,
+          "actions": 13.291667,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 24
+          }
+        },
+        "v6": {
+          "hits": 106,
+          "false": 0,
+          "matched": 24,
+          "exact": 24,
+          "recovered": 0,
+          "n": 24,
+          "truth": 106,
+          "missing": 0,
+          "visits": 9.0,
+          "mobile": 0.0,
+          "cost": 225955.05,
+          "seconds": 138.0,
+          "actions": 12.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 24
+          }
+        }
+      },
+      "full-200": {
+        "v5": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 60,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 14.625,
+          "mobile": 0.0,
+          "cost": 234760.55625,
+          "seconds": 576.90625,
+          "actions": 19.765625,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "repeat": 4
+          },
+          "states": {
+            "located": 52,
+            "clear": 8,
+            "uncertain": 4
+          }
+        },
+        "v6": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 64,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 11.453125,
+          "mobile": 0.0,
+          "cost": 234745.965625,
+          "seconds": 538.84375,
+          "actions": 16.59375,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 56,
+            "clear": 8
+          }
+        }
+      },
+      "full-200-0": {
+        "v5": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 3.875,
+          "mobile": 0.0,
+          "cost": 234736.475,
+          "seconds": 449.0,
+          "actions": 9.125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8
+          }
+        },
+        "v6": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 2.375,
+          "mobile": 0.0,
+          "cost": 234729.575,
+          "seconds": 431.0,
+          "actions": 7.625,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8
+          }
+        }
+      },
+      "full-200-1": {
+        "v5": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 3.375,
+          "mobile": 0.0,
+          "cost": 234566.775,
+          "seconds": 440.5,
+          "actions": 8.375,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 2.625,
+          "mobile": 0.0,
+          "cost": 234563.325,
+          "seconds": 431.5,
+          "actions": 7.625,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-200-2": {
+        "v5": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 5.875,
+          "mobile": 0.0,
+          "cost": 234756.025,
+          "seconds": 473.0,
+          "actions": 11.125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 5.125,
+          "mobile": 0.0,
+          "cost": 234752.575,
+          "seconds": 464.0,
+          "actions": 10.375,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-200-3": {
+        "v5": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 8.875,
+          "mobile": 0.0,
+          "cost": 234636.175,
+          "seconds": 507.75,
+          "actions": 14.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 7.0,
+          "mobile": 0.0,
+          "cost": 234627.55,
+          "seconds": 485.25,
+          "actions": 12.125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-200-4": {
+        "v5": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 28,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 23.75,
+          "mobile": 0.0,
+          "cost": 234847.25,
+          "seconds": 686.25,
+          "actions": 28.875,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "repeat": 4
+          },
+          "states": {
+            "located": 28,
+            "uncertain": 4
+          }
+        },
+        "v6": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 32,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 18.625,
+          "mobile": 0.0,
+          "cost": 234823.675,
+          "seconds": 624.75,
+          "actions": 23.75,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 32
+          }
+        }
+      },
+      "full-200-weak": {
+        "v5": {
+          "hits": 111,
+          "false": 0,
+          "matched": 20,
+          "exact": 18,
+          "recovered": 0,
+          "n": 20,
+          "truth": 111,
+          "missing": 0,
+          "visits": 17.05,
+          "mobile": 0.0,
+          "cost": 234748.03,
+          "seconds": 606.1,
+          "actions": 22.2,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "repeat": 2
+          },
+          "states": {
+            "located": 18,
+            "uncertain": 2
+          }
+        },
+        "v6": {
+          "hits": 111,
+          "false": 0,
+          "matched": 20,
+          "exact": 20,
+          "recovered": 0,
+          "n": 20,
+          "truth": 111,
+          "missing": 0,
+          "visits": 13.35,
+          "mobile": 0.0,
+          "cost": 234731.01,
+          "seconds": 561.7,
+          "actions": 18.5,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 20
+          }
+        }
+      }
+    },
+    "drain": {
+      "all": {
+        "v5": {
+          "hits": 4649,
+          "false": 0,
+          "matched": 836,
+          "exact": 181,
+          "recovered": 301,
+          "n": 2112,
+          "truth": 9768,
+          "missing": 5420,
+          "visits": 11.613163,
+          "mobile": 5.716856,
+          "cost": 220011.751799,
+          "seconds": 474.65625,
+          "actions": 15.446023,
+          "at": {
+            "1": 158,
+            "2": 211,
+            "4": 264,
+            "8": 288,
+            "12": 296,
+            "24": 301
+          },
+          "failed": {
+            "no-data": 192,
+            "coverage": 1728,
+            "mobile-open": 138,
+            "repeat": 79,
+            "mobile-cap": 228
+          },
+          "states": {
+            "uncertain": 907,
+            "clear": 23,
+            "partial": 1024,
+            "located": 158
+          }
+        },
+        "v6": {
+          "hits": 4729,
+          "false": 0,
+          "matched": 851,
+          "exact": 192,
+          "recovered": 381,
+          "n": 2112,
+          "truth": 9768,
+          "missing": 5420,
+          "visits": 5.931818,
+          "mobile": 0.919034,
+          "cost": 219985.617614,
+          "seconds": 406.480114,
+          "actions": 9.764678,
+          "at": {
+            "1": 209,
+            "2": 301,
+            "4": 357,
+            "8": 378,
+            "12": 381,
+            "24": 381
+          },
+          "failed": {
+            "no-data": 192,
+            "coverage": 1728,
+            "mobile-open": 1,
+            "repeat": 1
+          },
+          "states": {
+            "uncertain": 856,
+            "clear": 24,
+            "partial": 1064,
+            "located": 168
+          }
+        }
+      },
+      "silent": {
+        "v5": {
+          "hits": 3761,
+          "false": 0,
+          "matched": 620,
+          "exact": 0,
+          "recovered": 301,
+          "n": 1728,
+          "truth": 7992,
+          "missing": 4532,
+          "visits": 12.934606,
+          "mobile": 6.987269,
+          "cost": 220993.147106,
+          "seconds": 547.715278,
+          "actions": 17.184606,
+          "at": {
+            "1": 158,
+            "2": 211,
+            "4": 264,
+            "8": 288,
+            "12": 296,
+            "24": 301
+          },
+          "failed": {
+            "coverage": 1728,
+            "mobile-open": 138,
+            "repeat": 68,
+            "mobile-cap": 228
+          },
+          "states": {
+            "uncertain": 704,
+            "partial": 1024
+          }
+        },
+        "v6": {
+          "hits": 3841,
+          "false": 0,
+          "matched": 635,
+          "exact": 0,
+          "recovered": 381,
+          "n": 1728,
+          "truth": 7992,
+          "missing": 4532,
+          "visits": 6.171875,
+          "mobile": 1.123264,
+          "cost": 220962.038542,
+          "seconds": 466.5625,
+          "actions": 10.421875,
+          "at": {
+            "1": 209,
+            "2": 301,
+            "4": 357,
+            "8": 378,
+            "12": 381,
+            "24": 381
+          },
+          "failed": {
+            "coverage": 1728,
+            "mobile-open": 1,
+            "repeat": 1
+          },
+          "states": {
+            "uncertain": 664,
+            "partial": 1064
+          }
+        }
+      },
+      "available-0": {
+        "v5": {
+          "hits": 0,
+          "false": 0,
+          "matched": 24,
+          "exact": 0,
+          "recovered": 0,
+          "n": 192,
+          "truth": 888,
+          "missing": 888,
+          "visits": 0.0,
+          "mobile": 0.0,
+          "cost": 0.0,
+          "seconds": 0.0,
+          "actions": 0.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "no-data": 192
+          },
+          "states": {
+            "uncertain": 192
+          }
+        },
+        "v6": {
+          "hits": 0,
+          "false": 0,
+          "matched": 24,
+          "exact": 0,
+          "recovered": 0,
+          "n": 192,
+          "truth": 888,
+          "missing": 888,
+          "visits": 0.0,
+          "mobile": 0.0,
+          "cost": 0.0,
+          "seconds": 0.0,
+          "actions": 0.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "no-data": 192
+          },
+          "states": {
+            "uncertain": 192
+          }
+        }
+      },
+      "available-1": {
+        "v5": {
+          "hits": 19,
+          "false": 0,
+          "matched": 25,
+          "exact": 0,
+          "recovered": 5,
+          "n": 192,
+          "truth": 888,
+          "missing": 874,
+          "visits": 4.572917,
+          "mobile": 1.651042,
+          "cost": 9083.416667,
+          "seconds": 442.0625,
+          "actions": 8.291667,
+          "at": {
+            "1": 3,
+            "2": 4,
+            "4": 4,
+            "8": 5,
+            "12": 5,
+            "24": 5
+          },
+          "failed": {
+            "coverage": 192,
+            "repeat": 6,
+            "mobile-open": 1
+          },
+          "states": {
+            "uncertain": 173,
+            "partial": 19
+          }
+        },
+        "v6": {
+          "hits": 19,
+          "false": 0,
+          "matched": 25,
+          "exact": 0,
+          "recovered": 5,
+          "n": 192,
+          "truth": 888,
+          "missing": 874,
+          "visits": 2.59375,
+          "mobile": 0.192708,
+          "cost": 9074.3125,
+          "seconds": 418.3125,
+          "actions": 6.3125,
+          "at": {
+            "1": 4,
+            "2": 5,
+            "4": 5,
+            "8": 5,
+            "12": 5,
+            "24": 5
+          },
+          "failed": {
+            "coverage": 192
+          },
+          "states": {
+            "uncertain": 174,
+            "partial": 18
+          }
+        }
+      },
+      "available-5": {
+        "v5": {
+          "hits": 76,
+          "false": 0,
+          "matched": 27,
+          "exact": 0,
+          "recovered": 20,
+          "n": 192,
+          "truth": 888,
+          "missing": 832,
+          "visits": 9.348958,
+          "mobile": 6.328125,
+          "cost": 45421.361458,
+          "seconds": 501.041667,
+          "actions": 13.234375,
+          "at": {
+            "1": 8,
+            "2": 9,
+            "4": 19,
+            "8": 20,
+            "12": 20,
+            "24": 20
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-open": 8,
+            "repeat": 15,
+            "mobile-cap": 8
+          },
+          "states": {
+            "uncertain": 133,
+            "partial": 59
+          }
+        },
+        "v6": {
+          "hits": 85,
+          "false": 0,
+          "matched": 27,
+          "exact": 0,
+          "recovered": 29,
+          "n": 192,
+          "truth": 888,
+          "missing": 832,
+          "visits": 3.0,
+          "mobile": 0.578125,
+          "cost": 45392.15625,
+          "seconds": 424.854167,
+          "actions": 6.885417,
+          "at": {
+            "1": 16,
+            "2": 27,
+            "4": 29,
+            "8": 29,
+            "12": 29,
+            "24": 29
+          },
+          "failed": {
+            "coverage": 192,
+            "repeat": 1
+          },
+          "states": {
+            "uncertain": 127,
+            "partial": 65
+          }
+        }
+      },
+      "available-10": {
+        "v5": {
+          "hits": 139,
+          "false": 0,
+          "matched": 29,
+          "exact": 0,
+          "recovered": 46,
+          "n": 192,
+          "truth": 888,
+          "missing": 795,
+          "visits": 12.661458,
+          "mobile": 9.515625,
+          "cost": 90958.186458,
+          "seconds": 542.71875,
+          "actions": 16.739583,
+          "at": {
+            "1": 21,
+            "2": 29,
+            "4": 39,
+            "8": 44,
+            "12": 45,
+            "24": 46
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 34,
+            "mobile-open": 18,
+            "repeat": 9
+          },
+          "states": {
+            "uncertain": 113,
+            "partial": 79
+          }
+        },
+        "v6": {
+          "hits": 156,
+          "false": 0,
+          "matched": 29,
+          "exact": 0,
+          "recovered": 63,
+          "n": 192,
+          "truth": 888,
+          "missing": 795,
+          "visits": 3.817708,
+          "mobile": 1.234375,
+          "cost": 90917.505208,
+          "seconds": 436.59375,
+          "actions": 7.895833,
+          "at": {
+            "1": 30,
+            "2": 44,
+            "4": 54,
+            "8": 61,
+            "12": 63,
+            "24": 63
+          },
+          "failed": {
+            "coverage": 192
+          },
+          "states": {
+            "uncertain": 106,
+            "partial": 86
+          }
+        }
+      },
+      "available-20": {
+        "v5": {
+          "hits": 228,
+          "false": 0,
+          "matched": 33,
+          "exact": 0,
+          "recovered": 52,
+          "n": 192,
+          "truth": 888,
+          "missing": 712,
+          "visits": 14.244792,
+          "mobile": 10.739583,
+          "cost": 143906.676042,
+          "seconds": 562.916667,
+          "actions": 18.442708,
+          "at": {
+            "1": 23,
+            "2": 35,
+            "4": 41,
+            "8": 49,
+            "12": 51,
+            "24": 52
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 52,
+            "mobile-open": 28,
+            "repeat": 8
+          },
+          "states": {
+            "uncertain": 77,
+            "partial": 115
+          }
+        },
+        "v6": {
+          "hits": 245,
+          "false": 0,
+          "matched": 34,
+          "exact": 0,
+          "recovered": 69,
+          "n": 192,
+          "truth": 888,
+          "missing": 712,
+          "visits": 4.598958,
+          "mobile": 1.614583,
+          "cost": 143862.305208,
+          "seconds": 447.166667,
+          "actions": 8.796875,
+          "at": {
+            "1": 34,
+            "2": 50,
+            "4": 64,
+            "8": 68,
+            "12": 69,
+            "24": 69
+          },
+          "failed": {
+            "coverage": 192
+          },
+          "states": {
+            "uncertain": 72,
+            "partial": 120
+          }
+        }
+      },
+      "available-37": {
+        "v5": {
+          "hits": 408,
+          "false": 0,
+          "matched": 44,
+          "exact": 0,
+          "recovered": 65,
+          "n": 192,
+          "truth": 888,
+          "missing": 545,
+          "visits": 16.083333,
+          "mobile": 10.78125,
+          "cost": 216895.495833,
+          "seconds": 586.385417,
+          "actions": 20.421875,
+          "at": {
+            "1": 35,
+            "2": 46,
+            "4": 57,
+            "8": 61,
+            "12": 64,
+            "24": 65
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 55,
+            "mobile-open": 28,
+            "repeat": 6
+          },
+          "states": {
+            "uncertain": 63,
+            "partial": 129
+          }
+        },
+        "v6": {
+          "hits": 419,
+          "false": 0,
+          "matched": 47,
+          "exact": 0,
+          "recovered": 76,
+          "n": 192,
+          "truth": 888,
+          "missing": 545,
+          "visits": 6.223958,
+          "mobile": 1.755208,
+          "cost": 216850.142708,
+          "seconds": 468.072917,
+          "actions": 10.5625,
+          "at": {
+            "1": 40,
+            "2": 62,
+            "4": 72,
+            "8": 76,
+            "12": 76,
+            "24": 76
+          },
+          "failed": {
+            "coverage": 192
+          },
+          "states": {
+            "uncertain": 56,
+            "partial": 136
+          }
+        }
+      },
+      "available-50": {
+        "v5": {
+          "hits": 488,
+          "false": 0,
+          "matched": 51,
+          "exact": 0,
+          "recovered": 54,
+          "n": 192,
+          "truth": 888,
+          "missing": 454,
+          "visits": 16.864583,
+          "mobile": 10.921875,
+          "cost": 273027.214583,
+          "seconds": 596.802083,
+          "actions": 21.307292,
+          "at": {
+            "1": 25,
+            "2": 37,
+            "4": 49,
+            "8": 52,
+            "12": 52,
+            "24": 54
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 54,
+            "mobile-open": 27,
+            "repeat": 3
+          },
+          "states": {
+            "uncertain": 44,
+            "partial": 148
+          }
+        },
+        "v6": {
+          "hits": 495,
+          "false": 0,
+          "matched": 49,
+          "exact": 0,
+          "recovered": 61,
+          "n": 192,
+          "truth": 888,
+          "missing": 454,
+          "visits": 7.041667,
+          "mobile": 1.953125,
+          "cost": 272982.029167,
+          "seconds": 478.927083,
+          "actions": 11.484375,
+          "at": {
+            "1": 31,
+            "2": 43,
+            "4": 55,
+            "8": 61,
+            "12": 61,
+            "24": 61
+          },
+          "failed": {
+            "coverage": 192
+          },
+          "states": {
+            "uncertain": 45,
+            "partial": 147
+          }
+        }
+      },
+      "available-75": {
+        "v5": {
+          "hits": 691,
+          "false": 0,
+          "matched": 85,
+          "exact": 0,
+          "recovered": 37,
+          "n": 192,
+          "truth": 888,
+          "missing": 234,
+          "visits": 16.661458,
+          "mobile": 8.177083,
+          "cost": 355046.842708,
+          "seconds": 595.041667,
+          "actions": 21.171875,
+          "at": {
+            "1": 26,
+            "2": 32,
+            "4": 34,
+            "8": 35,
+            "12": 37,
+            "24": 37
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-cap": 23,
+            "mobile-open": 20,
+            "repeat": 5
+          },
+          "states": {
+            "uncertain": 35,
+            "partial": 157
+          }
+        },
+        "v6": {
+          "hits": 702,
+          "false": 0,
+          "matched": 91,
+          "exact": 0,
+          "recovered": 48,
+          "n": 192,
+          "truth": 888,
+          "missing": 234,
+          "visits": 8.848958,
+          "mobile": 1.578125,
+          "cost": 355010.905208,
+          "seconds": 501.291667,
+          "actions": 13.359375,
+          "at": {
+            "1": 31,
+            "2": 41,
+            "4": 48,
+            "8": 48,
+            "12": 48,
+            "24": 48
+          },
+          "failed": {
+            "coverage": 192
+          },
+          "states": {
+            "uncertain": 31,
+            "partial": 161
+          }
+        }
+      },
+      "available-90": {
+        "v5": {
+          "hits": 830,
+          "false": 0,
+          "matched": 140,
+          "exact": 0,
+          "recovered": 19,
+          "n": 192,
+          "truth": 888,
+          "missing": 77,
+          "visits": 14.708333,
+          "mobile": 4.5,
+          "cost": 419946.289583,
+          "seconds": 572.229167,
+          "actions": 19.28125,
+          "at": {
+            "1": 14,
+            "2": 16,
+            "4": 18,
+            "8": 19,
+            "12": 19,
+            "24": 19
+          },
+          "failed": {
+            "coverage": 192,
+            "repeat": 8,
+            "mobile-open": 7,
+            "mobile-cap": 2
+          },
+          "states": {
+            "uncertain": 35,
+            "partial": 157
+          }
+        },
+        "v6": {
+          "hits": 838,
+          "false": 0,
+          "matched": 147,
+          "exact": 0,
+          "recovered": 27,
+          "n": 192,
+          "truth": 888,
+          "missing": 77,
+          "visits": 9.807292,
+          "mobile": 1.010417,
+          "cost": 419923.744792,
+          "seconds": 513.416667,
+          "actions": 14.380208,
+          "at": {
+            "1": 20,
+            "2": 26,
+            "4": 27,
+            "8": 27,
+            "12": 27,
+            "24": 27
+          },
+          "failed": {
+            "coverage": 192,
+            "mobile-open": 1
+          },
+          "states": {
+            "uncertain": 29,
+            "partial": 163
+          }
+        }
+      },
+      "available-99": {
+        "v5": {
+          "hits": 882,
+          "false": 0,
+          "matched": 186,
+          "exact": 0,
+          "recovered": 3,
+          "n": 192,
+          "truth": 888,
+          "missing": 9,
+          "visits": 11.265625,
+          "mobile": 0.270833,
+          "cost": 434652.840625,
+          "seconds": 530.239583,
+          "actions": 15.770833,
+          "at": {
+            "1": 3,
+            "2": 3,
+            "4": 3,
+            "8": 3,
+            "12": 3,
+            "24": 3
+          },
+          "failed": {
+            "coverage": 192,
+            "repeat": 8,
+            "mobile-open": 1
+          },
+          "states": {
+            "uncertain": 31,
+            "partial": 161
+          }
+        },
+        "v6": {
+          "hits": 882,
+          "false": 0,
+          "matched": 186,
+          "exact": 0,
+          "recovered": 3,
+          "n": 192,
+          "truth": 888,
+          "missing": 9,
+          "visits": 9.614583,
+          "mobile": 0.192708,
+          "cost": 434645.245833,
+          "seconds": 510.427083,
+          "actions": 14.119792,
+          "at": {
+            "1": 3,
+            "2": 3,
+            "4": 3,
+            "8": 3,
+            "12": 3,
+            "24": 3
+          },
+          "failed": {
+            "coverage": 192
+          },
+          "states": {
+            "uncertain": 24,
+            "partial": 168
+          }
+        }
+      },
+      "available-100": {
+        "v5": {
+          "hits": 888,
+          "false": 0,
+          "matched": 192,
+          "exact": 181,
+          "recovered": 0,
+          "n": 192,
+          "truth": 888,
+          "missing": 0,
+          "visits": 11.333333,
+          "mobile": 0.0,
+          "cost": 431190.945833,
+          "seconds": 291.78125,
+          "actions": 15.244792,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "repeat": 11
+          },
+          "states": {
+            "clear": 23,
+            "located": 158,
+            "uncertain": 11
+          }
+        },
+        "v6": {
+          "hits": 888,
+          "false": 0,
+          "matched": 192,
+          "exact": 192,
+          "recovered": 0,
+          "n": 192,
+          "truth": 888,
+          "missing": 0,
+          "visits": 9.703125,
+          "mobile": 0.0,
+          "cost": 431183.446875,
+          "seconds": 272.21875,
+          "actions": 13.614583,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 24,
+            "located": 168
+          }
+        }
+      },
+      "full-100": {
+        "v5": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 64,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 6.984375,
+          "mobile": 0.0,
+          "cost": 283308.703125,
+          "seconds": 113.8125,
+          "actions": 9.984375,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 56,
+            "clear": 8
+          }
+        },
+        "v6": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 64,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 6.953125,
+          "mobile": 0.0,
+          "cost": 283308.559375,
+          "seconds": 113.4375,
+          "actions": 9.953125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 56,
+            "clear": 8
+          }
+        }
+      },
+      "full-100-0": {
+        "v5": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 2.0,
+          "mobile": 0.0,
+          "cost": 283347.65,
+          "seconds": 54.0,
+          "actions": 5.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8
+          }
+        },
+        "v6": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 2.0,
+          "mobile": 0.0,
+          "cost": 283347.65,
+          "seconds": 54.0,
+          "actions": 5.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8
+          }
+        }
+      },
+      "full-100-1": {
+        "v5": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 2.25,
+          "mobile": 0.0,
+          "cost": 283010.85,
+          "seconds": 57.0,
+          "actions": 5.25,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 2.125,
+          "mobile": 0.0,
+          "cost": 283010.275,
+          "seconds": 55.5,
+          "actions": 5.125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-100-2": {
+        "v5": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 3.125,
+          "mobile": 0.0,
+          "cost": 283316.825,
+          "seconds": 67.5,
+          "actions": 6.125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 3.125,
+          "mobile": 0.0,
+          "cost": 283316.825,
+          "seconds": 67.5,
+          "actions": 6.125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-100-3": {
+        "v5": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 4.5,
+          "mobile": 0.0,
+          "cost": 283419.45,
+          "seconds": 84.0,
+          "actions": 7.5,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 4.5,
+          "mobile": 0.0,
+          "cost": 283419.45,
+          "seconds": 84.0,
+          "actions": 7.5,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-100-4": {
+        "v5": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 32,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 11.0,
+          "mobile": 0.0,
+          "cost": 283343.7125,
+          "seconds": 162.0,
+          "actions": 14.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 32
+          }
+        },
+        "v6": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 32,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 10.96875,
+          "mobile": 0.0,
+          "cost": 283343.56875,
+          "seconds": 161.625,
+          "actions": 13.96875,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 32
+          }
+        }
+      },
+      "full-100-weak": {
+        "v5": {
+          "hits": 176,
+          "false": 0,
+          "matched": 31,
+          "exact": 31,
+          "recovered": 0,
+          "n": 31,
+          "truth": 176,
+          "missing": 0,
+          "visits": 8.225806,
+          "mobile": 0.0,
+          "cost": 283401.735484,
+          "seconds": 128.709677,
+          "actions": 11.225806,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 31
+          }
+        },
+        "v6": {
+          "hits": 176,
+          "false": 0,
+          "matched": 31,
+          "exact": 31,
+          "recovered": 0,
+          "n": 31,
+          "truth": 176,
+          "missing": 0,
+          "visits": 8.193548,
+          "mobile": 0.0,
+          "cost": 283401.587097,
+          "seconds": 128.322581,
+          "actions": 11.193548,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 31
+          }
+        }
+      },
+      "full-150": {
+        "v5": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 64,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 11.703125,
+          "mobile": 0.0,
+          "cost": 488409.640625,
+          "seconds": 170.4375,
+          "actions": 14.703125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8,
+            "located": 56
+          }
+        },
+        "v6": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 64,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 10.09375,
+          "mobile": 0.0,
+          "cost": 488402.2375,
+          "seconds": 151.125,
+          "actions": 13.09375,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8,
+            "located": 56
+          }
+        }
+      },
+      "full-150-0": {
+        "v5": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 3.25,
+          "mobile": 0.0,
+          "cost": 488344.6,
+          "seconds": 69.0,
+          "actions": 6.25,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8
+          }
+        },
+        "v6": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 2.25,
+          "mobile": 0.0,
+          "cost": 488340.0,
+          "seconds": 57.0,
+          "actions": 5.25,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8
+          }
+        }
+      },
+      "full-150-1": {
+        "v5": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 3.0,
+          "mobile": 0.0,
+          "cost": 488344.8,
+          "seconds": 66.0,
+          "actions": 6.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 2.5,
+          "mobile": 0.0,
+          "cost": 488342.5,
+          "seconds": 60.0,
+          "actions": 5.5,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-150-2": {
+        "v5": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 5.75,
+          "mobile": 0.0,
+          "cost": 488397.05,
+          "seconds": 99.0,
+          "actions": 8.75,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 5.125,
+          "mobile": 0.0,
+          "cost": 488394.175,
+          "seconds": 91.5,
+          "actions": 8.125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-150-3": {
+        "v5": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 7.75,
+          "mobile": 0.0,
+          "cost": 488345.05,
+          "seconds": 123.0,
+          "actions": 10.75,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 6.375,
+          "mobile": 0.0,
+          "cost": 488338.725,
+          "seconds": 106.5,
+          "actions": 9.375,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-150-4": {
+        "v5": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 32,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 18.46875,
+          "mobile": 0.0,
+          "cost": 488461.40625,
+          "seconds": 251.625,
+          "actions": 21.46875,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 32
+          }
+        },
+        "v6": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 32,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 16.125,
+          "mobile": 0.0,
+          "cost": 488450.625,
+          "seconds": 223.5,
+          "actions": 19.125,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 32
+          }
+        }
+      },
+      "full-150-weak": {
+        "v5": {
+          "hits": 162,
+          "false": 0,
+          "matched": 28,
+          "exact": 28,
+          "recovered": 0,
+          "n": 28,
+          "truth": 162,
+          "missing": 0,
+          "visits": 14.678571,
+          "mobile": 0.0,
+          "cost": 488440.692857,
+          "seconds": 206.142857,
+          "actions": 17.678571,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 28
+          }
+        },
+        "v6": {
+          "hits": 162,
+          "false": 0,
+          "matched": 28,
+          "exact": 28,
+          "recovered": 0,
+          "n": 28,
+          "truth": 162,
+          "missing": 0,
+          "visits": 12.607143,
+          "mobile": 0.0,
+          "cost": 488431.164286,
+          "seconds": 181.285714,
+          "actions": 15.607143,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 28
+          }
+        }
+      },
+      "full-200": {
+        "v5": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 53,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 15.3125,
+          "mobile": 0.0,
+          "cost": 521854.49375,
+          "seconds": 591.09375,
+          "actions": 21.046875,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "repeat": 11
+          },
+          "states": {
+            "located": 46,
+            "uncertain": 11,
+            "clear": 7
+          }
+        },
+        "v6": {
+          "hits": 296,
+          "false": 0,
+          "matched": 64,
+          "exact": 64,
+          "recovered": 0,
+          "n": 64,
+          "truth": 296,
+          "missing": 0,
+          "visits": 12.0625,
+          "mobile": 0.0,
+          "cost": 521839.54375,
+          "seconds": 552.09375,
+          "actions": 17.796875,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 56,
+            "clear": 8
+          }
+        }
+      },
+      "full-200-0": {
+        "v5": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 7,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 4.375,
+          "mobile": 0.0,
+          "cost": 521715.475,
+          "seconds": 457.5,
+          "actions": 9.875,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "repeat": 1
+          },
+          "states": {
+            "clear": 7,
+            "uncertain": 1
+          }
+        },
+        "v6": {
+          "hits": 0,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 0,
+          "missing": 0,
+          "visits": 3.0,
+          "mobile": 0.0,
+          "cost": 521709.15,
+          "seconds": 441.0,
+          "actions": 8.5,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "clear": 8
+          }
+        }
+      },
+      "full-200-1": {
+        "v5": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 2.625,
+          "mobile": 0.0,
+          "cost": 521816.325,
+          "seconds": 439.0,
+          "actions": 8.375,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 8,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 8,
+          "missing": 0,
+          "visits": 2.5,
+          "mobile": 0.0,
+          "cost": 521815.75,
+          "seconds": 437.5,
+          "actions": 8.25,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-200-2": {
+        "v5": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 6.25,
+          "mobile": 0.0,
+          "cost": 521608.9,
+          "seconds": 482.5,
+          "actions": 12.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        },
+        "v6": {
+          "hits": 16,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 16,
+          "missing": 0,
+          "visits": 4.875,
+          "mobile": 0.0,
+          "cost": 521602.575,
+          "seconds": 466.0,
+          "actions": 10.625,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-200-3": {
+        "v5": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 6,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 10.5,
+          "mobile": 0.0,
+          "cost": 521841.3,
+          "seconds": 533.5,
+          "actions": 16.25,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "repeat": 2
+          },
+          "states": {
+            "located": 6,
+            "uncertain": 2
+          }
+        },
+        "v6": {
+          "hits": 24,
+          "false": 0,
+          "matched": 8,
+          "exact": 8,
+          "recovered": 0,
+          "n": 8,
+          "truth": 24,
+          "missing": 0,
+          "visits": 8.25,
+          "mobile": 0.0,
+          "cost": 521830.95,
+          "seconds": 506.5,
+          "actions": 14.0,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 8
+          }
+        }
+      },
+      "full-200-4": {
+        "v5": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 24,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 24.6875,
+          "mobile": 0.0,
+          "cost": 521963.4875,
+          "seconds": 704.0625,
+          "actions": 30.46875,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "repeat": 8
+          },
+          "states": {
+            "located": 24,
+            "uncertain": 8
+          }
+        },
+        "v6": {
+          "hits": 248,
+          "false": 0,
+          "matched": 32,
+          "exact": 32,
+          "recovered": 0,
+          "n": 32,
+          "truth": 248,
+          "missing": 0,
+          "visits": 19.46875,
+          "mobile": 0.0,
+          "cost": 521939.48125,
+          "seconds": 641.4375,
+          "actions": 25.25,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 32
+          }
+        }
+      },
+      "full-200-weak": {
+        "v5": {
+          "hits": 160,
+          "false": 0,
+          "matched": 28,
+          "exact": 22,
+          "recovered": 0,
+          "n": 28,
+          "truth": 160,
+          "missing": 0,
+          "visits": 18.357143,
+          "mobile": 0.0,
+          "cost": 521908.428571,
+          "seconds": 628.142857,
+          "actions": 24.142857,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {
+            "repeat": 6
+          },
+          "states": {
+            "located": 22,
+            "uncertain": 6
+          }
+        },
+        "v6": {
+          "hits": 160,
+          "false": 0,
+          "matched": 28,
+          "exact": 28,
+          "recovered": 0,
+          "n": 28,
+          "truth": 160,
+          "missing": 0,
+          "visits": 14.535714,
+          "mobile": 0.0,
+          "cost": 521890.85,
+          "seconds": 582.285714,
+          "actions": 20.321429,
+          "at": {
+            "1": 0,
+            "2": 0,
+            "4": 0,
+            "8": 0,
+            "12": 0,
+            "24": 0
+          },
+          "failed": {},
+          "states": {
+            "located": 28
+          }
+        }
+      }
+    }
+  },
+  "seconds": 3428.946
+}

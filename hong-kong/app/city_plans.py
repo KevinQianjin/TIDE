@@ -5,6 +5,7 @@ from city_map import mode_name, arrays, east
 from city_water import Grid
 from city_rain import Basin
 from plans import perform
+from six_plan import is_six, portfolio, compare
 
 
 def inferred(mode, report, tail=None):
@@ -67,7 +68,11 @@ def options(mode, report, level, baseline):
         dict(id="clamp", work=sites, delay=round(4 + extra), cost=2 * count),
         dict(id="renew", work=sites, delay=round(10 + extra), cost=7 * count),
         dict(
-            id="mixed", work=sites, delay=round(6 + extra), cost=3 * count + 3 * len(heavy), heavy=heavy
+            id="mixed",
+            work=sites,
+            delay=round(6 + extra),
+            cost=3 * count + 3 * len(heavy),
+            heavy=heavy,
         ),
     ]
 
@@ -126,6 +131,7 @@ class Outlook:
         self.recommended = None
         self.provisional = report["status"] in ("uncertain", "partial")
         self.evolution = None
+        self.decision = None
 
     def solve(self, progress=None):
         count = 4 if self.report["status"] in ("located", "partial") and self.report["points"] else 1
@@ -149,7 +155,11 @@ class Outlook:
             reference = perform(WAIT, level)
             baseline = simulate(reference)
             self.add(reference, baseline)
-            for spec in options(self.mode, self.report, level, baseline):
+            variants = options(self.mode, self.report, level, baseline)
+            if is_six(self.report):
+                variants.extend(portfolio(self.mode, self.report, level, baseline))
+            count = 1 + len(variants)
+            for spec in variants:
                 action = perform(spec, level)
                 self.add(action, simulate(action))
         if len(self.choices) > 1:
@@ -167,6 +177,8 @@ class Outlook:
                     self.actions,
                     {k: v["arrays"] for k, v in self.results.items()},
                 )
+        if is_six(self.report):
+            self.decision = compare(self)
         return self
 
     def add(self, action, data):
@@ -182,6 +194,7 @@ class Outlook:
             engine="EPANET 2.2" if self.mode == "supply" else "TIDE · 5 m",
             sized=len(self.world[0]),
             evolution=self.evolution,
+            **({"decision": self.decision} if self.decision else {}),
         )
 
     def replay(self, key, world, progress=None):

@@ -1,0 +1,199 @@
+{
+  "evidence": {
+    "supply": [
+      {
+        "source": "A",
+        "declared": "A",
+        "seal": "fc59ce058665635588d6da9a4a0f7b09bbe8d783cfcccf37a10a20c0c3927ded",
+        "requestCount": 24,
+        "trace": {
+          "firstRequest": "239575024ac4048b79238cae1f044096cdce9f8bf2cce788b4442e3df4a8e66d",
+          "packets": "5290cd64c8d8e2d57386da309a7f16563222a65c7997d9e58e94437f5772a0b1",
+          "decisions": "b3d27f56680154710ec8ba605723d5be3b75af6f331e4c75296974333023ee97",
+          "lock": "ede11c316914e30c768c498086339231957d09ccdcbc840e7cce406e668fa9eb",
+          "forecast": "8ac6da24e1ae1b5f7e3ba9769609a096e838c7ce165260447bdb05a36bc37840"
+        },
+        "readings": 204689,
+        "proof": {
+          "appContainer": true,
+          "capabilities": 0,
+          "packageOptOut": false,
+          "jobLimit": 1,
+          "files": 299,
+          "code": "309c4935f644e50c72edd7d8ba7cf3b3b01407f4ab147deaeb3329dd2db92b27",
+          "outsideDenied": true,
+          "writeDenied": true,
+          "networkDenied": true,
+          "profileRemoved": true
+        },
+        "verified": true,
+        "mismatchRejected": false
+      },
+      {
+        "source": "A",
+        "declared": "B",
+        "seal": "a95aceb1e4b77928488046758b533765d23571914ef8b641fa14b8e07003177f",
+        "requestCount": 24,
+        "trace": {
+          "firstRequest": "239575024ac4048b79238cae1f044096cdce9f8bf2cce788b4442e3df4a8e66d",
+          "packets": "5290cd64c8d8e2d57386da309a7f16563222a65c7997d9e58e94437f5772a0b1",
+          "decisions": "b3d27f56680154710ec8ba605723d5be3b75af6f331e4c75296974333023ee97",
+          "lock": "ede11c316914e30c768c498086339231957d09ccdcbc840e7cce406e668fa9eb",
+          "forecast": "8ac6da24e1ae1b5f7e3ba9769609a096e838c7ce165260447bdb05a36bc37840"
+        },
+        "readings": 204689,
+        "proof": {
+          "appContainer": true,
+          "capabilities": 0,
+          "packageOptOut": false,
+          "jobLimit": 1,
+          "files": 299,
+          "code": "309c4935f644e50c72edd7d8ba7cf3b3b01407f4ab147deaeb3329dd2db92b27",
+          "outsideDenied": true,
+          "writeDenied": true,
+          "networkDenied": true,
+          "profileRemoved": true
+        },
+        "verified": false,
+        "mismatchRejected": true
+      },
+      {
+        "source": "B",
+        "declared": "B",
+        "seal": "5abc301bea14786541870ba100c853e6f01cef46afc71011fe418fbaa14baaea",
+        "requestCount": 10,
+        "trace": {
+          "firstRequest": "239575024ac4048b79238cae1f044096cdce9f8bf2cce788b4442e3df4a8e66d",
+          "packets": "d51ba573c6701bbe425cca7ffdad2aeb62c2e201879904f93faf8df83ae51d76",
+          "decisions": "42f0416229518e287610dd0f230ec607a7fd5cf0fb892f5547d905c7a0155255",
+          "lock": "112143ffd4b0a0b198a5a7f6d05201adbe3fa4791cf851940abad35d55b2b690",
+          "forecast": "d0cb6396016069c24a63c6773ee2dd9657468b8389ebb98bd27df572bf9c6fa4"
+        },
+        "readings": 195685,
+        "proof": {
+          "appContainer": true,
+          "capabilities": 0,
+          "packageOptOut": false,
+          "jobLimit": 1,
+          "files": 299,
+          "code": "309c4935f644e50c72edd7d8ba7cf3b3b01407f4ab147deaeb3329dd2db92b27",
+          "outsideDenied": true,
+          "writeDenied": true,
+          "networkDenied": true,
+          "profileRemoved": true
+        },
+        "verified": true,
+        "mismatchRejected": false
+      }
+    ],
+    "drain": [
+      {
+        "source": "A",
+        "declared": "A",
+        "seal": "331ccdc5559ec2ebd3ebe48cd9a33e6fd786c59f6ce964fb35526d42b3a38405",
+        "requestCount": 13,
+        "trace": {
+          "firstRequest": "9eac70a272d1c75b12fa5a964560c9adbd3de7066e7791c9e5db5f0362d52f8b",
+          "packets": "99ed1e2bd1fe24917cc7589b9b63fc0b9833217b1d388c8a1d993fc87a0e3f73",
+          "decisions": "9d80e0b450bb51cae6ecc5a88448db7779f96effbf670a3df3527051392437fb",
+          "lock": "fdcd8723ce8896b45ad51c78428a4061072507d7cae5631a397af2580d53f87e",
+          "forecast": "87a72b487d91db94ea8f5077059275f14fe6b3976f492fb5faa4a2b512dc235a"
+        },
+        "readings": 435481,
+        "proof": {
+          "appContainer": true,
+          "capabilities": 0,
+          "packageOptOut": false,
+          "jobLimit": 1,
+          "files": 299,
+          "code": "309c4935f644e50c72edd7d8ba7cf3b3b01407f4ab147deaeb3329dd2db92b27",
+          "outsideDenied": true,
+          "writeDenied": true,
+          "networkDenied": true,
+          "profileRemoved": true
+        },
+        "verified": true,
+        "mismatchRejected": false
+      },
+      {
+        "source": "A",
+        "declared": "B",
+        "seal": "9974f4cc08fcebc22439c6578da81dce346c2ec7b79978f063df1b1e90aec853",
+        "requestCount": 13,
+        "trace": {
+          "firstRequest": "9eac70a272d1c75b12fa5a964560c9adbd3de7066e7791c9e5db5f0362d52f8b",
+          "packets": "99ed1e2bd1fe24917cc7589b9b63fc0b9833217b1d388c8a1d993fc87a0e3f73",
+          "decisions": "9d80e0b450bb51cae6ecc5a88448db7779f96effbf670a3df3527051392437fb",
+          "lock": "fdcd8723ce8896b45ad51c78428a4061072507d7cae5631a397af2580d53f87e",
+          "forecast": "87a72b487d91db94ea8f5077059275f14fe6b3976f492fb5faa4a2b512dc235a"
+        },
+        "readings": 435481,
+        "proof": {
+          "appContainer": true,
+          "capabilities": 0,
+          "packageOptOut": false,
+          "jobLimit": 1,
+          "files": 299,
+          "code": "309c4935f644e50c72edd7d8ba7cf3b3b01407f4ab147deaeb3329dd2db92b27",
+          "outsideDenied": true,
+          "writeDenied": true,
+          "networkDenied": true,
+          "profileRemoved": true
+        },
+        "verified": false,
+        "mismatchRejected": true
+      },
+      {
+        "source": "B",
+        "declared": "B",
+        "seal": "0618a02a43ac8eb2748586fef089e257da5c7f6beab1bde0f74825f928d0b0e3",
+        "requestCount": 13,
+        "trace": {
+          "firstRequest": "9eac70a272d1c75b12fa5a964560c9adbd3de7066e7791c9e5db5f0362d52f8b",
+          "packets": "27c03430a53b24300d09493de900851a880c4807511cde6193a78d010905d3b7",
+          "decisions": "3cc007fcaf82dd3ca5936564b299767046e042d3bc473bb47c4485a240e66175",
+          "lock": "69c1f2ec8157314bb7c959acb234463692c68214c0884a63d4d889ed5bb5a4ea",
+          "forecast": "acecc53e8f4d7635443a85cf124d06707d659679fcfc4b64b419f4a8e655af64"
+        },
+        "readings": 840563,
+        "proof": {
+          "appContainer": true,
+          "capabilities": 0,
+          "packageOptOut": false,
+          "jobLimit": 1,
+          "files": 299,
+          "code": "309c4935f644e50c72edd7d8ba7cf3b3b01407f4ab147deaeb3329dd2db92b27",
+          "outsideDenied": true,
+          "writeDenied": true,
+          "networkDenied": true,
+          "profileRemoved": true
+        },
+        "verified": true,
+        "mismatchRejected": false
+      }
+    ]
+  },
+  "files": 299,
+  "excluded": [
+    "app/aftercare.py",
+    "app/blind_judge.py",
+    "app/blind_room.py",
+    "app/blind_verify.py",
+    "app/challenge_sensor.py",
+    "app/judge_bridge.py",
+    "app/outlook_packet.py",
+    "app/six_instrument.py",
+    "app/six_review.py"
+  ],
+  "sources": {
+    "tools/six_custody.py": "c90881c697325bd9abdbad2e0046ee887298293b60fc64fbf405137950731a6e",
+    "app/blind_room.py": "5454056d40d64b86f22f0af1315769ae03a6b02bf6228c79ec72a5d651891ab6",
+    "app/blind_engine.py": "792b744dc8a7b89b25c9548c6ced1e61f8ec47db5076feb73650ff48969feca5",
+    "app/chamber.py": "c38b48d18edf51c0ac5b5c54b6f2abe55bee9237bef6e9a1e4a30630dfcd897d",
+    "app/lowbox.py": "8a4cd2ddef2b7360cc1ef89772b691251be697cef99dc75ff790a4c902bb5a81",
+    "app/six_worker.py": "838c4bfdae749ee17c8f23e699a519c52a00db5898a8d6ba0c0423c71c669cad",
+    "app/blind_judge.py": "776f7134e765d4e82a5ebdebf301aaac640d5a28f1dc799200872f1aa6779e20",
+    "app/six_instrument.py": "bba7a7de16e0521793aa74e9a398a9c504273c030a643771327f0508c8b5c9ba",
+    "app/outlook_packet.py": "0062fd922a47a58965d05bc63b3991ceb882773abbe789281c346f2118e6f565"
+  }
+}

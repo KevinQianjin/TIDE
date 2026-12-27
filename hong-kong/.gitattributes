@@ -15,3 +15,7 @@ web/*.json linguist-generated=true
 ui/glass/** linguist-vendored=true
 data/** linguist-generated=true
 reports/** linguist-generated=true
+
+*.zip binary
+*.pdf binary
+/docs/v6-results.html linguist-generated=true

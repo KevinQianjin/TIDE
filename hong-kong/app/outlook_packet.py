@@ -62,6 +62,20 @@ def measurements(mode, hardware, observations, decisions, sites):
     sensor = Standard(mode)
     sensor.accept(survey["values"])
     report["env"] = sensor.env.round(2).tolist()
+    if (report.get("selection") or {}).get("generation") == 6:
+        from six_probe import program
+
+        # A clock is a public intervention chosen before observing its result.
+        # Rebuild it from the transcript, never from private settings.
+        report["dispersion"] = sensor.factor
+        report["history"] = [
+            dict(
+                event["result"]["last"],
+                clock=program(obs["request"]) if obs["request"]["site"] >= 0 else 0,
+            )
+            for obs, event in zip(observations, decisions, strict=True)
+            if event["valid"] and event["result"].get("last")
+        ]
     return forecast_packet(report, sensor.mid) if mode == "drain" else report
 
 
@@ -86,7 +100,25 @@ def measures(mode, summary):
     """Integer fields cross the signed JS/Python boundary without floating-point ambiguity."""
     row = summary["choices"][0]["metrics"]
     drain = mode == "drain"
+    details = {}
+    d = summary.get("decision")
+    if d is not None:
+        key = summary.get("recommended")
+        choice = next((v for v in d["alternatives"] if v["id"] == key), None)
+        if choice:
+            details["advice"] = dict(
+                method=key,
+                minutes=choice["delay"],
+                units=choice["cost"],
+                work=choice["work"],
+                compared=len(d["alternatives"]),
+                monitor=d["monitor"],
+                savedMilli=round(choice["marginal"] * 1000),
+                deltaMilli=round(choice["impact"] * 1000),
+                conditional=d["conditional"],
+            )
     return dict(
+        **details,
         kind="flood" if drain else "leak",
         volumeMilli=round(float(row["volume"]) * 1000),
         wet=int(row["wet"]) if drain else None,

@@ -1,3 +1,4 @@
+import { Advice } from './sixDesk'
 import { limits, reasonText } from './stopReasons'
 import { ModelEvidence } from './modelEvidence'
 import { Waves as Flow, Wrench as Service } from 'lucide-react'
@@ -87,7 +88,7 @@ export function Brand({ en, night, flip, home, privateView = false, children }) 
           aria-label={privateView ? 'TIDE' : L('返回首頁', 'Home')}
         >
           <img width="29" height="29" alt="" src="/mark.svg" />
-          <b>TIDE</b>
+          <b>TIDE <sup className="six-version">v6</sup></b>
           <span>{privateView ? L('評委端', 'Judge') : L('盲測挑戰', 'Blind Challenge')}</span>
         </Target>
       )}
@@ -291,6 +292,25 @@ export function ForecastLink({ s, en, show, water }) {
   )
 }
 
+// Only fields in the signed prediction are available here. The amount of
+// undiagnosed network is a coverage statement, not a fault estimate.
+function DispatchNote({ prediction: p, en }) {
+  const r = p.selection
+  const L = dual(en)
+  if (r?.generation !== 6 || r.channel !== 'pulse' || !r.blindLinks ||
+      r.extra >= r.limit || p.actions >= 204 || p.limitations?.some(x =>
+        ['interrupted', 'budget', 'mobile-open', 'mobile-cap'].includes(x.kind))) return null
+  const weak = r.decisionValue && r.decisionValue.value < r.threshold
+  if (!weak && (r.queue?.length || r.shortlist)) return null
+  return <small className="coverage-score" data-test="gap-explanation">
+    {weak
+      ? L('餘下線索不足以支持再派員，未查明位置仍標為未知。',
+          'The remaining signal is too weak to justify another visit. Unresolved links stay unknown.')
+      : L('鄰站讀數未能再縮小範圍，未查明位置仍標為未知。',
+          'Nearby readings cannot narrow the search further. Unresolved links stay unknown.')}
+  </small>
+}
+
 export function Prediction({ s, en, data, go, privateView = false, water, onOutlook }) {
   const L = dual(en)
   const p = JSON.parse(s.prediction)
@@ -339,8 +359,10 @@ export function Prediction({ s, en, data, go, privateView = false, water, onOutl
               {reasonText(row, en, data?.mesh?.links)}
             </small>
           ))}
+          {limited && <DispatchNote prediction={p} en={en} />}
         </div>
       )}
+      {!privateView && !water && <Advice packet={s.forecast?.body} en={en}/>}
       {s.state === 'received' && <ForecastLink s={s} en={en} show={onOutlook} water={water} />}
       <Stability value={p.stability} en={en} />
       <div className="list">
@@ -362,12 +384,14 @@ export function Prediction({ s, en, data, go, privateView = false, water, onOutl
     </div>
   )
 }
-export function Comparison({ s, en, data, go, veil, setVeil, selected, water, onOutlook }) {
+export function Comparison({ s, en, data, go, veil, setVeil, selected, water, onOutlook, onApply }) {
   const L = dual(en),
     v = s.verification
   const alt = veil === 'alternative'
   const secondary = v.sourceScore || v.originalScore
   const val = alt && secondary ? secondary : v
+  const proposal = s.forecast?.body?.advice
+  const offer = !alt && !water && v.verified && s.valueCount > 0 && proposal && !proposal.monitor && onApply
   const good = v.verified && val.exact
   const limited = v.available != null && v.available < 100
   const noData = !s.valueCount
@@ -407,27 +431,34 @@ export function Comparison({ s, en, data, go, veil, setVeil, selected, water, on
           </small>
         )}
       </div>
+      {offer && <Advice packet={s.forecast.body} en={en} />}
+      <div className={offer?'six-actions':'six-alone'}>
+      {offer && <>
+        <button className="action" data-test="use-advice" type="button" onClick={()=>onApply(proposal.method)}>
+          <Service size={16}/>{L('執行建議並複查','Apply & recheck')}
+        </button>
+      </>}
       {v.verified &&
         onOutlook &&
         (s.valueCount > 0 && s.forecast?.body.status !== 'unavailable' ? (
           <button
             type="button"
-            className="action forecast-open"
+            className={offer ? 'action secondary forecast-open' : 'action forecast-open'}
             data-test="outlook"
             aria-expanded={s.common.mode === 'drain' ? water : undefined}
             onClick={onOutlook}
           >
             {s.common.mode === 'drain' ? (
               <>
-                <Flow size={18} />
-                {water
+                {!offer && <Flow size={18} />}
+                {offer ? L('預測詳情','Forecast') : water
                   ? L('收起積水預測', 'Hide flood forecast')
                   : L('積水模擬與疏通', 'Flooding & clearance')}
               </>
             ) : (
               <>
-                <Service size={17} />
-                {L('漏水預測與維修', 'Leak forecast & repairs')}
+                {!offer && <Service size={17} />}
+                {offer ? L('預測詳情','Forecast') : L('漏水預測與維修', 'Leak forecast & repairs')}
               </>
             )}
           </button>
@@ -441,6 +472,7 @@ export function Comparison({ s, en, data, go, veil, setVeil, selected, water, on
                 )}
           </p>
         ))}
+      </div>
       {secondary && (
         <small>
           {experiment(v.experiment, en)} ·{' '}
@@ -477,7 +509,7 @@ export function Comparison({ s, en, data, go, veil, setVeil, selected, water, on
       {limited && (
         <small data-test="coverage-after" className="coverage-score">
           {noData ? (
-            L('無讀數，無法判定管網狀況。', 'No evidence to assess the network.')
+            L('全區仍待查證。', 'The whole network remains unverified.')
           ) : (
             <>
               {fmt(JSON.parse(s.prediction).unknown)}
@@ -489,7 +521,7 @@ export function Comparison({ s, en, data, go, veil, setVeil, selected, water, on
                 <>
                   {' '}
                   {en
-                    ? v.offlineMisses + ' of ' + val.missed + ' misses were at offline stations.'
+                    ? 'Missed at offline stations · ' + v.offlineMisses + ' / ' + val.missed
                     : '漏檢中有 ' + v.offlineMisses + ' 處對應離線測站。'}
                 </>
               )}
@@ -568,10 +600,16 @@ export function Comparison({ s, en, data, go, veil, setVeil, selected, water, on
           </div>
         </div>
       )}
-      <small className={v.verified ? 'ok' : 'warn'}>
-        {v.verified ? L('封存與讀數一致', 'Readings reproduced') : L('讀數有差異', 'Reading mismatch')} ·{' '}
-        {fmt(v.measurements.matching)} / {fmt(v.measurements.values)}
-      </small>
+      {v.verified && noData ? (
+        <small className="muted" data-test="no-samples">
+          {L('已核對封存，沒有讀數可重建。', 'Seal verified. No readings to replay.')}
+        </small>
+      ) : (
+        <small className={v.verified ? 'ok' : 'warn'}>
+          {v.verified ? L('封存與讀數一致', 'Readings reproduced') : L('讀數有差異', 'Reading mismatch')} ·{' '}
+          {fmt(v.measurements.matching)} / {fmt(v.measurements.values)}
+        </small>
+      )}
       {v.measurements.hydraulicQualified === false && (
         <small className="warn">
           {L('水力求解器未達品質門檻。', 'Hydraulic quality check failed.')}

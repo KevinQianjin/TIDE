@@ -1,4 +1,4 @@
-"""TIDE HK · district-wide 2D interface. Loopback, no remote service or writes to a repository."""
+"""TIDE HK v6 · citywide 2D and 3D scenes. Loopback, no remote service or writes to a repository."""
 
 from __future__ import annotations
 import sys
@@ -27,7 +27,7 @@ from city_audit import Background
 from city_plant import District, Diagnosis
 from adaptive_plant import AdaptiveJob
 
-PORT = 8900
+PORT = 8906
 CASES = {}
 GUARD = threading.Lock()
 MAX_SESSIONS = 8
@@ -76,6 +76,7 @@ class Case:
                 or self.offline not in OUTAGES
             ):
                 raise ValueError("Invalid coverage or outage percentage")
+        self.six = bool(locked and (locked[1].report.get("selection") or {}).get("generation") == 6)
         self.job = locked[1] if locked else self.inspect(self.plant)
         self.review = self.secondary = self.plan = self.archive = self.audit = None
         self.touched = time.monotonic()
@@ -84,6 +85,10 @@ class Case:
         self.progress = None
 
     def inspect(self, plant):
+        if self.six and self.profile == "adaptive":
+            from six_review import Review
+
+            return Review(plant, self.availability, self.layout_seed, self.noise_pct)
         if self.availability < 100 or self.noise_pct != 100:
             from standard_job import StandardJob
 
@@ -287,7 +292,7 @@ def snapshot_data():
 
 
 class MapHandler(Handler):
-    server_version = "TIDE/5"
+    server_version = "TIDE/6"
 
     def reader(self):
         parts = urlsplit(self.path)
@@ -313,7 +318,9 @@ class MapHandler(Handler):
                 dict(
                     status="ok",
                     district="Hong Kong",
-                    version=4,
+                    version=4,  # Unchanged district service schema.
+                    edition="TIDE Hong Kong v6",
+                    solverGeneration=6,
                     profiles=["standard"],
                     sensorAvailability=True,
                     challengeOnly=True,
@@ -418,7 +425,9 @@ class Local(ThreadingHTTPServer):
 
 def launch():
     sys.modules.setdefault("metropolis", sys.modules[__name__])
-    parser = argparse.ArgumentParser(description="TIDE Hong Kong v5 - autonomous water network diagnosis")
+    parser = argparse.ArgumentParser(
+        description="TIDE Hong Kong v6 - autonomous water network diagnosis"
+    )
     parser.add_argument("--port", type=int, default=PORT)
     parser.add_argument("--no-browser", action="store_true")
     parser.add_argument("--test-records", action="store_true", help=argparse.SUPPRESS)
@@ -448,7 +457,7 @@ def launch():
         chamber.INSTANCE = "display-" + str(srv.server_port)
     url = f"http://127.0.0.1:{srv.server_port}/"
     print(
-        "TIDE Hong Kong v5   |   "
+        "TIDE Hong Kong v6   |   "
         + url
         + "\nHong Kong blind diagnosis. Close this window or press Ctrl+C to stop.",
         flush=True,

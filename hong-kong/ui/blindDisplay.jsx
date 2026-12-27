@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react'
+import { Pace } from './sixDesk'
 import qr from 'qrcode-generator'
 import { CityWorkspace } from './city'
 import {
@@ -296,6 +297,8 @@ function preview(s, step) {
     state: step === 0 ? 'sealed' : report?.pending?.site === -5 ? 'checkpoint' : 'running',
     valueCount: trail.reduce((n, r) => n + r.inputs, 0),
     count: step,
+    forecast: null,
+    computing: null,
     prediction: null,
     verification: null,
     truth: null,
@@ -310,6 +313,8 @@ export function Display({ info, ui }) {
     new URL(location.href).searchParams.get('mode') === 'supply' ? 'supply' : 'drain',
   )
   const [forecast, openForecast] = useState(false)
+  const [requestPlan, apply] = useState(null)
+  function closeOutlook(){ openForecast(false); apply(null) }
   const [evidence, waterSlot] = useState(null)
   const [s, show] = useState(null),
     [busy, wait] = useState(true),
@@ -325,6 +330,8 @@ export function Display({ info, ui }) {
   const auth = useRef(),
     current = useRef(),
     stamp = useRef(0),
+    started = useRef(null),
+    offered = useRef(null),
     guard = useRef(false)
   const [data, bad] = useAtlas(s?.common.mode)
   const run = s?.common.room
@@ -345,6 +352,8 @@ export function Display({ info, ui }) {
         prev.trail.length === next.cursor &&
         prev.head === next.head &&
         prev.paused === next.paused &&
+        prev.pace === next.pace &&
+        prev.computing?.minute === next.computing?.minute &&
         prev.computing?.ordinal === next.computing?.ordinal
       )
         return
@@ -406,7 +415,11 @@ export function Display({ info, ui }) {
           if (!dead && id === stamp.current) tries((n) => n + 1)
         }
       }
-      if (!dead) alarm = setTimeout(tick, 450)
+      if (!dead) {
+        const v = current.current
+        const fast = v && v.state === 'running' && !v.paused && (v.pace === 0 || v.pace > 2)
+        alarm = setTimeout(tick, fast ? 100 : 400)
+      }
     }
     alarm = setTimeout(tick, 300)
     return () => {
@@ -471,7 +484,7 @@ export function Display({ info, ui }) {
       else if (!archive && s && auth.current)
         await post('control', { room: run, token: auth.current.operator, verb: 'close' })
       current.current = null
-      openForecast(false)
+      closeOutlook()
       show(null)
       cache(null)
       orphan(null)
@@ -531,10 +544,25 @@ export function Display({ info, ui }) {
       </div>
     </Sheet>
   )
+  // Only the operator may start. A failed attempt leaves a manual retry.
+  useEffect(() => {
+    if (state !== 'sealed' || !data || ask || busy || archive || !auth.current?.operator ||
+        guard.current || auth.current.room !== run || started.current === run) return
+    started.current = run
+    act('start')
+  }, [state, data, ask, busy, archive, run])
+  useEffect(() => {
+    if (s?.common.mode === 'drain' && state === 'received' &&
+        s?.forecast?.body?.advice && s.forecast.body.available !== false &&
+        !ask && !archive && step === null && offered.current !== run) {
+      offered.current = run
+      openForecast('received')
+    }
+  }, [state, s?.forecast, ask, archive, step, run])
   const view = useMemo(() => (s ? preview(s, step) : null), [s, step])
   useEffect(() => {
     if (!s) return
-    if (step != null) openForecast(false)
+    if (step != null) closeOutlook()
     const i = view.report?.pending?.site
     if (i >= 0 && data && step != null) select(i)
   }, [view?.report?.pending?.site, step])
@@ -566,7 +594,13 @@ export function Display({ info, ui }) {
     !!forecast &&
     step === null &&
     (state === 'received' || (state === 'revealed' && s.verification?.verified))
-  const showOutlook = () => openForecast(water ? false : state)
+  const showOutlook = () => {apply(null); openForecast(water ? false : state)}
+  function commitPlan(method) {
+    const a=s.forecast?.body?.advice
+    if (!s.verification?.verified || state!=='revealed' || !a || a.monitor || a.method!==method) return
+    apply(method)
+    openForecast('revealed')
+  }
   if (!drain && forecast === state && (state === 'received' || state === 'revealed'))
     return (
       <CityWorkspace
@@ -576,7 +610,9 @@ export function Display({ info, ui }) {
         bad={bad}
         room={s.common.room}
         ui={ui}
-        onBack={() => openForecast(false)}
+        onBack={closeOutlook}
+        requestPlan={requestPlan}
+        pace={s.pace}
       />
     )
   const shown = view.state === 'revealed'
@@ -620,7 +656,7 @@ export function Display({ info, ui }) {
                   evidence,
                   state,
                   ui,
-                  onBack: () => openForecast(false),
+                  onBack: closeOutlook, requestPlan, pace: s.pace,
                 }
               : null
           }
@@ -634,6 +670,7 @@ export function Display({ info, ui }) {
           center={focus}
           layer="public"
           phase={view.state}
+          paused={view.paused || step!=null}
           truth={view.verification}
           selected={selected}
           veil={veil}
@@ -686,13 +723,14 @@ export function Display({ info, ui }) {
               {...{ s, en, data, go, selected, veil, setVeil }}
               water={water}
               onOutlook={showOutlook}
+              onApply={step === null ? commitPlan : null}
             />
           ) : locked ? (
             <>
               <Prediction {...{ s, en, data, go }} water={water} onOutlook={showOutlook} />
               <p className="call">
                 {state === 'received'
-                  ? L('評委已保存診斷。等候評委揭曉。', 'Diagnosis saved. Waiting for the judge.')
+                  ? L('診斷已送達，等待評委揭曉。', 'Diagnosis saved. Waiting for the judge.')
                   : L(
                       '推理程序已退出，等候評委裝置確認收件。',
                       'Observer exited. Awaiting the judge receipt.',
@@ -716,12 +754,14 @@ export function Display({ info, ui }) {
                     busy={busy}
                     disabled={busy || !data}
                     icon={Play}
-                    label={L('標準檢查', 'Standard inspection')}
+                    label={busy ? L('正在啟動檢查', 'Starting inspection') : L('標準檢查', 'Standard inspection')}
                     onClick={() => act('start')}
                   />
                 </>
               ) : (
                 active && (
+                  <>
+                  <Pace value={s.pace} en={en} disabled={busy} change={(k)=>act('pace-'+k)}/>
                   <Action
                     busy={busy}
                     disabled={busy}
@@ -730,6 +770,7 @@ export function Display({ info, ui }) {
                     label={s.paused ? L('繼續檢查', 'Resume') : L('暫停檢查', 'Pause')}
                     onClick={() => act(s.paused ? 'resume' : 'pause')}
                   />
+                  </>
                 )
               )}
             </>

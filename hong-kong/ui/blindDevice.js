@@ -195,7 +195,9 @@ export function measure(mode, rig, q, world, salt, index, request, available = 1
       py = mid[2 * site + 1]
     const [x, y] = target ? position(target[2], target[3], q) : [px, py]
     const level = target ? target[1] : 0
-    const result = ticks.map((t, j) => quant(height(0.0025 * scale[site] * level * t) + 3.2 * a[j]))
+    if (ask.length && (ask.length !== 1 || ask[0] !== 4)) throw Error('CLOCK')
+    const schedule = ask.length ? [8, 9, 10] : ticks
+    const result = schedule.map((t, j) => quant(height(0.0025 * scale[site] * level * t) + 3.2 * a[j]))
     const w = level / (level + 0.015),
       dx = w * (x - px) + (1 - w) * 8 * a[3],
       dy = w * (y - py) + (1 - w) * 8 * a[4]

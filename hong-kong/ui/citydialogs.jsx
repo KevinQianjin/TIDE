@@ -715,7 +715,7 @@ export function Plans({ s, a }) {
             <span className="stack">
               <strong>{planName(c.id, L)}</strong>
               <small>
-                {c.id === o.recommended ? L('建議 · ', 'Best · ') : ''}
+                {c.id === (o.decision?.monitor ? 'wait' : o.recommended) ? L('建議 · ', 'Best · ') : ''}
                 {c.delay ? '+' + c.delay + ' min' : '—'}
               </small>
               {c.work.length > 0 && (
@@ -732,6 +732,19 @@ export function Plans({ s, a }) {
           </button>
         ))}
       </div>
+      {o.decision && <div className="city-risk">
+        <h3>{L('先處理哪些位置','Site priority')}</h3>
+        <div className="city-priority">{o.decision.priority.slice(0,6).map((i,j)=>
+          <span key={i}>{j+1} · {s.net.links[i]?.id}</span>)}
+          {o.decision.priority.length>6 && <span>+{o.decision.priority.length-6}</span>}
+        </div>
+        <p className="dialog-tip">{L('各方案相對不處理的 30 分鐘減量，以及各位置第 95 百分位預測的最大值。','30-minute savings vs no action and the largest site P95 estimate.')}</p>
+        {o.decision.alternatives.map(x=><div key={x.id} className="city-risk-row">
+          <b>{planName(x.id,L)}</b>
+          <span>{num(x.marginal,2)} m³</span>
+          <span>{num(x.upper,2)} {drain?'cm':'L/s'}</span>
+        </div>)}
+      </div>}
       <p className="dialog-tip">
         {L(
           '點選方案只會更新預覽。成本為模擬單位，建議同時考慮成效、工期和剩餘風險。',

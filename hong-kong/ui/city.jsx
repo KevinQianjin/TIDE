@@ -96,6 +96,8 @@ function App({
   draftNoise,
   state,
   packet,
+  requestPlan,
+  pace,
   inline,
 }) {
   const [s, set] = useState(() => {
@@ -103,6 +105,7 @@ function App({
     const restored = fromWorld(data[mode], scenario, data.snapshots)
     return {
       ...preferences(),
+      speed: pace ?? 1,
       ...normal,
       phase: room ? 'starting' : 'edit',
       busy: !!room,
@@ -616,8 +619,27 @@ function App({
       if (session.current.id === id) fail(e)
     }
   }
-  async function execute() {
-    if (state !== 'revealed' || !s.outlook || s.which === 'wait' || s.busy || phase !== 'preview') return
+  const accepted = useRef(null)
+  // A single, explicit user action. Only the verified first-round
+  // recommendation can be carried from the score into the simulation.
+  useEffect(() => {
+    if (state !== 'revealed' || !requestPlan || s.busy || s.round !== 1 ||
+        s.outlook?.decision?.monitor || s.outlook?.recommended !== requestPlan ||
+        packet?.advice?.method !== requestPlan || packet?.advice?.monitor) return
+    if (phase === 'forecast' && !accepted.current) {
+      accepted.current = 'preview'
+      preview(requestPlan)
+    } else if (phase === 'preview' && s.which === requestPlan && accepted.current === 'preview') {
+      accepted.current = 'accepted'
+      execute()
+    }
+  }, [requestPlan, s.outlook, phase, s.which, s.busy, state, s.round])
+  async function execute(direct = false) {
+    if (state !== 'revealed' || !s.outlook || s.busy) return
+    const immediate = direct === true
+    const work = immediate ? s.outlook.recommended : s.which
+    if (!work || work === 'wait') return
+    if (immediate ? (phase !== 'forecast' || s.outlook.decision?.monitor) : phase !== 'preview') return
     const id = session.current.id
     patch({
       busy: true,
@@ -629,13 +651,14 @@ function App({
       highlight: null,
     })
     try {
-      const res = await api('execute', { plan: s.which })
+      const res = await api('execute', { plan: work })
       if (session.current.id !== id) return
       patch({
         paused: false,
         busy: false,
         phase: 'review',
         original: s.report,
+        which: work,
         report: res.report,
         frame: null,
       })
@@ -708,7 +731,7 @@ function App({
       } catch (e) {
         if (current && id === session.current.id) fail(e)
       }
-    }, delay / s.speed)
+    }, s.speed ? delay / s.speed : 0)
     return () => {
       current = false
       clearTimeout(scheduled)
@@ -920,7 +943,8 @@ function App({
     analyse,
     start,
     predict: phase === 'starting' ? adopt : predict,
-    execute,
+    execute: () => execute(),
+    applyNow: () => execute(true),
     follow,
     preview,
     setTime,

@@ -136,12 +136,13 @@ export function useAtlas(mode, instrumented = false) {
       get('/api/network?mode=' + mode),
       get('/blind/instrument?mode=' + mode, true),
       atlas,
-      ...(instrumented ? [get('/blind/field?mode=' + mode + '&v=1', true)] : []),
+      ...(instrumented ? [get('/blind/field?mode=' + mode + '&v=1', true), get('/blind/excitation?mode=' + mode + '&v=6', true)] : []),
     ])
-      .then(([[q, places], raw, buf, , field]) => {
+      .then(([[q, places], raw, buf, , field, pulse]) => {
         if (stop) return
         const rig = parseDevice(buf)
         if (field) rig.calib = calibration(mode, rig.n, field)
+        if (pulse) rig.pulse = calibration(mode, rig.n, pulse)
         if (raw.mode !== mode || raw.links.length !== rig.n) throw Error('GEOMETRY')
         const mesh = prepare(raw, q)
         // Keep the loaded endpoints for the judge editor and post-reveal flow map.
@@ -240,6 +241,70 @@ function maskFor(data, trail) {
     if (e.p > 0.001 && !e.positive) mask[e.i] = 2
   }
   return mask
+}
+// Only draw halos for observed posteriors. The dotted ring is a
+// dispatch suggestion, never an inferred positive or a newly sensed link.
+function responseLayer(c, tr, data, view, pins, inFrame, pal) {
+  const { report:r, mask, phase, layer, trail, water, paused } = view
+  const mesh = data?.mesh
+  const pending = r?.pending?.site
+  const running = r?.selection?.generation === 6 && layer === 'public' &&
+    phase === 'running' && !!mesh && !water
+  const markers = []
+  if (running && mask) {
+    c.save()
+    for (const e of r.evidence || []) {
+      if (!Number.isInteger(e.i) || e.pair || !mask[e.i] || e.i === pending ||
+          e.p < 0.001 || (e.visits && e.positive && e.point)) continue
+      const [x,y]=tr.point(stagePt(mesh,e.i))
+      if (!inFrame([x,y],65)) continue
+      const score = Math.min(1,Math.max(0,e.p))
+      const radius = (19+37*Math.sqrt(score))*clamp(1+(tr.zoom-10)*.08,.75,1.5)
+      const field = c.createRadialGradient(x,y,1,x,y,radius)
+      const tint = score>.7 ? pal.orange : pal.yellow
+      field.addColorStop(0,tint+'ca')
+      field.addColorStop(.46,tint+'68')
+      field.addColorStop(1,tint+'00')
+      c.fillStyle=field
+      c.fillRect(x-radius,y-radius,radius*2,radius*2)
+    }
+    for (const [i,score] of r.selection.queue || []) {
+      if (i === pending || mask[i] || !mesh.links[i]) continue
+      const [x,y]=tr.point(stagePt(mesh,i))
+      if (!inFrame([x,y],30)) continue
+      c.beginPath()
+      c.setLineDash([3,4])
+      c.arc(x,y,10+9*score,0,2*Math.PI)
+      c.lineWidth=2.4
+      c.strokeStyle=pal.yellow
+      c.stroke()
+    }
+    c.restore()
+    if (pending >= 0) markers.push(pending)
+    if (pending < 0 && trail?.[0]?.valid && data.rig?.pairs) {
+      const first=trail[0]
+      const replies=first.observedStations
+      const num=replies?.length ?? data.rig.pairs.length/2
+      // During the first pass the actual responding set is unknown.
+      // After it, sample only the observed survey, not untested guesses.
+      for (let j=0;j<Math.min(num,18);j++){
+        const k=Math.floor(j*num/Math.min(num,18))
+        const i=data.rig.pairs[2*(replies ? replies[k] : k)]
+        if (i>=0 && mask[i]) markers.push(i)
+      }
+    }
+  }
+  if (pins) {
+    pins.dataset.single=pending>=0?'yes':'no'
+    pins.dataset.paused=paused?'yes':'no'
+    for(let j=0;j<pins.children.length;j++){
+      const i=markers[j], el=pins.children[j]
+      if (i==null) { el.hidden=true; continue }
+      const xy=tr.point(stagePt(mesh,i))
+      el.hidden=!inFrame(xy)
+      el.style.transform='translate3d('+xy[0]+'px,'+xy[1]+'px,0)'
+    }
+  }
 }
 function render(root, c, data, opt) {
   const {
@@ -363,6 +428,7 @@ function render(root, c, data, opt) {
         }
       }
     }
+    responseLayer(c, tr, data, opt, root.sweep, inFrame, pal)
     const add = (id, point, color, text, top = false) => {
       const p = mesh.links[id]
       if (!p) return
@@ -449,7 +515,7 @@ function render(root, c, data, opt) {
             add(id, null, r.signal > 10 ? pal.orange : pal.yellow, '?')
         } else if (r.i !== current && !seen.has(r.i)) {
           seen.add(r.i)
-          if (r.visits && r.positive)
+          if (r.visits && r.positive && r.point)
             add(r.i, r.point, pal.red, Math.round(r.mu) + '%', r.i === selected)
           else if (r.p > 0.001) add(r.i, null, r.p > 0.7 ? pal.orange : pal.yellow, '?')
           else if (!opt.water && r.visits && zoom > 11) add(r.i, null, pal.blue, '·')
@@ -530,6 +596,7 @@ export function Atlas(props) {
   const mapEl = useRef(),
     c = useRef(),
     overlay = useRef(),
+    sweep = useRef(),
     o = useRef(),
     root = useRef({}),
     [loaded, setLoaded] = useState(false)
@@ -706,6 +773,7 @@ export function Atlas(props) {
     map.on('movestart', (e) => {
       if (e.originalEvent) state.overview = false
     })
+    state.sweep=sweep.current
     state.draw = draw
     state.fit = fit
     map.on('load', () => {
@@ -880,6 +948,9 @@ export function Atlas(props) {
         data-minute={hydrology?.frame?.t}
         data-cells={hydrology?.frame?.wet.length / 2 || 0}
       />
+      {!landing && <div ref={sweep} className="six-sweep" aria-hidden="true">
+        {Array.from({length:18},(_,j)=><i key={j} style={{'--wave':(j%8)*.17+'s'}} />)}
+      </div>}
       {loaded &&
         data &&
         props.water &&

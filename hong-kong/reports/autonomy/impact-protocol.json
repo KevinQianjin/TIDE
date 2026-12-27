@@ -1,0 +1,51 @@
+{
+  "version": 6,
+  "sources": {
+    "tools/six_impact.py": "0246aaa3c44ec878582a36eadeef8125f36fb5080eae312afddd3283480a79d5",
+    "app/six_review.py": "09e69d64c8250ef2a1583d73fd6bf95697a11b668458b643528781ca0a8a2031",
+    "app/metropolis.py": "0e1f0a1e381c7d7c0c13c6ff6424850ddd2a04dcab16f7275bf05c0a2b5fc4c2",
+    "app/outlook_packet.py": "0062fd922a47a58965d05bc63b3991ceb882773abbe789281c346f2118e6f565",
+    "app/city_plans.py": "ed5b8d684ffab5d650730e49408199895480f1b70eeef6ca420847fc3bc0729e",
+    "app/plans.py": "41b161436560771ebd6da3a707b548bdcdc2e9a10d4daa5cdaebbcf28f90d29a",
+    "app/six_plan.py": "82d831426d1e38d1917952a6a35dd30d1002c15883f318f874e09d7838e89369",
+    "app/city_water.py": "2610cd4c0636c58c2d8a6eba8feccff38577601c5edad187a44c2eb815a03f7d",
+    "app/city_rain.py": "0c5d8d25959edf77152dc27d0462c326d507ab55f9966b254628e43bbdb54daf",
+    "app/evolution.py": "ecbaec2ea9fd761dead72e2ba4191d190acf97293d8eae0a66f66f0e783a3b06"
+  },
+  "code": "309c4935f644e50c72edd7d8ba7cf3b3b01407f4ab147deaeb3329dd2db92b27",
+  "main": "e41cea07a3411642ce5e4f13f46f9d84c1aa5bf85e24e2bdb2303477ef869601",
+  "rules": {
+    "networks": [
+      "supply",
+      "drain"
+    ],
+    "counts": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      9,
+      12
+    ],
+    "availability": [
+      100,
+      37
+    ],
+    "noise": [
+      100,
+      150,
+      200
+    ],
+    "design": "Cross count with noise once per network. Repeat each incident at both response rates.",
+    "policy": "Minimum ex ante risk-adjusted score, wait if no strictly positive benefit.",
+    "target": "30 min volume saved vs waiting (m3), and absolute error of that paired change.",
+    "ranking": "Opened city_plans.rank, including residuals, cost and delay. No uncertainty premium after opening.",
+    "scope": "Only offered actions, including wait. No claim of global optimality. Model-internal, not field forecasts.",
+    "recheck": "Fresh isolated inspection for active recommendations only, same layout and noise level, new random draws.",
+    "grading": "Exact only with valid readings, identical sites and a conclusive verdict. Partial remains a failure."
+  },
+  "seed": 3873737800,
+  "created": "2026-12-27T09:21:54.912968+00:00"
+}

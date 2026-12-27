@@ -245,6 +245,7 @@ class Process:
             "monitor",
             "auto",
             "field",
+            "six",
         ):
             raise ValueError("Observer choice")
         self.job = None
@@ -283,7 +284,11 @@ class Process:
                     "utf8",
                     "-u",
                     "-m",
-                    "model_worker" if kind in ("auto", "field") else "blind_worker",
+                    "six_worker"
+                    if kind == "six"
+                    else "model_worker"
+                    if kind in ("auto", "field")
+                    else "blind_worker",
                     mode,
                     kind,
                 ]

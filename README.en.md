@@ -2,16 +2,18 @@
 
 <p align="center"><strong>A world model for urban water networks</strong><br>Where is the fault underground? How would fixing it now change the street in 30 minutes?</p>
 
-<p align="center"><a href="README.md">繁體中文</a> · <strong>English</strong> · <a href="https://github.com/KevinQianjin/TIDE/releases/tag/autonomous-2026.12">Downloads and release notes</a></p>
+<p align="center"><a href="README.md">繁體中文</a> · <strong>English</strong> · <a href="https://github.com/KevinQianjin/TIDE/releases/tag/hong-kong-v6.0.0">Downloads and release notes</a></p>
 
 Place one or more hidden faults on the map. TIDE decides where to inspect from noisy measurements, commits to a diagnosis and simulates the effects of different interventions. Both editions cover water leaks, blocked storm drains, a 30-minute forecast and a check after treatment. **Each download runs independently.**
 
 | What you want to try | Windows x64 download | Run after extracting |
 | --- | --- | --- |
 | Watch a burst main, street flooding and recovery | **[Virtual City · 83 MB](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/TIDE-Virtual-City-Windows-x64.zip)** | `virtual-city\START-EN.bat` |
-| Set a blind challenge across Hong Kong's 18 districts | **[Hong Kong · 433 MB](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/TIDE-Hong-Kong-Windows-x64.zip)** | `TIDE-AI\START.bat` |
+| Set a blind challenge across Hong Kong's 18 districts | **[Hong Kong v6 · 513 MB](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/TIDE-Hong-Kong-v6-Windows-x64.zip)** | `TIDE-HK-v6\START.bat` |
 
-Extract the entire ZIP, keep the console open and use Chrome or Edge with WebGL 2. Both editions offer English and Traditional Chinese and include data for an offline demo. [Check the SHA-256 digests](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/SHA256SUMS.txt)
+Extract the entire ZIP, keep the console open and use Chrome or Edge with WebGL 2. Both editions offer English and Traditional Chinese and include data for an offline demo.
+
+SHA-256 · [Hong Kong v6](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/SHA256SUMS.txt) · [Virtual City](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/SHA256SUMS.txt)
 
 ## 01　Virtual City
 
@@ -31,13 +33,18 @@ Runs on Windows 10 or 11 x64. Use `START.bat` for Traditional Chinese.
 
 ![Victoria Harbour by day, Central by night, stormwater forecasting and leak localisation](hong-kong/docs/hong-kong.gif)
 
-**New in Hong Kong v5** · Press **Standard inspection** once. The observer reads what stations actually send, chooses a strategy for each connected part of the network and requests mobile checks where the evidence warrants them. The judge can see why it changed strategy and replay the signed decision after reveal.
+**Hong Kong v6 adapts the timing of each measurement to the signal.** Set the affected links and severity, then press **Standard inspection**. TIDE compares nearby readings to decide where to visit and when to repeat a check. Once the diagnosis locks, preview the next 30 minutes before revealing the answer. Apply a simulated intervention and run a fresh inspection.
 
-With every station responding at standard noise, **512 of 512** supply cases and **511 of 512** drainage cases passed strict verification in synthetic blind trials. When stations go silent, TIDE reports verified faults alongside the areas it could not check.
+| Synthetic trials with all stations responding | Standard noise · v6 | Double noise · v5 → v6 | Mean visits at double noise |
+| --- | ---: | ---: | ---: |
+| Supply | 4,095 / 4,096 | 92.31% → **99.49%** | 14.48 → 11.45 |
+| Drains | 4,096 / 4,096 | 82.45% → **99.61%** | 14.81 → 11.75 |
 
-[See a live inspection](hong-kong/docs/model-selection-en.png) · [Training, paired trials and limitations](hong-kong/docs/SELECTION.en.md)
+Each network had 4,096 fresh incidents, repeated at each noise level. A miss, an extra link or an inconclusive verdict fails the case. At 1.5× noise, drains passed one fewer case than v5. **Coverage matters.** In a separate study across nine levels of partial coverage, TIDE recovered 63.13% of all supply faults and 48.26% of all drain faults. No case qualified for a full-network verdict.
 
-**Can a correct answer still leave gaps in the evidence?** The judge chooses existing routes across districts and sets a severity for each fault. Try 99% sensor availability. After the diagnosis locks, inspect silent stations and preview the consequences before revealing the answer.
+[Download the bilingual interactive report](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/v6-results.html) · [Four-page PDF](hong-kong/docs/v6-evaluation-en.pdf) · [Training, comparisons and limits](hong-kong/docs/V6.en.md) · [Inspection view](hong-kong/docs/v6-active-en.png)
+
+**Try a 37% response rate.** In the judge window, set faults on existing links in several districts. Open **No reply** to see the gaps. Compare the forecast with and without treatment before revealing which sites were actually checked.
 
 - **Map** · Explore public building and terrain data in 3D across all 18 districts. Switch to 2D for precise route selection without changing areas.
 - **Storm drains** · Use 135,248 links from public Drainage Services Department records. Select a Hong Kong Observatory rainfall input or set your own intensity and local rain cells.
@@ -46,7 +53,7 @@ With every station responding at standard noise, **512 of 512** supply cases and
 
 Requires Windows 11 x64 with AppContainer support. A second window is enough for a demo. Use a separate trusted judge computer for independent evaluation.
 
-**[Hong Kong walkthrough](hong-kong/README.en.md)** · [Judge guide](hong-kong/docs/CHALLENGE.en.md) · [Earlier baseline](hong-kong/docs/ADAPTIVE.md) · [Map sources](hong-kong/docs/SOURCES.md) · [Source](hong-kong/)
+**[Hong Kong walkthrough](hong-kong/README.en.md)** · [Judge guide](hong-kong/docs/CHALLENGE.en.md) · [Earlier baseline](hong-kong/docs/SELECTION.md) · [Map sources](hong-kong/docs/SOURCES.md) · [Source](hong-kong/)
 
 ## Scope and source setup
 

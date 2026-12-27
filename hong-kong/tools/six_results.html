@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-HK"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; font-src data:; script-src 'unsafe-inline'; img-src data:">
+<title>TIDE · Hong Kong v6</title>
+<style>
+@font-face{font-family:Manrope;src:url(data:font/woff2;base64,@FONT@) format('woff2');font-weight:200 900;font-display:swap}
+:root{--ink:#122e47;--muted:#456278;--a:#486880;--b:#0069c8;--sea:#e0f5fe;--page:#f6fcff;--sky:#aecfe0;--line:#cfdee8;--good:#017353;--bad:#b33d07}
+*{box-sizing:border-box}.mobile-visits{display:none}
+html{background:var(--page);color:var(--ink);font:15px/1.55 Manrope,'Microsoft JhengHei UI','PingFang TC',system-ui,sans-serif;font-variant-numeric:tabular-nums}
+body,h1,h2,p{margin:0}
+nav,header,figure,section,footer{max-width:1170px;margin:auto;padding-inline:clamp(20px,5vw,62px)}
+nav{display:flex;gap:12px;align-items:center;padding-block:24px 20px}
+nav img{width:36px;height:36px;flex:none}
+nav b{font-size:21px;letter-spacing:-.04em}
+nav small{margin-right:auto;padding-left:13px;border-left:1px solid var(--sky);font-size:13px}
+nav small,small,p{color:var(--muted)}
+div,button,small,p{min-width:0}
+button,select{font:inherit;cursor:pointer;color:inherit;border:none}
+button{background:none;padding:8px 13px;line-height:1.2;font-size:14px;border-radius:18px;font-weight:770;min-height:36px}
+button:hover{background:#e4f2fb}
+button:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #ec7e22;outline-offset:4px}
+button[aria-pressed=true]{background:white;color:var(--b);box-shadow:0 1px 4px #164a7226}
+nav button{color:var(--b);font-size:15px}
+nav .rail{margin-right:12px}
+.rail{display:inline-flex;padding:4px;gap:1px;background:#e4eff7;border-radius:32px}
+header{display:flex;align-items:center;justify-content:space-between;gap:32px;padding-block:18px}
+h1{font-size:clamp(26px,3.5vw,39px);font-weight:810;line-height:1.28;letter-spacing:-.032em}
+h2{font-size:clamp(20px,2.4vw,25px);letter-spacing:-.023em}
+header p{margin-top:7px;font-size:14px}
+.source{display:flex;align-items:center;gap:6px;font-size:14px;white-space:nowrap;color:var(--muted)}
+select{border:1px solid var(--line);background:white;padding:9px 10px;border-radius:10px;font-weight:660}
+figure{margin-block:8px 0;padding-block:0 10px}
+.stage{background:#fff;border:1px solid #c9e1ec;border-radius:26px;overflow:hidden;box-shadow:0 12px 25px #3567900a}
+.toggles,.figurehead{display:flex;align-items:center;justify-content:space-between;gap:22px}
+.toggles{background:#e8f5fb;padding:15px 24px;border-bottom:1px solid #d0e6f2}
+.toggles .rail{background:#d6e9f4}
+.legend{display:flex;gap:20px;align-items:center;font-size:14px;font-weight:800}
+.legend span{display:inline-flex;gap:7px;align-items:center}
+.legend span::before,.mark{content:'';display:block;width:11px;height:11px;border:2px solid var(--a);background:#fff;border-radius:2px;flex:none}
+.legend span+span::before,.mark.blue{background:var(--b);border-color:var(--b);border-radius:50%}
+.figurehead{padding:23px 30px 0}
+.figurehead p{font-size:14px;margin-top:4px}
+button.pick{padding:6px 16px;color:var(--muted)}
+button.pick[aria-pressed=true]{background:var(--b);color:white;box-shadow:none}
+.group{display:flex;flex-wrap:wrap;align-items:center;gap:4px}
+.scale,.line{display:grid;grid-template-columns:minmax(120px,1.3fr) minmax(260px,4.2fr) minmax(165px,1.8fr);align-items:center;gap:20px}
+.chart{padding:23px 32px 10px}
+.axis{position:relative;height:24px;margin-inline:14px}
+.axis span{font-size:12px;color:var(--muted);position:absolute;transform:translateX(-50%);white-space:nowrap}
+.bar{height:100%;min-height:51px;position:relative}
+.bar::before{content:'';position:absolute;inset:0 14px;background:linear-gradient(90deg,#ccdfec 1px,transparent 1px) left top/25% 100%,linear-gradient(#e1ecf3,#e1ecf3) center/100% 1px no-repeat;box-shadow:1px 0 #ccdfec}
+.connector,.mark{top:50%;position:absolute;transform:translate(-50%,-50%)}
+.connector{height:3px;background:#77b4da;transform:translateY(-50%)}
+.mark.blue{width:13px;height:13px;box-shadow:0 0 0 2px white}
+.split .mark{transform:translate(-50%,-115%)}
+.split .mark.blue{transform:translate(-50%,8%)}
+.split .connector{display:none}
+.line .values,.axis-values{display:grid;grid-template-columns:1fr 1fr;gap:12px;text-align:right}
+.line strong{font-size:15px}
+.values{font-weight:680;color:var(--a)}
+.values b,.axis-values span:last-child{color:var(--b);font-weight:820}
+.scale small{font-size:13px}
+.figurefoot{display:grid;grid-template-columns:1fr 1fr;gap:34px;margin:0 30px;padding-block:20px 24px;border-top:1px solid var(--line)}
+.story{align-self:center;font-size:17px}
+.story p,figcaption,section h2:not(:first-child){margin-top:22px}.note{font-size:13.2px;line-height:1.56}
+.story p{margin-top:6px}
+.story b{font-weight:760}
+.fact{display:flex;justify-content:space-between;gap:12px;font-size:14px;padding:3px 0}
+.fact span{color:var(--muted)}
+.fact b{white-space:nowrap}
+figcaption{padding:14px 3px 0;color:var(--muted)}
+section{margin-top:25px}
+.sectiontitle{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+section p{margin-top:8px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:11px 6px;vertical-align:middle}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+th:last-child,td:last-child{padding-right:0}
+th{font-weight:690;color:var(--muted)}
+td.now{color:var(--b);font-weight:800}
+td.good{color:var(--good)}td.bad{color:var(--bad)}
+td b{white-space:nowrap}
+footer{margin:30px auto 0;padding-block:16px 40px;color:var(--muted);font-size:13px}
+footer summary{cursor:pointer;font-weight:760;color:var(--ink);font-size:15px;margin-bottom:12px}
+footer code{font-size:12px;overflow-wrap:anywhere}
+footer p{margin-block:10px;max-width:88ch}
+@media(max-width:840px){
+header{gap:12px;align-items:flex-start}.scale,.line{grid-template-columns:minmax(90px,1fr) 2fr minmax(140px,1.3fr);gap:16px}.figurehead{align-items:flex-start;flex-wrap:wrap;gap:12px}.figurefoot{gap:18px}.fact{font-size:13px}.story{font-size:16px}}
+@media(max-width:660px){
+html{font-size:14px}nav,header,section,footer{padding-inline:16px}nav{padding-block:16px 6px;gap:7px}nav img{width:28px;height:28px}nav b{font-size:18px}nav small{display:none}nav .rail{margin-left:auto;margin-right:0}nav button,button{font-size:13px;padding-inline:9px}
+header{display:block;padding-top:24px;padding-bottom:10px}header p{font-size:13px}.source{margin-top:13px;justify-content:space-between}.source select{font-size:13px;padding:7px}
+figure{padding-inline:10px}.stage{border-radius:19px}.toggles{padding:9px 12px;gap:6px;flex-wrap:wrap}.legend{font-size:12px;gap:9px}.legend span{gap:4px}
+.figurehead{padding:16px 15px 0}.figurehead p{font-size:13px}.chart{padding:12px 15px 8px}
+.scale,.line{grid-template-columns:1fr;gap:4px}.scale .axis-values,.scale>small{display:none}.line{margin-bottom:10px;gap:0;grid-template-columns:1fr 133px}.line .values{gap:5px;font-size:13px}.line strong{font-size:13px}.bar{grid-row:2;grid-column:1/-1;min-height:28px}.axis{height:22px}.axis span{font-size:11px}
+.figurefoot{grid-template-columns:1fr;margin-inline:14px;padding-block:13px;gap:10px}
+figcaption{padding:12px 7px 0}.sectiontitle{display:block}.sectiontitle small{display:block;margin-top:4px}table{font-size:12px;table-layout:fixed;line-height:1.45}th,td{padding:10px 3px}th{overflow-wrap:anywhere}th:first-child{width:23%}.cost{display:none}.mobile-visits{display:block;font-weight:540;font-size:11px;color:var(--muted);margin-top:3px}.caption{font-size:12px}}
+@media(max-width:380px){nav button{padding-inline:7px;font-size:12px}.legend{display:none}table{font-size:11px}td,th{padding-inline:1px}.line{grid-template-columns:1fr 121px}.fact{font-size:12px}}
+
+#policy{margin-top:32px}
+#policy details{background:white;border:1px solid var(--line);border-radius:21px}
+#policy summary{cursor:pointer;padding:18px 24px;color:var(--b);font-size:17px;font-weight:800;line-height:1.35}
+#policy summary::marker{color:var(--b)}
+#outcomePane{padding:0 24px 22px}
+#outcomeHead{font-size:14px;max-width:86ch;margin:0 0 14px}
+#outcomeFilters{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+#outcomeFilters label{display:inline-flex;align-items:center;gap:9px;max-width:100%;font-size:14px;font-weight:720}
+#incident{max-width:100%;min-width:0}
+#outcomeBalance{display:flex;align-items:center;flex-wrap:wrap;gap:5px 10px;padding-block:11px;margin-top:8px;border-bottom:1px solid var(--line);font-size:14px;color:var(--muted)}
+#outcomeBalance button{display:inline;padding:5px 2px;font-size:13px;min-height:29px;line-height:1.4;color:var(--bad);text-decoration:underline;text-underline-offset:3px;border-radius:6px}
+#outcomeBalance button[aria-current=true]{background:#fff1dd;color:#803309}
+#outcomeData{margin-top:16px}
+#outcomeData strong{color:var(--b)}
+#outcomeData .insight{font-size:16px;font-weight:720;line-height:1.45;color:var(--ink)}
+#outcomeData .note{margin-top:9px;max-width:98ch}
+#outcomeData .phase{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border-radius:12px;overflow:hidden;margin:16px 0}
+#outcomeData .phase p{margin:0;padding:12px 16px;background:#edf7fc;color:var(--muted);font-size:13px}
+#outcomeData .phase b{display:block;color:var(--ink);font-size:16px;font-weight:800}
+#options tr.chosen td,#options tr.chosen th{font-weight:810;color:var(--b)}
+#options th:first-child{width:24%}
+#options .mark-best{color:var(--good);font-size:12px;font-weight:790}
+#options .amount{white-space:nowrap}
+#options .alternate{display:none}
+#trailID{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;overflow-wrap:anywhere}
+@media(max-width:660px){
+  #policy summary{padding:14px 15px;font-size:15px}
+  #outcomePane{padding:0 13px 16px}
+  #outcomeHead{font-size:13px}
+  #outcomeFilters{flex-direction:column;align-items:flex-start;gap:8px}
+  #outcomeFilters label{width:100%;font-size:13px}
+  #incident{flex:1;padding:7px;font-size:13px}
+  #outcomeData .phase{grid-template-columns:1fr}
+  #outcomeData .phase p{padding:9px 12px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+  #outcomeData .phase b{font-size:14px;text-align:right}
+  #options .wide{display:none}#options .alternate{display:block}
+  #options th,#options td{padding-block:9px}#options th:first-child{width:35%}
+  #options .mark-best{font-size:11px}
+}
+@media(max-width:380px){#options th,#options td{padding-inline:1px;font-size:11px}#outcomeFilters button{font-size:12px}#options tr td[data-field]{letter-spacing:-.025em}}
+
+#options .costNote{display:none}
+@media(max-width:780px){
+  #options,#options tbody{display:block;width:100%}
+  #options{position:relative}
+  #options thead{position:absolute;display:block;overflow:hidden;width:100%;height:1px;clip-path:inset(50%)}
+  #options thead tr,#options thead tr th{display:block;width:100%;padding:0;border:none}
+  #options tr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:10px;padding:9px 8px;border-bottom:1px solid var(--line)}
+  #options tr.chosen{background:#edf7ff;border-radius:12px}
+  #options tr th:first-child{grid-column:1/-1;width:auto;border:0;padding:0 0 4px;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 7px;font-size:14px}
+  #options .costNote{display:inline;margin-left:auto;font-size:12px;color:var(--muted);font-weight:620}
+  #options tr th br,#options td:nth-child(4){display:none}
+  #options tr td.amount,#options tr td.wide:nth-child(5){display:block;text-align:left;font-size:13px;padding:2px 0;border:none;white-space:nowrap}
+  #options tr td[data-field]::before{display:block;content:attr(data-field);font-weight:590;color:var(--muted);font-size:11px}
+  #options tr td:nth-child(3),#options tr td:nth-child(6){text-align:right}
+  #options tr td{font-variant-numeric:tabular-nums}
+}
+@media print{html{background:#fff}nav button:not([aria-pressed=true]),button[aria-pressed=false]{display:none}section,.stage{break-inside:avoid}}
+</style></head><body>
+<nav aria-label="TIDE"><img alt="" src="data:image/svg+xml;base64,@MARK@" width="32" height="32"><b>TIDE</b><small>Hong Kong v6</small><div id="net" class="rail"></div><button id="lang" type="button"></button></nav>
+<header><div><h1 id="title"></h1><p id="tag"></p></div><label class="source"><span id="ref"></span><select id="source"><option value="fresh"></option><option value="old"></option></select></label></header>
+<main><figure class="benchmark"><div class="stage"><div class="toggles"><div id="task" class="rail"></div><div class="legend"><span>v5</span><span>v6</span></div></div>
+<div class="figurehead"><div><h2 id="metric"></h2><p id="desc"></p></div><div class="group" id="picks"></div></div>
+<div class="chart" id="plot"></div><div class="figurefoot" id="effects" aria-live="polite"></div></div>
+<figcaption id="caption"></figcaption></figure>
+<section><div class="sectiontitle"><h2 id="title2"></h2><small id="sub2"></small></div>
+<div id="split"></div><p class="note" id="note"></p></section>
+<section id="additional"></section>
+<section id="policy" hidden>
+<details id="outcome"><summary id="outcomeTitle"></summary>
+<div id="outcomePane">
+<p id="outcomeHead"></p>
+<div id="outcomeFilters"><div id="respond" class="rail" role="group"></div>
+<label><span id="incidentTitle"></span><select id="incident"></select></label></div>
+<div id="outcomeBalance"></div>
+<div id="outcomeData" aria-live="polite" aria-atomic="true"></div>
+</div></details>
+</section>
+</main>
+<footer><details id="how"><summary id="guide"></summary><div id="text"></div></details><p id="disclaimer"></p></footer>
+<script type="application/json" id="data">@METRICS@</script>
+<script>
+'use strict'
+const by=id=>document.getElementById(id)
+const all=JSON.parse(by('data').textContent)
+let en=location.hash==='#en', water='drain', group='stress', response='partial', noise=200
+const l=(zh,eng)=>en?eng:zh
+const num=(v,f=0)=>v==null?'—':v.toLocaleString('en-US',{minimumFractionDigits:f,maximumFractionDigits:f})
+const pct=v=>v==null?'—':num(100*v,2)+'%'
+const pp=v=>v==null?'—':(v>0?'+':'')+num(100*v,2)+l(' 個百分點',' pp')
+const band=x=>x?x.map(pct).join(' – '):'—'
+const fact=(k,v)=>'<div class="fact"><span>'+k+'</span><b>'+v+'</b></div>'
+const value=(row,prop)=>row.arms.v5[prop]==null?'—':num(row.arms.v5[prop],2)+' → '+num(row.arms.v6[prop],2)
+const cases=(a,b)=>num(a)+' / '+num(b)
+const label=n=>n===4?l('4 處以上','4 or more'):n===0?l('無異常','No faults'):num(n)+l(' 處',n===1?' fault':' faults')
+function buttons(id,items,active,change) {
+ const parent=by(id)
+ parent.replaceChildren()
+ for(const [key,name] of items){
+  const b=document.createElement('button')
+  b.type='button'
+  b.textContent=name
+  b.dataset.key=key
+  b.className=id==='picks'?'pick':''
+  b.setAttribute('aria-pressed',key===active)
+  b.onclick=()=>{change(key);paint();parent.querySelector('[data-key="'+key+'"]')?.focus({preventScroll:true})}
+  parent.append(b)
+ }
+}
+function plot(lines) {
+ const points=lines.flatMap(v=>v.slice(1,3)).filter(v=>v!=null)
+ const min=Math.max(0,Math.floor((Math.min(...points)-.01)*10)/10)
+ const max=Math.min(1,Math.max(min+.1,Math.ceil((Math.max(...points)+.01)*10)/10))
+ const x=v=>Math.max(0,Math.min(100,(v-min)/(max-min)*100))
+ // Leave enough room on both sides for a marker centred at 0% or 100%.
+ const position=p=>'calc(14px + (100% - 28px) * '+p/100+')'
+ let ticks=''
+ for(let j=0;j<5;j++){
+   let p=(min+(max-min)*j/4)*100
+   ticks+='<span style="left:'+j*25+'%">'+num(p,Math.abs(Math.round(p)-p)>.1?1:0)+'%</span>'
+ }
+ let body='<div class="scale"><small>'+l('比較項目','Comparison')+'</small><div class="axis">'+ticks+'</div><div class="axis-values"><small>v5</small><small>v6</small></div></div>'
+ for (const [k,v1,v2] of lines) {
+   const a=x(v1),b=x(v2)
+   const svg=v1==null||v2==null?'':'<span class="connector" style="left:'+position(Math.min(a,b))+';right:'+position(100-Math.max(a,b))+'"></span><i class="mark" style="left:'+position(a)+'"></i><i class="mark blue" style="left:'+position(b)+'"></i>'
+   body+='<div class="line"><strong>'+k+'</strong><div aria-hidden="true" class="bar '+(Math.abs(b-a)<6?'split':'')+'">'+svg+'</div><div class="values"><span aria-label="v5 '+pct(v1)+'">'+pct(v1)+'</span><b aria-label="v6 '+pct(v2)+'">'+pct(v2)+'</b></div></div>'
+ }
+ by('plot').innerHTML=body
+}
+function table(data,partial){
+  let t='<table><thead><tr><th scope="col">'+(partial?l('回應率','Reply rate'):l('異常點','Faults'))+'</th><th scope="col">'+l('題數','Cases')+'</th><th scope="col">v5</th><th scope="col">v6</th><th scope="col" class="cost">'+l('v5 到場','v5 visits')+'</th><th scope="col" class="cost">'+l('v6 到場','v6 visits')+'</th><th scope="col">'+l('v6 誤報','v6 false')+'</th></tr></thead><tbody>'
+  for(const [name,row] of data){
+   const a=row.arms.v5,b=row.arms.v6,key=partial?'recall':'strictRate'
+   t+='<tr><th scope="row">'+name+'</th><td>'+num(b.n)+'</td><td>'+pct(a[key])+'<small class="mobile-visits">'+num(a.visits,2)+'</small></td><td class="now">'+pct(b[key])+'<small class="mobile-visits">'+num(b.visits,2)+'</small></td><td class="cost">'+num(a.visits,2)+'</td><td class="cost">'+num(b.visits,2)+'</td><td>'+num(b.false)+'</td></tr>'
+  }
+  return t+'</tbody></table>'
+}
+function renderFull(data){
+ const key='noise-'+noise,row=data[key],a=row.arms.v5,b=row.arms.v6,change=row.change.v5
+ buttons('picks',[[100,'1×'],[150,'1.5×'],[200,'2×']],noise,v=>noise=v)
+ by('metric').textContent=l('全網完整定位成功率','Exact diagnosis rate')
+ by('desc').textContent=l('依每題最輕的異常分組','By weakest fault in each case')+' · '+noise/100+'×'
+ const tiers=['1-4','5-9','10-14','15+'].map((id,i)=>{
+  const r=data[key+'-weakest-'+id].arms
+  return [['1–4%','5–9%','10–14%','15–100%'][i],r.v5.strictRate,r.v6.strictRate]
+ })
+ plot([[l('全部題目','All cases'),a.strictRate,b.strictRate],...tiers])
+ const story='<div class="story"><b>'+l('v6 完整通過 ','v6 passed ')+cases(b.exact,b.n)+l(' 題',' cases')+'</b><p>'+l('由失敗轉為成功 ','New passes ')+num(change.wins)+l(' 題，由成功轉為失敗 ',' · new failures ')+num(change.losses)+l(' 題。','.')+' '+l('v6 成功率的 95% 信賴區間為 ','95% interval for v6 ')+band(b.strict95)+'</p></div>'
+ by('effects').innerHTML=story+'<div>'+fact(l('成功率變化','Change'),pp(b.strictRate-a.strictRate))+fact(l('平均到場次數','Mean visits'),value(row,'visits'))+fact(l('位置全對但未確定','Matched but inconclusive'),num(a.inconclusiveMatch)+' → '+num(b.inconclusiveMatch))+'</div>'
+ by('caption').textContent=l('全站回應。漏檢、誤報或未確定均算失敗。空白題須正確判斷為無異常。三檔雜訊使用相同題目。','All stations responded. Any miss, extra site or abstention fails the case. An empty case must receive an all-clear. The same cases are used at each noise level.')
+ by('title2').textContent=l('按故障數查看完整成功率','Exact results by fault count')
+ by('sub2').textContent=noise/100+'× · '+l('同題比較','Paired cases')
+ by('split').innerHTML=table([0,1,2,3,4].map(j=>[label(j),data[key+'-count-'+j]]),false)
+ by('note').textContent=l('到場欄含複查，按每題平均。誤報欄為多報的管段總數。最後一組包括 4、6、9 及 12 處。','Visits include repeats and are averaged per case. False positives count extra links. The last row combines 4, 6, 9 and 12 faults.')
+ by('additional').innerHTML='<h2>'+l('取樣時機的影響','Effect of sampling time')+'</h2><p>'+l('保留 v6 判斷方法，固定在第 3、6、10 秒取樣時，完整成功率為 ','With the v6 decision rule and fixed readings at 3, 6 and 10 s, the exact rate was ')+(row.arms.v6fixed?pct(row.arms.v6fixed.strictRate):'—')+l('。系統自行選擇時機時為 ','. With adaptive timing it was ')+pct(b.strictRate)+l('。兩種方式每次到場均讀取三次水位。','. Each visit used three level samples.')+'</p>'
+ by('additional').hidden=!row.arms.v6fixed
+}
+function renderGaps(data){
+ buttons('picks',[['partial',l('全部','All')],['partial-scattered',l('分散失聯','Scattered')],['partial-cluster',l('成片失聯','Clustered')]],response,v=>response=v)
+ const d=data[response],a=d.arms.v5,b=d.arms.v6
+ by('metric').textContent=l('失聯區故障找回率','Recovery of faults in coverage gaps')
+ by('desc').textContent=l('比較相同補查次數上限，含重測','Same cap on extra visits, repeats included')
+ plot([1,2,4,8,12,24].map(k=>[num(k)+l(' 次內',k===1?' visit':' visits'),a.hiddenAt[k],b.hiddenAt[k]]))
+ const first='<div class="story"><b>'+l('v6 找回 ','v6 recovered ')+cases(b.recovered,b.missing)+l(' 處失聯區故障',' faults in gaps')+'</b><p>v5 · '+cases(a.recovered,a.missing)+' · '+l('全題均屬局部判斷，無法保證其餘區域正常。','These cases cannot support a network-wide all-clear.')+'</p></div>'
+ by('effects').innerHTML=first+'<div>'+fact(l('失聯區找回率變化','Recovery change'),pp(b.hiddenRecall-a.hiddenRecall))+fact(l('平均補查次數','Extra visits'),value(d,'mobile'))+fact(l('全區逐點召回率','All-site recall'),pct(a.recall)+' → '+pct(b.recall))+'</div>'
+ by('caption').textContent=l('分母是初查沒有回應的管段上實際存在的故障數。只計入已到場查證、在最終鎖定名單中且與答案相符的位置。提前停止後不會追加檢查。','The denominator is all faults on links without a first response. A recovery needs a paid direct check, a final locked finding and a matching answer. Stopped policies do not receive extra visits.')
+ by('title2').textContent=l('不同測站可用率下的逐點召回','All-site recall by availability')
+ by('sub2').textContent=response==='partial'?l('合併兩種失聯分布','Both layouts combined'):response==='partial-cluster'?l('成片失聯','Clustered'):l('分散失聯','Scattered')
+ by('split').innerHTML=table([1,5,10,20,37,50,75,90,99].map(v=>[v+'%',data['pct-'+v+response.slice('partial'.length)]]),true)
+ by('note').textContent=l('表內和區間都包含九檔可用率。到場次數包括一般查證、補查和複查。誤報欄為多報的管段總數。','The interval pools nine partial coverage levels. Visits include ordinary checks, mobile checks and repeats. False positives count extra links.')
+ const r=data.partial.bootstrap.v5.hiddenRecall
+ const weak=a.byPoint['1-4'], weak6=b.byPoint['1-4']
+ by('additional').hidden=false
+ by('additional').innerHTML='<h2>'+l('1–4% 的微弱異常','Faults at 1–4% severity')+'</h2><p>'+l('以上圖選定的失聯分布逐處計算。失聯區內共有 ','In the selected layout, ')+num(weak.missing)+l(' 處微弱異常。v5 找回 ',' individual faults in coverage gaps were this small. v5 recovered ')+num(weak.recovered)+l(' 處，v6 找回 ',' and v6 recovered ')+num(weak6.recovered)+l(' 處。','. ')+'</p><h2>'+l('合併兩種分布後的差距','Across both layouts')+'</h2><p>'+l('v6 相對 v5 的失聯區找回率差為 ','Change in recovery over v5 ')+pp(r.effect)+l('，以整題為單位重抽 4,096 次，配對 95% 區間為 ',' with a 95% paired interval over 4,096 whole-case resamples of ')+r.paired95.map(pp).join(l(' 至 ',' to '))+l('。','.')+'</p><p class="note">'+l('另外測試了 0% 可用率。兩版均無到場、無確認、無完整成功。','The separate 0% check produced no visits, confirmed sites or strict successes in either version.')+'</p>'
+}
+
+let incident=19,availability='100'
+const verdict=v=>({
+  clear:l('未見異常','Clear'),located:l('已定位','Located'),partial:l('局部確認','Partial'),
+  uncertain:l('未能確定','Inconclusive')
+})[v]
+const method=k=>({
+  wait:l('持續監測','Monitor'),clamp:l('止漏夾','Repair clamps'),renew:l('更換管段','Replace pipes'),
+  mixed:l('分段維修','Targeted repairs'),priority:l('優先處理','Priority sites'),jet:l('高壓沖洗','Water jetting'),
+  rod:l('機械疏通','Mechanical clearing'),pump:l('疏通加抽水','Clear and pump'),tailored:l('分段沖洗與疏通','Jet or clear by site')
+})[k]
+const concise=x=>x.toLocaleString('en-US',{maximumFractionDigits:4})
+function drawExceptions(rows){
+  const group=by('outcomeBalance')
+  const active=rows.filter(r=>r.selected!=='wait')
+  const pair=r=>r.plans.find(x=>x.id===r.selected)
+  const delta=r=>+(r.plans.find(x=>x.id==='wait').after-pair(r).after).toFixed(4)
+  const better=active.filter(r=>delta(r)>0)
+  const worse=active.filter(r=>delta(r)<0)
+  const same=active.length-better.length-worse.length
+  const sentence=document.createElement('span')
+  sentence.id='balanceDetails'
+  sentence.textContent=l(
+    rows.length+' 題中有 '+active.length+' 題執行方案。與不處理相比，'+better.length+' 題綜合損失減少，'+worse.length+' 題增加'+(same?'，'+same+' 題相同':'')+'。',
+    'Actions in '+active.length+' of '+rows.length+' cases. Compared with waiting, loss fell in '+better.length+' and rose in '+worse.length+(same?'. Ties · '+same:'')+'.'
+  )
+  group.replaceChildren(sentence)
+  for (const row of active){
+    const loss=delta(row)<0, more=pair(row).result<0
+    if(!loss&&!more)continue
+    const link=document.createElement('button')
+    const reason=[]
+    if(loss)reason.push(l('損失增加','Higher loss'))
+    if(more)reason.push(water==='drain'?l('溢流增加','More overflow'):l('漏水增加','More leakage'))
+    link.type='button'
+    link.textContent='#'+String(row.index+1).padStart(2,'0')+' · '+reason.join(l('、',', '))
+    link.dataset.index=row.index
+    link.setAttribute('aria-controls','outcomeData')
+    if(row.index===incident)link.setAttribute('aria-current','true')
+    link.onclick=()=>{
+      incident=row.index
+      drawOutcome()
+      by('outcomeBalance').querySelector('[data-index="'+row.index+'"]')?.focus({preventScroll:true})
+    }
+    group.append(link)
+  }
+}
+function drawOutcome(){
+  const rows=all.impact?.[water+'-'+availability]||[]
+  by('policy').hidden=!rows.length
+  if(!rows.length)return
+  const mode=water==='drain'?l('雨水渠','Storm drains'):l('供水','Water supply')
+  by('outcomeTitle').textContent=mode+l(' · 逐題比較處理成效',' · Action outcomes')
+  by('outcomeHead').textContent=l('這批獨立模擬不受上方題組和雜訊篩選影響。每一題先鎖定建議，揭曉後才重新計算所有可選方案。切換回應率可比較同一件事故。','This independent study uses its own cases and noise levels. Each recommendation was locked before opening. Every offered action was then simulated in the revealed world. Switch response rates to compare the same incident.')
+  by('respond').setAttribute('aria-label',l('測站回應率','Station response rate'))
+  buttons('respond',[['100',l('100% 回應','100% response')],['37',l('37% 回應','37% response')]],availability,v=>availability=v)
+  by('incidentTitle').textContent=l('案例','Case')
+  const picker=by('incident')
+  picker.replaceChildren()
+  for(const r of rows){
+    const op=document.createElement('option')
+    op.value=r.index
+    op.textContent='#'+String(r.index+1).padStart(2,'0')+' · '+num(r.truth)+l(' 處異常',r.truth===1?' fault':' faults')+' · '+r.noise/100+'×'
+    picker.append(op)
+  }
+  const r=rows.find(x=>x.index===incident)||rows[rows.length-1]
+  incident=r.index
+  picker.value=String(incident)
+  drawExceptions(rows)
+  const a=r.plans.find(x=>x.id===r.selected), wait=r.plans.find(x=>x.id==='wait')
+  const best=Math.min(...r.plans.map(x=>x.after))
+  const difference=+(wait.after-a.after).toFixed(4)
+  const reduced=water==='drain'?l('溢流減量','Overflow saved'):l('漏水減量','Leakage saved')
+  const compared=r.selected==='wait'?
+    (r.plans.length===1?l('沒有具備足夠證據的處理選項。','No intervention had enough evidence.'):l('沒有方案的預計收益足以抵銷成本和風險。','No offered intervention had positive expected net benefit.')):
+    difference===0?l('計入成本後與不處理同分。','The realized loss tied with waiting.'):
+    difference>0?l('相較不處理，模擬損失分數減少 ','Simulated loss fell by ')+concise(difference)+l('。',' vs waiting.'):
+    l('相較不處理，模擬損失分數增加 ','Simulated loss rose by ')+concise(-difference)+l('。',' vs waiting.')
+  const chosen='<p class="insight">'+l('鎖定建議為 ','Recommendation · ')+'<strong>'+method(a.id)+'</strong>'+l('。','. ')+compared+'</p>'
+  const step=(title,val)=>'<p>'+title+'<b>'+val+'</b></p>'
+  const sites=r.hits+' / '+r.truth
+  const check=r.review===null?l('未執行','No action'):r.afterExact?l('完整通過','Strict pass'):verdict(r.review)
+  const stages='<div class="phase">'+step(l('揭曉命中 / 實際','Initial hits / true sites'),sites)+step(reduced,concise(a.result)+' m³')+step(l('獨立複查','New inspection'),check)+'</div>'
+  const head=(title,small)=>'<th scope="col"><span class="wide">'+title+'</span><span class="alternate">'+small+'</span></th>'
+  let t='<table id="options"><thead><tr><th scope="col">'+l('可選方案','Action')+'</th>'
+  t+=head(l('預測減量 m³','Predicted m³'),l('預測 m³','Pred. m³'))+head(l('模擬減量 m³','Realized m³'),l('模擬 m³','Sim. m³'))
+  t+='<th class="wide" scope="col">'+l('施工成本','Cost')+'</th><th class="wide" scope="col">'+l('鎖定評分','At lock')+'</th>'+head(l('事後評分','After opening'),l('事後','Loss'))+'</tr></thead><tbody>'
+  for(const opt of r.plans) {
+    const selected=opt.id===r.selected
+    t+='<tr data-plan="'+opt.id+'" class="'+(selected?'chosen':'')+'"><th scope="row">'+method(opt.id)+(selected?' ✓':'')+(opt.after===best?'<br><span class="mark-best">'+l('事後最低','Lowest loss')+'</span>':'')+'<small class="costNote">'+l('成本 ','Cost ')+num(opt.cost)+'</small></th>'
+    t+='<td class="amount" data-field="'+l('預測減量 m³','Predicted m³')+'">'+concise(opt.estimate)+'</td><td class="amount" data-field="'+l('模擬減量 m³','Realized m³')+'">'+concise(opt.result)+'</td>'
+    t+='<td class="wide">'+num(opt.cost)+'</td><td class="wide" data-field="'+l('鎖定評分','At lock')+'">'+concise(opt.before)+'</td><td class="amount" data-field="'+l('事後評分','After opening')+'">'+concise(opt.after)+'</td></tr>'
+  }
+  t+='</tbody></table>'
+  let review=l('初查鎖定為「','Initial diagnosis · ')+verdict(r.status)+l('」。','.')
+  if(r.review!==null){
+    review+=l(' 處理後仍有 ',' After action, residual sites · ')+r.residual+l(' 處，複查命中 ',' · Recovered ')+r.afterHits+l(' 處，多報 ',' · Extra ')+(r.reviewed-r.afterHits)+l(' 處。','.')
+    if(availability==='37'){
+      review+=l(' 複查沿用原來的測站配置。失聯地區仍可能有未發現的故障。',' The recheck kept the same stations offline. Faults can remain undetected in those areas.')
+    }
+  }
+  const basis=l('勾號為原建議。減量按 30 分鐘內相對不處理計算。評分越低越好，包含影響、殘餘故障、延誤及費用。鎖定時另計預測風險。兩欄只在各自欄內比較。','The check mark shows the locked recommendation. Savings are relative to waiting over 30 minutes. Lower loss is better. Loss includes impact, residual faults, delay and cost. Only the initial score includes forecast risk. Compare scores within each column.')
+  const physical=water==='drain'
+    ? l('30 分鐘末地表蓄水量','Surface storage at 30 min')+' '+concise(wait.surface)+' → '+concise(a.surface)+' m³'+l('，累計抽水 ',' · Pumped ')+concise(a.pumped)+' m³'
+    : l('30 分鐘末漏水流量','Leakage rate at 30 min')+' '+concise(wait.leak)+' → '+concise(a.leak)+' L/s'
+  const outcomeLine=r.selected==='wait'?'':('<p class="note">'+l('不處理 → 執行方案。','Waiting → action. ')+physical+l('。模擬工期 ','. Modelled delay ')+num(a.delay)+l(' 分鐘，成本 ',' min, cost ')+num(a.cost)+l('。','.')+'</p>')
+  by('outcomeData').innerHTML=chosen+stages+outcomeLine+t+'<p class="note">'+review+'</p><p class="note">'+basis+'</p><p class="note">'+l('鎖定摘要','Lock digest')+' · <span id="trailID">'+r.commitment+'</span></p>'
+}
+by('incident').onchange=()=>{incident=Number(by('incident').value);drawOutcome()}
+
+function paint(){
+ const full=group==='stress',old=by('source').value==='old'
+ document.documentElement.lang=en?'en':'zh-HK'
+ by('lang').textContent=en?'繁中':'EN'
+ by('lang').setAttribute('aria-label',en?'繁體中文':'English')
+ buttons('net',[['drain',l('雨水渠','Drains')],['supply',l('供水','Supply')]],water,v=>water=v)
+ buttons('task',[['stress',l('全站回應','Full coverage')],['network',l('部分失聯','Coverage gaps')]],group,v=>group=v)
+ const study=old?(full?'regression':'placed'):group
+ const data=all.trials[study].networks[water]
+ const row=data[full?'noise-'+noise:response]
+ const sys=l(water==='drain'?'雨水渠堵塞':'供水漏水',water==='drain'?'Drain blockages':'Water leaks')
+ by('title').textContent=l('同題比較 · ','Paired trials · ')+sys
+ by('tag').textContent=(all.development?l('版面測試 · 不列入驗收','Layout preview · Excluded from results'):l('合成盲測','Synthetic trials'))+' · '+num(row.arms.v6.n)+l(' 題',' cases')+' · '+l('相同管網、雜訊及檢查上限','Same network, noise and inspection limits')
+ by('ref').textContent=l('試題','Cases')
+ const options=by('source').options
+ options[0].textContent=l('全新盲測','Fresh cases')
+ options[1].textContent=l('v5 原題回歸','Original v5 cases')
+ if(full)renderFull(data)
+ else renderGaps(data)
+ drawOutcome()
+ by('note').innerHTML+='<small class="mobile-visits">'+l('每個百分比下方列出平均到場次數。','The second line under each percentage shows mean visits.')+'</small>'
+ by('guide').textContent=l('如何計算和核對','Methods and evidence')
+ by('text').innerHTML='<p>'+l('每套管網和每題內，兩版的故障設定、回應站點、隨機序列、儀器雜訊、價目和預算一致。v6 能改變取樣時機和水力激勵，因此兩版的讀數不必相同。每處最多 3 次，移動補查最多 24 次，總計最多 204 步。','Each pair shares the incident, responding stations, random streams, sensor noise, prices and caps. The controller can change sampling time and hydraulic stimulus, so the actual readings can differ. Limits are three visits per site, 24 extra visits and 204 total actions.')+'</p><p>'+l('完整成功率使用 Wilson 95% 區間。部分回應率的比較在各回應率和故障數內配對重抽整題。數值試驗和 Windows 隔離驗收分開計算。詳細紀錄位於 reports/autonomy。','Strict rates use 95% Wilson intervals. Partial comparisons resample whole paired cases within availability and fault-count strata. Numeric trials and Windows isolation checks are separate. See reports/autonomy for the full ledgers.')+'</p><p>'+l('驗收規格指紋','Study protocol')+'<br><code>'+all.protocol+'</code></p>'
+ by('disclaimer').textContent=l('香港公開雨水渠幾何與道路供水代理網絡。故障及量測均屬模擬。成績不代表實地診斷能力。','Public drain geometry and a road-based supply proxy. All faults and readings are simulated. Field performance is unknown.')
+}
+by('source').onchange=paint
+by('lang').onclick=()=>{en=!en;location.hash=en?'en':'zh';paint()}
+paint()
+</script></body></html>

@@ -6,8 +6,8 @@ from zipfile import ZipFile, ZIP_DEFLATED, ZIP_STORED
 import argparse
 
 ROOT = Path(__file__).resolve().parents[1]
-NAME = "TIDE-AI"
-ARCHIVE = "TIDE-Autonomous-HK-v5.zip"
+NAME = "TIDE-HK-v6"
+ARCHIVE = "TIDE-Hong-Kong-v6-Windows-x64.zip"
 
 
 def selected():
@@ -21,6 +21,7 @@ def selected():
         "reports",
         "data/city",
         "data/adaptive",
+        "data/autonomy",
         "data/physics",
         "native",
         "ui",
@@ -30,7 +31,8 @@ def selected():
                 p.is_file()
                 and not p.name.startswith("development.")
                 and "__pycache__" not in p.parts
-                and p.suffix.lower() not in {".pdb", ".lib", ".pyc", ".obj", ".tmp"}
+                and p.suffix.lower()
+                not in {".pdb", ".lib", ".pyc", ".obj", ".tmp", ".key", ".pem", ".log"}
                 and not any(
                     part.startswith(".") or part == "node_modules"
                     for part in p.relative_to(ROOT).parts
@@ -56,6 +58,7 @@ def selected():
     for name in (
         "START.bat",
         "JUDGE.bat",
+        "VERIFY.bat",
         "README.md",
         "README.en.md",
         "data/stations.json",
@@ -79,6 +82,11 @@ def selected():
         yield ROOT / name
     yield from (ROOT / "tools").glob("*.py")
     for name in (
+        "six_check.cjs",
+        "six_browser.cjs",
+        "six_results.html",
+        "six_report_check.cjs",
+        "six_print.cjs",
         "citychallenge.cjs",
         "citylayout.cjs",
         "device_check.cjs",
@@ -105,13 +113,22 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true")
     opt = parser.parse_args()
-    if ROOT.name not in (NAME, "Adaptive", "hong-kong") or not __debug__:
+    if ROOT.name not in (NAME, "V6", "hong-kong-v6") or not __debug__:
         raise RuntimeError("Use an unoptimised interpreter in the TIDE-HK-2D directory")
     bundle = ROOT / ARCHIVE
     entries = sorted(selected())
     assert len(set(entries)) == len(entries)
     for p in entries:
-        member(p)
+        part = member(p)
+        if p.name in {
+            "GroundTruth.json",
+            "Observations.jsonl",
+            "Prediction.json",
+            "Challenge.pdf",
+        } or any(
+            x in part for x in ("-private.json", "/records/", "/.work/", "/.run/", "/node_modules/")
+        ):
+            raise ValueError("Private session or work file")
         if p.name.lower() in {"figure3.png", "tungshinglei.pdf", "tungshinglei-trace.json"}:
             raise ValueError("Local-only reference")
     total = sum(p.stat().st_size for p in entries)
