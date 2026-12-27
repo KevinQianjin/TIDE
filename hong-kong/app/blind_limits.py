@@ -23,10 +23,12 @@ def negative_checks(mode, rows, points):
     completed third visit alone does not imply a disagreement.
     """
     checks = defaultdict(list)
+    clocks = defaultdict(list)
     for row in rows:
         site = row["request"]["site"]
         if site >= 0 and site not in points and row["values"]:
             checks[site].append(row["values"][:3])
+            clocks[site].append((row["request"].get("ask") or [0])[0])
     if not any(len(r) == MAXIMUM_VISITS for r in checks.values()):
         return []
     pairs, _, scales, _ = design(mode)
@@ -50,6 +52,14 @@ def negative_checks(mode, rows, points):
         )
         weak = np.linalg.norm(direct(minimum if factor == 1.0 else scales[i], 1.0))
         limit = min(3.0, (weak - math.sqrt(3.0) * 0.05) * root / nominal - 4.95)
+        if any(clocks[i]):
+            from six_probe import contrast
+
+            records = [
+                (code, np.asarray(q, float) / 10.0)
+                for code, q in zip(clocks[i], samples, strict=True)
+            ]
+            fit, limit = contrast(scales[i], factor, records, minimum if factor == 1.0 else None)
         if fit > limit:
             failures.append(
                 dict(

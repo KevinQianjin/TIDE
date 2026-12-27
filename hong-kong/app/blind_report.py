@@ -400,12 +400,17 @@ def report(s, events, outlook=None):
         choices = outlook["choices"]
         wait = choices[0]
         best = next((q for q in choices if q["id"] == outlook["recommended"]), None)
+        policy = outlook.get("decision", {})
+        ranking = {a["id"]: a["score"] for a in policy.get("alternatives", [])}
+        recommended = wait if policy.get("monitor") else best
         metric = "lost" if supply else "wet"
         labels = {
             "wait": ("No work", "不處理"),
             "clamp": ("Repair clamps", "止漏夾"),
             "renew": ("Replace pipes", "更換管段"),
             "mixed": ("Targeted repairs", "分段維修"),
+            "priority": ("Priority sites", "優先處理"),
+            "tailored": ("Jet or clear", "分段沖洗與疏通"),
             "jet": ("Water jetting", "高壓沖洗"),
             "rod": ("Mechanical clearing", "機械疏通"),
             "pump": ("Clear & pump", "疏通加抽水"),
@@ -485,22 +490,22 @@ def report(s, events, outlook=None):
         )
         for k, q in enumerate(choices):
             name, cn = labels[q["id"]]
-            y = 583 + 20 * k
-            color = ACCENT if q is best else NAVY
+            y = 578 + 15 * k
+            color = ACCENT if q is recommended else NAVY
             t(49, y, name, 9.5, "B", color)
             zh(157, y, cn, 9, color)
             vals = (
                 str(q["delay"]),
                 str(q["cost"]),
                 f"{q['metrics']['volume']:,.2f}" if supply else f"{q['metrics']['wet']:,}",
-                f"{q['score']:,.2f}",
+                f"{ranking.get(q['id'],q['score']):,.2f}",
             )
             for x, value in zip(cols[1:], vals):
                 t(x, y, value, 9, "M", color)
         t(
             42,
             670,
-            "Blue marks the recommended intervention. Delay and cost enter a simulated score. Lower is better.",
+            "Blue shows the recommendation. The score includes time, cost and impact. Lower is better.",
             9,
             "A",
             GREY,

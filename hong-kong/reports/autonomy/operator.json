@@ -1,0 +1,18 @@
+{
+  "nodes": 149259,
+  "links": 135248,
+  "nnz": 135568,
+  "residual": 1.099120794378905e-14,
+  "rhs": 4,
+  "witnesses": 4076203,
+  "responsive": 128129,
+  "cut": 0.03,
+  "lever": [
+    0.0,
+    0.989882478663235
+  ],
+  "digests": {
+    "drain-test.npz": "6cb8f890124c9dfda246cea305187ba63e545ba9fd5637c47d797fdeb8bbe193",
+    "drain-witness.npz": "f36f5219af5e578c39b243b0878517c895a4436e37624e61b8b59066dc5a3429"
+  }
+}

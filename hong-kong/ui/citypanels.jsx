@@ -84,6 +84,8 @@ export function planName(id, L) {
     renew: L('更換管段', 'Replace pipes'),
     clamp: L('止漏夾', 'Repair clamps'),
     mixed: L('分段維修', 'Targeted repairs'),
+    priority: L('優先處理高影響管段','Priority sites first'),
+    tailored: L('分段沖洗與疏通','Jet or clear by site'),
   }[id]
 }
 function topName(s) {
@@ -804,10 +806,10 @@ function Inspecting({ s, a }) {
         <button
           type="button"
           className="tempo"
-          onClick={() => a.patch({ speed: s.speed === 1 ? 5 : s.speed === 5 ? 20 : 1 })}
+          onClick={() => a.patch({ speed: ({1:2,2:5,5:10,10:0,0:1})[s.speed] ?? 1 })}
           aria-label={L('檢查速度', 'Inspection speed')}
         >
-          {s.speed}×
+          {s.speed ? s.speed+'×' : L('即時','Max')}
         </button>
       </div>
       <div className="statline">
@@ -902,7 +904,7 @@ function Result({ s, a }) {
           </button>
         )}
       </div>
-      {s.pre && (
+      {s.pre && !preview && (
         <p className="before-note">
           <LockKeyhole size={13} />
           {L('預測已封存 · 揭曉後可執行', 'Forecast sealed · Apply after reveal')}
@@ -981,9 +983,9 @@ function Result({ s, a }) {
         <div className="line2 suggest">
           <span className="stack">
             <small>
-              {preview ? L('生效時間', 'Effective after') : L('AI 建議', 'AI recommendation')}
+              {preview ? L('生效時間', 'Effective after') : outlook.decision?.monitor ? L('AI 建議','Recommendation') : L('AI 建議', 'AI recommendation')}
             </small>
-            <b>{preview ? '+' + choice.delay + ' min' : planName(proposed, L)}</b>
+            <b>{preview ? '+' + choice.delay + ' min' : outlook.decision?.monitor ? L('持續監測','Keep monitoring') : planName(proposed, L)}</b>
           </span>
           <button
             type="button"
@@ -1015,12 +1017,10 @@ function Result({ s, a }) {
             onClick={() => a.preview('wait')}
           />
           {s.pre ? (
-            <Action
-              icon={ChevronLeft}
-              data-test="locked-preview"
-              label={L('返回診斷', 'Back to diagnosis')}
-              onClick={() => a.reset()}
-            />
+            <span className="before-note" data-test="locked-preview">
+              <LockKeyhole size={13} />
+              {L('揭曉後可執行', 'Apply after reveal')}
+            </span>
           ) : (
             <Action
               data-test="execute"
@@ -1041,19 +1041,12 @@ function Result({ s, a }) {
         />
       ) : !done && proposed ? (
         <Action
-          data-test="preview"
+          data-test={s.pre || outlook.decision?.monitor ? 'preview' : 'use-advice'}
           icon={ChartNoAxesCombined}
-          label={L('預覽方案', 'Preview recommendation')}
-          onClick={() => a.preview()}
+          label={s.pre || outlook.decision?.monitor ? L('預覽方案','Preview plan') : L('執行建議並複查','Apply & recheck')}
+          onClick={s.pre || outlook.decision?.monitor ? () => a.preview() : a.applyNow}
         />
-      ) : (
-        <Action
-          alt
-          icon={RotateCcw}
-          label={s.pre ? L('返回診斷', 'Back to diagnosis') : L('返回評分', 'Back to results')}
-          onClick={() => a.reset()}
-        />
-      )}
+      ) : null}
     </>
   )
 }

@@ -124,6 +124,7 @@ class Room:
         self.path.mkdir(parents=True, exist_ok=False)
         self.state = "waiting"
         self.paused = False
+        self.pace = 1
         self.roomdata = dict(
             version=2,
             pinPolicy="network-v1",
@@ -134,8 +135,8 @@ class Room:
             server=self.signer.public,
             mode=mode,
             hardware=hardware,
-            observer=fingerprint(selection=True),
-            modelPolicy="hydraulic-routing-v1",
+            observer=fingerprint(selection="six"),
+            modelPolicy="active-response-1",
             links=len(arrays(mode)["a"]),
             network=digest((CITY / (mode + ".json.gz")).read_bytes()),
             created=ms(),
@@ -174,7 +175,7 @@ class Room:
             if verb == "start":
                 require(self.state == "sealed", "Not ready to start")
                 try:
-                    self.engine = Broker(self.mode, self.profile, selection=True)
+                    self.engine = Broker(self.mode, self.profile, selection="six")
                     self.state = "running"
                     self.start = ms()
                     self.record(
@@ -184,6 +185,11 @@ class Room:
                 except BaseException:
                     self.abort("failed")
                     raise
+            elif verb in ("pace-0", "pace-1", "pace-2", "pace-5", "pace-10"):
+                require(self.state in ("sealed", "running"), "No active inspection")
+                # Transport pacing is never sent to the observer or the meter.
+                # Keep the same request, read order and signed transcript.
+                self.pace = int(verb.split("-")[1])
             elif verb in ("pause", "resume"):
                 require(self.state == "running" and self.paused != (verb == "pause"))
                 self.paused = verb == "pause"
@@ -354,7 +360,7 @@ class Room:
         # without showing an answer or generating a replacement prediction.
         from blind_engine import check_packet
 
-        check_packet(self.mode, self.profile, req, values, selection=True)
+        check_packet(self.mode, self.profile, req, values, selection="six")
         try:
             decision = engine.submit(values)
             observation = dict(index=len(self.observations), request=req, values=values)
@@ -405,6 +411,7 @@ class Room:
                 second=self.second,
                 start=self.start,
                 paused=self.paused,
+                pace=self.pace,
                 count=len(self.observations),
                 valueCount=self.engine.readings if self.engine else 0,
                 request=self.engine.request

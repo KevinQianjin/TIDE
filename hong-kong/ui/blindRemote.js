@@ -11,7 +11,7 @@ self.onmessage = ({ data }) => {
     }
     if (!device) throw Error('NO_DEVICE')
     const { mode, rig, q } = device
-    const packet = (data.request.site === -6 ? fieldRead : measure)(
+    const packet = ([-6, -7].includes(data.request.site) ? fieldRead : measure)(
       mode,
       rig,
       q,

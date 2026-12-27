@@ -1,4 +1,4 @@
-"""Read-only checks of the Hong Kong portable release. No network or original GIS archive needed."""
+"""Offline release checks. Restore the older build only in a disposable .run folder."""
 
 from pathlib import Path
 from contextlib import closing
@@ -47,6 +47,41 @@ def manifest():
         "README.md",
         "README.en.md",
         "docs/VALIDATION.md",
+        "VERIFY.bat",
+        "docs/V6.md",
+        "docs/V6.en.md",
+        "docs/v6-results.html",
+        "docs/v6-active-zh.png",
+        "docs/v6-active-en.png",
+        "docs/v6-forecast-zh.png",
+        "docs/v6-forecast-en.png",
+        "tools/six_results.html",
+        "tools/six_report.py",
+        "tools/replay_six.py",
+        "docs/REPRODUCE.md",
+        "tools/six_tables.py",
+        "tools/six_report_check.cjs",
+        "tools/six_print.cjs",
+        "tools/six_spot.py",
+        "docs/v6-evaluation-zh-HK.pdf",
+        "docs/v6-evaluation-en.pdf",
+        "tools/six_validate.py",
+        "tools/six_stats.py",
+        "tools/six_impact.py",
+        "reports/autonomy/impact-protocol.json",
+        "reports/autonomy/impact.json",
+        "tools/verify_six.py",
+        "tests/test_six.py",
+        "app/six_repeat.py",
+        "reports/autonomy/metrics.json",
+        "reports/autonomy/challenge.json",
+        "reports/autonomy/custody.json",
+        "reports/autonomy/screens.json",
+        "reports/autonomy/exports.json",
+        "reports/autonomy/exports-standard.json",
+        "tools/six_export.py",
+        "tools/six_openings.py",
+        "reports/autonomy/v5-originals.zip",
         "docs/ADAPTIVE.md",
         "docs/SELECTION.md",
         "docs/SELECTION.en.md",
@@ -161,6 +196,22 @@ def manifest():
         "reports/city/weak-trials.jsonl",
     ):
         require(ROOT / file in names, "Required file " + file)
+    from package import selected
+
+    require(set(selected()) == names, "Release contents differ from the local-only distribution list")
+    for name in (
+        "app/six_worker.py",
+        "tools/six_protocol.py",
+        "tools/six_bench.py",
+        "tools/verify_six.py",
+        "tests/test_six.py",
+        "ui/sixDesk.jsx",
+        "docs/V6.md",
+        "docs/V6.en.md",
+        "reports/autonomy/v5-originals.zip",
+        "reports/autonomy/metrics.json",
+    ):
+        require(ROOT / name in names, "Missing v6 member " + name)
     print(len(names), "file hashes verified")
     return names
 
@@ -402,16 +453,13 @@ if __name__ == "__main__":
     additional_evidence()
     simulated_rain()
     validate(items)
-    import verify_adaptive
+    # Run all old checks, including verify_adaptive, verify_selection,
+    # compare_fit and sensitivity, against the exact build that created
+    # those source-bound records. Its original verifier is unchanged.
+    import v5_reference
 
-    verify_adaptive.verify()
-    import verify_selection
+    v5_reference.check()
+    import verify_six
 
-    verify_selection.verify()
-    import compare_fit
-
-    compare_fit.check()
-    import sensitivity
-
-    sensitivity.check()
-    print("Package and recorded scores verified. This does not certify hydraulic accuracy.")
+    verify_six.verify()
+    print("V6 package and recorded scores verified. This does not certify hydraulic accuracy.")

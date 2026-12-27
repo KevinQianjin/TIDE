@@ -75,6 +75,11 @@ export function ModelEvidence({ selection: s, en, detail = false, compact = fals
     [L('鄰域覆蓋', 'Network reach'), ratio(s.spatial, s.links)],
     [L('估算雜訊', 'Est. noise'), s.noise == null ? '—' : s.noise.toFixed(2) + '×'],
   ]
+  if (s.generation===6 && compact && !detail)
+    return <small className="six-meta" data-test="model-summary" data-method={s.method}>
+      {metric[0][1]} {L('測站回應','responding')} · {metric[2][1]} {L('估算雜訊','est. noise')}
+      {s.added>0 && <> · {L('補查確認','Mobile confirmations')} {s.added}</>}
+    </small>
   const groups = Object.entries(s.experts).filter(([, n]) => n > 0)
   return (
     <div
@@ -120,6 +125,23 @@ export function ModelEvidence({ selection: s, en, detail = false, compact = fals
               'stations replied. Reach includes responding links and their immediate neighbours.',
             )}
           </small>
+          {s.generation===6 && <>
+            <small>{L('延後採樣','Late sampling')} · {s.timed} {L('次','visits')} · {L('未直接量測或排除','Still unresolved')} {number(s.blindLinks)}</small>
+            {s.belief && <small>{L('異常估計 · 90% 後驗區間','Estimated faults · 90% posterior interval')} {s.belief.low}–{s.belief.high}
+              {s.belief.scope==='responding-plus-confirmed' && <><br/>{L('只計回應區及另經補查確認的異常。失聯區總數仍未知。','Includes responding areas and confirmed mobile findings. The total in unobserved areas remains unknown.')}</>}
+            </small>}
+            {s.channel==='pulse' && <small>
+              {L('主動水力測試 · 只使用有回應的測站。','Active hydraulic test using responding stations only.')}
+              {s.attentionUsed && <><br/>{L('選點依據','Visit ranking')} · {({
+                mixture:L('多模型加權','Weighted models'), graph:L('管網關係','Graph'),
+                temporal:L('時序與鄰站反應','Time series and neighbours'), physics:L('水力特徵','Hydraulic features'),
+                frozen:L('綜合排序','Combined ranking'), hybrid:L('混合推理','Hybrid'), response:L('水力反應','Measured response')
+              })[s.acquisition]}</>}
+              {s.acquisition==='mixture' && s.weights?.length===3 && <><br/>
+              {L('選點權重 · 水力 / 管網 / 時間','Ranking weights · physics / graph / time')} {s.weights.map(x=>Math.round(100*x)+'%').join(' / ')}</>}
+            </small>}
+            {s.queue?.length>0 && <small>{L('虛線圈為候選補查位置，尚未確認。','Dashed rings are proposed mobile checks only.')}</small>}
+          </>}
           {s.region != null && (
             <small>
               {L('當前水力分區', 'Hydraulic group')} #{number(s.region + 1)} ·{' '}

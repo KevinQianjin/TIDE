@@ -38,7 +38,9 @@ def options(z, belief):
     return [
         dict(id="clamp", delay=round(4 + extra), cost=2 * n, work=points),
         dict(id="renew", delay=round(10 + extra), cost=7 * n, work=points),
-        dict(id="mixed", delay=round(6 + extra), cost=3 * n + 3 * len(heavy), work=points, heavy=heavy),
+        dict(
+            id="mixed", delay=round(6 + extra), cost=3 * n + 3 * len(heavy), work=points, heavy=heavy
+        ),
     ]
 
 
@@ -48,11 +50,11 @@ def perform(option, initial):
     after = np.array(initial, dtype=float)
     for i in option.get("work", []):
         method = option["id"]
-        if method == "jet":
+        if method == "jet" or (method == "tailored" and i not in option["heavy"]):
             after[i] = max(0, after[i] - 56)
         elif method == "clamp" or (method == "mixed" and i not in option["heavy"]):
             after[i] = max(0, after[i] - 60)
-        elif method in ("rod", "pump", "renew", "mixed"):
+        elif method in ("rod", "pump", "renew", "mixed", "priority", "tailored"):
             after[i] = 0.0
     return dict(**option, after=simple(after, 3))
 

@@ -200,7 +200,7 @@ class Client(Handler):
 
 def launch():
     p = argparse.ArgumentParser()
-    p.add_argument("--port", type=int, default=8910)
+    p.add_argument("--port", type=int, default=8916)
     p.add_argument("--no-browser", action="store_true")
     a = p.parse_args()
     with JudgeServer(("127.0.0.1", a.port), Client) as srv:

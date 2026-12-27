@@ -38,7 +38,31 @@ SELECTION_MODULES = (
 )
 
 
+SIX_MODULES = (
+    "six_worker",
+    "six_observer",
+    "six_probe",
+    "six_field",
+    "six_match",
+    "six_features",
+    "six_rank",
+    "six_priority",
+)
+
+
 def files(selection=False):
+    if selection == "six":
+        for name in SIX_MODULES:
+            yield "app/" + name + ".py"
+        for asset in (
+            "drain-test",
+            "drain-witness",
+            "supply-attention",
+            "drain-attention",
+            "supply-stop",
+            "drain-stop",
+        ):
+            yield "data/autonomy/" + asset + ".npz"
     if selection:
         for name in SELECTION_MODULES:
             yield "app/" + name + ".py"
@@ -163,8 +187,16 @@ class Session:
         self.closed = False
         self.exit = None
         folder, name = build(legacy, selection)
-        if selection:
+        self.repeat = None
+        if selection == "six" and kind in ("adaptive", "monitor"):
+            if kind == "monitor":
+                from six_repeat import Repeat
+
+                self.repeat = Repeat(mode)
+            kind = "six"
+        elif selection:
             kind = {"adaptive": "auto", "sparse": "field", "monitor": "monitor"}[kind]
+        self.instrument = kind
         self.proc = lowbox.Process(folder, name, mode, kind)
         self.proof = dict(
             self.proc.proof,
@@ -219,6 +251,18 @@ class Session:
         return json.loads(data)
 
     def step(self, payload):
+        if self.repeat is not None:
+            if (
+                self.closed
+                or not payload
+                or type(payload) is not list
+                or any(type(v) is not int for v in payload)
+            ):
+                raise ValueError("Repeat expects a non-empty meter packet")
+            return self.repeat.advance(self, payload)
+        return self.send_measurements(payload)
+
+    def send_measurements(self, payload):
         if self.closed or not self.report.get("pending"):
             raise ValueError("No pending request")
         if not isinstance(payload, list) or not all(type(v) is int for v in payload):

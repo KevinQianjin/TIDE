@@ -230,7 +230,7 @@ function Overview({ s, a, inline, fold }) {
           <div className="row spread">
             <div>
               <small>{preview ? L('預覽中', 'Preview') : L('AI 建議', 'AI recommendation')}</small>
-              <b>{planName(preview ? choice.id : recommendation, L)}</b>
+              <b>{!preview && o.decision?.monitor ? L('持續監測','Keep monitoring') : planName(preview ? choice.id : recommendation, L)}</b>
             </div>
             <button type="button" className="link" data-test="compare" onClick={() => a.open('plans')}>
               {L('比較', 'Compare')}
@@ -262,10 +262,11 @@ function Overview({ s, a, inline, fold }) {
             </div>
           ) : (
             <Action
-              data-test="preview"
-              label={L('預覽疏通效果', 'Preview clearance')}
+              data-test={pre || o.decision?.monitor ? 'preview' : 'use-advice'}
+              label={pre || o.decision?.monitor ? L('預覽疏通效果', 'Preview clearance') : L('執行建議並複查','Apply & recheck')}
               icon={Waves}
-              onClick={() => a.preview()}
+              busy={s.busy}
+              onClick={pre || o.decision?.monitor ? () => a.preview() : a.applyNow}
             />
           )}
         </div>

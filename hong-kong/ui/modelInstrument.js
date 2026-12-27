@@ -4,6 +4,7 @@
 import { shake256 } from '@noble/hashes/sha3'
 import { noise, rainfall, onlineStations } from './blindDevice'
 import { east } from './citygeo'
+import { wetTest } from './sixField'
 
 export function calibration(mode, n, buf) {
   const head = new Uint32Array(buf, 0, 4)
@@ -52,7 +53,7 @@ function water(r, source, rows) {
       v = z[perm[b[i]]]
     const flow = conduct[i] * (v - u) + local[i]
     for (let t = 0; t < 3; t++) {
-      const gain = [0.86, 1, 1.14][t]
+      const gain = r.drive ? r.drive[t] : [0.86, 1, 1.14][t]
       raw[6 * j + 2 * t] = 0.5 * (u + v) * gain
       raw[6 * j + 2 * t + 1] = flow * gain
     }
@@ -92,11 +93,13 @@ function drains(r, source, rows) {
 }
 
 export function fieldRead(mode, rig, q, world, salt, index, request, available = 100, noisePct = 100) {
-  const { n, k, pairs, mid, calib } = rig
+  const { n, k, pairs, mid } = rig
+  const controlled = request.site === -7
+  const calib = controlled ? rig.pulse : rig.calib
   const rows = request.ask
   if (
     !calib ||
-    request.site !== -6 ||
+    (!controlled && request.site !== -6) ||
     !rows.length ||
     rows.length > 16384 ||
     !Number.isInteger(available) ||
@@ -122,7 +125,7 @@ export function fieldRead(mode, rig, q, world, salt, index, request, available =
   const hko = world.bulletin && rainfall(world.bulletin, q, rig, salt, mid)
   const drain = mode === 'drain'
   const ids = [...world.sites].sort((a, b) => a[0] - b[0])
-  const trace = (drain ? drains : water)(calib, ids, rows)
+  const trace = (drain ? (controlled ? wetTest : drains) : water)(calib, ids, rows)
   const cnt = rows.length
   const bits = shake256(new TextEncoder().encode('TIDE5/field/' + salt), { dkLen: 2 * cnt })
   const z = noise(salt, 1000006, 15 * cnt, 1),

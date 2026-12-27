@@ -59,7 +59,7 @@ def ask(report):
 
 
 def reading_count(mode, site, raw):
-    if site == -6 and raw:
+    if site in (-6, -7) and raw:
         # Three independent gauges and the distinct pressure/flow epochs.
         # IDs, lag, grade and repeated buffered samples are not readings.
         return 9 * (len(raw) // WIDTH) - 2 * sum(raw[1::WIDTH])
@@ -76,7 +76,8 @@ def check_packet(mode, profile, request, values, *, selection=False):
     n = len(d["scale"])
     k = len(d["pairs"])
     drain = mode == "drain"
-    if i == -6:
+    if i in (-6, -7):
+        require(i == -6 or selection == "six", "Unsupported actuator")
         require(selection and profile == "adaptive", "Unrequested hydraulic sweep")
         from model_field import check_targets, unpack_field
 
@@ -84,6 +85,14 @@ def check_packet(mode, profile, request, values, *, selection=False):
         if values:
             unpack_field(mode, target, values)
         return
+    if i >= 0 and profile in ("adaptive", "monitor") and selection == "six":
+        from six_probe import program
+
+        # The production clock is either classic or three readings ending
+        # at 10 s. No study-only extension is accepted over this boundary.
+        require(program(request) in (0, 4), "Unapproved timing")
+        require(0 <= i < n, "Invalid station")
+        target = []
     if not values:
         return
     if profile == "sparse":
@@ -271,7 +280,7 @@ class Broker:
             if i == -1 and raw[0] == MASKED:
                 detail["sampleStations"] = raw[1:4]
                 detail["observedStations"] = raw[1 : 1 + row["available"]]
-        elif raw and i == -6:
+        elif raw and i in (-6, -7):
             detail["sample"] = raw[:WIDTH]
             detail["hydraulicStations"] = len(req["ask"])
             detail["distinctEpochs"] = 3 * len(req["ask"]) - sum(raw[1::WIDTH])

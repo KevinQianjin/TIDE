@@ -1,0 +1,197 @@
+{
+  "version": 6,
+  "utc": "2026-12-27T09:01:35.054613+00:00",
+  "code": "309c4935f644e50c72edd7d8ba7cf3b3b01407f4ab147deaeb3329dd2db92b27",
+  "baseline": "efb485f3b209b1835513b049c94436500b0cefa6149db845f8373632ab4b159e",
+  "original": "ee9ada4704e3341d163092e609a5732803c95cb30fc8c10204d8d8d852670fdd",
+  "settings": {
+    "actions": 204,
+    "visits": 3,
+    "mobile": 24,
+    "stationPrice": 3.6,
+    "visitPrice": 4.6,
+    "panel": 16384,
+    "local": 3,
+    "seconds": 12,
+    "surveySeconds": 10,
+    "fieldSeconds": 360,
+    "extraPulses": 2,
+    "pulseChannels": 64,
+    "noise": [
+      100,
+      150,
+      200
+    ],
+    "percent": [
+      0,
+      1,
+      5,
+      10,
+      20,
+      37,
+      50,
+      75,
+      90,
+      99,
+      100
+    ],
+    "sizes": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      6,
+      9,
+      12
+    ],
+    "capacity": 96,
+    "confidence": 0.95,
+    "omission": 0.005,
+    "localProbability": 0.999,
+    "contrast": 4.75
+  },
+  "analysis": {
+    "bootstrap": 4096,
+    "bootstrapSeed": 914614,
+    "unit": "Independent synthetic case, keeping all local decisions together. Pair all arms within a case.",
+    "strict": "Exact set and located or clear as appropriate with valid readings. No partial successes.",
+    "hidden": "Micro-average among faults in unresponsive pairs, 1-99 percent grid only.",
+    "pointBands": [
+      1,
+      5,
+      10,
+      15,
+      35,
+      101
+    ],
+    "setBands": [
+      1,
+      5,
+      10,
+      15,
+      101
+    ],
+    "supply": "Virtual commissioning over proxy pipes. No utility telemetry.",
+    "drainage": "Public geometry, synthetic apparatus, synthetic faults and water physics.",
+    "clocks": "Control 3,6,10 s vs prospective 8,9,10 s. Same draws, channel count, quantisation and price.",
+    "panel": "Equal size and samples. Active uses a different public excitation. Hardware equivalence is not inferred.",
+    "stop": "1536 independent offline paths per network. All repeats count. Only acquisition can stop early, no changes to the verdict.",
+    "acquisition": "The frozen comparison uses the same new panel and shortlist with the v5 learned head. It is not the entire v5 policy.",
+    "correlated": "Supplemental 2x with temporal covariance 0.65I + 0.35 exp(-abs(t_i-t_j)/3); not pooled.",
+    "qualification": "Fresh numeric trials never substitute for signed Windows AppContainer tests."
+  },
+  "targets": {
+    "stress": {
+      "supply": {
+        "100": 0.999,
+        "150": 0.99,
+        "200": 0.98
+      },
+      "drain": {
+        "100": 0.999,
+        "150": 0.99,
+        "200": 0.95
+      }
+    },
+    "partial": "No lower point recall than v5 on each network. Report both cost and recall at common mobile caps.",
+    "noReadings": "No positive, visit, successful grade or hydraulic forecast.",
+    "guard": "No posterior or graph shortcut. An uncertain or partial result counts as a strict failure."
+  },
+  "repeatController": "6600b1fae72ac3de9cf2f44e13b07a3e44bc6cdf60183faf33e6c9436b816fd6",
+  "tests": {
+    "regression": {
+      "seed": 3966681285,
+      "repeat": 64,
+      "arms": [
+        "v5",
+        "v6"
+      ]
+    },
+    "placed": {
+      "seed": 2812594469,
+      "repeat": 24,
+      "arms": [
+        "v5",
+        "v6"
+      ]
+    },
+    "layout": {
+      "seed": 4166963437,
+      "repeat": 16,
+      "arms": [
+        "v5",
+        "v6"
+      ]
+    },
+    "capacity": {
+      "seed": 3753473164,
+      "repeat": 8,
+      "arms": [
+        "v5",
+        "v6"
+      ]
+    },
+    "network": {
+      "seed": 4044518891,
+      "repeat": 24,
+      "arms": [
+        "v5",
+        "v6timing",
+        "pulseFrozen",
+        "v6"
+      ]
+    },
+    "stress": {
+      "seed": 1882218032,
+      "repeat": 512,
+      "arms": [
+        "v5",
+        "v6fixed",
+        "v6"
+      ]
+    },
+    "correlated": {
+      "seed": 3167729974,
+      "repeat": 128,
+      "arms": [
+        "v5",
+        "v6"
+      ]
+    }
+  },
+  "sources": {
+    "app/six_instrument.py": "bba7a7de16e0521793aa74e9a398a9c504273c030a643771327f0508c8b5c9ba",
+    "app/blind_limits.py": "f77f4b008aa7e1cc0772d4d36a4e29d352e166612d40b004e4686ee43c197cd9",
+    "tools/six_bench.py": "1ebe335d12b0b602f960245cbb7ab2b4b443958206da88be96151ba89aa49ba1",
+    "app/challenge_sensor.py": "10600c6832911edeee99d313915a8fdd1f0153072004c02b1378decaadc0a658",
+    "app/model_instrument.py": "bda4cf3000fd3253a7bd5021b57fbad74ad492346b4776b2e211bbb70fd8cc3d",
+    "app/blind_judge.py": "776f7134e765d4e82a5ebdebf301aaac640d5a28f1dc799200872f1aa6779e20",
+    "app/blind_engine.py": "792b744dc8a7b89b25c9548c6ced1e61f8ec47db5076feb73650ff48969feca5",
+    "app/city_plant.py": "fd15ada87ef44e2b0c2de8586e2b7eb6266006693f8b12dcdd296547ab3ca62a",
+    "tools/selection_bench.py": "dd67dd6231c14938d53531a8ba35fa59754d1a82ba8ed1a466f5e81b97cfcc3f",
+    "tools/six_protocol.py": "6ee227a6b8a14c6bf5fcf8bf187c2e17d5ed7fd29bb1397d9f589a81d33331b2",
+    "tools/verify_selection.py": "16822d10693f26825b0930ec18705918bcfa2cdc312ac2095b8c69a37c96f618",
+    "tools/six_stats.py": "3a3bda1fee1ed160c7a1f319d01713c214e6ad995ee95ffff74dfcc8e7864aac",
+    "tools/six_validate.py": "a60448bdf53af7c9d77203bc72a0ed57b08973157fbc6d9d8210ce4852989d8f",
+    "tools/replay_six.py": "4fab76decadd079477732214ea6c90e209c6f45771af0e68d4520e39d87cfb61",
+    "app/six_repeat.py": "6600b1fae72ac3de9cf2f44e13b07a3e44bc6cdf60183faf33e6c9436b816fd6",
+    "app/chamber.py": "c38b48d18edf51c0ac5b5c54b6f2abe55bee9237bef6e9a1e4a30630dfcd897d",
+    "app/lowbox.py": "8a4cd2ddef2b7360cc1ef89772b691251be697cef99dc75ff790a4c902bb5a81",
+    "app/receipts.py": "31169213035062e145b401cb0f9042b25055507d7f5c933516ea9208d36a3d77"
+  },
+  "training": {
+    "tools/train_six.py": "64ef6c56ad1b5786d3883ac97d66e36486de2b0d5f32e53d54c620a0eb599bc3",
+    "tools/six_dispatch.py": "ddfb61242d469a6daa3ef50c505f771114f1771669ffa2fa379ab8b0acd205b2",
+    "tools/six_examples.py": "9d0f92afd2a1f3a5b8a86a3b1a7f8b4b640a074cddef402397aefbb48be9c9da",
+    "tools/build_six_field.py": "c6e06e3f06785f6307a69f4a661c1140f670e3cc96ecad256c5e332e184614f5",
+    "tools/check_six_field.py": "93c3fdf14765895afd15443a065e27a8ab19c7272f524c9aa3c936e442cf36d9",
+    "tools/six_parity.py": "b2ffba2264be4365b932470b8370dc0cb096199909a3c8c4e7ec21412879d31b",
+    "reports/autonomy/supply-training.json": "6ba135afa8a1b6a975c0eb77335f8d436c87f9a58fa659a34f25bf1538256db0",
+    "reports/autonomy/drain-training.json": "7698937099914a80b025d9ad6ef1f808bce7171342fb68c9154cd86c56d3fd0c",
+    "reports/autonomy/supply-dispatch.json": "a9a749f09ac1871e8edd74813a277a897206dea4646320efb5eb7d0bb8c12324",
+    "reports/autonomy/supply-dispatch.jsonl.gz": "0cda96a7433aa770a9366cb9950fc7c121940a6296a1293e611089b9b58c2f8f",
+    "reports/autonomy/drain-dispatch.json": "6ce81ea33338db975be1151178b242daf239735b1aa91b97d84f00b0e147133b",
+    "reports/autonomy/drain-dispatch.jsonl.gz": "f30b8cd3cd4af7321692478a462fb0f012cc478a4c1b68235b41aab9222a1e55"
+  }
+}

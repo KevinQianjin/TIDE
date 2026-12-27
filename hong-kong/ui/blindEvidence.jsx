@@ -11,6 +11,7 @@ import {
   ArrowLeft,
   ScanLine,
 } from 'lucide-react'
+import { Investigation, Pace } from './sixDesk'
 import { IconButton, Quantity } from './glasskit'
 import { dual, pct, fmt, level, Counts, Stability } from './blindShared'
 import { siteName, stagePt } from './blindMap'
@@ -111,7 +112,7 @@ function reading(r, sparse, drain, en) {
         )}
       </p>
     )
-  if (r.site === -4 || r.site === -6) {
+  if ([-4,-6,-7].includes(r.site)) {
     const a = r.sample
     return (
       <>
@@ -124,7 +125,9 @@ function reading(r, sparse, drain, en) {
             <div key={i}>
               <small>
                 {
-                  (drain
+                  (r.site === -7
+                    ? drain ? ['60 s', '180 s', '300 s'] : [L('高壓','High'), L('低壓','Low'), L('基準','Base')]
+                    : drain
                     ? ['60 s', '180 s', '360 s']
                     : r.site === -6
                       ? [L('低壓', 'Low'), L('基準', 'Base'), L('高壓', 'High')]
@@ -141,7 +144,7 @@ function reading(r, sparse, drain, en) {
     )
   }
   const unit = sparse ? 'L/s' : 'mm'
-  const ticks = sparse && !drain ? ['16 m', '25 m', '36 m'] : ['3 s', '6 s', '10 s']
+  const ticks = r.criteria?.clock === 4 ? ['8 s','9 s','10 s'] : sparse && !drain ? ['16 m', '25 m', '36 m'] : ['3 s', '6 s', '10 s']
   const a = r.sample.slice(0, 3)
   const site = Array.isArray(r.sampleStations?.[0]) ? r.sampleStations[0][0] : r.sampleStations?.[0]
   return (
@@ -347,6 +350,8 @@ export function Knowledge({ s, en, data, go }) {
   const list = (r?.evidence || []).filter((e) => e.positive && e.visits)
   const active = s.state === 'running' || s.state === 'checkpoint'
   const latest = s.trail?.at(-1)
+  if (active && r?.selection?.generation === 6)
+    return <Investigation {...{s, en, data, go}} title={p ? purpose(reason, en) : L('完成量測','Readings complete')} name={p?.site>=0 && data ? siteName(data,p.site,en) : ''} />
   return (
     <div className="knowledge">
       <div className="head">
@@ -460,7 +465,7 @@ export function Knowledge({ s, en, data, go }) {
 }
 export function Replay({ s, en, step, setStep }) {
   const L = dual(en),
-    [play, toggle] = useState(false)
+    [play, toggle] = useState(false), [rate, speed] = useState(1)
   const last = s.trail.length + 1
   useEffect(() => {
     if (!play) return
@@ -468,9 +473,9 @@ export function Replay({ s, en, step, setStep }) {
       toggle(false)
       return
     }
-    const to = setTimeout(() => setStep(step + 1), 1250)
+    const to = setTimeout(() => setStep(rate ? step + 1 : last), rate ? 1250 / rate : 0)
     return () => clearTimeout(to)
-  }, [step, play])
+  }, [step, play, rate])
   if (step == null)
     return (
       <button
@@ -511,19 +516,15 @@ export function Replay({ s, en, step, setStep }) {
             toggle(!play)
           }}
         />
-        <Quantity
-          unit=""
-          caption={null}
-          label={L('重播時間軸', 'Playback timeline')}
-          min={0}
-          max={last}
-          value={step}
-          onChange={(n) => {
-            toggle(false)
-            setStep(n)
-          }}
-        />
+        <Quantity unit="" caption={null} label={L('重播時間軸','Playback timeline')}
+          min={0} max={last} value={step} onChange={n=>{toggle(false);setStep(n)}}/>
       </div>
+      <nav aria-label={L('跳至步驟','Jump to step')} className="six-steps">
+        {Array.from({length:Math.min(last+1,7)},(_,j)=>Math.round(j*last/Math.min(last,6))).map(n=>
+          <button type="button" key={n} aria-current={step===n?'step':undefined}
+            onClick={()=>{toggle(false);setStep(n)}}>{n===last ? L('揭曉','End') : n}</button>)}
+      </nav>
+      <Pace en={en} value={rate} change={speed}/>
     </div>
   )
 }

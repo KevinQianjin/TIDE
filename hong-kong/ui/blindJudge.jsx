@@ -174,7 +174,7 @@ export function Judge({ info, ui }) {
             ? 30
             : s.common.hardware === 'sparse'
               ? 560
-              : 970
+              : s.pace === 0 ? 0 : Math.round(970 / (s.pace || 1))
           : state === 'paired' || state === 'checkpoint'
             ? 2500
             : 650
@@ -338,7 +338,7 @@ export function Judge({ info, ui }) {
         problem={error}
         sync={sync}
         locked={d.exp !== 'normal'}
-        label={state === 'checkpoint' ? L('第二次封存並繼續', 'Seal again and continue') : null}
+        label={state === 'checkpoint' ? L('第二次封存並繼續', 'Seal again and continue') : L('封存並啟動檢查', 'Seal & start inspection')}
         onDraft={(w, n, f) => edit(draftWith(w, n, f))}
         onSeal={(w, n, f) => perform(() => commit(v, s, draftWith(w, n, f), data.mesh))}
       />
@@ -531,8 +531,8 @@ export function Judge({ info, ui }) {
               <p>
                 {state === 'sealed'
                   ? L(
-                      '請在大屏按「標準檢查」。這台裝置會自動提供讀數。',
-                      'Select Standard inspection on the display. This device will supply readings.',
+                      '大屏將自動開始檢查。請保持本頁開啟，讓測站回傳讀數。',
+                      'Inspection starts automatically. Keep this page open to supply readings.',
                     )
                   : L(
                       '請保持本頁開啟。評委設定仍保存在此裝置。',
