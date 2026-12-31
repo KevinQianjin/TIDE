@@ -68,3 +68,8 @@ repository. Contributions are committed on local `main`. Created the contributio
 fork `MagosAlcheDigitali/TIDE` for delivery. Human maintainer acceptance and a new
 packaged release are separate from local verification. The map changes are source
 changes; the existing downloaded release retains its original UI bundles.
+
+Delivered in [upstream PR #2](https://github.com/KevinQianjin/TIDE/pull/2).
+GitHub reports the PR open and mergeable, with no status checks listed; its
+merge state is blocked pending upstream requirements. No upstream merge or
+release was performed. The local checkout is clean after the delivery commit.
