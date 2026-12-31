@@ -1,0 +1,40 @@
+{
+  "archivedReplayScope": "A separate run of all original schedules with identical baseline commitments.",
+  "closedProfiles": true,
+  "desktop": "Both editions served their own unchanged operator and judge pages on loopback.",
+  "desktopWithoutResponse": "No actions and no confirmations. Unchanged desktop matches original. The batch adapter and desktop retain their own distinct empty-status metadata.",
+  "errors": 0,
+  "exportMembers": 384,
+  "failures": 0,
+  "identicalWorldPairs": 2,
+  "install": {
+    "bytes": 560789,
+    "manifest": "af24a5b90952c27dc43b9cb2ea6902a91879c2d8673b0f5209ade75e6afc48e8",
+    "manifestFiles": 750,
+    "observer": "f4479808adec768e06ca6389425b6f8a848df29be7810e31c59e16c05808dc29",
+    "projection": true,
+    "publicModules": 168,
+    "sources": 89,
+    "version": 9,
+    "weights": 6
+  },
+  "isolatedFiles": 325,
+  "measuredForecastFrames": 372,
+  "negativeControls": 41,
+  "newTests": 21,
+  "openedAndReproduced": 2,
+  "pilotCases": 7,
+  "rejectedMismatchedOpening": 1,
+  "replication": {
+    "closedProfiles": 12,
+    "includedInPublishedScore": false,
+    "pairedWorlds": 54,
+    "passed": true,
+    "separateDraw": true
+  },
+  "retainedTests": 118,
+  "shippingFrontend": "Pinned HK V6 web assets. Local V9 retains the V8 assets.",
+  "signedTrials": 3,
+  "skipped": 0,
+  "tests": 139
+}

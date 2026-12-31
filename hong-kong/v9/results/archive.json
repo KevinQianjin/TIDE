@@ -1,0 +1,200 @@
+{
+  "additionalCases": 0,
+  "cohort": "Archived V8-M, original regrading with local source, no V9 credit",
+  "control": "839df56588111d9abeb399d2e01992afaf6a7993fd1c6b1a2717dc997213f68f",
+  "originalObserver": "dff541bb58819bb798e8ce6064944e91b998f04676daa662a0f6a6df85b31f0c",
+  "prior": "a42ca171f608a6b281c8d548a90e7bc6afaedac86a11b8bdbe9e085e5e38921b",
+  "suites": {
+    "capacity": {
+      "grading": "789152880467615f2fab6b151e135ea4ddcb84d88ac73437aa862d8a6908c78a",
+      "receipt": "bba1734fa40564b71b52b0a16c08212cecfb3eeeb74b93c7d15a321a28d315fa",
+      "totals": {
+        "blocks": 2,
+        "cases": 48,
+        "drain": 24,
+        "falsePositives": 0,
+        "paired": 0,
+        "profiles": 2,
+        "supply": 24
+      }
+    },
+    "correlated": {
+      "grading": "82f192b7199c80272d6c257756ad609b7e50a4740757cdbe4273a8f9321f8721",
+      "receipt": "5deb80128c1542726cb4e5d38eee1acaeee8635c795b705fd4c63b93c6c5c6df",
+      "totals": {
+        "blocks": 20,
+        "cases": 2048,
+        "drain": 1024,
+        "falsePositives": 0,
+        "paired": 0,
+        "profiles": 20,
+        "supply": 1024
+      }
+    },
+    "fresh": {
+      "grading": "e56ce69d89b2bb8972481a49eb66507d3225faaca5efe1875ab06c7256059215",
+      "receipt": "bc1155ac260814fcb2c94610f4ad9b4d99c935c2efa6b8c9e772eb007c0195f3",
+      "totals": {
+        "blocks": 76,
+        "cases": 8448,
+        "drain": 4224,
+        "falsePositives": 0,
+        "paired": 0,
+        "profiles": 76,
+        "supply": 4224
+      }
+    },
+    "fresh-layout": {
+      "grading": "98f812c9a4fa7255c3a0ed4e8f4a3cf988c86b47d471ede2744fea4ebb7c304f",
+      "receipt": "7cc6468725b580b981a1f65cd458c795304d9a47fd9d34d922fe3a551b66056c",
+      "totals": {
+        "blocks": 10,
+        "cases": 1024,
+        "drain": 512,
+        "falsePositives": 0,
+        "paired": 0,
+        "profiles": 10,
+        "supply": 512
+      }
+    },
+    "fresh-stress": {
+      "grading": "c7cde3d1d582d884d7cd81d31cb298509221f33acb31b01bad01685580b5ae39",
+      "receipt": "a871746286a76365edafe70635bb50ffb0d6ebf4a9960b8d935fc22e29869d59",
+      "totals": {
+        "blocks": 28,
+        "cases": 3072,
+        "drain": 1536,
+        "falsePositives": 0,
+        "paired": 0,
+        "profiles": 28,
+        "supply": 1536
+      }
+    },
+    "layout": {
+      "grading": "e1c26ce0f07137e8bb8aaee2c70765c7bd7940bdcc9ed1738c7c776fd22093fb",
+      "receipt": "0fbba755aa523986530f8fcb8b857ae0f074d40cd3073ab9f8a35584f1e6d934",
+      "totals": {
+        "blocks": 6,
+        "cases": 512,
+        "drain": 256,
+        "falsePositives": 0,
+        "paired": 0,
+        "profiles": 6,
+        "supply": 256
+      }
+    },
+    "network": {
+      "grading": "33657c557263bf9cbaba03cf1aa5caec6974c42caaa55b9177180684ccb987b5",
+      "receipt": "a4443fe75656c6ee14a6072c391f43332a628396203a2389d75d3f031c2dad2e",
+      "totals": {
+        "blocks": 38,
+        "cases": 4224,
+        "drain": 2112,
+        "falsePositives": 0,
+        "paired": 0,
+        "profiles": 38,
+        "supply": 2112
+      }
+    },
+    "placed": {
+      "grading": "e5fb42ce951491be186711af88efde7039b038229fda10f9f9ef373007326923",
+      "receipt": "9867b880176d052653fb7fad7a70bca3dba52e8ec1474ee62e03dd2dad066eb6",
+      "totals": {
+        "blocks": 38,
+        "cases": 4224,
+        "drain": 2112,
+        "falsePositives": 0,
+        "paired": 0,
+        "profiles": 38,
+        "supply": 2112
+      }
+    },
+    "precision": {
+      "grading": "d9975a4701b84e5631c9ab09a65d5901d71c1afa7929a4cb1c55fbbb4a542464",
+      "receipt": "9439e56d78635dbc0bf82aff45b37b29556a6afc56d2c3c92ee0d1437bfa1150",
+      "totals": {
+        "blocks": 38,
+        "cases": 4224,
+        "drain": 4224,
+        "falsePositives": 0,
+        "paired": 4224,
+        "profiles": 76,
+        "supply": 0
+      }
+    },
+    "precision-layout": {
+      "grading": "d65ac76de2fb2e74731cbe763e455689d8ca5d01e1c63ee8e0fb5fd9fbfb1ac9",
+      "receipt": "c2253a2acc1a5892e9c7dfe2827beab95de818c96b9a92ec84c59a055d6482d7",
+      "totals": {
+        "blocks": 5,
+        "cases": 512,
+        "drain": 512,
+        "falsePositives": 0,
+        "paired": 512,
+        "profiles": 10,
+        "supply": 0
+      }
+    },
+    "precision-stress": {
+      "grading": "d3651f31d3993ffd2bdb26feabb7c8d951448318a486d764422846c853db7b77",
+      "receipt": "ec8a73f580e881528f9577688599908b2ae374611c424a0ff4e7516ed0426748",
+      "totals": {
+        "blocks": 14,
+        "cases": 1536,
+        "drain": 1536,
+        "falsePositives": 0,
+        "paired": 1536,
+        "profiles": 28,
+        "supply": 0
+      }
+    },
+    "previous": {
+      "grading": "321d9bb08a0b6d29caf0dc35d76462f7ba9d0e7818c61eb5aa4bc4975168c3e9",
+      "receipt": "67f3629f32e87d74b3336c254ba60a025be896c59a9b3fb244b6d549b308a040",
+      "totals": {
+        "blocks": 38,
+        "cases": 4224,
+        "drain": 4224,
+        "falsePositives": 0,
+        "paired": 4224,
+        "profiles": 76,
+        "supply": 0
+      }
+    },
+    "regression": {
+      "grading": "56a5fceafd27155eaa81e77653b9d0a7fec4569834507b0f971c990bdf9d2fd8",
+      "receipt": "5aa9c7d6b9878711a4b6143530f87f4c865905cd9fcfc34a6d7e1beb5073d1df",
+      "totals": {
+        "blocks": 28,
+        "cases": 3072,
+        "drain": 1536,
+        "falsePositives": 0,
+        "paired": 0,
+        "profiles": 28,
+        "supply": 1536
+      }
+    },
+    "stress": {
+      "grading": "a95e0cbd1f57f70ef138d63a5a0b87111b8cd80de4c0d6f94e8680b6c345fb44",
+      "receipt": "cea21332d043d5a8f770b3f14cfda57858b86d3cc466173f4b229d5a1cba7da5",
+      "totals": {
+        "blocks": 220,
+        "cases": 24576,
+        "drain": 12288,
+        "falsePositives": 0,
+        "paired": 0,
+        "profiles": 220,
+        "supply": 12288
+      }
+    }
+  },
+  "totals": {
+    "blocks": 561,
+    "cases": 61744,
+    "drain": 36120,
+    "falsePositives": 0,
+    "paired": 10496,
+    "profiles": 656,
+    "supply": 25624
+  }
+}

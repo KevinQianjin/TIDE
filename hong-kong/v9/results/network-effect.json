@@ -1,0 +1,77 @@
+{
+  "controlChanged": false,
+  "fresh": "62b2faa8980d456740331ae1a12fab090125d5ff68915356d4b92bb9f51a9d6c",
+  "maxBalanceFraction": 1.2398402139552231e-11,
+  "postHoc": true,
+  "rain": {
+    "180": {
+      "allBlockages": 15984,
+      "cases": 3456,
+      "clear": 432,
+      "linkDischargeMAE": {
+        "better": 251,
+        "change": -4.524637e-05,
+        "conditional": 0.015977316686,
+        "equal": 3112,
+        "original": 0.016022563056,
+        "paired95": [
+          -7.4981312e-05,
+          -2.2147869e-05
+        ],
+        "relativeReductionPct": 0.2823916,
+        "signDifferencesFromSummingBackgroundFirst": 0,
+        "worse": 93
+      },
+      "spillAbsoluteError": {
+        "better": 262,
+        "change": -0.48887972964,
+        "conditional": 171.053174138488,
+        "equal": 3102,
+        "original": 171.542053868128,
+        "paired95": [
+          -0.772689917854,
+          -0.246572651362
+        ],
+        "relativeReductionPct": 0.2849912,
+        "signDifferencesFromSummingBackgroundFirst": 6,
+        "worse": 92
+      }
+    },
+    "90": {
+      "allBlockages": 15984,
+      "cases": 3456,
+      "clear": 432,
+      "linkDischargeMAE": {
+        "better": 198,
+        "change": -2.3624508e-05,
+        "conditional": 0.006748305653,
+        "equal": 3181,
+        "original": 0.006771930161,
+        "paired95": [
+          -4.0257067e-05,
+          -8.548583e-06
+        ],
+        "relativeReductionPct": 0.3488593,
+        "signDifferencesFromSummingBackgroundFirst": 0,
+        "worse": 77
+      },
+      "spillAbsoluteError": {
+        "better": 197,
+        "change": -0.234966603296,
+        "conditional": 63.968533047304,
+        "equal": 3185,
+        "original": 64.2034996506,
+        "paired95": [
+          -0.403605795462,
+          -0.084618672173
+        ],
+        "relativeReductionPct": 0.3659716,
+        "signDifferencesFromSummingBackgroundFirst": 3,
+        "worse": 74
+      }
+    }
+  },
+  "scope": "All fresh cases, including misses, silent components and no-incident worlds. 30-minute sum of absolute spill differences over junctions and ten-second bins averaged per world. Discharge MAE at every true restriction over 31 timestamps. Synthetic on-network routing only. No surface model or real observations.",
+  "source": "be7bfe09220fd88bf53a1843f2218d3cc8558c696b0508a9e53ee619eb423798",
+  "subset": "bb9d154291634c1a437e7ef91f016aa938c84d2ede9b796228af3d6b76a08a0f"
+}

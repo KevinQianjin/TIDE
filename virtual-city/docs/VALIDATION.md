@@ -8,14 +8,14 @@ Use a writable folder on Windows 10 or 11 x64 with Windows PowerShell, `tar.exe`
 
 ## 驗證 · Verification
 
-Run these in the `virtual-city` directory. Only the optional browser tests and frontend development require Node.js.
+Run these in the `virtual-city` directory of a source checkout. [Research launchers](../experiments/README.md) and [reference reports](../reports/README.md) are indexed separately. In older release ZIPs, run the research launchers from the edition root without the `experiments\` prefix. Only the optional browser tests and frontend development require Node.js.
 
 | Command | Purpose |
 | --- | --- |
 | `START.bat --check --port 0` | Prepare the offline runtime, test the local server and exit. |
 | `START-RTX.bat --check --port 0` | Report the active WebGL 2 adapter as well. |
 | `VERIFY.bat` | Check bundled dependencies, run the Python tests, verify the original board model and check its report. The first run builds three reference tables locally. |
-| `SERVICE.bat` | Replay 1,024 supply cases and the previous drainage benchmark using the original district meters. Check that identical observations give identical decisions across hidden setups. |
+| `experiments\SERVICE.bat` | Replay 1,024 supply cases and the previous drainage benchmark using the original district meters. Check that identical observations give identical decisions across hidden setups. |
 
 ## 完整查證與重播 · Full verification and replay
 

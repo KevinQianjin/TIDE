@@ -1,0 +1,65 @@
+{
+  "fresh": "62b2faa8980d456740331ae1a12fab090125d5ff68915356d4b92bb9f51a9d6c",
+  "maxBalanceFraction": 3.65146238706423e-13,
+  "rain": {
+    "180": {
+      "allWorlds": 3456,
+      "eligibleWorlds": 544,
+      "linkDischargeMAE": {
+        "betterWorlds": 251,
+        "conditional": 0.002257551,
+        "delta": -0.0009248312,
+        "original": 0.0031823822,
+        "paired95": [
+          -0.0015412075,
+          -0.0004541353
+        ],
+        "unchangedEligible": 200,
+        "worseWorlds": 93
+      },
+      "sites": 782,
+      "spillAbsoluteError": {
+        "betterWorlds": 262,
+        "conditional": 7.875152582,
+        "delta": -3.1058241648,
+        "original": 10.9809767468,
+        "paired95": [
+          -4.9278788718,
+          -1.575742975
+        ],
+        "unchangedEligible": 190,
+        "worseWorlds": 92
+      }
+    },
+    "90": {
+      "allWorlds": 3456,
+      "eligibleWorlds": 544,
+      "linkDischargeMAE": {
+        "betterWorlds": 198,
+        "conditional": 0.0012688008,
+        "delta": -0.0004828825,
+        "original": 0.0017516833,
+        "paired95": [
+          -0.0008216362,
+          -0.0001790769
+        ],
+        "unchangedEligible": 269,
+        "worseWorlds": 77
+      },
+      "sites": 782,
+      "spillAbsoluteError": {
+        "betterWorlds": 197,
+        "conditional": 3.6345573858,
+        "delta": -1.4927290092,
+        "original": 5.127286395,
+        "paired95": [
+          -2.5557196454,
+          -0.5488404704
+        ],
+        "unchangedEligible": 273,
+        "worseWorlds": 74
+      }
+    }
+  },
+  "registration": "e96439703bc9e6af7d66f1718d82b903ee2bf548cd1ebb5229f80fd47e96aadf"
+}

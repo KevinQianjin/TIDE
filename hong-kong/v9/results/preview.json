@@ -1,0 +1,43 @@
+{
+  "extraReadings": 0,
+  "observer": "f4479808adec768e06ca6389425b6f8a848df29be7810e31c59e16c05808dc29",
+  "scenarios": [
+    {
+      "changed": 0,
+      "mode": "drain",
+      "profileRemoved": true,
+      "projected": 0,
+      "unchangedBounds": true,
+      "unchangedLocations": true,
+      "visits": 2
+    },
+    {
+      "actions": [
+        "jet",
+        "priority",
+        "pump",
+        "rod",
+        "tailored",
+        "wait"
+      ],
+      "changed": 3,
+      "frameDifferences": 138,
+      "mode": "drain",
+      "profileRemoved": true,
+      "projected": 3,
+      "series": 6,
+      "unchangedBounds": true,
+      "unchangedLocations": true,
+      "visits": 29
+    },
+    {
+      "changed": 0,
+      "mode": "supply",
+      "profileRemoved": true,
+      "projected": 0,
+      "unchangedBounds": true,
+      "unchangedLocations": true,
+      "visits": 26
+    }
+  ]
+}

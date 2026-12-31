@@ -4,9 +4,11 @@
 
 <p align="center"><strong>繁體中文</strong> · <a href="README.en.md">English</a></p>
 
+[重播實驗](experiments/README.md) · [查閱報告](reports/README.md) · [開發與驗證](docs/VALIDATION.md)
+
 <p align="center"><img src="docs/media/tide.gif" alt="黃昏的海港、分區掃描、地下管網、爆管、沙井溢流及清淤後的街道"></p>
 
-**[下載 Windows 版](https://github.com/KevinQianjin/TIDE/releases/download/editions-2026.12/TIDE-Virtual-City-Windows-x64.zip)**　·　[快速開始](#快速開始)　·　[雨水渠案例](#同一場雨的兩種結果)　·　[推理原理](#模型如何決定下一步)　·　[實測數據](#實測數據)
+**[下載 Windows 版](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/TIDE-Virtual-City-Windows-x64.zip)**　·　[快速開始](#快速開始)　·　[雨水渠案例](#同一場雨的兩種結果)　·　[推理原理](#模型如何決定下一步)　·　[實測數據](#實測數據)
 
 **如果現在疏通 D10，15 分鐘後這條街還有多深的水？**
 
@@ -18,7 +20,7 @@ TIDE 是一款在本機運行的 3D 供排水模擬器。你可以讓同一場�
 
 ## 快速開始
 
-本指南的所有命令都從 `virtual-city` 目錄執行。[查看兩版比較](https://github.com/KevinQianjin/TIDE#readme) · [香港實景版](https://github.com/KevinQianjin/TIDE/tree/main/hong-kong#readme)
+本指南的所有命令都從 `virtual-city` 目錄執行。[查看兩版比較](../README.md) · [香港實景版](../hong-kong/README.md)
 
 1. 在 Windows 10 或 11 x64 解壓整個 ZIP，開啟 `virtual-city`，雙擊 **`START.bat`**。首次啟動會在本機解壓內附的 Python 和相依套件，可離線運行。
 2. 保留命令視窗，以支援 WebGL 2 的 Chrome 或 Edge 開啟。若瀏覽器未自動開啟，複製命令視窗顯示的本機網址。
@@ -177,7 +179,7 @@ flowchart TD
 
 - **溢流**按 12 個井口和 4 個時段統計，分界為 0、5、10、15、30 分鐘。每井每段累計溢流至少 10 公升算一次事件，預測機率達 50% 判為會發生。
 - **渲染**使用 RTX 5050 Laptop GPU、無頭 Chromium、1440 × 900 視窗及動態繪圖解析度。[預設時鐘的五個場景](reports/rtx-scenes.json)平均各為 60 FPS。[關閉垂直同步的另一次四場景測試](reports/rtx-throughput.json)為 34.81–45.55 FPS。GIF 經剪輯和加速，播放速度不代表渲染效能。
-- **重現**　`VERIFY.bat` 執行 Python 測試及原始模型檢查。`SERVICE.bat` 重播[供水和上一版排水基準](reports/service.csv)。預設完整查證版的重播指令見[驗證指南](docs/VALIDATION.md)。[原始棋盤的 1,000 個世界](app/docs/RESULTS.md)另行評估。
+- **重現**　`VERIFY.bat` 執行 Python 測試及原始模型檢查。`experiments\SERVICE.bat` 重播[供水和上一版排水基準](reports/service.csv)。預設完整查證版的重播指令見[驗證指南](docs/VALIDATION.md)。[原始棋盤的 1,000 個世界](app/docs/RESULTS.md)另行評估。
 
 </details>
 

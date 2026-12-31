@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "tests": 210,
+  "worstFit": 7.105427357601001e-15,
+  "fixedControls": 15,
+  "worstHydraulic": 4.7383394465806944e-08,
+  "groups": 144,
+  "levels": [
+    1,
+    5,
+    9,
+    25,
+    50,
+    100
+  ],
+  "margin": 4.75,
+  "exposure": [
+    {
+      "scale": 1.0,
+      "direct": [
+        0,
+        52,
+        163,
+        372,
+        478,
+        653
+      ],
+      "unique": [
+        0,
+        33,
+        115,
+        232,
+        341,
+        567
+      ],
+      "sites": 720
+    },
+    {
+      "scale": 1.5,
+      "direct": [
+        0,
+        18,
+        89,
+        310,
+        447,
+        620
+      ],
+      "unique": [
+        0,
+        10,
+        58,
+        203,
+        298,
+        531
+      ],
+      "sites": 720
+    },
+    {
+      "scale": 2.0,
+      "direct": [
+        0,
+        2,
+        41,
+        260,
+        408,
+        600
+      ],
+      "unique": [
+        0,
+        2,
+        25,
+        179,
+        269,
+        508
+      ],
+      "sites": 720
+    }
+  ],
+  "exact": [
+    {
+      "scale": 1.0,
+      "tested": 901,
+      "total": 4320,
+      "energy": 1057,
+      "detect": 1157,
+      "optimal": 1186,
+      "full": 1288,
+      "detectable": 1718
+    },
+    {
+      "scale": 1.5,
+      "tested": 901,
+      "total": 4320,
+      "energy": 907,
+      "detect": 1005,
+      "optimal": 1018,
+      "full": 1100,
+      "detectable": 1484
+    },
+    {
+      "scale": 2.0,
+      "tested": 901,
+      "total": 4320,
+      "energy": 816,
+      "detect": 890,
+      "optimal": 906,
+      "full": 983,
+      "detectable": 1311
+    }
+  ],
+  "setting": "Small components, exact half-device subset after a fixed field. Nominal, single incident vs unknown rival severity. No measured accuracy or new inspections."
+}

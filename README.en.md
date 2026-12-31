@@ -1,68 +1,94 @@
 <h1 align="center">TIDE</h1>
 
-<p align="center"><strong>A world model for urban water networks</strong><br>Where is the fault underground? How would fixing it now change the street in 30 minutes?</p>
+<p align="center"><strong>A world model for urban water networks</strong><br>Hide a fault on the map, follow the AI's investigation and preview the next 30 minutes of flow.</p>
 
-<p align="center"><a href="README.md">繁體中文</a> · <strong>English</strong> · <a href="https://github.com/KevinQianjin/TIDE/releases/tag/hong-kong-v6.0.0">Downloads and release notes</a></p>
+<p align="center"><a href="README.md">繁體中文</a> · <strong>English</strong> · <a href="https://github.com/KevinQianjin/TIDE/releases/tag/hong-kong-v9.0.0">V9 release notes</a> · <a href="https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v9.0.0/TIDE-Hong-Kong-v9-Results.html">Offline results</a></p>
 
-Place one or more hidden faults on the map. TIDE decides where to inspect from noisy measurements, commits to a diagnosis and simulates the effects of different interventions. Both editions cover water leaks, blocked storm drains, a 30-minute forecast and a check after treatment. **Each download runs independently.**
+## Download and run
 
-| What you want to try | Windows x64 download | Run after extracting |
+| What to try | Windows x64 package | Open after extracting |
 | --- | --- | --- |
-| Watch a burst main, street flooding and recovery | **[Virtual City · 83 MB](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/TIDE-Virtual-City-Windows-x64.zip)** | `virtual-city\START-EN.bat` |
-| Set a blind challenge across Hong Kong's 18 districts | **[Hong Kong v6 · 513 MB](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/TIDE-Hong-Kong-v6-Windows-x64.zip)** | `TIDE-HK-v6\START.bat` |
+| Set a blind challenge across Hong Kong's 18 districts using public drainage records | **[Hong Kong V9 · 523 MB](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v9.0.0/TIDE-Hong-Kong-v9-Windows-x64.zip)** | `TIDE-HK-v9\TIDE-V9.bat` |
+| Watch a burst main, street flooding and recovery in a 3D harbour city | **[Virtual City · 83 MB](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/TIDE-Virtual-City-Windows-x64.zip)** | `virtual-city\START-EN.bat` |
 
-Extract the entire ZIP, keep the console open and use Chrome or Edge with WebGL 2. Both editions offer English and Traditional Chinese and include data for an offline demo.
+Each edition runs independently in English or Traditional Chinese. Extract the entire ZIP to a short, writable path. Keep the console open and use Chrome or Edge with WebGL 2. V9 includes the maps, network data and Python runtime. No V6 installation is required.
 
-SHA-256 · [Hong Kong v6](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/SHA256SUMS.txt) · [Virtual City](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/SHA256SUMS.txt)
+**SHA-256** · [Hong Kong V9](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v9.0.0/SHA256SUMS.txt) · [Virtual City](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/SHA256SUMS.txt) · [All releases](https://github.com/KevinQianjin/TIDE/releases)
 
-## 01　Virtual City
+## Hong Kong V9
 
-![Day and night in the harbour, district scans, a burst water main and an overflowing drain](virtual-city/docs/media/tide.gif)
+![Hong Kong by day and night, stormwater projections and leak localisation](hong-kong/v6/docs/hong-kong.gif)
 
-**One storm, two outcomes.** Block a drain in a 3D harbour city. Follow the model from a district scan down to a single inspection point. Pause at minute 15 and compare water depth at the same corner with and without clearance and pumping.
+**Can TIDE still find the same blockage when stations go silent?** Pick links in different districts in 2D, then switch to 3D to follow the investigation. The drainage network uses **135,248 links** from public records of the Hong Kong Drainage Services Department. The modelled supply network has 61,743 selectable links based on roads and public waterworks locations.
 
-- **Water supply** · Set the severity of each leak. Follow the underground scan and inspect a close-up of the burst at street level.
-- **Storm drains** · Adjust rainfall and block several locations. Watch water spill through manholes, follow low ground and affect traffic.
+1. Set the severity of each fault in the judge window. For drains, use rainfall from the Hong Kong Observatory or start with a custom 90 mm/h storm.
+2. Try full coverage, then 37% station availability. Seal the challenge and start the inspection. Open **No reply** to see coverage gaps. The observer receives the public model and permitted readings.
+3. After TIDE commits to its diagnosis, view the 30-minute forecast before revealing the answers. Compare interventions, simulate a clearance or repair, then check the outcome with new measurements.
+
+Once inspections end, V9 combines local measurements with hydraulic signals from the same component. **Severity error fell 24.1% at confirmed silent sites. Recovery at silent stations stayed at 8.56%.** Visits and cost were unchanged in every case.
+
+| 3,456 paired drainage cases with partial outages | Reference | V9 |
+| --- | ---: | ---: |
+| Blockages recovered at silent stations | 782 / 9,138 | 782 / 9,138 |
+| Recall across all blockages | 47.72% | 47.72% |
+| Mean site visits | 11.068 | 11.068 |
+| Severity MAE at confirmed silent sites | 0.6013 pp | **0.4565 pp** |
+
+<details>
+<summary><strong>How much did the full-network forecast improve?</strong></summary>
+
+Only 544 cases contained a confirmed blockage at a silent station. Including missed blockages and fully silent areas, absolute spill error across the network fell **0.366% and 0.285%** at 90 and 180 mm/h. Within components containing a confirmed silent blockage, the reductions were 29.1% and 28.3%.
+
+The set of detected links matched the answer in 1,264 cases. None also met the strict requirement for complete network verification. There were no false positives. All six detection metrics missed their first targets. The 61,744 historical regression cases passed separately and are excluded from the fresh results.
+
+[Scoring and breakdowns](hong-kong/v9/RESULTS.en.md) · [Network effect](hong-kong/v9/results/network-effect.json) · [Historical regressions](hong-kong/v9/results/history.json)
+
+</details>
+
+Use Windows 11 x64 with AppContainer support. Open `TIDE-V9-JUDGE.bat` for an independent judge. Run `VERIFY-V9.bat` to identify the build and run 21 checks. Earlier version labels remain in parts of the interface.
+
+**[V9 setup and source build](hong-kong/v9/README.en.md)** · [Validation](hong-kong/v9/RESULTS.en.md) · [Public results](hong-kong/v9/results/) · [Data sources](hong-kong/v6/docs/SOURCES.md)
+
+## Virtual City
+
+![Day and night in the harbour, district scans, a burst main and an overflowing drain](virtual-city/docs/media/tide.gif)
+
+**One storm, two outcomes.** Block a drain in the harbour city and follow the investigation from a district survey to an individual inspection. Pause at minute 15. Compare the water depth at the same street corner with and without clearance and pumping.
+
+- **Water supply** · Set the severity of individual leaks. Follow the underground scan and inspect a street-level close-up of a burst main.
+- **Storm drains** · Adjust the rainfall and block several locations. Watch water spill through manholes, follow low ground and affect traffic.
 - **Street view** · Change the time of day or follow a pedestrian or car. The city, networks and weather are synthetic.
 
 Runs on Windows 10 or 11 x64. Use `START.bat` for Traditional Chinese.
 
-**[Virtual City walkthrough](virtual-city/README.en.md)** · [Development and validation](virtual-city/docs/VALIDATION.md) · [Source](virtual-city/)
+**[Virtual City walkthrough](virtual-city/README.en.md)** · [Validation](virtual-city/docs/VALIDATION.md) · [Source](virtual-city/)
 
-## 02　Hong Kong
+## Repository guide
 
-![Victoria Harbour by day, Central by night, stormwater forecasting and leak localisation](hong-kong/docs/hong-kong.gif)
+| Entry | What it contains |
+| --- | --- |
+| [`hong-kong/`](hong-kong/README.en.md) | Choose a version, download the Windows app or check [data sources](hong-kong/docs/SOURCES.md) |
+| [`hong-kong/v9/`](hong-kong/v9/) | The current Hong Kong observer, forecast code, tests and [source build instructions](hong-kong/v9/README.en.md) |
+| [`hong-kong/v6/`](hong-kong/v6/README.en.md) | V6 baseline, shared assets, [judge guide](hong-kong/v6/docs/CHALLENGE.en.md) and [hydraulic checks](hong-kong/v6/docs/DEVELOPMENT-CHECKS.md) |
+| [`virtual-city/`](virtual-city/) | Standalone 3D city, [front end](virtual-city/frontend/), [experiments](virtual-city/experiments/) and [tests](virtual-city/tests/) |
 
-**Hong Kong v6 adapts the timing of each measurement to the signal.** Set the affected links and severity, then press **Standard inspection**. TIDE compares nearby readings to decide where to visit and when to repeat a check. Once the diagnosis locks, preview the next 30 minutes before revealing the answer. Apply a simulated intervention and run a fresh inspection.
+[Contributing and path changes](CONTRIBUTING.md) · [Repository checks](tools/check_layout.py)
 
-| Synthetic trials with all stations responding | Standard noise · v6 | Double noise · v5 → v6 | Mean visits at double noise |
-| --- | ---: | ---: | ---: |
-| Supply | 4,095 / 4,096 | 92.31% → **99.49%** | 14.48 → 11.45 |
-| Drains | 4,096 / 4,096 | 82.45% → **99.61%** | 14.81 → 11.75 |
+<details>
+<summary><strong>Earlier releases and research</strong></summary>
 
-Each network had 4,096 fresh incidents, repeated at each noise level. A miss, an extra link or an inconclusive verdict fails the case. At 1.5× noise, drains passed one fewer case than v5. **Coverage matters.** In a separate study across nine levels of partial coverage, TIDE recovered 63.13% of all supply faults and 48.26% of all drain faults. No case qualified for a full-network verdict.
+- [Hong Kong V6](https://github.com/KevinQianjin/TIDE/releases/tag/hong-kong-v6.0.0) · [High-noise evaluation](hong-kong/v6/docs/V6.en.md) · [Interactive report](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/v6-results.html) · [English PDF](hong-kong/v6/docs/v6-evaluation-en.pdf)
+- [Hong Kong V5](https://github.com/KevinQianjin/TIDE/releases/tag/autonomous-2026.12) · [Model selection](hong-kong/v6/docs/SELECTION.en.md) · [Early adaptive model](hong-kong/v6/docs/ADAPTIVE.md)
+- [Dual-edition release](https://github.com/KevinQianjin/TIDE/releases/tag/editions-2026.12) · [Hong Kong V1–V3 archive](https://github.com/KevinQianjin/TIDE/releases/tag/archive-hk-v1-v3)
 
-[Download the bilingual interactive report](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/v6-results.html) · [Four-page PDF](hong-kong/docs/v6-evaluation-en.pdf) · [Training, comparisons and limits](hong-kong/docs/V6.en.md) · [Inspection view](hong-kong/docs/v6-active-en.png)
+</details>
 
-**Try a 37% response rate.** In the judge window, set faults on existing links in several districts. Open **No reply** to see the gaps. Compare the forecast with and without treatment before revealing which sites were actually checked.
+## Scope
 
-- **Map** · Explore public building and terrain data in 3D across all 18 districts. Switch to 2D for precise route selection without changing areas.
-- **Storm drains** · Use 135,248 links from public Drainage Services Department records. Select a Hong Kong Observatory rainfall input or set your own intensity and local rain cells.
-- **Water supply** · Choose from 61,743 selectable links in a proxy network built from roads and waterworks locations. **The geography is real. The water main alignments are modelled.**
-- **Blind judging** · A separate judge holds the answer and controls sensor availability and noise at 1×, 1.5× or 2×. A green check means all fault IDs match. A green shield also requires conclusive evidence before reveal. Export the receipt and replay the run independently.
-
-Requires Windows 11 x64 with AppContainer support. A second window is enough for a demo. Use a separate trusted judge computer for independent evaluation.
-
-**[Hong Kong walkthrough](hong-kong/README.en.md)** · [Judge guide](hong-kong/docs/CHALLENGE.en.md) · [Earlier baseline](hong-kong/docs/SELECTION.md) · [Map sources](hong-kong/docs/SOURCES.md) · [Source](hong-kong/)
-
-## Scope and source setup
-
-Both editions simulate faults, readings and outcomes. Even with observed rainfall, they are research demonstrations. Do not use the results for flood warnings, excavation or field dispatch. Each edition has its own test cases and inspection costs. In Hong Kong’s [independent SWMM comparison](hong-kong/docs/VALIDATION.md), 550 of 694 batches missed the 0.1% continuity error target. Fault localisation scores cannot establish the accuracy of flood depths.
-
-From a Git checkout, launch inside `virtual-city` or `hong-kong`. On first use the Hong Kong launcher downloads the matching release ZIP, checks its SHA-256 digest and restores only the missing runtime and large data files. For an offline demonstration, download a complete Windows package above.
+Hong Kong map and drainage geometry use public data. Water supply routes are modelled. Both editions simulate faults, sensor readings and flows. Even with observed rainfall, these results are for research and demonstrations only. Do not use them for flood warnings, excavation or field dispatch. In the V9 [SWMM dynamic-wave comparison](hong-kong/v9/RESULTS.en.md), only 14 of 84 runs met the continuity error threshold below 0.1%.
 
 ## Author and credits
 
-Developed by [CHEN Qianjin](https://github.com/KevinQianjin). The world model builds on [BLACK BOX / MTTWorldModel](https://github.com/RioluMeltan/MTTWorldModel). The interface uses [Liquid Glass](https://github.com/bilalgursen/liquid-glass). The [MIT licence](LICENSE) covers original TIDE code and documentation. Third-party code, artwork and data retain their own terms. See the [Virtual City notices](virtual-city/licenses/README.md) and [Hong Kong notices](hong-kong/licenses/README.md).
+Developed by [CHEN Qianjin](https://github.com/KevinQianjin). The world model builds on [BLACK BOX / MTTWorldModel](https://github.com/RioluMeltan/MTTWorldModel). The interface uses [Liquid Glass](https://github.com/bilalgursen/liquid-glass). The [MIT licence](LICENSE) covers original TIDE code and documentation. Third-party code, artwork and data retain their own terms. See the [Virtual City notices](virtual-city/licenses/README.md) and [Hong Kong notices](hong-kong/v6/licenses/README.md).
 
 © The Government of the Hong Kong Special Administrative Region. Data from the Lands Department, Drainage Services Department, Water Supplies Department, Home Affairs Department and Hong Kong Observatory via [DATA.GOV.HK](https://data.gov.hk/en/terms-and-conditions), the [Common Spatial Data Infrastructure (CSDI) Portal](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) and departmental sites. The Government and the respective providers retain the intellectual property rights in their data. Processing, interpretation and simulation are by TIDE. No government endorsement is implied.

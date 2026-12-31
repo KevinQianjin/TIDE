@@ -1,0 +1,510 @@
+{
+  "cohort": "historical",
+  "controlsChanged": false,
+  "groups": {
+    "all": {
+      "confirmed": {
+        "conditionalMean": 0.5414732,
+        "jointMedian": 0.4924301,
+        "localMedian": 0.5822428,
+        "n": 3897,
+        "nearest": 0.5842956,
+        "nonempty": 4096,
+        "paired95": [
+          -0.1503875,
+          -0.122469
+        ],
+        "pairedDelta": -0.1365024,
+        "reference": 0.6289325,
+        "vsLocal95": [
+          -0.1050157,
+          -0.0745772
+        ],
+        "vsNearest95": [
+          -0.1072563,
+          -0.0765536
+        ]
+      },
+      "contributingCohort": 15112,
+      "description": {
+        "cases": 15112,
+        "conditionalRMSE": 0.7917654,
+        "equal": 84,
+        "fullUse": 3751,
+        "improved": 2682,
+        "originalRMSE": 0.8415445,
+        "recovered": 3897,
+        "silent": 39837,
+        "visits": 171235,
+        "worse": 1131
+      }
+    },
+    "cluster": {
+      "confirmed": {
+        "conditionalMean": 0.5101732,
+        "jointMedian": 0.4390244,
+        "localMedian": 0.5365854,
+        "n": 123,
+        "nearest": 0.5365854,
+        "nonempty": 4096,
+        "paired95": [
+          -0.2517483,
+          -0.0837582
+        ],
+        "pairedDelta": -0.169187,
+        "reference": 0.6082114,
+        "vsLocal95": [
+          -0.1942184,
+          0.0
+        ],
+        "vsNearest95": [
+          -0.191875,
+          0.0
+        ]
+      },
+      "contributingCohort": 7556,
+      "description": {
+        "cases": 7556,
+        "conditionalRMSE": 0.7325199,
+        "equal": 4,
+        "fullUse": 120,
+        "improved": 89,
+        "originalRMSE": 0.8050718,
+        "recovered": 123,
+        "silent": 19888,
+        "visits": 43027,
+        "worse": 30
+      }
+    },
+    "faults-1": {
+      "confirmed": {
+        "conditionalMean": 0.5149532,
+        "jointMedian": 0.4556962,
+        "localMedian": 0.5949367,
+        "n": 79,
+        "nearest": 0.5949367,
+        "nonempty": 4096,
+        "paired95": [
+          -0.2406424,
+          -0.0853224
+        ],
+        "pairedDelta": -0.1627848,
+        "reference": 0.618481,
+        "vsLocal95": [
+          -0.2371209,
+          -0.0533333
+        ],
+        "vsNearest95": [
+          -0.2371209,
+          -0.0533333
+        ]
+      },
+      "contributingCohort": 1888,
+      "description": {
+        "cases": 1888,
+        "conditionalRMSE": 0.6935508,
+        "equal": 5,
+        "fullUse": 76,
+        "improved": 55,
+        "originalRMSE": 0.7725611,
+        "recovered": 79,
+        "silent": 1031,
+        "visits": 15763,
+        "worse": 19
+      }
+    },
+    "faults-2": {
+      "confirmed": {
+        "conditionalMean": 0.5867431,
+        "jointMedian": 0.5303867,
+        "localMedian": 0.6464088,
+        "n": 181,
+        "nearest": 0.6464088,
+        "nonempty": 4096,
+        "paired95": [
+          -0.2346692,
+          -0.1038468
+        ],
+        "pairedDelta": -0.1675691,
+        "reference": 0.6979558,
+        "vsLocal95": [
+          -0.1875,
+          -0.0466136
+        ],
+        "vsNearest95": [
+          -0.1878788,
+          -0.0460433
+        ]
+      },
+      "contributingCohort": 1888,
+      "description": {
+        "cases": 1888,
+        "conditionalRMSE": 0.85398,
+        "equal": 1,
+        "fullUse": 172,
+        "improved": 129,
+        "originalRMSE": 0.9249277,
+        "recovered": 181,
+        "silent": 2143,
+        "visits": 16837,
+        "worse": 51
+      }
+    },
+    "faults-3": {
+      "confirmed": {
+        "conditionalMean": 0.5749024,
+        "jointMedian": 0.5206897,
+        "localMedian": 0.6241379,
+        "n": 290,
+        "nearest": 0.6275862,
+        "nonempty": 4096,
+        "paired95": [
+          -0.1877804,
+          -0.0844954
+        ],
+        "pairedDelta": -0.1361379,
+        "reference": 0.6568276,
+        "vsLocal95": [
+          -0.1598639,
+          -0.0472727
+        ],
+        "vsNearest95": [
+          -0.1633078,
+          -0.0499515
+        ]
+      },
+      "contributingCohort": 1888,
+      "description": {
+        "cases": 1888,
+        "conditionalRMSE": 0.8325283,
+        "equal": 6,
+        "fullUse": 278,
+        "improved": 200,
+        "originalRMSE": 0.8887907,
+        "recovered": 290,
+        "silent": 3176,
+        "visits": 18439,
+        "worse": 84
+      }
+    },
+    "faults-4": {
+      "confirmed": {
+        "conditionalMean": 0.5367546,
+        "jointMedian": 0.4887959,
+        "localMedian": 0.5748431,
+        "n": 3347,
+        "nearest": 0.5769346,
+        "nonempty": 4096,
+        "paired95": [
+          -0.1496271,
+          -0.1194062
+        ],
+        "pairedDelta": -0.1342336,
+        "reference": 0.6230296,
+        "vsLocal95": [
+          -0.1025876,
+          -0.0698425
+        ],
+        "vsNearest95": [
+          -0.1050313,
+          -0.0717119
+        ]
+      },
+      "contributingCohort": 7560,
+      "description": {
+        "cases": 7560,
+        "conditionalRMSE": 0.7868048,
+        "equal": 72,
+        "fullUse": 3225,
+        "improved": 2298,
+        "originalRMSE": 0.8341322,
+        "recovered": 3347,
+        "silent": 33487,
+        "visits": 104536,
+        "worse": 977
+      }
+    },
+    "noise-100": {
+      "confirmed": {
+        "conditionalMean": 0.3602355,
+        "jointMedian": 0.2966339,
+        "localMedian": 0.3632539,
+        "n": 1426,
+        "nearest": 0.3625526,
+        "nonempty": 4096,
+        "paired95": [
+          -0.1385233,
+          -0.1031826
+        ],
+        "pairedDelta": -0.1207574,
+        "reference": 0.4173913,
+        "vsLocal95": [
+          -0.0854492,
+          -0.0474221
+        ],
+        "vsNearest95": [
+          -0.0849968,
+          -0.0471481
+        ]
+      },
+      "contributingCohort": 5038,
+      "description": {
+        "cases": 5038,
+        "conditionalRMSE": 0.5497673,
+        "equal": 59,
+        "fullUse": 1366,
+        "improved": 1030,
+        "originalRMSE": 0.543623,
+        "recovered": 1426,
+        "silent": 13109,
+        "visits": 47421,
+        "worse": 337
+      }
+    },
+    "noise-150": {
+      "confirmed": {
+        "conditionalMean": 0.5675258,
+        "jointMedian": 0.5229496,
+        "localMedian": 0.586155,
+        "n": 1329,
+        "nearest": 0.5876599,
+        "nonempty": 4096,
+        "paired95": [
+          -0.1328783,
+          -0.0857563
+        ],
+        "pairedDelta": -0.1091497,
+        "reference": 0.6320993,
+        "vsLocal95": [
+          -0.0893955,
+          -0.0373267
+        ],
+        "vsNearest95": [
+          -0.0912864,
+          -0.0387625
+        ]
+      },
+      "contributingCohort": 5042,
+      "description": {
+        "cases": 5042,
+        "conditionalRMSE": 0.799266,
+        "equal": 16,
+        "fullUse": 1273,
+        "improved": 892,
+        "originalRMSE": 0.8122857,
+        "recovered": 1329,
+        "silent": 13606,
+        "visits": 56734,
+        "worse": 421
+      }
+    },
+    "noise-200": {
+      "confirmed": {
+        "conditionalMean": 0.7374637,
+        "jointMedian": 0.7014011,
+        "localMedian": 0.8511384,
+        "n": 1142,
+        "nearest": 0.857268,
+        "nonempty": 4096,
+        "paired95": [
+          -0.2210357,
+          -0.1554472
+        ],
+        "pairedDelta": -0.1879947,
+        "reference": 0.8893958,
+        "vsLocal95": [
+          -0.1847012,
+          -0.1151262
+        ],
+        "vsNearest95": [
+          -0.1921939,
+          -0.1205737
+        ]
+      },
+      "contributingCohort": 5032,
+      "description": {
+        "cases": 5032,
+        "conditionalRMSE": 1.0091525,
+        "equal": 9,
+        "fullUse": 1112,
+        "improved": 760,
+        "originalRMSE": 1.1312854,
+        "recovered": 1142,
+        "silent": 13122,
+        "visits": 67080,
+        "worse": 373
+      }
+    },
+    "scattered": {
+      "confirmed": {
+        "conditionalMean": 0.5424933,
+        "jointMedian": 0.4941706,
+        "localMedian": 0.5837308,
+        "n": 3774,
+        "nearest": 0.5858506,
+        "nonempty": 4096,
+        "paired95": [
+          -0.1496363,
+          -0.1213262
+        ],
+        "pairedDelta": -0.1354372,
+        "reference": 0.6296078,
+        "vsLocal95": [
+          -0.1047107,
+          -0.074586
+        ],
+        "vsNearest95": [
+          -0.1072204,
+          -0.0763145
+        ]
+      },
+      "contributingCohort": 7556,
+      "description": {
+        "cases": 7556,
+        "conditionalRMSE": 0.7936219,
+        "equal": 80,
+        "fullUse": 3631,
+        "improved": 2593,
+        "originalRMSE": 0.8427066,
+        "recovered": 3774,
+        "silent": 19949,
+        "visits": 128208,
+        "worse": 1101
+      }
+    },
+    "severity-1-9": {
+      "confirmed": {
+        "conditionalMean": 0.060675,
+        "jointMedian": 0.0833333,
+        "localMedian": 0.0416667,
+        "n": 24,
+        "nearest": 0.0416667,
+        "nonempty": 4096,
+        "paired95": [
+          -0.02125,
+          0.0802604
+        ],
+        "pairedDelta": 0.0216667,
+        "reference": 0.0616667,
+        "vsLocal95": [
+          0.0,
+          0.125
+        ],
+        "vsNearest95": [
+          0.0,
+          0.125
+        ]
+      },
+      "contributingCohort": 24,
+      "description": {
+        "conditionalRMSE": 0.2886751,
+        "equal": 13,
+        "fullUse": 19,
+        "improved": 9,
+        "originalRMSE": 0.1653784,
+        "worse": 2
+      }
+    },
+    "severity-10-34": {
+      "confirmed": {
+        "conditionalMean": 0.3608139,
+        "jointMedian": 0.3131868,
+        "localMedian": 0.3205128,
+        "n": 546,
+        "nearest": 0.3223443,
+        "nonempty": 4096,
+        "paired95": [
+          -0.0793317,
+          -0.0340429
+        ],
+        "pairedDelta": -0.0562454,
+        "reference": 0.3694322,
+        "vsLocal95": [
+          -0.029664,
+          0.0147601
+        ],
+        "vsNearest95": [
+          -0.0317907,
+          0.0130994
+        ]
+      },
+      "contributingCohort": 505,
+      "description": {
+        "conditionalRMSE": 0.5852272,
+        "equal": 38,
+        "fullUse": 517,
+        "improved": 371,
+        "originalRMSE": 0.5347508,
+        "worse": 137
+      }
+    },
+    "severity-35-69": {
+      "confirmed": {
+        "conditionalMean": 0.5665313,
+        "jointMedian": 0.5027739,
+        "localMedian": 0.538835,
+        "n": 1442,
+        "nearest": 0.5409154,
+        "nonempty": 4096,
+        "paired95": [
+          -0.1239034,
+          -0.0858602
+        ],
+        "pairedDelta": -0.1048752,
+        "reference": 0.6076491,
+        "vsLocal95": [
+          -0.0564911,
+          -0.0158022
+        ],
+        "vsNearest95": [
+          -0.0580762,
+          -0.017481
+        ]
+      },
+      "contributingCohort": 1183,
+      "description": {
+        "conditionalRMSE": 0.7860609,
+        "equal": 16,
+        "fullUse": 1385,
+        "improved": 1001,
+        "originalRMSE": 0.8019586,
+        "worse": 425
+      }
+    },
+    "severity-70-100": {
+      "confirmed": {
+        "conditionalMean": 0.5807545,
+        "jointMedian": 0.5416446,
+        "localMedian": 0.6981432,
+        "n": 1885,
+        "nearest": 0.7002653,
+        "nonempty": 4096,
+        "paired95": [
+          -0.2086446,
+          -0.162422
+        ],
+        "pairedDelta": -0.1859576,
+        "reference": 0.7276021,
+        "vsLocal95": [
+          -0.1825678,
+          -0.130483
+        ],
+        "vsNearest95": [
+          -0.1848048,
+          -0.1322217
+        ]
+      },
+      "contributingCohort": 1530,
+      "description": {
+        "conditionalRMSE": 0.8503393,
+        "equal": 17,
+        "fullUse": 1830,
+        "improved": 1301,
+        "originalRMSE": 0.9428357,
+        "worse": 567
+      }
+    }
+  },
+  "meaning": "Conditional severity estimates on confirmed, silent drainage sites only. Whole-world resampling. Severity slices include only worlds with at least one confirmed silent site in the slice. Historical draws may be correlated across suites. No subgroup selection, multiple-comparison claim or diagnosis credit.",
+  "postHoc": true
+}

@@ -1,0 +1,90 @@
+{
+  "components": 7,
+  "engine": 52004,
+  "maxAbsRoutingErrorPct": 1.377888,
+  "summary": [
+    {
+      "approximate": 115.4645,
+      "disagreements": 2,
+      "inflow": 2620.8338,
+      "rain": 90,
+      "scenario": "healthy",
+      "wave": 0.0
+    },
+    {
+      "approximate": 123.5965,
+      "disagreements": 1,
+      "inflow": 2620.8338,
+      "rain": 90,
+      "scenario": "light",
+      "wave": 115.0671
+    },
+    {
+      "approximate": 210.6827,
+      "disagreements": 0,
+      "inflow": 2620.8338,
+      "rain": 90,
+      "scenario": "medium",
+      "wave": 216.0455
+    },
+    {
+      "approximate": 316.655,
+      "disagreements": 0,
+      "inflow": 2620.8338,
+      "rain": 90,
+      "scenario": "major",
+      "wave": 320.8846
+    },
+    {
+      "approximate": 352.1871,
+      "disagreements": 0,
+      "inflow": 2620.8338,
+      "rain": 90,
+      "scenario": "double",
+      "wave": 358.0816
+    },
+    {
+      "approximate": 559.0263,
+      "disagreements": 1,
+      "inflow": 5277.0842,
+      "rain": 180,
+      "scenario": "healthy",
+      "wave": 89.6194
+    },
+    {
+      "approximate": 578.8803,
+      "disagreements": 0,
+      "inflow": 5277.0842,
+      "rain": 180,
+      "scenario": "light",
+      "wave": 463.331
+    },
+    {
+      "approximate": 670.5461,
+      "disagreements": 0,
+      "inflow": 5277.0842,
+      "rain": 180,
+      "scenario": "medium",
+      "wave": 570.3764
+    },
+    {
+      "approximate": 1024.5841,
+      "disagreements": 0,
+      "inflow": 5277.0842,
+      "rain": 180,
+      "scenario": "major",
+      "wave": 833.824
+    },
+    {
+      "approximate": 1128.2111,
+      "disagreements": 0,
+      "inflow": 5277.0842,
+      "rain": 180,
+      "scenario": "double",
+      "wave": 976.8051
+    }
+  ],
+  "tests": 70,
+  "warnings": 60,
+  "withinOriginalRoutingTolerance": 11
+}
