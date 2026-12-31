@@ -6,6 +6,9 @@ Use a writable folder on Windows 10 or 11 x64 with Windows PowerShell, `tar.exe`
 
 首次啟動會驗證及解壓隨附的 Python 與相依套件。預設只開放本機。連接埠被佔用時可執行 `START.bat --port 0`。關閉命令視窗或按 Ctrl+C 即可停止。
 
+For connection-refused errors, changed local URLs, or the difference between a
+startup check and a running demo, see [local startup help / 本機啟動說明](STARTUP.md).
+
 ## 驗證 · Verification
 
 Run these in the `virtual-city` directory of a source checkout. [Research launchers](../experiments/README.md) and [reference reports](../reports/README.md) are indexed separately. In older release ZIPs, run the research launchers from the edition root without the `experiments\` prefix. Only the optional browser tests and frontend development require Node.js.
