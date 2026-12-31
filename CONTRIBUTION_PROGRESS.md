@@ -23,12 +23,23 @@ checks from the author's frozen release results. It does not change those result
 The full suite includes real session/API lifecycle checks. Cleanup errors remain
 observable and all pending resources are attempted. This stage is ready for review.
 
-## 2. 3D judge experience — pending
+## 2. 3D judge experience — verified
 
-After stage 1: exercise the real display/judge flow and public 3D scene, identify
-and implement a concrete usability improvement, build the UI, and verify it in
-both languages and representative desktop/narrow viewports. Preserve the blind
-boundary and test real UI actions rather than injecting a successful diagnosis.
+- Ran the existing real two-profile drainage browser flow: three placed faults,
+  automatic inspection, forecast and reveal; exact diagnosis and verification
+  passed with no browser errors. This is one engineering case, not a benchmark.
+- Added shared English/Traditional Chinese map help to the display and judge
+  toolbars. It explains navigation, zoom, tilt and precise 2D selection without
+  relying on a hover tooltip. The native modal supports keyboard opening,
+  Escape, a localized close button and focus restoration.
+- Preview build passed. `tools/map_help.cjs` passed all 12 combinations of both
+  languages, both roles and widths 1280, 390 and 320. Screenshots and machine
+  results are in the ignored `.work` directory. An initial harness failure on
+  blank-page localStorage access was corrected before the successful rerun.
+- `node tools/scene_check.cjs` passed all eight public scene views, including
+  2D, restored 3D, dark mode and district/territory views. Both networks' station
+  anchoring checks passed; the scene downloaded once. Release reference reports
+  and distributed web bundles were preserved.
 
 ## 3. Physics validation and evidence — pending
 

@@ -847,3 +847,5 @@ dialog[open] {
     font-size: 11px;
   }
 }
+.map-control-guide dt { font-weight: 700; margin-top: 1rem; }
+.map-control-guide dd { margin: .3rem 0 0; line-height: 1.55; }
