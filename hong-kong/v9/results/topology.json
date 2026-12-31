@@ -1,0 +1,107 @@
+{
+  "schema": 1,
+  "publicFiles": {
+    "drain.npz": "a9e1cf60863bd52e3d892bbf78b0a90169079c02ba66041e3feda8b3b16a33eb",
+    "drain_survey.npz": "ff7a1a536e682c89c8d2b1c6c2a90ae53ef1f19049f22f5f7097694c5a2fdf79",
+    "drain.json.gz": "7bcd0e7725bdf4a9b079cc428f5c420284e6de18ec9313f92911589d4a9afdcc"
+  },
+  "checks": 4900,
+  "links": 135248,
+  "nodes": 149259,
+  "components": 16918,
+  "stations": 67624,
+  "singlePipe": 6584,
+  "maxPipes": 1004,
+  "singleStation": 7436,
+  "singleStationDouble": 852,
+  "crossComponentPairs": 18817,
+  "hydraulics": {
+    "unlabelledNodes": 2588,
+    "reusedIDs": 817,
+    "nearbyUnlabelledPairs": 56,
+    "reviewComponents": 84,
+    "toleranceMetres": 0.35,
+    "incompleteOrFlaggedInvert": 64279,
+    "invertRise": 1994,
+    "selfLoops": 2,
+    "estimatedSection": 10814,
+    "reportedOutlets": 3682,
+    "linksChanged": 0
+  },
+  "potential": {
+    "scattered": [
+      {
+        "pct": 1,
+        "live": 676,
+        "conditionalDark": 0.728523716789871,
+        "relaxation": 0.6305617173203253,
+        "headroom": 0.09796199946954576
+      },
+      {
+        "pct": 5,
+        "live": 3381,
+        "conditionalDark": 0.4330974839946929,
+        "relaxation": 0.34403242836721737,
+        "headroom": 0.08906505562747552
+      },
+      {
+        "pct": 10,
+        "live": 6762,
+        "conditionalDark": 0.30962026609537424,
+        "relaxation": 0.2415842884247512,
+        "headroom": 0.06803597767062305
+      },
+      {
+        "pct": 20,
+        "live": 13525,
+        "conditionalDark": 0.20678162967274583,
+        "relaxation": 0.16030341880944135,
+        "headroom": 0.046478210863304475
+      },
+      {
+        "pct": 37,
+        "live": 25021,
+        "conditionalDark": 0.13659389671469252,
+        "relaxation": 0.10578635151676963,
+        "headroom": 0.030807545197922892
+      },
+      {
+        "pct": 50,
+        "live": 33812,
+        "conditionalDark": 0.1092473106940904,
+        "relaxation": 0.08468682814023958,
+        "headroom": 0.02456048255385082
+      },
+      {
+        "pct": 75,
+        "live": 50718,
+        "conditionalDark": 0.07887467190695442,
+        "relaxation": 0.061532427341425715,
+        "headroom": 0.017342244565528707
+      },
+      {
+        "pct": 90,
+        "live": 60862,
+        "conditionalDark": 0.06737384559373122,
+        "relaxation": 0.05302992621747077,
+        "headroom": 0.01434391937626045
+      },
+      {
+        "pct": 99,
+        "live": 66948,
+        "conditionalDark": 0.06184381325488975,
+        "relaxation": 0.049076635987628923,
+        "headroom": 0.012767177267260829
+      }
+    ],
+    "uniformHeadroom": 0.06190965918377944,
+    "fixedLinkMaskGain": 0,
+    "unit": "conditional fraction of silent links with some same-component responder"
+  },
+  "assumptions": [
+    "synthetic uniform station loss only",
+    "no placement change",
+    "does not bound localization gain",
+    "no connectivity inferred from coordinates"
+  ]
+}

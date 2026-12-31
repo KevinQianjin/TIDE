@@ -1,0 +1,17 @@
+{
+  "likelihood": {
+    "channelFits": 7500,
+    "lagCases": [
+      0,
+      1,
+      2
+    ],
+    "maxLogError": 1.9895196601282805e-13
+  },
+  "power": {
+    "drawsPerSetting": 4096,
+    "gaussianReadings": 614400,
+    "largestBoundMinusEmpirical": 2.04787019530972e-05,
+    "mobileVerdicts": 2400
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "steps": [
+    {
+      "count": 70,
+      "step": 0.5,
+      "passed": 11,
+      "maxAbsPct": 1.377888,
+      "warnings": 60,
+      "spillClassDisagreement": 4,
+      "totalAbsDifferenceM3": 1201.7108
+    },
+    {
+      "count": 70,
+      "step": 0.05,
+      "passed": 12,
+      "maxAbsPct": 1.311418,
+      "warnings": 60,
+      "spillClassDisagreement": 4,
+      "totalAbsDifferenceM3": 1201.0563
+    },
+    {
+      "count": 70,
+      "step": 0.025,
+      "passed": 14,
+      "maxAbsPct": 1.301152,
+      "warnings": 60,
+      "spillClassDisagreement": 3,
+      "totalAbsDifferenceM3": 1202.0497
+    }
+  ],
+  "tolerancePct": 0.1,
+  "maxSpillChangeM3": 2.0228,
+  "sameDeckExceptStep": true,
+  "warningDescription": "SWMM minimum drop for six nearly flat conduits",
+  "status": "Numerical sensitivity study. No parameter, scoring or observer changes."
+}

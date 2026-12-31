@@ -1,0 +1,11 @@
+# The observation manifest pins bytes across Windows Git configurations.
+*.py -text diff
+*.json -text diff
+*.bat -text diff
+*.ps1 -text diff
+*.npz binary
+*.md text eol=lf
+*.svg -text diff
+*.txt text eol=lf
+.gitignore text eol=lf
+.gitattributes text eol=lf

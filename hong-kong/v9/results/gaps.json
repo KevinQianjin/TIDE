@@ -1,0 +1,75 @@
+{
+  "crossGroupLabels": 794,
+  "crossGroupPairs": 1814,
+  "linksChanged": 0,
+  "observationsAdded": 0,
+  "original": {
+    "components": 16918,
+    "singleDevice": 7436,
+    "weightedDark": 0.340062721823553
+  },
+  "reusedLabels": 817,
+  "scope": "Post hoc grouping only. All rows also include candidate pairs with one blank ID within 0.35 m. Null distance is an unrestricted stress test, not a proposed repair. Exposure is weighted by missing links for uniform station loss and has no diagnosis credit.",
+  "stress": [
+    {
+      "closeIDMissing": 56,
+      "components": 16869,
+      "differentClassPairs": 0,
+      "repeatedDistanceM": 0.35,
+      "repeatedPairs": 0,
+      "reviewComponents": 84,
+      "reviewPairs": 56,
+      "singleDevice": 7398,
+      "structuralPP": 0.05258743369882524,
+      "weightedDark": 0.33953684748656476
+    },
+    {
+      "closeIDMissing": 56,
+      "components": 16869,
+      "differentClassPairs": 0,
+      "repeatedDistanceM": 1.0,
+      "repeatedPairs": 0,
+      "reviewComponents": 84,
+      "reviewPairs": 56,
+      "singleDevice": 7398,
+      "structuralPP": 0.05258743369882524,
+      "weightedDark": 0.33953684748656476
+    },
+    {
+      "closeIDMissing": 56,
+      "components": 16053,
+      "differentClassPairs": 150,
+      "repeatedDistanceM": 5.0,
+      "repeatedPairs": 1039,
+      "reviewComponents": 1314,
+      "reviewPairs": 1095,
+      "singleDevice": 6881,
+      "structuralPP": 1.09893280025809,
+      "weightedDark": 0.3290733938209721
+    },
+    {
+      "closeIDMissing": 56,
+      "components": 15861,
+      "differentClassPairs": 237,
+      "repeatedDistanceM": 25.0,
+      "repeatedPairs": 1751,
+      "reviewComponents": 1548,
+      "reviewPairs": 1807,
+      "singleDevice": 6791,
+      "structuralPP": 1.4368050441059488,
+      "weightedDark": 0.32569467138249353
+    },
+    {
+      "closeIDMissing": 56,
+      "components": 15838,
+      "differentClassPairs": 241,
+      "repeatedDistanceM": null,
+      "repeatedPairs": 1814,
+      "reviewComponents": 1582,
+      "reviewPairs": 1870,
+      "singleDevice": 6775,
+      "structuralPP": 1.457332256255378,
+      "weightedDark": 0.32548939926099923
+    }
+  ]
+}

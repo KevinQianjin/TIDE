@@ -1,0 +1,16 @@
+{
+  "equivalentRouting": true,
+  "inputs": "Fresh locked sites and V9 estimates only. Common on-network locations. Two fixed constant synthetic rains. Include all network components containing confirmed silent links, including any other missed restrictions in these components.",
+  "outcomes": "Absolute error of link discharge at confirmed silent sites, all 31 minute stamps in m3/s. Sum absolute spill error in m3, by junction and ten-second bin over the next 30 minutes, per included world. Conditional on at least one confirmed silent site. Paired world resampling. No surface or claim about live forecasts.",
+  "protocol": "2f8432a2f72ed81db535440430c7aeb6c27bfda503446416be279407f7d178bc",
+  "purpose": "Secondary descriptive stress test only, no acceptance decisions.",
+  "rain": [
+    90,
+    180
+  ],
+  "registered": "2026-12-31T12:30:11.229875+00:00",
+  "replicates": 4096,
+  "routing": "0c5d8d25959edf77152dc27d0462c326d507ab55f9966b254628e43bbdb54daf",
+  "source": "62ade7042c0eda4c91f4feadd26e277ecb5a18fd70a8f001c6cb2dd33ad904e4",
+  "version": 1
+}

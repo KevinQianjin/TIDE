@@ -1,0 +1,109 @@
+{
+  "regime": "Alternative physical pairing only. Not a measured gain or available to the observer.",
+  "stations": 67624,
+  "maxEligibleMetres": 100.0,
+  "levels": [
+    1,
+    5,
+    10,
+    20,
+    37,
+    50,
+    75,
+    90,
+    99
+  ],
+  "exhaustiveSmallGraphs": 32,
+  "corridorReplicates": 128,
+  "fixedLinkMaskGain": 0,
+  "layouts": {
+    "individual": {
+      "candidates": 79,
+      "swaps": 75,
+      "gainedDomains": 96,
+      "componentsWithGain": 95,
+      "singleStationAfter": 7432,
+      "sumSpanChangeM": -1181.81218,
+      "largestIncreaseM": 0.0,
+      "eligibleDuplications": 96,
+      "scatteredPP": [
+        0.009892832,
+        0.022129611,
+        0.026604076,
+        0.027687904,
+        0.024769093,
+        0.021789491,
+        0.014440595,
+        0.009320226,
+        0.006248247
+      ],
+      "weightedScatteredPP": 0.021055564,
+      "optimisticForTheseSwapsPP": 0.021055564,
+      "simpleRelaxationPP": 6.190965918,
+      "designHash": "8053b2c066c1d2c5933dd4520f298ba0be2a7df7175f3b3bb4227555412f1bbb",
+      "corridor": {
+        "perLevelPP": [
+          5.251e-05,
+          0.00026754,
+          7.702e-05,
+          0.00025272,
+          0.00054097,
+          0.00047367,
+          0.00036969,
+          0.00288838,
+          0.01097911
+        ],
+        "weightedPP": 0.00032091,
+        "paired95PP": [
+          0.00018509,
+          0.00045829
+        ],
+        "worseOrientations": 33
+      }
+    },
+    "pooled": {
+      "candidates": 195,
+      "swaps": 178,
+      "gainedDomains": 221,
+      "componentsWithGain": 218,
+      "singleStationAfter": 7417,
+      "sumSpanChangeM": -1720.69208,
+      "largestIncreaseM": 75.2543,
+      "eligibleDuplications": 230,
+      "scatteredPP": [
+        0.026016385,
+        0.0504011,
+        0.057951359,
+        0.059494253,
+        0.05518913,
+        0.051121034,
+        0.040703323,
+        0.03318884,
+        0.028599392
+      ],
+      "weightedScatteredPP": 0.048245491,
+      "optimisticForTheseSwapsPP": 0.049933285,
+      "simpleRelaxationPP": 6.190965918,
+      "designHash": "98f340437670ebf6773d586a30d3d09f16327f7917d340bdedecd55bc14f9b63",
+      "corridor": {
+        "perLevelPP": [
+          0.00014003,
+          0.00052292,
+          0.00027598,
+          0.00087369,
+          0.0026865,
+          0.0018138,
+          0.00147876,
+          0.00762533,
+          0.01675758
+        ],
+        "weightedPP": 0.00106858,
+        "paired95PP": [
+          0.00067603,
+          0.00157374
+        ],
+        "worseOrientations": 30
+      }
+    }
+  }
+}

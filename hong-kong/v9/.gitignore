@@ -1,0 +1,7 @@
+# The source overlay must never include local challenge or build data.
+/TIDE-HK-v9/
+/.run/
+/records/
+/evidence/
+__pycache__/
+*.pyc
