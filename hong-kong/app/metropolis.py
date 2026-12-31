@@ -36,6 +36,19 @@ MISSING_CLIENT = 180
 SOLVES = threading.BoundedSemaphore(2)
 
 
+def close_all(resources):
+    """Attempt every cleanup before reporting failures to the caller."""
+    errors = []
+    for resource in resources:
+        if resource is not None:
+            try:
+                resource.close()
+            except Exception as exc:
+                errors.append(exc)
+    if errors:
+        raise ExceptionGroup("Session cleanup failed", errors)
+
+
 def public(report, mode=None):
     result = {k: v for k, v in report.items() if k not in ("env", "ask")}
     ask = report.get("ask")
@@ -102,12 +115,10 @@ class Case:
     def close(self):
         with self.lock:
             self.closed = True
-            if self.audit:
-                self.audit.close()
-            for task in (self.job, self.review):
-                if task:
-                    task.close()
-            self.plan = None
+            try:
+                close_all((self.audit, self.job, self.review))
+            finally:
+                self.plan = None
 
     def require(self):
         if self.plan is None:
@@ -245,8 +256,7 @@ def clean(force=False, need_slot=False):
                         old.append(CASES.pop(key))
                 finally:
                     case.lock.release()
-    for case in old:
-        case.close()
+    close_all(old)
 
 
 atexit.register(clean, True)
