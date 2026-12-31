@@ -1,11 +1,14 @@
 """Failed worker cleanup must not orphan the rest of a session or its peers."""
 
 from types import SimpleNamespace
+from contextlib import closing
+from http.client import HTTPConnection
 import threading
+import time
 import unittest
 from unittest.mock import patch
 
-from metropolis import CASES, Case, clean
+from metropolis import CASES, Case, Local, MapHandler, clean
 
 
 class CleanupTests(unittest.TestCase):
@@ -42,6 +45,42 @@ class CleanupTests(unittest.TestCase):
             self.assertEqual(calls, ['old', 'later'])
             self.assertFalse(CASES)
             self.assertEqual([str(error) for error in failures.exception.exceptions], ['old'])
+
+    def test_periodic_failures_are_logged_and_another_client_can_request(self):
+        failed = threading.Event()
+
+        def broken_cleanup():
+            failed.set()
+            raise ExceptionGroup('cleanup', [RuntimeError('worker close failed')])
+
+        server = Local(('127.0.0.1', 0), MapHandler)
+        server.last = time.monotonic()
+        thread = threading.Thread(target=server.serve_forever, kwargs={'poll_interval': 0.01}, daemon=True)
+
+        def health():
+            with closing(HTTPConnection(*server.server_address, timeout=10)) as client:
+                client.request('GET', '/api/health')
+                response = client.getresponse()
+                response.read()
+                self.assertEqual(response.status, 200)
+
+        with patch('metropolis.clean', side_effect=broken_cleanup), patch(
+            'blind_web.housekeeping', side_effect=RuntimeError('housekeeping failed')
+        ) as housekeeping, self.assertLogs('metropolis', level='ERROR') as logs:
+            thread.start()
+            try:
+                health()
+                server.last = 0.0
+                self.assertTrue(failed.wait(10))
+                health()
+                self.assertTrue(thread.is_alive())
+                housekeeping.assert_called()
+            finally:
+                server.shutdown()
+                thread.join(3)
+                server.server_close()
+        self.assertTrue(any('Periodic session cleanup failed' in row for row in logs.output))
+        self.assertTrue(any('Periodic blind housekeeping failed' in row for row in logs.output))
 
 
 if __name__ == '__main__':

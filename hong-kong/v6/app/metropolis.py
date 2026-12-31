@@ -6,6 +6,7 @@ import argparse
 import atexit
 import gzip
 import json
+import logging
 import os
 import secrets
 import threading
@@ -28,6 +29,7 @@ from city_plant import District, Diagnosis
 from adaptive_plant import AdaptiveJob
 
 PORT = 8906
+LOG = logging.getLogger(__name__)
 CASES = {}
 GUARD = threading.Lock()
 MAX_SESSIONS = 8
@@ -425,12 +427,18 @@ class Local(ThreadingHTTPServer):
 
     def service_actions(self):
         if time.monotonic() - self.last > 30:
-            clean()
-            if "blind_web" in sys.modules:
-                from blind_web import housekeeping
-
-                housekeeping()
             self.last = time.monotonic()
+            try:
+                clean()
+            except Exception:
+                LOG.exception("Periodic session cleanup failed")
+            if "blind_web" in sys.modules:
+                try:
+                    from blind_web import housekeeping
+
+                    housekeeping()
+                except Exception:
+                    LOG.exception("Periodic blind housekeeping failed")
 
 
 def launch():
