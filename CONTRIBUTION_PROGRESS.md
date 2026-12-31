@@ -40,17 +40,31 @@ observable and all pending resources are attempted. This stage is ready for revi
   2D, restored 3D, dark mode and district/territory views. Both networks' station
   anchoring checks passed; the scene downloaded once. Release reference reports
   and distributed web bundles were preserved.
+- Repeated the complete drainage browser flow against the modified preview:
+  all three faults matched, forecast ready, verified exact reveal, no errors.
 
-## 3. Physics validation and evidence — pending
+## 3. Physics validation and evidence — verified
 
-After stage 2: review the existing conservation and independent-reference checks,
-address a concrete validation gap, and run the relevant deterministic comparisons.
-Report failed checks and distinguish shared-simulator consistency, numerical
-conservation, and independent physical accuracy. Do not revise published scores
-or imply that simulation tests validate real-world flood depths.
+- Added `tests/test_routing_analytical.py`: five tests call the native solver
+  through the production bridge, comparing rainfall units and runoff volume to
+  a closed-form geometric sum, fast terminal discharge, fully blocked shaft
+  storage and spill, delayed reopening, downstream storage after inlet closure,
+  and dry/loss-threshold cases.
+- All five tests passed in 0.276 seconds. The first development run exposed an
+  incorrect instantaneous-release expectation in the slow-reach test. Corrected
+  it to the model's geometric reservoir decay; no production solver was changed.
+- Full final suite: **88 tests passed in 209.732 seconds** with the bundled
+  runtime and BLAS/OpenMP thread counts set to one.
+- Added bilingual development-check documentation and linked it from the
+  reproduction guide. Analytical tolerances are explicit. These numerical
+  checks do not establish independent hydraulic or real-world depth accuracy.
+- The published SWMM continuity failure remains unresolved and disclosed.
+  No release scores, reference reports, protocols or manifests were edited.
 
 ## Delivery
 
 The signed-in account has read access but no push permission to the upstream
-repository. Prepare reviewable commits locally; use a contribution fork/PR if
-available. Human maintainer acceptance is separate from local verification.
+repository. Contributions are committed on local `main`. Created the contribution
+fork `MagosAlcheDigitali/TIDE` for delivery. Human maintainer acceptance and a new
+packaged release are separate from local verification. The map changes are source
+changes; the existing downloaded release retains its original UI bundles.
