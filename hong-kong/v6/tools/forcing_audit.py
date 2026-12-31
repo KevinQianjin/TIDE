@@ -176,7 +176,7 @@ def main():
         parser.error("use distinct indices from the frozen local-case list")
     output = opt.output.resolve()
     if output == (ROOT / ".work").resolve() or not output.is_relative_to((ROOT / ".work").resolve()):
-        parser.error("output must be a new directory under hong-kong/.work")
+        parser.error("output must be a new directory under hong-kong/v6/.work")
     kernel = (ROOT / "native/city.c").read_text()
     if not re.search(r"^#define DW 2$", kernel, re.M) or not re.search(rf"^#define FIN {END}$", kernel, re.M):
         raise ValueError("Unsupported native clock; update and verify the audit assumptions")

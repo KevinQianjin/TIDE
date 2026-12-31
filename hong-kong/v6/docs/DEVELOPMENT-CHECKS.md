@@ -6,8 +6,8 @@ protocols, scores, manifests or independent-reference results.
 
 ## Analytical routing / 解析水量檢查
 
-Run from `hong-kong` with the checksum-verified release runtime and native DLL:
-在 `hong-kong` 使用已核對的發佈執行環境及原生函式庫：
+Run from `hong-kong/v6` with the checksum-verified release runtime and native DLL:
+在 `hong-kong/v6` 使用已核對的發佈執行環境及原生函式庫：
 
 ```powershell
 $env:OPENBLAS_NUM_THREADS = '1'

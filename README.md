@@ -17,7 +17,7 @@
 
 ## 香港實景版 V9
 
-![香港維港和中環的日夜地圖、雨水渠積水預測及供水定位](hong-kong/docs/hong-kong.gif)
+![香港維港和中環的日夜地圖、雨水渠積水預測及供水定位](hong-kong/v6/docs/hong-kong.gif)
 
 **同一個堵塞，測站失聯後還找得到嗎？** 先在 2D 地圖選取相隔幾區的管段，再切回 3D 觀察。雨水渠採用香港渠務署公開記錄中的 **135,248 段渠線**。供水網由道路和公開水務設施推算，有 61,743 條可選管段。
 
@@ -47,7 +47,7 @@ V9 在原有檢查完成後，把單井量測與同區水力訊號合併。**已
 
 使用支援 AppContainer 的 Windows 11 x64。用 `TIDE-V9-JUDGE.bat` 啟動獨立評委端，以 `VERIFY-V9.bat` 核對版本和 21 項測試。畫面沿用舊版，部分字樣可能仍顯示原版本。
 
-**[V9 使用及建置](hong-kong/v9/README.md)** · [驗證報告](hong-kong/v9/RESULTS.md) · [公開成績](hong-kong/v9/results/) · [地圖來源](hong-kong/docs/SOURCES.md)
+**[V9 使用及建置](hong-kong/v9/README.md)** · [驗證報告](hong-kong/v9/RESULTS.md) · [公開成績](hong-kong/v9/results/) · [地圖來源](hong-kong/v6/docs/SOURCES.md)
 
 ## 虛擬城市版
 
@@ -67,15 +67,18 @@ V9 在原有檢查完成後，把單井量測與同區水力訊號合併。**已
 
 | 入口 | 內容 |
 | --- | --- |
+| [`hong-kong/`](hong-kong/) | 香港版的下載、版本選擇和[資料來源](hong-kong/docs/SOURCES.md) |
 | [`hong-kong/v9/`](hong-kong/v9/) | 香港版目前的診斷、推演、測試和[從原始碼建置的步驟](hong-kong/v9/README.md) |
-| [`hong-kong/`](hong-kong/) | 保留 V6 基線、共用資料與[評委操作說明](hong-kong/docs/CHALLENGE.md)。這層的 `START.bat` 啟動 V6 |
+| [`hong-kong/v6/`](hong-kong/v6/) | V6 基線、共用資料、[評委指南](hong-kong/v6/docs/CHALLENGE.md)和[水力驗證](hong-kong/v6/docs/DEVELOPMENT-CHECKS.md) |
 | [`virtual-city/`](virtual-city/) | 獨立的 3D 城市、[前端](virtual-city/frontend/)、[實驗](virtual-city/experiments/)和[測試](virtual-city/tests/) |
+
+[開發指南與新舊路徑對照](CONTRIBUTING.md) · [檢查倉庫結構](tools/check_layout.py)
 
 <details>
 <summary><strong>舊版本與研究資料</strong></summary>
 
-- [香港版 V6](https://github.com/KevinQianjin/TIDE/releases/tag/hong-kong-v6.0.0) · [高雜訊評測](hong-kong/docs/V6.md) · [互動報告](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/v6-results.html) · [中文 PDF](hong-kong/docs/v6-evaluation-zh-HK.pdf)
-- [香港版 V5](https://github.com/KevinQianjin/TIDE/releases/tag/autonomous-2026.12) · [自主選模](hong-kong/docs/SELECTION.md) · [早期自適應模型](hong-kong/docs/ADAPTIVE.md)
+- [香港版 V6](https://github.com/KevinQianjin/TIDE/releases/tag/hong-kong-v6.0.0) · [高雜訊評測](hong-kong/v6/docs/V6.md) · [互動報告](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/v6-results.html) · [中文 PDF](hong-kong/v6/docs/v6-evaluation-zh-HK.pdf)
+- [香港版 V5](https://github.com/KevinQianjin/TIDE/releases/tag/autonomous-2026.12) · [自主選模](hong-kong/v6/docs/SELECTION.md) · [早期自適應模型](hong-kong/v6/docs/ADAPTIVE.md)
 - [雙版本發佈](https://github.com/KevinQianjin/TIDE/releases/tag/editions-2026.12) · [香港版 V1–V3 封存](https://github.com/KevinQianjin/TIDE/releases/tag/archive-hk-v1-v3)
 
 </details>
@@ -86,6 +89,6 @@ V9 在原有檢查完成後，把單井量測與同區水力訊號合併。**已
 
 ## 作者與來源
 
-由 [CHEN Qianjin](https://github.com/KevinQianjin) 開發。世界模型工作源自 [BLACK BOX / MTTWorldModel](https://github.com/RioluMeltan/MTTWorldModel)，介面採用 [Liquid Glass](https://github.com/bilalgursen/liquid-glass)。[MIT](LICENSE) 涵蓋 TIDE 的原創程式及文件。第三方程式、素材和政府資料各自保留權利，詳見[虛擬城市授權](virtual-city/licenses/README.md)及[香港版授權](hong-kong/licenses/README.md)。
+由 [CHEN Qianjin](https://github.com/KevinQianjin) 開發。世界模型工作源自 [BLACK BOX / MTTWorldModel](https://github.com/RioluMeltan/MTTWorldModel)，介面採用 [Liquid Glass](https://github.com/bilalgursen/liquid-glass)。[MIT](LICENSE) 涵蓋 TIDE 的原創程式及文件。第三方程式、素材和政府資料各自保留權利，詳見[虛擬城市授權](virtual-city/licenses/README.md)及[香港版授權](hong-kong/v6/licenses/README.md)。
 
 © The Government of the Hong Kong Special Administrative Region. Data from the Lands Department, Drainage Services Department, Water Supplies Department, Home Affairs Department and Hong Kong Observatory via [DATA.GOV.HK](https://data.gov.hk/en/terms-and-conditions), the [Common Spatial Data Infrastructure (CSDI) Portal](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) and departmental sites. The Government and the respective providers retain the intellectual property rights in their data. Processing, interpretation and simulation are by TIDE. No government endorsement is implied.

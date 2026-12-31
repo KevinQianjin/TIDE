@@ -17,7 +17,7 @@ Each edition runs independently in English or Traditional Chinese. Extract the e
 
 ## Hong Kong V9
 
-![Hong Kong by day and night, stormwater projections and leak localisation](hong-kong/docs/hong-kong.gif)
+![Hong Kong by day and night, stormwater projections and leak localisation](hong-kong/v6/docs/hong-kong.gif)
 
 **Can TIDE still find the same blockage when stations go silent?** Pick links in different districts in 2D, then switch to 3D to follow the investigation. The drainage network uses **135,248 links** from public records of the Hong Kong Drainage Services Department. The modelled supply network has 61,743 selectable links based on roads and public waterworks locations.
 
@@ -47,7 +47,7 @@ The set of detected links matched the answer in 1,264 cases. None also met the s
 
 Use Windows 11 x64 with AppContainer support. Open `TIDE-V9-JUDGE.bat` for an independent judge. Run `VERIFY-V9.bat` to identify the build and run 21 checks. Earlier version labels remain in parts of the interface.
 
-**[V9 setup and source build](hong-kong/v9/README.en.md)** · [Validation](hong-kong/v9/RESULTS.en.md) · [Public results](hong-kong/v9/results/) · [Data sources](hong-kong/docs/SOURCES.md)
+**[V9 setup and source build](hong-kong/v9/README.en.md)** · [Validation](hong-kong/v9/RESULTS.en.md) · [Public results](hong-kong/v9/results/) · [Data sources](hong-kong/v6/docs/SOURCES.md)
 
 ## Virtual City
 
@@ -67,15 +67,18 @@ Runs on Windows 10 or 11 x64. Use `START.bat` for Traditional Chinese.
 
 | Entry | What it contains |
 | --- | --- |
+| [`hong-kong/`](hong-kong/README.en.md) | Choose a version, download the Windows app or check [data sources](hong-kong/docs/SOURCES.md) |
 | [`hong-kong/v9/`](hong-kong/v9/) | The current Hong Kong observer, forecast code, tests and [source build instructions](hong-kong/v9/README.en.md) |
-| [`hong-kong/`](hong-kong/) | V6 baseline, shared data and [judge guide](hong-kong/docs/CHALLENGE.en.md). The `START.bat` in this folder launches V6 |
+| [`hong-kong/v6/`](hong-kong/v6/README.en.md) | V6 baseline, shared assets, [judge guide](hong-kong/v6/docs/CHALLENGE.en.md) and [hydraulic checks](hong-kong/v6/docs/DEVELOPMENT-CHECKS.md) |
 | [`virtual-city/`](virtual-city/) | Standalone 3D city, [front end](virtual-city/frontend/), [experiments](virtual-city/experiments/) and [tests](virtual-city/tests/) |
+
+[Contributing and path changes](CONTRIBUTING.md) · [Repository checks](tools/check_layout.py)
 
 <details>
 <summary><strong>Earlier releases and research</strong></summary>
 
-- [Hong Kong V6](https://github.com/KevinQianjin/TIDE/releases/tag/hong-kong-v6.0.0) · [High-noise evaluation](hong-kong/docs/V6.en.md) · [Interactive report](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/v6-results.html) · [English PDF](hong-kong/docs/v6-evaluation-en.pdf)
-- [Hong Kong V5](https://github.com/KevinQianjin/TIDE/releases/tag/autonomous-2026.12) · [Model selection](hong-kong/docs/SELECTION.en.md) · [Early adaptive model](hong-kong/docs/ADAPTIVE.md)
+- [Hong Kong V6](https://github.com/KevinQianjin/TIDE/releases/tag/hong-kong-v6.0.0) · [High-noise evaluation](hong-kong/v6/docs/V6.en.md) · [Interactive report](https://github.com/KevinQianjin/TIDE/releases/download/hong-kong-v6.0.0/v6-results.html) · [English PDF](hong-kong/v6/docs/v6-evaluation-en.pdf)
+- [Hong Kong V5](https://github.com/KevinQianjin/TIDE/releases/tag/autonomous-2026.12) · [Model selection](hong-kong/v6/docs/SELECTION.en.md) · [Early adaptive model](hong-kong/v6/docs/ADAPTIVE.md)
 - [Dual-edition release](https://github.com/KevinQianjin/TIDE/releases/tag/editions-2026.12) · [Hong Kong V1–V3 archive](https://github.com/KevinQianjin/TIDE/releases/tag/archive-hk-v1-v3)
 
 </details>
@@ -86,6 +89,6 @@ Hong Kong map and drainage geometry use public data. Water supply routes are mod
 
 ## Author and credits
 
-Developed by [CHEN Qianjin](https://github.com/KevinQianjin). The world model builds on [BLACK BOX / MTTWorldModel](https://github.com/RioluMeltan/MTTWorldModel). The interface uses [Liquid Glass](https://github.com/bilalgursen/liquid-glass). The [MIT licence](LICENSE) covers original TIDE code and documentation. Third-party code, artwork and data retain their own terms. See the [Virtual City notices](virtual-city/licenses/README.md) and [Hong Kong notices](hong-kong/licenses/README.md).
+Developed by [CHEN Qianjin](https://github.com/KevinQianjin). The world model builds on [BLACK BOX / MTTWorldModel](https://github.com/RioluMeltan/MTTWorldModel). The interface uses [Liquid Glass](https://github.com/bilalgursen/liquid-glass). The [MIT licence](LICENSE) covers original TIDE code and documentation. Third-party code, artwork and data retain their own terms. See the [Virtual City notices](virtual-city/licenses/README.md) and [Hong Kong notices](hong-kong/v6/licenses/README.md).
 
 © The Government of the Hong Kong Special Administrative Region. Data from the Lands Department, Drainage Services Department, Water Supplies Department, Home Affairs Department and Hong Kong Observatory via [DATA.GOV.HK](https://data.gov.hk/en/terms-and-conditions), the [Common Spatial Data Infrastructure (CSDI) Portal](https://portal.csdi.gov.hk/csdi-webpage/doc/TNC) and departmental sites. The Government and the respective providers retain the intellectual property rights in their data. Processing, interpretation and simulation are by TIDE. No government endorsement is implied.

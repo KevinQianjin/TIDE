@@ -4,9 +4,11 @@
 
 <p align="center"><a href="README.md">繁體中文</a> · <strong>English</strong></p>
 
+[Run an experiment](experiments/README.md) · [Browse reports](reports/README.md) · [Developer guide](docs/VALIDATION.md)
+
 <p align="center"><img src="docs/media/tide.gif" alt="The harbour at dusk, a district scan, a burst pipe, an overflowing drain and the street after clearance"></p>
 
-**[Download for Windows](https://github.com/KevinQianjin/TIDE/releases/download/editions-2026.12/TIDE-Virtual-City-Windows-x64.zip)** · [Quick start](#quick-start) · [Flood case study](#one-storm-two-outcomes) · [How it works](#how-the-model-chooses-its-next-check) · [Benchmarks](#benchmarks)
+**[Download for Windows](https://github.com/KevinQianjin/TIDE/releases/download/autonomous-2026.12/TIDE-Virtual-City-Windows-x64.zip)** · [Quick start](#quick-start) · [Flood case study](#one-storm-two-outcomes) · [How it works](#how-the-model-chooses-its-next-check) · [Benchmarks](#benchmarks)
 
 **If a crew clears D10 now, how deep will the water be on this street in 15 minutes?**
 
@@ -18,7 +20,7 @@ You place leaks or blockages on the map. The AI uses noisy measurements to decid
 
 ## Quick start
 
-Run commands from the `virtual-city` folder. [Compare both editions](https://github.com/KevinQianjin/TIDE/blob/main/README.en.md) · [Hong Kong edition](https://github.com/KevinQianjin/TIDE/blob/main/hong-kong/README.en.md)
+Run commands from the `virtual-city` folder. [Compare both editions](../README.en.md) · [Hong Kong edition](../hong-kong/README.en.md)
 
 1. Extract the whole ZIP on Windows 10 or 11 x64. Open the `virtual-city` folder and run **`START-EN.bat`**. The first launch unpacks Python and its dependencies locally. The application works offline.
 2. Leave the terminal open. Use Chrome or Edge with WebGL 2. If the browser does not open automatically, copy the local URL printed in the terminal.
@@ -177,7 +179,7 @@ Full verification located all faults in the [original 256 mild blockage cases](r
 
 - **Overflow** is scored for 12 inlets over four windows bounded by minutes 0, 5, 10, 15 and 30. At least 10 litres of spill at one inlet in one window counts as an event. A probability of 50% or more counts as a positive forecast.
 - **Rendering** used an RTX 5050 Laptop GPU, headless Chromium, a 1440 × 900 viewport and an adaptive drawing buffer. [Five scenes at the default browser clock](reports/rtx-scenes.json) each averaged 60 FPS. [A separate four-scene run with vsync disabled](reports/rtx-throughput.json) measured 34.81–45.55 FPS. The GIFs are edited and time-compressed.
-- **Reproduction** with `VERIFY.bat` runs Python tests and checks the original model report. `SERVICE.bat` replays the [supply and previous drainage benchmarks](reports/service.csv). See the [validation guide](docs/VALIDATION.md) to replay full verification. The [1,000 original board worlds](app/docs/RESULTS.md) are a separate benchmark.
+- **Reproduction** with `VERIFY.bat` runs Python tests and checks the original model report. `experiments\SERVICE.bat` replays the [supply and previous drainage benchmarks](reports/service.csv). See the [validation guide](docs/VALIDATION.md) to replay full verification. The [1,000 original board worlds](app/docs/RESULTS.md) are a separate benchmark.
 
 </details>
 
