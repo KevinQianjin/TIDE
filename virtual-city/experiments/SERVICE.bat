@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-call "%~dp0scripts\environment.cmd"
+call "%~dp0..\scripts\environment.cmd"
 if errorlevel 1 goto fail
 echo Comparing live policy workers across 128 pairs of hidden setups.
 "%BBPY%" -I -B -X utf8 experiments\service_boundary.py --workers 2

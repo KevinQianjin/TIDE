@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-call "%~dp0scripts\environment.cmd"
+call "%~dp0..\scripts\environment.cmd"
 if errorlevel 1 goto fail
 echo Replaying 2,304 multi-site trials with fixed public weather and sealed faults.
 "%BBPY%" -I -B -X utf8 experiments\map_cases.py --workers 3

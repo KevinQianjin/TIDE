@@ -9,7 +9,7 @@ not make the two engines' hydraulic or storage equations equivalent.
 
 ## Reproduce / 重現
 
-From `hong-kong`, using the bundled runtime and native DLLs:
+From `hong-kong/v6`, using the bundled runtime and native DLLs:
 
 ```powershell
 .\runtime\python\python.exe -I -B -X utf8 -u tools\constant_hydraulics.py --output .work/constant-controls

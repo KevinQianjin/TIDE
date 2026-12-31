@@ -1,0 +1,37 @@
+# Local use, private judge sessions and disposable browser profiles
+/.work/
+/.run/
+/records/
+/test-records/
+/.env*
+/.venv/
+/.pytest_cache/
+/.ruff_cache/
+__pycache__/
+*.py[cod]
+*.log
+*.tmp
+*.part
+*.zip
+*.zip.sha256
+*.pem
+TIDE-lock-*.json
+# Fetched from the pinned release on first launch
+/runtime/
+/data/city/
+/data/physics/
+/data/adaptive/drain-transfer.npz
+/data/HongKong.mbtiles
+/data/index.sqlite
+/web/atlas.bin
+/web/hk-scene.bin
+# Local reference materials
+/data/raw/TungShingLei*
+/web/figure3.png
+node_modules/
+
+# v6 hydraulic tensors restored from the verified portable distribution
+/data/autonomy/drain-witness.npz
+/data/autonomy/drain-test.npz
+# Historical reference used by VERIFY.bat
+!/reports/autonomy/v5-originals.zip

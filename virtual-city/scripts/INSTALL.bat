@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-call "%~dp0scripts\environment.cmd"
+call "%~dp0environment.cmd"
 if errorlevel 1 goto fail
 "%BBPY%" -I -B -X utf8 scripts\install_local.py
 if errorlevel 1 goto fail

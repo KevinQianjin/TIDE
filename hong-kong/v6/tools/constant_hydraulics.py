@@ -198,7 +198,7 @@ def main():
     opt = parser.parse_args()
     output = opt.output.resolve()
     if output == (ROOT / ".work").resolve() or not output.is_relative_to((ROOT / ".work").resolve()):
-        parser.error("output must be a new directory under hong-kong/.work")
+        parser.error("output must be a new directory under hong-kong/v6/.work")
     output.mkdir(parents=True, exist_ok=False)
     sources = [Path(__file__).resolve(), ROOT / "app/city_rain.py", ROOT / "native/city.c",
                NATIVE / "city.dll", NATIVE / "swmm5.dll", ROOT / "reports/city/wave-check.json"]

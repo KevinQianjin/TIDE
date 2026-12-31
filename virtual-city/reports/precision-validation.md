@@ -117,7 +117,7 @@
 
 ## 本機重現
 
-首次啟動 TIDE 後，在專案根目錄的 PowerShell 中執行以下指令。省略寫入選項會重算並比對已保存的結果。原有 SERVICE.bat 也會重播完整服務驗收。
+首次啟動 TIDE 後，在 `virtual-city` 目錄的 PowerShell 中執行以下指令。省略寫入選項會重算並比對已保存的結果。`experiments\SERVICE.bat` 也會重播完整服務驗收。
 
 ```powershell
 .\runtime\python\python.exe -I -B -X utf8 experiments\precision_fit.py --reference
@@ -126,7 +126,7 @@
 .\runtime\python\python.exe -I -B -X utf8 experiments\precision_stress.py
 .\runtime\python\python.exe -I -B -X utf8 experiments\precision_boundary.py
 .\runtime\python\python.exe -I -B -X utf8 -m pytest -p no:cacheprovider tests\test_precision.py tests\test_service.py tests\test_service_evidence.py
-.\SERVICE.bat
+.\experiments\SERVICE.bat
 ```
 
 本報告對應開發環境的模型評估。該環境當時有五項既有的介面及錄影存檔測試失敗。TIDE 發佈版本另行執行 [VERIFY.bat](../VERIFY.bat)。

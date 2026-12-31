@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-call "%~dp0scripts\environment.cmd"
+call "%~dp0..\scripts\environment.cmd"
 if errorlevel 1 goto fail
 cd /d "%BBROOT%\app"
 echo Rebuilding the original full 1000-world evaluation in temporary storage.

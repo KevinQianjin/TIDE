@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-call "%~dp0scripts\environment.cmd"
+call "%~dp0..\scripts\environment.cmd"
 if errorlevel 1 goto fail
 echo Running 18,612 simulated surveys. Keep this console open for a few minutes.
 "%BBPY%" -I -B -X utf8 experiments\district.py --workers 4
