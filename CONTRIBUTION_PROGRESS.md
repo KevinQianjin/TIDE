@@ -108,3 +108,28 @@ release was performed. The local checkout is clean after the delivery commit.
   reported no browser errors. The entry point exited successfully and cleaned up
   its server. A nonzero native command was separately verified to reject a check
   step and record its exit code. The hosted workflow remains unverified.
+
+## Packaging recovery and next validation avenue
+
+- Changed development ZIP publication to occur only after staging and read-back
+  verification. Failed writes and verification remove the staging file; existing
+  and concurrently created destinations are preserved. Windows uses same-volume
+  rename without requiring hard-link privileges.
+- Five targeted tests passed in 0.208 seconds, including write failure followed
+  by successful retry, interrupted verification and a concurrent output race.
+- The full updated suite passed all 93 tests in 152.888 seconds using the bundled
+  runtime with BLAS/OpenMP thread counts set to one.
+- The complete builder produced `.work/development/TIDE-HK-development-recovery.zip`
+  from commit `403b952`: 1,085 files, 512,647,770 bytes, SHA-256
+  `33c6b99b8317b4e0fc5922547672276cc244ea9d3b931744caed2ba4b013e13a`.
+  All payloads listed in the development manifest were read back and checked
+  before publication.
+- Exploratory next avenue: audit forcing equivalence before changing either
+  physics model. For the exported upstream junctions of `SWD1032220`, the native
+  discrete ramp integrates to 85.20111511512505 m³, the continuous unrounded ramp
+  to 85.15524085527247 m³, and the exported piecewise-linear forcing to
+  85.02871592563454 m³. Local calculations are in `.work/forcing-case-7.json`.
+  The exporter rounds ramp times and samples them by the minute; the native
+  kernel uses a two-second discrete ramp. This can confound cross-solver spill
+  comparisons. It does not explain or resolve SWMM's internal continuity failure.
+  Build a reproducible forcing audit before proposing a model or exporter change.
