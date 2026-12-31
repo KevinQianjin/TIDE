@@ -7,8 +7,9 @@
 Run PowerShell from the extracted `TIDE-HK-v6` directory on Windows 11 x64. Use a short writable path. Verify the original distribution first and keep a separate working copy for development. The commands below run locally.
 
 Additional [development checks](DEVELOPMENT-CHECKS.md) cover analytical routing
-budgets and bilingual map-help accessibility. They supplement the frozen release
-evidence and leave its scores unchanged. 額外開發檢查不會取代原有發佈驗證。
+budgets. Separate [development tools](DEVELOPMENT-TOOLS.md) cover simulation
+clocks, portable packages and the proposed bilingual map guide. They supplement
+the frozen release evidence and leave its scores unchanged. 額外開發檢查不會取代原有發佈驗證。
 
 ## 1 · 離線查驗 / Offline checks
 

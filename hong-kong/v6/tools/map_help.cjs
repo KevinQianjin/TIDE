@@ -49,10 +49,21 @@ async function main() {
         judge.setDefaultTimeout(60000)
         await judge.goto(await link.getAttribute('href'))
         await judge.locator('[data-ready=true]').first().waitFor({ state: 'attached' })
+        await display.locator('main.stage[data-state=paired]').waitFor()
+        assert.equal(await display.locator('.judge-link').count(), 0, 'Screenshots must not include an invitation link')
         for (const [role, page] of [['display', display], ['judge', judge]]) {
           for (const width of [1280, 390, 320]) {
             await page.setViewportSize({ width, height: width === 320 ? 568 : 800 })
+            assert.equal(await page.locator('.map-tools [data-test=map-help],.map-buttons [data-test=map-help]').count(), 0, 'No permanent map-help toolbar button')
+            const about = page.getByRole('button', { name: en ? 'Data and limitations' : '資料與限制', exact: true })
+            if (role === 'judge') {
+              await about.focus()
+              await page.keyboard.press('Enter')
+              await page.getByRole('dialog', { name: en ? 'Data and limitations' : '資料與限制', exact: true }).waitFor()
+            }
             const button = page.locator('[data-test=map-help]')
+            await button.scrollIntoViewIfNeeded()
+            await page.screenshot({ path: path.join(root, `.work/map-help-entry-${en ? 'en' : 'zh'}-${role}-${width}.png`) })
             await button.focus()
             await page.keyboard.press('Enter')
             const dialog = page.getByRole('dialog', { name: en ? 'Map controls' : '地圖操作', exact: true })
@@ -65,6 +76,13 @@ async function main() {
             })
             assert(bounds.fits && !bounds.horizontalOverflow, JSON.stringify({ role, width, bounds }))
             await page.screenshot({ path: path.join(root, `.work/map-help-${en ? 'en' : 'zh'}-${role}-${width}.png`) })
+            const lastInstruction = dialog.locator('dd').last()
+            await lastInstruction.scrollIntoViewIfNeeded()
+            assert(await lastInstruction.evaluate(d => {
+              const text = d.getBoundingClientRect()
+              const modal = d.closest('dialog').getBoundingClientRect()
+              return text.top >= modal.top && text.bottom <= modal.bottom
+            }), 'The final instruction is reachable without closing the dialog')
             await page.keyboard.press('Escape')
             await dialog.waitFor({ state: 'detached' })
             assert(await button.evaluate(b => b === document.activeElement), 'Escape restores focus')
@@ -72,6 +90,11 @@ async function main() {
             await dialog.getByRole('button', { name: en ? 'Close' : '關閉', exact: true }).click()
             await dialog.waitFor({ state: 'detached' })
             assert(await button.evaluate(b => b === document.activeElement), 'Close restores focus')
+            if (role === 'judge') {
+              await page.keyboard.press('Escape')
+              await page.getByRole('dialog', { name: en ? 'Data and limitations' : '資料與限制', exact: true }).waitFor({ state: 'detached' })
+              assert(await about.evaluate(b => b === document.activeElement), 'Parent dialog restores focus')
+            }
             const toggle = page.locator('[data-test=depth-mode]')
             await toggle.waitFor()
             const before = await toggle.getAttribute('data-view')

@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef, useMemo } from 'react'
+import { MapHelp } from './mapGuide'
 import {
   Sheet,
   IconButton,
@@ -1077,10 +1078,11 @@ function Pipe({ s, a }) {
   )
 }
 function About({ s }) {
-  const { L } = s
+  const { L, en } = s
   return (
     <>
       <h3>{L('全港 18 區 · 同一張地圖', 'Hong Kong · all 18 districts')}</h3>
+      <MapHelp en={en} />
       <p className="dialog-tip">
         {L(
           '全港同輪推演和診斷。可在已有管段上標記最多 96 個異常點，每段限一點。地名和座標只供定位。',

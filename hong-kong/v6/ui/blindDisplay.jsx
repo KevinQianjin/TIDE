@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef, useMemo } from 'react'
 import { Pace } from './sixDesk'
 import qr from 'qrcode-generator'
 import { CityWorkspace } from './city'
+import { MapHelp } from './mapGuide'
 import {
   ArrowRight,
   ArrowUpRight,
@@ -776,6 +777,7 @@ export function Display({ info, ui }) {
             </>
           )}
           {shown && <Files s={s} en={en} />}
+          <MapHelp en={en} />
           {!terminal && state !== 'waiting' && (
             <>
               <Evidence s={view} {...{ en, data, go }} waterSlot={water ? waterSlot : null} />

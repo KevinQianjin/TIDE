@@ -65,6 +65,13 @@ Links and directory junctions encountered in the checked file tree are rejected.
 Development verification checks file consistency and coverage, not release
 authenticity, frozen benchmark reproduction or physical accuracy.
 
+## Map guide proposal / 地圖操作提案
+
+The proposed [map guide](MAP-GUIDE-REVIEW.md) lives in existing content surfaces:
+the display instruction panel and the judge's Data and limitations dialog.
+It leaves the direct 2D/3D toolbar toggle intact. Its browser regression checks
+keyboard access, nested-dialog focus restoration and narrow-screen scrolling.
+
 ## Local Windows entry point / 本機 Windows 檢查
 
 ```powershell

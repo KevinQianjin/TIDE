@@ -248,6 +248,7 @@ export function Sheet({ close, label, children, wide, aria }) {
       className={wide ? 'wide' : ''}
       onCancel={(e) => {
         e.preventDefault()
+        e.stopPropagation()
         close()
       }}
       onClick={(e) => {
