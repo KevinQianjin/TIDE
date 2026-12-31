@@ -1,0 +1,2773 @@
+{
+  "cohortOverlap": 0,
+  "definition": "Post-opening, one observation per complete paired world. Intervals are descriptive. Partial coverage leaves strict exact false even for a matching set. Sites-4 includes all 4+. Protected ideal retains the prefix, assumes perfect selection and confirmation on the paid suffix, and permits only components with a responding station. No simulated extra actions.",
+  "groups": {
+    "all": {
+      "estimates": {
+        "dark": {
+          "denominator": 9138,
+          "numerator": 6040,
+          "pairedWorld95": [
+            0.6427835,
+            0.679321
+          ],
+          "ratio": 0.6609761
+        },
+        "linkedRecovery": {
+          "denominator": 3098,
+          "numerator": 782,
+          "pairedWorld95": [
+            0.2367764,
+            0.2683412
+          ],
+          "ratio": 0.2524209
+        },
+        "matched": {
+          "denominator": 3456,
+          "numerator": 1264,
+          "pairedWorld95": [
+            0.349537,
+            0.3818359
+          ],
+          "ratio": 0.3657407
+        },
+        "matchedWithFaults": {
+          "denominator": 3024,
+          "numerator": 832,
+          "pairedWorld95": [
+            0.2592028,
+            0.2910419
+          ],
+          "ratio": 0.2751323
+        },
+        "mobile": {
+          "denominator": 3456,
+          "numerator": 20877,
+          "pairedWorld95": [
+            5.7738354,
+            6.2960069
+          ],
+          "ratio": 6.0407986
+        },
+        "overall": {
+          "denominator": 15984,
+          "numerator": 7627,
+          "pairedWorld95": [
+            0.4611009,
+            0.4935283
+          ],
+          "ratio": 0.4771647
+        },
+        "silent": {
+          "denominator": 9138,
+          "numerator": 782,
+          "pairedWorld95": [
+            0.0784386,
+            0.0926691
+          ],
+          "ratio": 0.0855767
+        },
+        "silentInTop5": {
+          "denominator": 8356,
+          "numerator": 6,
+          "pairedWorld95": [
+            0.0002365,
+            0.0013326
+          ],
+          "ratio": 0.000718
+        },
+        "strict": {
+          "denominator": 3456,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 3456,
+          "numerator": 38251,
+          "pairedWorld95": [
+            10.7650463,
+            11.357241
+          ],
+          "ratio": 11.0679977
+        },
+        "weak": {
+          "denominator": 1368,
+          "numerator": 6,
+          "pairedWorld95": [
+            0.0014164,
+            0.0082028
+          ],
+          "ratio": 0.004386
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 3456,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 6040,
+        "direct": 6845,
+        "directMissed": 1,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 3024,
+        "faultMatch": 832,
+        "hits": 7627,
+        "inTop5": 6,
+        "linked": 3098,
+        "linkedUnconfirmedNoSuffix": 109,
+        "linkedWithNoVisits": 92,
+        "match": 1264,
+        "missing": 9138,
+        "mobile": 20877,
+        "paidMobileIdeal": 2976,
+        "prefixFound": 732,
+        "protectedIdeal": 2963,
+        "recovered": 782,
+        "reserved": 3691,
+        "responding": 6846,
+        "suffix": 17186,
+        "total": 15984,
+        "unconfirmed": 8356,
+        "visits": 38251,
+        "weak": 1368,
+        "weakFound": 6
+      }
+    },
+    "available-1": {
+      "estimates": {
+        "dark": {
+          "denominator": 1757,
+          "numerator": 1522,
+          "pairedWorld95": [
+            0.8436334,
+            0.8881544
+          ],
+          "ratio": 0.8662493
+        },
+        "linkedRecovery": {
+          "denominator": 235,
+          "numerator": 14,
+          "pairedWorld95": [
+            0.0321339,
+            0.0900296
+          ],
+          "ratio": 0.0595745
+        },
+        "matched": {
+          "denominator": 384,
+          "numerator": 49,
+          "pairedWorld95": [
+            0.0963542,
+            0.1614583
+          ],
+          "ratio": 0.1276042
+        },
+        "matchedWithFaults": {
+          "denominator": 336,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0092025
+          ],
+          "ratio": 0.0029762
+        },
+        "mobile": {
+          "denominator": 384,
+          "numerator": 840,
+          "pairedWorld95": [
+            1.8541667,
+            2.5546875
+          ],
+          "ratio": 2.1875
+        },
+        "overall": {
+          "denominator": 1776,
+          "numerator": 33,
+          "pairedWorld95": [
+            0.0126199,
+            0.0251819
+          ],
+          "ratio": 0.0185811
+        },
+        "silent": {
+          "denominator": 1757,
+          "numerator": 14,
+          "pairedWorld95": [
+            0.0041558,
+            0.0122772
+          ],
+          "ratio": 0.0079681
+        },
+        "silentInTop5": {
+          "denominator": 1743,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0018491
+          ],
+          "ratio": 0.0005737
+        },
+        "strict": {
+          "denominator": 384,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 384,
+          "numerator": 1754,
+          "pairedWorld95": [
+            4.2275391,
+            4.9479167
+          ],
+          "ratio": 4.5677083
+        },
+        "weak": {
+          "denominator": 248,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 384,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 1522,
+        "direct": 19,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 336,
+        "faultMatch": 1,
+        "hits": 33,
+        "inTop5": 1,
+        "linked": 235,
+        "linkedUnconfirmedNoSuffix": 46,
+        "linkedWithNoVisits": 35,
+        "match": 49,
+        "missing": 1757,
+        "mobile": 840,
+        "paidMobileIdeal": 178,
+        "prefixFound": 12,
+        "protectedIdeal": 174,
+        "recovered": 14,
+        "reserved": 74,
+        "responding": 19,
+        "suffix": 766,
+        "total": 1776,
+        "unconfirmed": 1743,
+        "visits": 1754,
+        "weak": 248,
+        "weakFound": 0
+      }
+    },
+    "available-10": {
+      "estimates": {
+        "dark": {
+          "denominator": 1591,
+          "numerator": 1008,
+          "pairedWorld95": [
+            0.5862824,
+            0.6800535
+          ],
+          "ratio": 0.6335638
+        },
+        "linkedRecovery": {
+          "denominator": 583,
+          "numerator": 118,
+          "pairedWorld95": [
+            0.1702613,
+            0.236011
+          ],
+          "ratio": 0.2024014
+        },
+        "matched": {
+          "denominator": 384,
+          "numerator": 58,
+          "pairedWorld95": [
+            0.1171875,
+            0.1848958
+          ],
+          "ratio": 0.1510417
+        },
+        "matchedWithFaults": {
+          "denominator": 336,
+          "numerator": 10,
+          "pairedWorld95": [
+            0.0123457,
+            0.0494186
+          ],
+          "ratio": 0.0297619
+        },
+        "mobile": {
+          "denominator": 384,
+          "numerator": 3311,
+          "pairedWorld95": [
+            7.7552083,
+            9.5416667
+          ],
+          "ratio": 8.6223958
+        },
+        "overall": {
+          "denominator": 1776,
+          "numerator": 303,
+          "pairedWorld95": [
+            0.1520891,
+            0.1894941
+          ],
+          "ratio": 0.1706081
+        },
+        "silent": {
+          "denominator": 1591,
+          "numerator": 118,
+          "pairedWorld95": [
+            0.0599211,
+            0.0895396
+          ],
+          "ratio": 0.0741672
+        },
+        "silentInTop5": {
+          "denominator": 1473,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "strict": {
+          "denominator": 384,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 384,
+          "numerator": 4278,
+          "pairedWorld95": [
+            10.2770182,
+            12.0572917
+          ],
+          "ratio": 11.140625
+        },
+        "weak": {
+          "denominator": 245,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 384,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 1008,
+        "direct": 185,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 336,
+        "faultMatch": 10,
+        "hits": 303,
+        "inTop5": 0,
+        "linked": 583,
+        "linkedUnconfirmedNoSuffix": 7,
+        "linkedWithNoVisits": 7,
+        "match": 58,
+        "missing": 1591,
+        "mobile": 3311,
+        "paidMobileIdeal": 576,
+        "prefixFound": 103,
+        "protectedIdeal": 576,
+        "recovered": 118,
+        "reserved": 441,
+        "responding": 185,
+        "suffix": 2870,
+        "total": 1776,
+        "unconfirmed": 1473,
+        "visits": 4278,
+        "weak": 245,
+        "weakFound": 0
+      }
+    },
+    "available-20": {
+      "estimates": {
+        "dark": {
+          "denominator": 1416,
+          "numerator": 829,
+          "pairedWorld95": [
+            0.5296953,
+            0.6394148
+          ],
+          "ratio": 0.585452
+        },
+        "linkedRecovery": {
+          "denominator": 587,
+          "numerator": 148,
+          "pairedWorld95": [
+            0.2202322,
+            0.2839114
+          ],
+          "ratio": 0.2521295
+        },
+        "matched": {
+          "denominator": 384,
+          "numerator": 66,
+          "pairedWorld95": [
+            0.1354167,
+            0.2099609
+          ],
+          "ratio": 0.171875
+        },
+        "matchedWithFaults": {
+          "denominator": 336,
+          "numerator": 18,
+          "pairedWorld95": [
+            0.0308407,
+            0.0798817
+          ],
+          "ratio": 0.0535714
+        },
+        "mobile": {
+          "denominator": 384,
+          "numerator": 3744,
+          "pairedWorld95": [
+            8.8040365,
+            10.734375
+          ],
+          "ratio": 9.75
+        },
+        "overall": {
+          "denominator": 1776,
+          "numerator": 508,
+          "pairedWorld95": [
+            0.2636263,
+            0.3080222
+          ],
+          "ratio": 0.286036
+        },
+        "silent": {
+          "denominator": 1416,
+          "numerator": 148,
+          "pairedWorld95": [
+            0.0854225,
+            0.1239293
+          ],
+          "ratio": 0.1045198
+        },
+        "silentInTop5": {
+          "denominator": 1268,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "strict": {
+          "denominator": 384,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 384,
+          "numerator": 4932,
+          "pairedWorld95": [
+            11.8837891,
+            13.8636068
+          ],
+          "ratio": 12.84375
+        },
+        "weak": {
+          "denominator": 214,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.015277
+          ],
+          "ratio": 0.0046729
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 384,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 829,
+        "direct": 360,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 336,
+        "faultMatch": 18,
+        "hits": 508,
+        "inTop5": 0,
+        "linked": 587,
+        "linkedUnconfirmedNoSuffix": 8,
+        "linkedWithNoVisits": 8,
+        "match": 66,
+        "missing": 1416,
+        "mobile": 3744,
+        "paidMobileIdeal": 578,
+        "prefixFound": 134,
+        "protectedIdeal": 575,
+        "recovered": 148,
+        "reserved": 605,
+        "responding": 360,
+        "suffix": 3139,
+        "total": 1776,
+        "unconfirmed": 1268,
+        "visits": 4932,
+        "weak": 214,
+        "weakFound": 1
+      }
+    },
+    "available-37": {
+      "estimates": {
+        "dark": {
+          "denominator": 1141,
+          "numerator": 649,
+          "pairedWorld95": [
+            0.5119023,
+            0.6239298
+          ],
+          "ratio": 0.5687993
+        },
+        "linkedRecovery": {
+          "denominator": 492,
+          "numerator": 148,
+          "pairedWorld95": [
+            0.2591876,
+            0.3438595
+          ],
+          "ratio": 0.300813
+        },
+        "matched": {
+          "denominator": 384,
+          "numerator": 83,
+          "pairedWorld95": [
+            0.1744792,
+            0.2578125
+          ],
+          "ratio": 0.2161458
+        },
+        "matchedWithFaults": {
+          "denominator": 336,
+          "numerator": 35,
+          "pairedWorld95": [
+            0.0722674,
+            0.1380368
+          ],
+          "ratio": 0.1041667
+        },
+        "mobile": {
+          "denominator": 384,
+          "numerator": 3769,
+          "pairedWorld95": [
+            8.8385417,
+            10.7861328
+          ],
+          "ratio": 9.8151042
+        },
+        "overall": {
+          "denominator": 1776,
+          "numerator": 783,
+          "pairedWorld95": [
+            0.4134202,
+            0.4684852
+          ],
+          "ratio": 0.4408784
+        },
+        "silent": {
+          "denominator": 1141,
+          "numerator": 148,
+          "pairedWorld95": [
+            0.105085,
+            0.1568564
+          ],
+          "ratio": 0.1297108
+        },
+        "silentInTop5": {
+          "denominator": 993,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0032358
+          ],
+          "ratio": 0.001007
+        },
+        "strict": {
+          "denominator": 384,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 384,
+          "numerator": 5362,
+          "pairedWorld95": [
+            12.9550781,
+            14.9876302
+          ],
+          "ratio": 13.9635417
+        },
+        "weak": {
+          "denominator": 173,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0190629
+          ],
+          "ratio": 0.0057803
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 384,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 649,
+        "direct": 635,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 336,
+        "faultMatch": 35,
+        "hits": 783,
+        "inTop5": 1,
+        "linked": 492,
+        "linkedUnconfirmedNoSuffix": 10,
+        "linkedWithNoVisits": 10,
+        "match": 83,
+        "missing": 1141,
+        "mobile": 3769,
+        "paidMobileIdeal": 482,
+        "prefixFound": 141,
+        "protectedIdeal": 482,
+        "recovered": 148,
+        "reserved": 721,
+        "responding": 635,
+        "suffix": 3048,
+        "total": 1776,
+        "unconfirmed": 993,
+        "visits": 5362,
+        "weak": 173,
+        "weakFound": 1
+      }
+    },
+    "available-5": {
+      "estimates": {
+        "dark": {
+          "denominator": 1691,
+          "numerator": 1218,
+          "pairedWorld95": [
+            0.6808526,
+            0.7586533
+          ],
+          "ratio": 0.7202839
+        },
+        "linkedRecovery": {
+          "denominator": 473,
+          "numerator": 68,
+          "pairedWorld95": [
+            0.1128515,
+            0.1766669
+          ],
+          "ratio": 0.1437632
+        },
+        "matched": {
+          "denominator": 384,
+          "numerator": 56,
+          "pairedWorld95": [
+            0.1119792,
+            0.1822917
+          ],
+          "ratio": 0.1458333
+        },
+        "matchedWithFaults": {
+          "denominator": 336,
+          "numerator": 8,
+          "pairedWorld95": [
+            0.0089286,
+            0.0414201
+          ],
+          "ratio": 0.0238095
+        },
+        "mobile": {
+          "denominator": 384,
+          "numerator": 2335,
+          "pairedWorld95": [
+            5.4453125,
+            6.7526042
+          ],
+          "ratio": 6.0807292
+        },
+        "overall": {
+          "denominator": 1776,
+          "numerator": 153,
+          "pairedWorld95": [
+            0.0727638,
+            0.1000151
+          ],
+          "ratio": 0.0861486
+        },
+        "silent": {
+          "denominator": 1691,
+          "numerator": 68,
+          "pairedWorld95": [
+            0.0298029,
+            0.051603
+          ],
+          "ratio": 0.0402129
+        },
+        "silentInTop5": {
+          "denominator": 1623,
+          "numerator": 2,
+          "pairedWorld95": [
+            0.0,
+            0.0031888
+          ],
+          "ratio": 0.0012323
+        },
+        "strict": {
+          "denominator": 384,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 384,
+          "numerator": 3247,
+          "pairedWorld95": [
+            7.8108724,
+            9.1266276
+          ],
+          "ratio": 8.4557292
+        },
+        "weak": {
+          "denominator": 256,
+          "numerator": 3,
+          "pairedWorld95": [
+            0.0,
+            0.0267176
+          ],
+          "ratio": 0.0117188
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 384,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 1218,
+        "direct": 85,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 336,
+        "faultMatch": 8,
+        "hits": 153,
+        "inTop5": 2,
+        "linked": 473,
+        "linkedUnconfirmedNoSuffix": 4,
+        "linkedWithNoVisits": 2,
+        "match": 56,
+        "missing": 1691,
+        "mobile": 2335,
+        "paidMobileIdeal": 467,
+        "prefixFound": 65,
+        "protectedIdeal": 464,
+        "recovered": 68,
+        "reserved": 257,
+        "responding": 85,
+        "suffix": 2078,
+        "total": 1776,
+        "unconfirmed": 1623,
+        "visits": 3247,
+        "weak": 256,
+        "weakFound": 3
+      }
+    },
+    "available-50": {
+      "estimates": {
+        "dark": {
+          "denominator": 886,
+          "numerator": 482,
+          "pairedWorld95": [
+            0.4859914,
+            0.601504
+          ],
+          "ratio": 0.5440181
+        },
+        "linkedRecovery": {
+          "denominator": 404,
+          "numerator": 144,
+          "pairedWorld95": [
+            0.3084523,
+            0.4062895
+          ],
+          "ratio": 0.3564356
+        },
+        "matched": {
+          "denominator": 384,
+          "numerator": 107,
+          "pairedWorld95": [
+            0.234375,
+            0.3255208
+          ],
+          "ratio": 0.2786458
+        },
+        "matchedWithFaults": {
+          "denominator": 336,
+          "numerator": 59,
+          "pairedWorld95": [
+            0.1354079,
+            0.2160494
+          ],
+          "ratio": 0.1755952
+        },
+        "mobile": {
+          "denominator": 384,
+          "numerator": 3333,
+          "pairedWorld95": [
+            7.8203125,
+            9.4765625
+          ],
+          "ratio": 8.6796875
+        },
+        "overall": {
+          "denominator": 1776,
+          "numerator": 1033,
+          "pairedWorld95": [
+            0.5549975,
+            0.6076092
+          ],
+          "ratio": 0.5816441
+        },
+        "silent": {
+          "denominator": 886,
+          "numerator": 144,
+          "pairedWorld95": [
+            0.1318252,
+            0.1945257
+          ],
+          "ratio": 0.1625282
+        },
+        "silentInTop5": {
+          "denominator": 742,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0044486
+          ],
+          "ratio": 0.0013477
+        },
+        "strict": {
+          "denominator": 384,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 384,
+          "numerator": 5354,
+          "pairedWorld95": [
+            12.9332682,
+            14.8880208
+          ],
+          "ratio": 13.9427083
+        },
+        "weak": {
+          "denominator": 136,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0245902
+          ],
+          "ratio": 0.0073529
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 384,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 482,
+        "direct": 889,
+        "directMissed": 1,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 336,
+        "faultMatch": 59,
+        "hits": 1033,
+        "inTop5": 1,
+        "linked": 404,
+        "linkedUnconfirmedNoSuffix": 10,
+        "linkedWithNoVisits": 10,
+        "match": 107,
+        "missing": 886,
+        "mobile": 3333,
+        "paidMobileIdeal": 392,
+        "prefixFound": 141,
+        "protectedIdeal": 392,
+        "recovered": 144,
+        "reserved": 593,
+        "responding": 890,
+        "suffix": 2740,
+        "total": 1776,
+        "unconfirmed": 742,
+        "visits": 5354,
+        "weak": 136,
+        "weakFound": 1
+      }
+    },
+    "available-75": {
+      "estimates": {
+        "dark": {
+          "denominator": 459,
+          "numerator": 246,
+          "pairedWorld95": [
+            0.4651252,
+            0.6072671
+          ],
+          "ratio": 0.5359477
+        },
+        "linkedRecovery": {
+          "denominator": 213,
+          "numerator": 82,
+          "pairedWorld95": [
+            0.3242472,
+            0.448757
+          ],
+          "ratio": 0.3849765
+        },
+        "matched": {
+          "denominator": 384,
+          "numerator": 187,
+          "pairedWorld95": [
+            0.4375,
+            0.5390625
+          ],
+          "ratio": 0.4869792
+        },
+        "matchedWithFaults": {
+          "denominator": 336,
+          "numerator": 139,
+          "pairedWorld95": [
+            0.3608267,
+            0.4660012
+          ],
+          "ratio": 0.4136905
+        },
+        "mobile": {
+          "denominator": 384,
+          "numerator": 2310,
+          "pairedWorld95": [
+            5.4098307,
+            6.6197917
+          ],
+          "ratio": 6.015625
+        },
+        "overall": {
+          "denominator": 1776,
+          "numerator": 1399,
+          "pairedWorld95": [
+            0.7665325,
+            0.8084992
+          ],
+          "ratio": 0.7877252
+        },
+        "silent": {
+          "denominator": 459,
+          "numerator": 82,
+          "pairedWorld95": [
+            0.1396862,
+            0.2193631
+          ],
+          "ratio": 0.1786492
+        },
+        "silentInTop5": {
+          "denominator": 377,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0087719
+          ],
+          "ratio": 0.0026525
+        },
+        "strict": {
+          "denominator": 384,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 384,
+          "numerator": 5096,
+          "pairedWorld95": [
+            12.4557292,
+            14.1031901
+          ],
+          "ratio": 13.2708333
+        },
+        "weak": {
+          "denominator": 65,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 384,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 246,
+        "direct": 1317,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 336,
+        "faultMatch": 139,
+        "hits": 1399,
+        "inTop5": 1,
+        "linked": 213,
+        "linkedUnconfirmedNoSuffix": 11,
+        "linkedWithNoVisits": 11,
+        "match": 187,
+        "missing": 459,
+        "mobile": 2310,
+        "paidMobileIdeal": 202,
+        "prefixFound": 78,
+        "protectedIdeal": 202,
+        "recovered": 82,
+        "reserved": 539,
+        "responding": 1317,
+        "suffix": 1771,
+        "total": 1776,
+        "unconfirmed": 377,
+        "visits": 5096,
+        "weak": 65,
+        "weakFound": 0
+      }
+    },
+    "available-90": {
+      "estimates": {
+        "dark": {
+          "denominator": 175,
+          "numerator": 74,
+          "pairedWorld95": [
+            0.3351955,
+            0.5116633
+          ],
+          "ratio": 0.4228571
+        },
+        "linkedRecovery": {
+          "denominator": 101,
+          "numerator": 55,
+          "pairedWorld95": [
+            0.4519231,
+            0.6412347
+          ],
+          "ratio": 0.5445545
+        },
+        "matched": {
+          "denominator": 384,
+          "numerator": 290,
+          "pairedWorld95": [
+            0.7109375,
+            0.796875
+          ],
+          "ratio": 0.7552083
+        },
+        "matchedWithFaults": {
+          "denominator": 336,
+          "numerator": 242,
+          "pairedWorld95": [
+            0.6696631,
+            0.7665706
+          ],
+          "ratio": 0.7202381
+        },
+        "mobile": {
+          "denominator": 384,
+          "numerator": 1118,
+          "pairedWorld95": [
+            2.5703125,
+            3.2750651
+          ],
+          "ratio": 2.9114583
+        },
+        "overall": {
+          "denominator": 1776,
+          "numerator": 1656,
+          "pairedWorld95": [
+            0.9199326,
+            0.9444444
+          ],
+          "ratio": 0.9324324
+        },
+        "silent": {
+          "denominator": 175,
+          "numerator": 55,
+          "pairedWorld95": [
+            0.2440088,
+            0.3877367
+          ],
+          "ratio": 0.3142857
+        },
+        "silentInTop5": {
+          "denominator": 120,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "strict": {
+          "denominator": 384,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 384,
+          "numerator": 4453,
+          "pairedWorld95": [
+            10.7796224,
+            12.4114583
+          ],
+          "ratio": 11.5963542
+        },
+        "weak": {
+          "denominator": 26,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 384,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 74,
+        "direct": 1601,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 336,
+        "faultMatch": 242,
+        "hits": 1656,
+        "inTop5": 0,
+        "linked": 101,
+        "linkedUnconfirmedNoSuffix": 8,
+        "linkedWithNoVisits": 5,
+        "match": 290,
+        "missing": 175,
+        "mobile": 1118,
+        "paidMobileIdeal": 95,
+        "prefixFound": 53,
+        "protectedIdeal": 93,
+        "recovered": 55,
+        "reserved": 412,
+        "responding": 1601,
+        "suffix": 706,
+        "total": 1776,
+        "unconfirmed": 120,
+        "visits": 4453,
+        "weak": 26,
+        "weakFound": 0
+      }
+    },
+    "available-99": {
+      "estimates": {
+        "dark": {
+          "denominator": 22,
+          "numerator": 12,
+          "pairedWorld95": [
+            0.3188636,
+            0.75
+          ],
+          "ratio": 0.5454545
+        },
+        "linkedRecovery": {
+          "denominator": 10,
+          "numerator": 5,
+          "pairedWorld95": [
+            0.1875,
+            0.8181818
+          ],
+          "ratio": 0.5
+        },
+        "matched": {
+          "denominator": 384,
+          "numerator": 368,
+          "pairedWorld95": [
+            0.9375,
+            0.9765625
+          ],
+          "ratio": 0.9583333
+        },
+        "matchedWithFaults": {
+          "denominator": 336,
+          "numerator": 320,
+          "pairedWorld95": [
+            0.9279539,
+            0.9735294
+          ],
+          "ratio": 0.952381
+        },
+        "mobile": {
+          "denominator": 384,
+          "numerator": 117,
+          "pairedWorld95": [
+            0.2395833,
+            0.375
+          ],
+          "ratio": 0.3046875
+        },
+        "overall": {
+          "denominator": 1776,
+          "numerator": 1759,
+          "pairedWorld95": [
+            0.9855671,
+            0.9947583
+          ],
+          "ratio": 0.9904279
+        },
+        "silent": {
+          "denominator": 22,
+          "numerator": 5,
+          "pairedWorld95": [
+            0.0625,
+            0.4230769
+          ],
+          "ratio": 0.2272727
+        },
+        "silentInTop5": {
+          "denominator": 17,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "strict": {
+          "denominator": 384,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 384,
+          "numerator": 3775,
+          "pairedWorld95": [
+            9.0755208,
+            10.5996094
+          ],
+          "ratio": 9.8307292
+        },
+        "weak": {
+          "denominator": 5,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 384,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 12,
+        "direct": 1754,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 336,
+        "faultMatch": 320,
+        "hits": 1759,
+        "inTop5": 0,
+        "linked": 10,
+        "linkedUnconfirmedNoSuffix": 5,
+        "linkedWithNoVisits": 4,
+        "match": 368,
+        "missing": 22,
+        "mobile": 117,
+        "paidMobileIdeal": 6,
+        "prefixFound": 5,
+        "protectedIdeal": 5,
+        "recovered": 5,
+        "reserved": 49,
+        "responding": 1754,
+        "suffix": 68,
+        "total": 1776,
+        "unconfirmed": 17,
+        "visits": 3775,
+        "weak": 5,
+        "weakFound": 0
+      }
+    },
+    "cluster": {
+      "estimates": {
+        "dark": {
+          "denominator": 4589,
+          "numerator": 4478,
+          "pairedWorld95": [
+            0.9713724,
+            0.9802132
+          ],
+          "ratio": 0.9758117
+        },
+        "linkedRecovery": {
+          "denominator": 111,
+          "numerator": 25,
+          "pairedWorld95": [
+            0.1497079,
+            0.302161
+          ],
+          "ratio": 0.2252252
+        },
+        "matched": {
+          "denominator": 1728,
+          "numerator": 580,
+          "pairedWorld95": [
+            0.3125,
+            0.3576389
+          ],
+          "ratio": 0.3356481
+        },
+        "matchedWithFaults": {
+          "denominator": 1512,
+          "numerator": 364,
+          "pairedWorld95": [
+            0.2185447,
+            0.2627399
+          ],
+          "ratio": 0.2407407
+        },
+        "mobile": {
+          "denominator": 1728,
+          "numerator": 782,
+          "pairedWorld95": [
+            0.3993056,
+            0.5101997
+          ],
+          "ratio": 0.4525463
+        },
+        "overall": {
+          "denominator": 7992,
+          "numerator": 3428,
+          "pairedWorld95": [
+            0.4061047,
+            0.4514433
+          ],
+          "ratio": 0.4289289
+        },
+        "silent": {
+          "denominator": 4589,
+          "numerator": 25,
+          "pairedWorld95": [
+            0.0034343,
+            0.0075767
+          ],
+          "ratio": 0.0054478
+        },
+        "silentInTop5": {
+          "denominator": 4564,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0006799
+          ],
+          "ratio": 0.0002191
+        },
+        "strict": {
+          "denominator": 1728,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 1728,
+          "numerator": 9414,
+          "pairedWorld95": [
+            5.2072483,
+            5.693287
+          ],
+          "ratio": 5.4479167
+        },
+        "weak": {
+          "denominator": 680,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0045942
+          ],
+          "ratio": 0.0014706
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 1728,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 4478,
+        "direct": 3403,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 1512,
+        "faultMatch": 364,
+        "hits": 3428,
+        "inTop5": 1,
+        "linked": 111,
+        "linkedUnconfirmedNoSuffix": 56,
+        "linkedWithNoVisits": 55,
+        "match": 580,
+        "missing": 4589,
+        "mobile": 782,
+        "paidMobileIdeal": 52,
+        "prefixFound": 22,
+        "protectedIdeal": 52,
+        "recovered": 25,
+        "reserved": 110,
+        "responding": 3403,
+        "suffix": 672,
+        "total": 7992,
+        "unconfirmed": 4564,
+        "visits": 9414,
+        "weak": 680,
+        "weakFound": 1
+      }
+    },
+    "noise-100": {
+      "estimates": {
+        "dark": {
+          "denominator": 3045,
+          "numerator": 2006,
+          "pairedWorld95": [
+            0.6255634,
+            0.6923623
+          ],
+          "ratio": 0.6587849
+        },
+        "linkedRecovery": {
+          "denominator": 1039,
+          "numerator": 309,
+          "pairedWorld95": [
+            0.2690271,
+            0.3256178
+          ],
+          "ratio": 0.2974013
+        },
+        "matched": {
+          "denominator": 1152,
+          "numerator": 432,
+          "pairedWorld95": [
+            0.3472222,
+            0.4036458
+          ],
+          "ratio": 0.375
+        },
+        "matchedWithFaults": {
+          "denominator": 1008,
+          "numerator": 288,
+          "pairedWorld95": [
+            0.2576619,
+            0.3140503
+          ],
+          "ratio": 0.2857143
+        },
+        "mobile": {
+          "denominator": 1152,
+          "numerator": 6421,
+          "pairedWorld95": [
+            5.1557075,
+            5.9938151
+          ],
+          "ratio": 5.5737847
+        },
+        "overall": {
+          "denominator": 5328,
+          "numerator": 2592,
+          "pairedWorld95": [
+            0.4581255,
+            0.5150876
+          ],
+          "ratio": 0.4864865
+        },
+        "silent": {
+          "denominator": 3045,
+          "numerator": 309,
+          "pairedWorld95": [
+            0.0874046,
+            0.1158402
+          ],
+          "ratio": 0.1014778
+        },
+        "silentInTop5": {
+          "denominator": 2736,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0011696
+          ],
+          "ratio": 0.0003655
+        },
+        "strict": {
+          "denominator": 1152,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 1152,
+          "numerator": 10793,
+          "pairedWorld95": [
+            8.9274089,
+            9.8130425
+          ],
+          "ratio": 9.3689236
+        },
+        "weak": {
+          "denominator": 444,
+          "numerator": 5,
+          "pairedWorld95": [
+            0.0023202,
+            0.0219948
+          ],
+          "ratio": 0.0112613
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 1152,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 2006,
+        "direct": 2283,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 1008,
+        "faultMatch": 288,
+        "hits": 2592,
+        "inTop5": 1,
+        "linked": 1039,
+        "linkedUnconfirmedNoSuffix": 29,
+        "linkedWithNoVisits": 22,
+        "match": 432,
+        "missing": 3045,
+        "mobile": 6421,
+        "paidMobileIdeal": 1006,
+        "prefixFound": 289,
+        "protectedIdeal": 1000,
+        "recovered": 309,
+        "reserved": 1151,
+        "responding": 2283,
+        "suffix": 5270,
+        "total": 5328,
+        "unconfirmed": 2736,
+        "visits": 10793,
+        "weak": 444,
+        "weakFound": 5
+      }
+    },
+    "noise-150": {
+      "estimates": {
+        "dark": {
+          "denominator": 3047,
+          "numerator": 2057,
+          "pairedWorld95": [
+            0.6440672,
+            0.7050349
+          ],
+          "ratio": 0.6750903
+        },
+        "linkedRecovery": {
+          "denominator": 990,
+          "numerator": 249,
+          "pairedWorld95": [
+            0.2234998,
+            0.279604
+          ],
+          "ratio": 0.2515152
+        },
+        "matched": {
+          "denominator": 1152,
+          "numerator": 421,
+          "pairedWorld95": [
+            0.3385417,
+            0.3923611
+          ],
+          "ratio": 0.3654514
+        },
+        "matchedWithFaults": {
+          "denominator": 1008,
+          "numerator": 277,
+          "pairedWorld95": [
+            0.2475087,
+            0.3022795
+          ],
+          "ratio": 0.2748016
+        },
+        "mobile": {
+          "denominator": 1152,
+          "numerator": 6550,
+          "pairedWorld95": [
+            5.2445747,
+            6.1212023
+          ],
+          "ratio": 5.6857639
+        },
+        "overall": {
+          "denominator": 5328,
+          "numerator": 2530,
+          "pairedWorld95": [
+            0.4471278,
+            0.5032751
+          ],
+          "ratio": 0.4748498
+        },
+        "silent": {
+          "denominator": 3047,
+          "numerator": 249,
+          "pairedWorld95": [
+            0.0698579,
+            0.0943142
+          ],
+          "ratio": 0.0817197
+        },
+        "silentInTop5": {
+          "denominator": 2798,
+          "numerator": 2,
+          "pairedWorld95": [
+            0.0,
+            0.0018282
+          ],
+          "ratio": 0.0007148
+        },
+        "strict": {
+          "denominator": 1152,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 1152,
+          "numerator": 12476,
+          "pairedWorld95": [
+            10.3171658,
+            11.3263889
+          ],
+          "ratio": 10.8298611
+        },
+        "weak": {
+          "denominator": 463,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 1152,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 2057,
+        "direct": 2281,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 1008,
+        "faultMatch": 277,
+        "hits": 2530,
+        "inTop5": 2,
+        "linked": 990,
+        "linkedUnconfirmedNoSuffix": 41,
+        "linkedWithNoVisits": 37,
+        "match": 421,
+        "missing": 3047,
+        "mobile": 6550,
+        "paidMobileIdeal": 942,
+        "prefixFound": 234,
+        "protectedIdeal": 941,
+        "recovered": 249,
+        "reserved": 1130,
+        "responding": 2281,
+        "suffix": 5420,
+        "total": 5328,
+        "unconfirmed": 2798,
+        "visits": 12476,
+        "weak": 463,
+        "weakFound": 0
+      }
+    },
+    "noise-200": {
+      "estimates": {
+        "dark": {
+          "denominator": 3046,
+          "numerator": 1977,
+          "pairedWorld95": [
+            0.6172834,
+            0.6821252
+          ],
+          "ratio": 0.6490479
+        },
+        "linkedRecovery": {
+          "denominator": 1069,
+          "numerator": 224,
+          "pairedWorld95": [
+            0.1844394,
+            0.2342028
+          ],
+          "ratio": 0.2095416
+        },
+        "matched": {
+          "denominator": 1152,
+          "numerator": 411,
+          "pairedWorld95": [
+            0.3298611,
+            0.3854167
+          ],
+          "ratio": 0.3567708
+        },
+        "matchedWithFaults": {
+          "denominator": 1008,
+          "numerator": 267,
+          "pairedWorld95": [
+            0.2373071,
+            0.2923977
+          ],
+          "ratio": 0.264881
+        },
+        "mobile": {
+          "denominator": 1152,
+          "numerator": 7906,
+          "pairedWorld95": [
+            6.3634983,
+            7.359375
+          ],
+          "ratio": 6.8628472
+        },
+        "overall": {
+          "denominator": 5328,
+          "numerator": 2505,
+          "pairedWorld95": [
+            0.441725,
+            0.4985125
+          ],
+          "ratio": 0.4701577
+        },
+        "silent": {
+          "denominator": 3046,
+          "numerator": 224,
+          "pairedWorld95": [
+            0.0623765,
+            0.084592
+          ],
+          "ratio": 0.0735391
+        },
+        "silentInTop5": {
+          "denominator": 2822,
+          "numerator": 3,
+          "pairedWorld95": [
+            0.0,
+            0.0024641
+          ],
+          "ratio": 0.0010631
+        },
+        "strict": {
+          "denominator": 1152,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 1152,
+          "numerator": 14982,
+          "pairedWorld95": [
+            12.4324002,
+            13.5911458
+          ],
+          "ratio": 13.0052083
+        },
+        "weak": {
+          "denominator": 461,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0068906
+          ],
+          "ratio": 0.0021692
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 1152,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 1977,
+        "direct": 2281,
+        "directMissed": 1,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 1008,
+        "faultMatch": 267,
+        "hits": 2505,
+        "inTop5": 3,
+        "linked": 1069,
+        "linkedUnconfirmedNoSuffix": 39,
+        "linkedWithNoVisits": 33,
+        "match": 411,
+        "missing": 3046,
+        "mobile": 7906,
+        "paidMobileIdeal": 1028,
+        "prefixFound": 209,
+        "protectedIdeal": 1022,
+        "recovered": 224,
+        "reserved": 1410,
+        "responding": 2282,
+        "suffix": 6496,
+        "total": 5328,
+        "unconfirmed": 2822,
+        "visits": 14982,
+        "weak": 461,
+        "weakFound": 1
+      }
+    },
+    "scattered": {
+      "estimates": {
+        "dark": {
+          "denominator": 4549,
+          "numerator": 1562,
+          "pairedWorld95": [
+            0.3226961,
+            0.3643553
+          ],
+          "ratio": 0.3433722
+        },
+        "linkedRecovery": {
+          "denominator": 2987,
+          "numerator": 757,
+          "pairedWorld95": [
+            0.2372558,
+            0.2699037
+          ],
+          "ratio": 0.2534315
+        },
+        "matched": {
+          "denominator": 1728,
+          "numerator": 684,
+          "pairedWorld95": [
+            0.3726852,
+            0.4189815
+          ],
+          "ratio": 0.3958333
+        },
+        "matchedWithFaults": {
+          "denominator": 1512,
+          "numerator": 468,
+          "pairedWorld95": [
+            0.286185,
+            0.3333333
+          ],
+          "ratio": 0.3095238
+        },
+        "mobile": {
+          "denominator": 1728,
+          "numerator": 20095,
+          "pairedWorld95": [
+            11.2733652,
+            11.9870515
+          ],
+          "ratio": 11.6290509
+        },
+        "overall": {
+          "denominator": 7992,
+          "numerator": 4199,
+          "pairedWorld95": [
+            0.5037972,
+            0.5474711
+          ],
+          "ratio": 0.5254004
+        },
+        "silent": {
+          "denominator": 4549,
+          "numerator": 757,
+          "pairedWorld95": [
+            0.153863,
+            0.1792273
+          ],
+          "ratio": 0.1664102
+        },
+        "silentInTop5": {
+          "denominator": 3792,
+          "numerator": 5,
+          "pairedWorld95": [
+            0.0002664,
+            0.0026042
+          ],
+          "ratio": 0.0013186
+        },
+        "strict": {
+          "denominator": 1728,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 1728,
+          "numerator": 28837,
+          "pairedWorld95": [
+            16.3003472,
+            17.0709635
+          ],
+          "ratio": 16.6880787
+        },
+        "weak": {
+          "denominator": 688,
+          "numerator": 5,
+          "pairedWorld95": [
+            0.0014671,
+            0.0141058
+          ],
+          "ratio": 0.0072674
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 1728,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 1562,
+        "direct": 3442,
+        "directMissed": 1,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 1512,
+        "faultMatch": 468,
+        "hits": 4199,
+        "inTop5": 5,
+        "linked": 2987,
+        "linkedUnconfirmedNoSuffix": 53,
+        "linkedWithNoVisits": 37,
+        "match": 684,
+        "missing": 4549,
+        "mobile": 20095,
+        "paidMobileIdeal": 2924,
+        "prefixFound": 710,
+        "protectedIdeal": 2911,
+        "recovered": 757,
+        "reserved": 3581,
+        "responding": 3443,
+        "suffix": 16514,
+        "total": 7992,
+        "unconfirmed": 3792,
+        "visits": 28837,
+        "weak": 688,
+        "weakFound": 5
+      }
+    },
+    "sites-0": {
+      "estimates": {
+        "matched": {
+          "denominator": 432,
+          "numerator": 432,
+          "pairedWorld95": null,
+          "ratio": 1.0
+        },
+        "mobile": {
+          "denominator": 432,
+          "numerator": 2539,
+          "pairedWorld95": [
+            5.1875,
+            6.5833333
+          ],
+          "ratio": 5.8773148
+        },
+        "strict": {
+          "denominator": 432,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 432,
+          "numerator": 3569,
+          "pairedWorld95": [
+            7.5717593,
+            8.9713542
+          ],
+          "ratio": 8.2615741
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 432,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 0,
+        "direct": 0,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 0,
+        "faultMatch": 0,
+        "hits": 0,
+        "inTop5": 0,
+        "linked": 0,
+        "linkedUnconfirmedNoSuffix": 0,
+        "linkedWithNoVisits": 0,
+        "match": 432,
+        "missing": 0,
+        "mobile": 2539,
+        "paidMobileIdeal": 0,
+        "prefixFound": 0,
+        "protectedIdeal": 0,
+        "recovered": 0,
+        "reserved": 320,
+        "responding": 0,
+        "suffix": 2219,
+        "total": 0,
+        "unconfirmed": 0,
+        "visits": 3569,
+        "weak": 0,
+        "weakFound": 0
+      }
+    },
+    "sites-1": {
+      "estimates": {
+        "dark": {
+          "denominator": 232,
+          "numerator": 156,
+          "pairedWorld95": [
+            0.6084981,
+            0.7312775
+          ],
+          "ratio": 0.6724138
+        },
+        "linkedRecovery": {
+          "denominator": 76,
+          "numerator": 10,
+          "pairedWorld95": [
+            0.0588235,
+            0.2125
+          ],
+          "ratio": 0.1315789
+        },
+        "matched": {
+          "denominator": 432,
+          "numerator": 210,
+          "pairedWorld95": [
+            0.4398148,
+            0.5324074
+          ],
+          "ratio": 0.4861111
+        },
+        "matchedWithFaults": {
+          "denominator": 432,
+          "numerator": 210,
+          "pairedWorld95": [
+            0.4398148,
+            0.5324074
+          ],
+          "ratio": 0.4861111
+        },
+        "mobile": {
+          "denominator": 432,
+          "numerator": 2530,
+          "pairedWorld95": [
+            5.1605903,
+            6.5616319
+          ],
+          "ratio": 5.8564815
+        },
+        "overall": {
+          "denominator": 432,
+          "numerator": 210,
+          "pairedWorld95": [
+            0.4398148,
+            0.5324074
+          ],
+          "ratio": 0.4861111
+        },
+        "silent": {
+          "denominator": 232,
+          "numerator": 10,
+          "pairedWorld95": [
+            0.0179372,
+            0.0708538
+          ],
+          "ratio": 0.0431034
+        },
+        "silentInTop5": {
+          "denominator": 222,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0143541
+          ],
+          "ratio": 0.0045045
+        },
+        "strict": {
+          "denominator": 432,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 432,
+          "numerator": 3558,
+          "pairedWorld95": [
+            7.5309606,
+            8.9398148
+          ],
+          "ratio": 8.2361111
+        },
+        "weak": {
+          "denominator": 99,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 432,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 156,
+        "direct": 200,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 432,
+        "faultMatch": 210,
+        "hits": 210,
+        "inTop5": 1,
+        "linked": 76,
+        "linkedUnconfirmedNoSuffix": 5,
+        "linkedWithNoVisits": 5,
+        "match": 210,
+        "missing": 232,
+        "mobile": 2530,
+        "paidMobileIdeal": 71,
+        "prefixFound": 8,
+        "protectedIdeal": 71,
+        "recovered": 10,
+        "reserved": 321,
+        "responding": 200,
+        "suffix": 2209,
+        "total": 432,
+        "unconfirmed": 222,
+        "visits": 3558,
+        "weak": 99,
+        "weakFound": 0
+      }
+    },
+    "sites-2": {
+      "estimates": {
+        "dark": {
+          "denominator": 495,
+          "numerator": 317,
+          "pairedWorld95": [
+            0.5897811,
+            0.6896552
+          ],
+          "ratio": 0.640404
+        },
+        "linkedRecovery": {
+          "denominator": 178,
+          "numerator": 42,
+          "pairedWorld95": [
+            0.173913,
+            0.3006134
+          ],
+          "ratio": 0.2359551
+        },
+        "matched": {
+          "denominator": 432,
+          "numerator": 146,
+          "pairedWorld95": [
+            0.2939815,
+            0.3842593
+          ],
+          "ratio": 0.337963
+        },
+        "matchedWithFaults": {
+          "denominator": 432,
+          "numerator": 146,
+          "pairedWorld95": [
+            0.2939815,
+            0.3842593
+          ],
+          "ratio": 0.337963
+        },
+        "mobile": {
+          "denominator": 432,
+          "numerator": 2583,
+          "pairedWorld95": [
+            5.2855903,
+            6.6851852
+          ],
+          "ratio": 5.9791667
+        },
+        "overall": {
+          "denominator": 864,
+          "numerator": 411,
+          "pairedWorld95": [
+            0.4340278,
+            0.5162037
+          ],
+          "ratio": 0.4756944
+        },
+        "silent": {
+          "denominator": 495,
+          "numerator": 42,
+          "pairedWorld95": [
+            0.0607496,
+            0.1115671
+          ],
+          "ratio": 0.0848485
+        },
+        "silentInTop5": {
+          "denominator": 453,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "strict": {
+          "denominator": 432,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 432,
+          "numerator": 3828,
+          "pairedWorld95": [
+            8.1805556,
+            9.5648148
+          ],
+          "ratio": 8.8611111
+        },
+        "weak": {
+          "denominator": 125,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0266968
+          ],
+          "ratio": 0.008
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 432,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 317,
+        "direct": 369,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 432,
+        "faultMatch": 146,
+        "hits": 411,
+        "inTop5": 0,
+        "linked": 178,
+        "linkedUnconfirmedNoSuffix": 7,
+        "linkedWithNoVisits": 7,
+        "match": 146,
+        "missing": 495,
+        "mobile": 2583,
+        "paidMobileIdeal": 171,
+        "prefixFound": 38,
+        "protectedIdeal": 171,
+        "recovered": 42,
+        "reserved": 411,
+        "responding": 369,
+        "suffix": 2172,
+        "total": 864,
+        "unconfirmed": 453,
+        "visits": 3828,
+        "weak": 125,
+        "weakFound": 1
+      }
+    },
+    "sites-3": {
+      "estimates": {
+        "dark": {
+          "denominator": 750,
+          "numerator": 491,
+          "pairedWorld95": [
+            0.6075264,
+            0.6989192
+          ],
+          "ratio": 0.6546667
+        },
+        "linkedRecovery": {
+          "denominator": 259,
+          "numerator": 72,
+          "pairedWorld95": [
+            0.2281665,
+            0.3297196
+          ],
+          "ratio": 0.2779923
+        },
+        "matched": {
+          "denominator": 432,
+          "numerator": 120,
+          "pairedWorld95": [
+            0.2361111,
+            0.3194444
+          ],
+          "ratio": 0.2777778
+        },
+        "matchedWithFaults": {
+          "denominator": 432,
+          "numerator": 120,
+          "pairedWorld95": [
+            0.2361111,
+            0.3194444
+          ],
+          "ratio": 0.2777778
+        },
+        "mobile": {
+          "denominator": 432,
+          "numerator": 2576,
+          "pairedWorld95": [
+            5.2531829,
+            6.6773727
+          ],
+          "ratio": 5.962963
+        },
+        "overall": {
+          "denominator": 1296,
+          "numerator": 618,
+          "pairedWorld95": [
+            0.4390432,
+            0.5138889
+          ],
+          "ratio": 0.4768519
+        },
+        "silent": {
+          "denominator": 750,
+          "numerator": 72,
+          "pairedWorld95": [
+            0.0753512,
+            0.1184896
+          ],
+          "ratio": 0.096
+        },
+        "silentInTop5": {
+          "denominator": 678,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "strict": {
+          "denominator": 432,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 432,
+          "numerator": 4156,
+          "pairedWorld95": [
+            8.9143519,
+            10.3171296
+          ],
+          "ratio": 9.6203704
+        },
+        "weak": {
+          "denominator": 147,
+          "numerator": 1,
+          "pairedWorld95": [
+            0.0,
+            0.0225564
+          ],
+          "ratio": 0.0068027
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 432,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 491,
+        "direct": 546,
+        "directMissed": 0,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 432,
+        "faultMatch": 120,
+        "hits": 618,
+        "inTop5": 0,
+        "linked": 259,
+        "linkedUnconfirmedNoSuffix": 8,
+        "linkedWithNoVisits": 7,
+        "match": 120,
+        "missing": 750,
+        "mobile": 2576,
+        "paidMobileIdeal": 252,
+        "prefixFound": 69,
+        "protectedIdeal": 251,
+        "recovered": 72,
+        "reserved": 446,
+        "responding": 546,
+        "suffix": 2130,
+        "total": 1296,
+        "unconfirmed": 678,
+        "visits": 4156,
+        "weak": 147,
+        "weakFound": 1
+      }
+    },
+    "sites-4": {
+      "estimates": {
+        "dark": {
+          "denominator": 7661,
+          "numerator": 5076,
+          "pairedWorld95": [
+            0.6411982,
+            0.6837033
+          ],
+          "ratio": 0.6625767
+        },
+        "linkedRecovery": {
+          "denominator": 2585,
+          "numerator": 658,
+          "pairedWorld95": [
+            0.2371341,
+            0.2726236
+          ],
+          "ratio": 0.2545455
+        },
+        "matched": {
+          "denominator": 1728,
+          "numerator": 356,
+          "pairedWorld95": [
+            0.1875,
+            0.2251157
+          ],
+          "ratio": 0.2060185
+        },
+        "matchedWithFaults": {
+          "denominator": 1728,
+          "numerator": 356,
+          "pairedWorld95": [
+            0.1875,
+            0.2251157
+          ],
+          "ratio": 0.2060185
+        },
+        "mobile": {
+          "denominator": 1728,
+          "numerator": 10649,
+          "pairedWorld95": [
+            5.7829861,
+            6.5385561
+          ],
+          "ratio": 6.1626157
+        },
+        "overall": {
+          "denominator": 13392,
+          "numerator": 6388,
+          "pairedWorld95": [
+            0.4581764,
+            0.4954197
+          ],
+          "ratio": 0.4770012
+        },
+        "silent": {
+          "denominator": 7661,
+          "numerator": 658,
+          "pairedWorld95": [
+            0.0777466,
+            0.0943508
+          ],
+          "ratio": 0.0858896
+        },
+        "silentInTop5": {
+          "denominator": 7003,
+          "numerator": 5,
+          "pairedWorld95": [
+            0.0001436,
+            0.0014053
+          ],
+          "ratio": 0.000714
+        },
+        "strict": {
+          "denominator": 1728,
+          "numerator": 0,
+          "pairedWorld95": null,
+          "ratio": 0.0
+        },
+        "visits": {
+          "denominator": 1728,
+          "numerator": 23140,
+          "pairedWorld95": [
+            12.9416956,
+            13.8394821
+          ],
+          "ratio": 13.3912037
+        },
+        "weak": {
+          "denominator": 997,
+          "numerator": 4,
+          "pairedWorld95": [
+            0.0009598,
+            0.0082955
+          ],
+          "ratio": 0.004012
+        }
+      },
+      "totals": {
+        "addedChannels": 0,
+        "addedMobile": 0,
+        "addedReadings": 0,
+        "addedSeconds": 0,
+        "addedVisits": 0,
+        "cases": 1728,
+        "changedPlans": 0,
+        "costDeltaCents": 0,
+        "dark": 5076,
+        "direct": 5730,
+        "directMissed": 1,
+        "exact": 0,
+        "falsePositives": 0,
+        "faultCases": 1728,
+        "faultMatch": 356,
+        "hits": 6388,
+        "inTop5": 5,
+        "linked": 2585,
+        "linkedUnconfirmedNoSuffix": 89,
+        "linkedWithNoVisits": 73,
+        "match": 356,
+        "missing": 7661,
+        "mobile": 10649,
+        "paidMobileIdeal": 2482,
+        "prefixFound": 617,
+        "protectedIdeal": 2470,
+        "recovered": 658,
+        "reserved": 2193,
+        "responding": 5731,
+        "suffix": 8456,
+        "total": 13392,
+        "unconfirmed": 7003,
+        "visits": 23140,
+        "weak": 997,
+        "weakFound": 4
+      }
+    }
+  },
+  "jointShortfall": [
+    365,
+    685,
+    1165
+  ],
+  "jointSilentRequired": [
+    1147,
+    1467,
+    1947
+  ],
+  "originalTargets": {
+    "cluster": {
+      "denominator": 4589,
+      "necessaryCounts": [
+        46,
+        92,
+        230
+      ],
+      "observed": 25,
+      "passByTier": [
+        false,
+        false,
+        false
+      ],
+      "thresholdPct": [
+        1,
+        2,
+        5
+      ]
+    },
+    "matched": {
+      "denominator": 3456,
+      "necessaryCounts": [
+        1348,
+        1452,
+        1556
+      ],
+      "observed": 1264,
+      "passByTier": [
+        false,
+        false,
+        false
+      ],
+      "thresholdPct": [
+        39,
+        42,
+        45
+      ]
+    },
+    "overall": {
+      "denominator": 15984,
+      "necessaryCounts": [
+        7992,
+        8312,
+        8792
+      ],
+      "observed": 7627,
+      "passByTier": [
+        false,
+        false,
+        false
+      ],
+      "thresholdPct": [
+        50,
+        52,
+        55
+      ]
+    },
+    "scattered": {
+      "denominator": 4549,
+      "necessaryCounts": [
+        1047,
+        1274,
+        1593
+      ],
+      "observed": 757,
+      "passByTier": [
+        false,
+        false,
+        false
+      ],
+      "thresholdPct": [
+        23,
+        28,
+        35
+      ]
+    },
+    "silent": {
+      "denominator": 9138,
+      "necessaryCounts": [
+        1097,
+        1371,
+        1828
+      ],
+      "observed": 782,
+      "passByTier": [
+        false,
+        false,
+        false
+      ],
+      "thresholdPct": [
+        12,
+        15,
+        20
+      ]
+    },
+    "weak": {
+      "denominator": 1368,
+      "necessaryCounts": [
+        14,
+        42,
+        69
+      ],
+      "observed": 6,
+      "passByTier": [
+        false,
+        false,
+        false
+      ],
+      "thresholdPct": [
+        1,
+        3,
+        5
+      ]
+    }
+  },
+  "protocol": "2f8432a2f72ed81db535440430c7aeb6c27bfda503446416be279407f7d178bc",
+  "score": "62b2faa8980d456740331ae1a12fab090125d5ff68915356d4b92bb9f51a9d6c",
+  "status": {
+    "partial": 2131,
+    "uncertain": 1325
+  }
+}

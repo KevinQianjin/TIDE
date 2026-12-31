@@ -1,0 +1,17 @@
+{
+  "note": "Seven selected complete components. Test cases overlap the 70 baseline solves. Synthetic only. Mixed units: SWMM upstream depth in metres; fast engine storage fullness dimensionless. Volume in m3; discharge in m3/s. Threshold is absolute routing error below 0.1% per solve. All solves, including failures, shown descriptively. No SWMM output enters any observer.",
+  "step": 0.5,
+  "summary": {
+    "components": 7,
+    "dynamicPass": 14,
+    "dynamicVsQuickVolumeDiffM3": 1411.1732,
+    "edgeTimes": 17484,
+    "linksWithCrownExceedance": 97,
+    "maxAbsDynamicInteractionM3": 198.0155,
+    "maxAbsOutletChangeM3s": 0.19064,
+    "peakUpstreamRiseM": 2.91038,
+    "storagePass": 84,
+    "storageVsQuickVolumeDiffM3": 165.9699,
+    "tests": 84
+  }
+}

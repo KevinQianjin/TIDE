@@ -1,0 +1,26 @@
+{
+  "awardedAdditionalDiagnoses": 0,
+  "enoughForJointMinimum": false,
+  "extraMeasurements": 0,
+  "idealForHardLimitOnly": 943,
+  "neededForJointMinimum": 1147,
+  "observed": {
+    "allSites": 15984,
+    "anyTopFive": 6,
+    "confirmed": 782,
+    "correctChanges": 2,
+    "harmfulChanges": 0,
+    "hits": 7627,
+    "inProposedTop1": 4,
+    "inReferenceTop1": 2,
+    "missing": 9138,
+    "orderChange": 1619,
+    "perfectSubstitutionGain": 161,
+    "positiveAtRisk": 1,
+    "recommendations": 3455,
+    "suffix": 1843,
+    "terminal": 195,
+    "worlds": 3456
+  },
+  "scope": "A switch is constrained to a paid residual visit that must already be the last by a public hard cap. No upper claim for a different policy. Final suggestions are scored separately and never fed back into detection or used as evidence."
+}

@@ -1,0 +1,14 @@
+{
+  "counts": {
+    "both": 10,
+    "explicit": 23,
+    "maxAbsExplicitPct": 8.363265,
+    "maxAbsOriginalPct": 1.377888,
+    "original": 14,
+    "total": 84,
+    "totalAbsSpillDifferenceM3": 427.6316
+  },
+  "limitPct": 0.1,
+  "scope": "Sensitivity to explicit nominal shaft storage. Separate DYNWAVE model. No changes to the original 84 results, station readings, city forecast or grading.",
+  "step": 0.5
+}

@@ -1,0 +1,20 @@
+{
+  "changed": 0,
+  "count": 1144,
+  "counts": {
+    "app": 129,
+    "data": 56,
+    "docs": 48,
+    "licenses": 17,
+    "native": 4,
+    "runtime": 474,
+    "tests": 15,
+    "tools": 287,
+    "ui": 90,
+    "web": 24
+  },
+  "hardLinks": 0,
+  "observer": "f4479808adec768e06ca6389425b6f8a848df29be7810e31c59e16c05808dc29",
+  "pinned": "8a9cb904f20f0ca51c659498161fe7a754372a3c4ad60a0e4fbec8d5cefaa98a",
+  "sourceTable": "9e818652770d3d3e2bbdbcb8e1150777ed10c2dc26e838371ae2a009023bfdc0"
+}

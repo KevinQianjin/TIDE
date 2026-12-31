@@ -1,0 +1,93 @@
+{
+  "allocation": {
+    "development": [
+      1,
+      4
+    ],
+    "fresh": [
+      0,
+      64
+    ],
+    "qualification": [
+      4,
+      8
+    ],
+    "screen": [
+      0,
+      1
+    ]
+  },
+  "baseline": "V7 itinerary and V8-M direct proofs, grades and protected location estimator",
+  "bootstrap": 4096,
+  "chunk": {
+    "development": 18,
+    "fresh": 36,
+    "qualification": 18,
+    "screen": 9
+  },
+  "control": "839df56588111d9abeb399d2e01992afaf6a7993fd1c6b1a2717dc997213f68f",
+  "field": "54 strata, equal proportions. No issue metadata enters inference. V8 IPC slot runs V9.",
+  "freezing": "Precommit the observer and endpoints before drawing a private random schedule. One paired signed-numeric trial per world. Screening cohorts never enter fresh results.",
+  "frozen": {
+    "app/blind_engine.py": "6314a610a7cdec3f65ee831ac537cff3b0b34d98949f3930ea4f5522a53f6451",
+    "app/blind_judge.py": "776f7134e765d4e82a5ebdebf301aaac640d5a28f1dc799200872f1aa6779e20",
+    "app/challenge_sensor.py": "10600c6832911edeee99d313915a8fdd1f0153072004c02b1378decaadc0a658",
+    "app/eight_metric.py": "a509c4266626b83c65e4dae037848c721498a99c3af792e6f3426d4e2c63e7a7",
+    "app/lowbox.py": "72a495c0fe1d6c7cd3592e3c1adb59354a108085c170515a306302e951bac685",
+    "app/seven_release.py": "7e8f269c14418cd3f93a23dc5295c5685a53e9b59b1268a583f4287799e5468e",
+    "app/six_instrument.py": "bba7a7de16e0521793aa74e9a398a9c504273c030a643771327f0508c8b5c9ba",
+    "reports/v9/contrast.json": "3c7453321c97bf4b7cfd14a6926f064a9b6ac5f93e323a53976e49eedc1dd717",
+    "reports/v9/topology.json": "5c8d23766e15892c6ab5d989483f508493f0571e691b28a15c0c95541d296e53",
+    "tools/eight_metric_contract.py": "189523b29aef1468fe96c1dd501b09a7cbe7e77cfc23092051bb84f131bf4620",
+    "tools/nine_design.py": "b94400da6abcf06fbaabf939730acb35d8d41886662f34c9651258446ae5c5b0",
+    "tools/nine_smoke.py": "8a3ce03e77791ebb8f5844c396a6ae8643f6b3e76426c1f591fab61cfbb4a649",
+    "tools/nine_topology.py": "677f261022693c83d95a38cfab18dffa03ff17d97d6a8f2760821b800356e4d5"
+  },
+  "invariants": "Pass unmodified V8-M contracts. Identical plans, clocks, cost, channels, times, readings and direct results in each paired world. No false positive, host veto, lost confirmation, changed proof or new diagnosis in an unobservable component.",
+  "locked": "2026-12-31T11:50:15.449549+00:00",
+  "manifest": "4f55941d12a139bbabf26b59c7ebb45f231c62b81ba7cc6e1de317ab382649a1",
+  "observer": "f4479808adec768e06ca6389425b6f8a848df29be7810e31c59e16c05808dc29",
+  "pilot": "2958fde5c2f9ba140c106f45e1b6eaca1f4b3c9306e5748ae4960973dfe3ec85",
+  "primary": "All original recovery metrics retained with all misses and unknowns. No change to search is promoted: available information cannot justify a target-scale gain.",
+  "runner": "0aa03b009282efbebd03bcb2046e8fb3bc03156312525d590b64c212467aef6e",
+  "secondary": "Absolute severity error per already confirmed silent link, conditional median using the existing local and field likelihoods versus the locked direct mean. Also report the local-only median, nearest integer and the remaining uncertified hypotheses without diagnosis credit.",
+  "stop": {
+    "development": "216 cumulative, at least 12 silent confirmations, no worse observed absolute error",
+    "fresh": "Only after qualification. Separate 3456 paired partial-drainage worlds. Require negative upper paired 95% bound against original to enable a conditional estimator. Never promote a change in the recovered set on the basis of estimation gains.",
+    "qualification": "432 cumulative, >=40 silent confirmations and a negative upper paired 95% bound on delta MAE vs original, point estimate also below local median",
+    "screen": "54, all contracts, some field updates and zero false positives"
+  },
+  "targets": {
+    "cluster": [
+      1,
+      2,
+      5
+    ],
+    "matched": [
+      39,
+      42,
+      45
+    ],
+    "overall": [
+      50,
+      52,
+      55
+    ],
+    "scattered": [
+      23,
+      28,
+      35
+    ],
+    "silent": [
+      12,
+      15,
+      20
+    ],
+    "weak": [
+      1,
+      3,
+      5
+    ]
+  },
+  "version": 9
+}
