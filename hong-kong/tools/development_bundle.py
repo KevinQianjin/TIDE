@@ -6,6 +6,8 @@ import argparse
 import hashlib
 import io
 import json
+import os
+import tempfile
 from pathlib import Path, PurePosixPath
 import subprocess
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED, ZIP_STORED
@@ -20,6 +22,69 @@ PREVIEW = ("tide.js", "blindRemote.js", "adaptive.css", "blind.css")
 def sha(path):
     with path.open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def _write_archive(release, output, overlays, additions):
+    output.parent.mkdir(parents=True, exist_ok=True)
+    hashes = {}
+    with ZipFile(release) as base, ZipFile(output, "w", compression=ZIP_DEFLATED, compresslevel=6) as bundle:
+        files = {}
+        for entry in base.infolist():
+            if entry.is_dir():
+                continue
+            if not entry.filename.startswith("TIDE-HK-v6/"):
+                raise ValueError("Unexpected release archive root")
+            name = entry.filename[len("TIDE-HK-v6/"):]
+            if PurePosixPath(name).is_absolute() or ".." in PurePosixPath(name).parts or "\\" in name or name in files:
+                raise ValueError("Invalid or duplicate release member")
+            if name == "SHA256SUMS.txt":
+                name = "RELEASE-SHA256SUMS.txt"
+            if name != "GET-ASSETS.cmd":
+                files[name] = entry
+        for name in sorted(set(files) | set(overlays) | set(additions)):
+            if name in overlays and (overlays[name].is_symlink() or not overlays[name].resolve().is_relative_to(REPO)):
+                raise ValueError("Source overlay outside project")
+            typ = ZIP_STORED if Path(name).suffix.lower() in {".mbtiles", ".npz", ".gz", ".zip", ".png", ".pdf", ".webp", ".woff2"} else ZIP_DEFLATED
+            source = io.BytesIO(additions[name]) if name in additions else overlays[name].open("rb") if name in overlays else base.open(files[name])
+            h = hashlib.sha256()
+            info = ZipInfo(PREFIX + name)
+            info.compress_type = typ
+            with source, bundle.open(info, "w", force_zip64=True) as dest:
+                while chunk := source.read(1024 * 1024):
+                    dest.write(chunk)
+                    h.update(chunk)
+            hashes[name] = h.hexdigest()
+        bundle.writestr(PREFIX + "DEVELOPMENT-SHA256SUMS.txt", "".join(f"{value}  {name}\n" for name, value in sorted(hashes.items())))
+    with ZipFile(output) as bundle:
+        for name, expected in hashes.items():
+            with bundle.open(PREFIX + name) as stream:
+                if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
+                    raise ValueError("Packaged file differs: " + name)
+    return len(hashes) + 1
+
+
+def _publish_archive(pending, output):
+    if os.name == "nt":
+        # Windows rename is atomic on this volume and refuses an existing name.
+        pending.rename(output)
+    else:
+        os.link(pending, output)
+
+
+def assemble_archive(release, output, overlays, additions):
+    """Publish only a verified archive; an existing destination is never replaced."""
+    output.parent.mkdir(parents=True, exist_ok=True)
+    if output.exists():
+        raise FileExistsError(output)
+    with tempfile.NamedTemporaryFile(prefix="." + output.stem + "-", suffix=".pending", dir=output.parent, delete=False) as stream:
+        pending = Path(stream.name)
+    try:
+        count = _write_archive(release, pending, overlays, additions)
+        # Publish only the closed, verified file, preserving concurrent outputs.
+        _publish_archive(pending, output)
+        return count
+    finally:
+        pending.unlink(missing_ok=True)
 
 
 def main():
@@ -70,43 +135,9 @@ def main():
             "this demo for operational flood warnings or field decisions.\n"
         ).encode(),
     }
-    output.parent.mkdir(parents=True, exist_ok=True)
-    hashes = {}
-    with ZipFile(opt.release) as base, ZipFile(output, "x", compression=ZIP_DEFLATED, compresslevel=6) as bundle:
-        files = {}
-        for entry in base.infolist():
-            if entry.is_dir():
-                continue
-            if not entry.filename.startswith("TIDE-HK-v6/"):
-                raise ValueError("Unexpected release archive root")
-            name = entry.filename[len("TIDE-HK-v6/"):]
-            if PurePosixPath(name).is_absolute() or ".." in PurePosixPath(name).parts or "\\" in name or name in files:
-                raise ValueError("Invalid or duplicate release member")
-            if name == "SHA256SUMS.txt":
-                name = "RELEASE-SHA256SUMS.txt"
-            if name != "GET-ASSETS.cmd":
-                files[name] = entry
-        for name in sorted(set(files) | set(overlays) | set(additions)):
-            if name in overlays and (overlays[name].is_symlink() or not overlays[name].resolve().is_relative_to(REPO)):
-                raise ValueError("Source overlay outside project")
-            typ = ZIP_STORED if Path(name).suffix.lower() in {".mbtiles", ".npz", ".gz", ".zip", ".png", ".pdf", ".webp", ".woff2"} else ZIP_DEFLATED
-            source = io.BytesIO(additions[name]) if name in additions else overlays[name].open("rb") if name in overlays else base.open(files[name])
-            h = hashlib.sha256()
-            info = ZipInfo(PREFIX + name)
-            info.compress_type = typ
-            with source, bundle.open(info, "w", force_zip64=True) as dest:
-                while chunk := source.read(1024 * 1024):
-                    dest.write(chunk)
-                    h.update(chunk)
-            hashes[name] = h.hexdigest()
-        bundle.writestr(PREFIX + "DEVELOPMENT-SHA256SUMS.txt", "".join(f"{value}  {name}\n" for name, value in sorted(hashes.items())))
-    with ZipFile(output) as bundle:
-        for name, expected in hashes.items():
-            with bundle.open(PREFIX + name) as stream:
-                if hashlib.file_digest(stream, "sha256").hexdigest() != expected:
-                    raise ValueError("Packaged file differs: " + name)
+    count = assemble_archive(opt.release, output, overlays, additions)
     result = dict(archive=str(output), sourceCommit=commit, baseSha256=BASE_SHA,
-                  sha256=sha(output), files=len(hashes) + 1, bytes=output.stat().st_size)
+                  sha256=sha(output), files=count, bytes=output.stat().st_size)
     output.with_suffix(".json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf8")
     print(json.dumps(result), flush=True)
 

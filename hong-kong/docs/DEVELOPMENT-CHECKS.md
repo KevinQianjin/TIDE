@@ -151,6 +151,9 @@ and fresh preview assets onto the official runtime and data, preserving licences
 It reads tracked Git files rather than local sessions or browser profiles. A new
 development hash manifest and source-commit provenance are included and every
 written file is read back and checked. It refuses an existing output path.
+The ZIP is built and checked at a temporary sibling path before publication.
+Failed writing or verification removes that temporary file, allowing a retry.
+Publication refuses a destination created by another build in the meantime.
 
 Extract to a separate writable folder and use `START-DEVELOPMENT.cmd`. Both that
 launcher and `START.bat` clearly identify a development build. Run
