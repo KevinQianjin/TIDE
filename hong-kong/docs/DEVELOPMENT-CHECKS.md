@@ -85,3 +85,76 @@ The existing public scene regression checks rendered geometry and alignment.
 Preview mode leaves release bundles unchanged. To use the new help outside the
 test harness, a maintainer must rebuild and package a development distribution;
 the existing downloadable release does not include this change.
+
+## Repeatable Windows checks / Windows 開發檢查
+
+From `hong-kong`, with Node.js and npm on PATH:
+
+```powershell
+./tools/check-development.ps1 -RestoreAssets -Browser
+```
+
+The script installs from both lockfiles, builds the preview, runs the full Python
+suite and optionally runs the bilingual help, public scene and complete drainage
+browser flow. Omit `-Browser` for Python/build checks. It refuses to take over an
+occupied test port, creates its own hidden test server and stops that process in
+`finally`. The summary is `.work/development-checks.json`; server logs remain in
+`.work`. Asset restoration uses the existing pinned release checksum. It may
+download the full official archive on a fresh checkout.
+
+The [workflow template](../tools/ci/windows-checks.yml) is ready for maintainer
+installation at `.github/workflows/tide-windows.yml`. It is deliberately inactive
+in its current location: the contribution credential lacks GitHub's `workflow`
+scope. A hosted Windows runner has not been verified. Isolation failures must
+fail the job rather than silently bypass AppContainer checks.
+
+## Focused SWMM investigation / SWMM 小型重現
+
+```powershell
+.\runtime\python\python.exe -I -B -X utf8 -u tools\swmm_case.py --clear-control --output .work/swmm-local-control
+```
+
+The default frozen local case is `SWD1032220`: two reaches in one complete
+component. The tool saves each input deck, full solver report, continuity error,
+warnings and source hashes in a new `.work` directory. It refuses to overwrite
+an existing investigation or write into the release reports. A successful tool
+exit means the investigation completed, not that continuity passed. Results
+explicitly retain the original strict `abs(error) < 0.1%` criterion.
+
+Local reproduction with the released SWMM engine:
+
+| Routing step (s) | Frozen restriction error (%) | All-clear control error (%) |
+| --- | --- | --- |
+| 0.5 | 0.3775383532047272 | 0.19933821260929108 |
+| 0.25 | 0.3735881745815277 | 0.19954510033130646 |
+| 0.125 | 0.3745434284210205 | 0.19959194958209991 |
+
+Every run failed the unchanged continuity criterion, despite no solver warnings.
+The all-clear control changes the obstruction input and is labelled separately;
+it is not a replacement for the frozen case. The failure therefore persists in
+this network even without the synthetic restriction. This narrows the next
+investigation, but establishes no root cause or fix. The release evidence hash
+was checked unchanged after each investigation.
+
+## Local development demo / 本機開發演示包
+
+Commit source changes first. With the pinned official ZIP in `hong-kong` and UI
+dependencies installed:
+
+```powershell
+.\runtime\python\python.exe -I -B -X utf8 -u tools\development_bundle.py
+```
+
+The builder verifies the original archive checksum, rebuilds the preview and
+creates `.work/development/TIDE-HK-development.zip`. It overlays committed source
+and fresh preview assets onto the official runtime and data, preserving licences.
+It reads tracked Git files rather than local sessions or browser profiles. A new
+development hash manifest and source-commit provenance are included and every
+written file is read back and checked. It refuses an existing output path.
+
+Extract to a separate writable folder and use `START-DEVELOPMENT.cmd`. Both that
+launcher and `START.bat` clearly identify a development build. Run
+`VERIFY-DEVELOPMENT.cmd` to check its file hashes. That check does not rerun tests,
+verify the official release or validate physical accuracy. The original manifest
+is preserved separately as `RELEASE-SHA256SUMS.txt`; `VERIFY.bat` refuses to label
+modified files as an official release. No new GitHub release is published.
