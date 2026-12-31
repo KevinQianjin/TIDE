@@ -133,3 +133,36 @@ release was performed. The local checkout is clean after the delivery commit.
   kernel uses a two-second discrete ramp. This can confound cross-solver spill
   comparisons. It does not explain or resolve SWMM's internal continuity failure.
   Build a reproducible forcing audit before proposing a model or exporter change.
+
+## Reproducible runoff forcing audit
+
+- Added `hong-kong/tools/forcing_audit.py`, with single-case and full frozen
+  local-case modes, optional native-kernel cross-checks, source/data/DLL hashes,
+  saved SWMM decks and machine-readable summaries. No SWMM solver is run.
+- Decomposes exported-minus-native input into discrete-to-continuous integration,
+  rounded ramp constants, linear sampling and text rounding. The decomposition
+  must close. Unsupported units/syntax, incomplete time series, unexpected curve
+  assumptions and missing positive-runoff nodes fail explicitly.
+- Nine focused tests passed in 0.080 seconds. These include a hand-computed
+  geometric sum, a clipped linear integral, the actual native input ledger at
+  every frame, exclusion of unrelated runoff, dry inputs and malformed exports.
+- The full updated suite passed 102 tests in 190.955 seconds using the bundled
+  runtime with BLAS/OpenMP thread counts set to one.
+- Ran all 25 frozen local cases with native cross-checks; output is in
+  `.work/forcing-audit-final`. Each analytical input total matched the released
+  native component ledger; the maximum absolute difference was
+  1.2378222891129553e-9 m³. No additional unrepresented terminal runoff was found.
+- Export-minus-native input ranged from -0.20234381822063838% to
+  -0.16248448937656138% per case. Across these distinct scenarios, the native
+  input sum was 78604.94659382328 m³ and the exported sum 78464.18344051605 m³.
+  The largest summed contribution was linear sampling (-97.03156440599487 m³).
+  These sums are not a single city event or a new diagnostic benchmark.
+- Verified rejection of writes into release reports and invalid case indices;
+  rerunning against an existing output left its result bytes unchanged.
+- The report confirms frozen evidence unchanged. Production models/exporter,
+  release protocols, historical scores and physical-accuracy thresholds were not
+  changed. This input difference does not explain SWMM's internal continuity
+  failure or establish a cause for the larger spill disagreement.
+- Next controlled research step: match per-node forcing histories and their
+  integrals before comparing hydraulic spill. Matching total volume alone is
+  insufficient because time histories can have different peaks.

@@ -136,6 +136,58 @@ this network even without the synthetic restriction. This narrows the next
 investigation, but establishes no root cause or fix. The release evidence hash
 was checked unchanged after each investigation.
 
+## Cross-solver runoff inputs / 求解器輸入對照
+
+```powershell
+.\runtime\python\python.exe -I -B -X utf8 -u tools\forcing_audit.py --all --native-check --output .work/forcing-audit-local
+```
+
+Use `--case 7` instead of `--all` for the small example. The output directory
+must be new and under `.work`. `--verbose` prints individual cases. The JSON
+report always includes every selected case, the summary, source/data/native-DLL
+hashes and an explicit statement that the SWMM solver was not run. The generated
+SWMM input decks are saved alongside it. Frozen release reports are unchanged.
+
+The native model adds a right-endpoint exponential runoff ramp every two seconds.
+The SWMM export rounds each ramp time constant to a whole second, samples the
+continuous ramp by the minute and serializes rates and curve values. The audit
+integrates the actual exported piecewise-linear series and decomposes its
+difference from the native input into those separate effects. It supports only
+the generated CMS/FLOW-series subset and rejects changed units, unsupported
+syntax, incomplete time coverage, missing runoff nodes or changed curve
+assumptions. It does not silently treat unsupported fields as zero.
+
+The optional `--native-check` runs each complete component through the released
+native kernel and compares its input ledger with the analytical integral. Other
+components' runoff is excluded. Downstream nodes absent from the exported
+upstream set are checked separately for additional native input.
+
+On the frozen local cases, the audit found:
+
+| Observation / 觀察 | Result / 結果 |
+| --- | --- |
+| Cases / 案例 | All 25 local cases audited and cross-checked against native input ledgers. |
+| Export minus native / 輸入差異 | Between −0.20234381822063838% and −0.16248448937656138% per case. |
+| Sum of native inputs / 原生輸入總和 | 78,604.94659382328 m³ |
+| Sum of exported inputs / 匯出輸入總和 | 78,464.18344051605 m³ |
+| Additional terminal input / 額外末端輸入 | Zero in these cases. |
+| Largest native ledger versus integral difference / 最大核對差異 | 1.2378222891129553 × 10⁻⁹ m³ |
+
+The summed inputs are across distinct local scenarios with different rainfall;
+they are not a single city event. Most of the summed difference comes from
+linear sampling, followed by the discrete-versus-continuous ramp. Rounding of
+the text is much smaller here. The report records each contribution with its
+sign and verifies that the decomposition closes.
+
+這是數值輸入對照，不是新的故障定位成績、積水深度驗證或實地校準。原有 SWMM 連續性失敗仍未解決。
+
+These are numerical-input checks. They do not explain SWMM's internal continuity
+failure, establish a cause for the larger spill disagreements, or validate field
+conditions. Before a new controlled hydraulic comparison, demonstrate matched
+per-node input histories as well as total volume. Equal totals alone can hide
+different timing and peaks. No production model, exporter or threshold was
+changed to obtain this audit.
+
 ## Local development demo / 本機開發演示包
 
 Commit source changes first. With the pinned official ZIP in `hong-kong` and UI
