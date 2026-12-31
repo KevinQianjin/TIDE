@@ -166,3 +166,37 @@ release was performed. The local checkout is clean after the delivery commit.
 - Next controlled research step: match per-node forcing histories and their
   integrals before comparing hydraulic spill. Matching total volume alone is
   insufficient because time histories can have different peaks.
+
+## Matched constant-inflow hydraulic controls
+
+- Added `hong-kong/tools/constant_hydraulics.py` and a dedicated bilingual
+  `hong-kong/docs/CONSTANT-CONTROLS.md`. This synthetic one-reach study removes
+  the runoff-ramp confounder without changing the production exporter or engines.
+- Ran dry, mild open, surcharged and blocked fixtures through the native kernel
+  and SWMM at 0.5, 0.25 and 0.125 second routing steps. All 12 SWMM runs matched
+  the declared lateral input history and volume; maximum two-second input error
+  was 5.551115123125783e-17 m³. The final compensated input-integral error was
+  zero in these runs. This is a numerical-input gate, not a physical-accuracy gate.
+- Saved 110,880 routing-step trace rows, input decks, full reports and source/DLL
+  hashes under `.work/constant-hydraulics-checked`. Reconstructed every reported
+  sampled spill total from the saved CSV. Source and frozen evidence hashes were
+  verified unchanged. SWMM sampled spill is explicitly distinct from its own
+  internal continuity calculation.
+- Both engines returned zero spill for dry and mild open flow. In the surcharged
+  fixture, native spill was 203.18249810355883 m³ while SWMM sampled spill was
+  0.20752469686372532, 0.21566465351924874 and 0.2562196914286831 m³ across the
+  three steps. The native inlet bound is 0.09670075853355613 m³/s; SWMM reported
+  nominal full flow 0.09671924477655443 m³/s and settled at 0.2 m³/s. This exposes
+  a capacity-law difference under matched input, not a field-accuracy conclusion.
+- Blocked SWMM continuity failed at every step: 2.956533193588257%,
+  2.9437198638916016% and 2.9499399662017822%, despite zero warnings. The strict
+  abs(error) < 0.1% criterion was retained. The study does not hide these failures
+  behind a successful process exit or count them as passing reference evidence.
+- Five focused tests passed in 0.177 seconds after adding complete trace capture.
+  They cover a known native water budget, a real open SWMM control, input-mismatch
+  rejection, engine reuse after mismatch/open failure, and invalid parameters.
+- The regression suite passed 107 tests in 170.622 seconds; the focused run above
+  also verified the final complete trace-capture implementation.
+- Next research avenue: pressure/head-dependent throughput with explicitly
+  justified storage, retaining the fixed-capacity baseline and requiring an
+  independently passing reference before calibration or production changes.

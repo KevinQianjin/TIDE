@@ -188,6 +188,11 @@ per-node input histories as well as total volume. Equal totals alone can hide
 different timing and peaks. No production model, exporter or threshold was
 changed to obtain this audit.
 
+The next [matched constant-input controls](CONSTANT-CONTROLS.md) remove this
+ramp difference in synthetic one-reach fixtures. They expose a remaining
+capacity-law difference and a blocked SWMM continuity failure, rather than
+claiming the engines now agree.
+
 ## Local development demo / 本機開發演示包
 
 Commit source changes first. With the pinned official ZIP in `hong-kong` and UI
