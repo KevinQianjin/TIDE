@@ -108,7 +108,12 @@ def run_session(target,args,info,folder):
         port=sock.getsockname()[1]
         url=f'http://127.0.0.1:{port}'
         app=create_app(port=port,drain_policy=args.drain_policy)
-        server=uvicorn.Server(uvicorn.Config(app,port=port,host='127.0.0.1',log_level='warning',proxy_headers=False,ws='websockets-sansio'))
+        # A browser reset can interrupt Windows Proactor socket shutdown
+        # before the transport detaches. Use a selector in this private HTTP
+        # server thread only. The main thread launches Node synchronously.
+        loop='asyncio:SelectorEventLoop' if sys.platform=='win32' else 'auto'
+        server=uvicorn.Server(uvicorn.Config(app,port=port,host='127.0.0.1',loop=loop,
+                                             log_level='warning',proxy_headers=False,ws='websockets-sansio'))
         worker=threading.Thread(target=server.run,kwargs=dict(sockets=[sock]),daemon=True)
         worker.start()
         try:

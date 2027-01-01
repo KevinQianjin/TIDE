@@ -1,8 +1,14 @@
 """Private browser runner options and saved outcomes."""
+import asyncio
 import importlib.util
 import json
 from pathlib import Path
+import socket
+import struct
 import subprocess
+import sys
+import threading
+from urllib.parse import urlsplit
 
 import pytest
 
@@ -30,6 +36,49 @@ def test_unknown_policy_fails_before_server_startup():
     with pytest.raises(SystemExit) as exc:
         runner.arguments(['--drain-policy','typo','parity.mjs'])
     assert exc.value.code==2
+
+
+@pytest.mark.skipif(sys.platform!='win32',reason='Windows browser disconnect regression')
+def test_browser_reset_during_response_releases_the_test_server(tmp_path,monkeypatch):
+    """A closing browser can reset a loopback connection with a response still in flight."""
+    disconnected=threading.Event()
+    loops=[]
+
+    async def app(scope,receive,send):
+        if scope['type']=='lifespan':
+            await receive()
+            await send({'type':'lifespan.startup.complete'})
+            await receive()
+            await send({'type':'lifespan.shutdown.complete'})
+            return
+        await send({'type':'http.response.start','status':200,'headers':[]})
+        if scope['path']=='/api/health':
+            await send({'type':'http.response.body','body':b'OK'})
+            return
+        loops.append(asyncio.get_running_loop())
+        await send({'type':'http.response.body','body':b'loading','more_body':True})
+        while (await receive())['type']!='http.disconnect':
+            pass
+        disconnected.set()
+
+    def browser(command,*,env,**kwargs):
+        url=urlsplit(env['BBX_TEST_URL'])
+        assert url.hostname=='127.0.0.1'
+        with socket.create_connection((url.hostname,url.port),timeout=3) as client:
+            client.sendall(b'GET /preview HTTP/1.1\r\nHost: localhost\r\n\r\n')
+            assert client.recv(1)
+            client.setsockopt(socket.SOL_SOCKET,socket.SO_LINGER,struct.pack('HH',1,0))
+        assert disconnected.wait(3)
+        return subprocess.CompletedProcess(command,0)
+
+    monkeypatch.setattr(runner,'create_app',lambda **kwargs:app)
+    monkeypatch.setattr(runner.subprocess,'run',browser)
+    args=runner.arguments(['navigation.mjs'])
+    assert runner.run_session(Path(args.script),args,{},tmp_path)==0
+    loop,=loops
+    # The Windows reset race is intermittent. Check the server's actual loop too.
+    assert isinstance(loop,asyncio.SelectorEventLoop)
+    assert loop.is_closed()
 
 
 @pytest.fixture
