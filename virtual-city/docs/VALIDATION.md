@@ -79,9 +79,15 @@ npm test
 npm run build
 ```
 
-For an isolated preview and responsive shader-startup checks, see
+`npm test` runs the renderer startup and output isolation unit tests, then
+the weather motion checks. It needs no browser or running server.
+For an isolated preview and browser-based shader startup checks, see
 [renderer startup / 畫面初始化](RENDERER-STARTUP.md). The packaged browser assets
 can remain intact while testing a source change.
+
+`npm test` 會先測試渲染器啟動和輸出目錄隔離，再檢查天氣動畫。
+以上測試不需啟動瀏覽器或伺服器。實際瀏覽器測試請參閱
+[畫面初始化](RENDERER-STARTUP.md)。
 
 <a id="test-output"></a>
 

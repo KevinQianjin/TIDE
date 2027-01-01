@@ -7,7 +7,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "check": "tsc --noEmit",
-    "test": "cd .. && node --test tests/run-output.test.mjs && node tests/weather-motion.mjs"
+    "test": "cd .. && node --experimental-strip-types --test tests/glass-startup.test.mjs tests/run-output.test.mjs && node tests/weather-motion.mjs"
   },
   "dependencies": {
     "@ui-sdk/core": "0.1.0-beta.13",
