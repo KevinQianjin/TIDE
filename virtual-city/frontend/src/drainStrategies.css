@@ -3,6 +3,13 @@
  background:linear-gradient(150deg,#0c3048d9,#051e34ed);text-shadow:none
 }
 .drainStudy{font-size:14px;font-variant-numeric:tabular-nums;line-height:1.35}
+.studyModes{display:grid;grid-template-columns:1fr 1fr;border-bottom:1px solid var(--glass-line);margin:-6px 0 14px}
+.studyModes button{
+ display:flex;align-items:center;justify-content:center;gap:7px;min-height:43px;
+ border-bottom:2px solid transparent;color:var(--glass-soft);font-weight:650;font-size:14px
+}
+.studyModes button[aria-pressed=true]{color:var(--glass-key);border-color:currentColor}
+.studyModes button:hover{background:var(--glass-inset);border-radius:10px 10px 0 0}
 .studyFilter,.studyFilter label,.studyName,.studyCounts,.studyAxis,.studyNote button{
  display:flex;align-items:center
 }
@@ -40,6 +47,8 @@
 .studySource summary{padding:11px 0;color:var(--glass-soft)}
 .studySource code{overflow-wrap:anywhere;font-size:12px;color:var(--glass-soft)}
 @media(max-width:480px){
+ .studyModes{margin-bottom:10px}
+ .studyModes button{font-size:12px;gap:4px}
  .studyFilter>span{width:100%}
  .studyFilter label{justify-content:space-between;width:100%}
  .studyMetrics{margin-top:10px}
@@ -50,3 +59,4 @@
  .studyCounts{column-gap:10px}
  .studyNote{padding:10px 12px 3px}
 }
+@media(max-width:360px){.studyModes svg{display:none}}

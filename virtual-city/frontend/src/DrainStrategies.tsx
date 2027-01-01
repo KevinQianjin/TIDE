@@ -1,5 +1,5 @@
 import {useState} from 'react'
-import {ChevronDown,ArrowRight,ChevronLeft} from 'lucide-react'
+import {ChevronDown,ArrowRight,ChevronLeft,LocateFixed,Wrench} from 'lucide-react'
 import type {Txt} from './model'
 import {light} from '../../reports/economy-holdout.json'
 import './drainStrategies.css'
@@ -8,29 +8,44 @@ import './drainStrategies.css'
 // "previous" is the report name for --drain-policy original.
 const policies=['pulsed','limited','previous'] as const
 const metrics=['visits','exact','abstain'] as const
+const repairMetrics=['complete','visits','peak'] as const
+declare const __DRAIN_REPAIRS__:ReturnType<typeof import('../repairStudy').repairStudy>
+const service=__DRAIN_REPAIRS__
 type Group=keyof typeof light.pulsed.count
 const groups=Object.keys(light.pulsed.count) as Group[]
 const maxVisits=Math.max(...policies.map(id=>light[id].max))
 const number=(n:number)=>n.toLocaleString('en-US')
 const percent=(ratio:number)=>number(100*ratio)+'%'
 
-export function DrainStrategies({t,verifiedCount,back}:{t:Txt;verifiedCount?:number;back?:()=>void}){
+export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;startRepairs:boolean;verifiedCount?:number;back?:()=>void}){
  const [count,filter]=useState<Group|'all'>(()=>groups.find(key=>key===`${verifiedCount}-${verifiedCount}`)??'all')
- const [metric,measure]=useState<typeof metrics[number]>('visits')
+ const [repairs,showRepairs]=useState(startRepairs)
+ const [locationMetric,measure]=useState<typeof metrics[number]>('visits')
+ const [repairMetric,measureRepair]=useState<typeof repairMetrics[number]>('complete')
  const names={pulsed:t('完整查證','Full verification'),limited:t('限額檢查','Limited budget'),previous:t('原版','Original')}
- const labels={visits:t('平均次數','Avg. visits'),exact:t('完整定位率','Exact sets'),abstain:t('未確定率','Unresolved')}
- const rows=policies.map(id=>({id,result:count==='all'?light[id]:light[id].count[count]}))
- const [full,limited]=rows.map(row=>row.result)
- const cases=number(full.n)
- const saved=(full.visits-limited.visits)/full.n
- const unresolved=number(limited.abstain)
- const visits=metric==='visits'
+ const labels={visits:t('平均次數','Avg. visits'),exact:t('完整定位率','Exact sets'),abstain:t('未確定率','Unresolved'),
+   complete:t('完全疏通率','All clear'),peak:t('平均峰值','Peak depth')}
+ const metric=repairs?repairMetric:locationMetric
+ const locations=(id:typeof policies[number])=>count==='all'?light[id]:light[id].count[count]
+ const cases=number(repairs?service.pulsed[count].n:locations('pulsed').n)
+ const untreated=service.pulsed[count].untreated
+ const depthMax=Math.ceil(Math.max(untreated,...policies.map(id=>service[id][count].peak)))
+ const axis=metric==='visits'?[0,maxVisits/3,2*maxVisits/3,maxVisits]:
+   metric==='peak'?[0,depthMax/2,depthMax].map(n=>n+' cm'):['0%','25%','50%','75%','100%']
  return <section className="drainStudy" data-strategy-study>
    {back&&<button className="studyLink" data-study-back onClick={back}>
     <ChevronLeft size={16}/>{t('返回複查結果','Back to verification')}
    </button>}
+   <div className="studyModes" role="group" aria-label={t('模擬研究','Simulation study')}>
+    <button data-study="locations" aria-pressed={!repairs} onClick={()=>showRepairs(false)}>
+     <LocateFixed size={16}/>{t('堵塞定位','Location checks')}
+    </button>
+    <button data-study="repairs" aria-pressed={repairs} onClick={()=>showRepairs(true)}>
+     <Wrench size={16}/>{t('疏通結果','Repair outcomes')}
+    </button>
+   </div>
    <div className="studyFilter">
-    <span data-cases><b>{cases}</b> {t('例配對模擬盲測','paired simulations')}</span>
+    <span data-cases aria-live="polite"><b>{cases}</b> {repairs?t('例疏通模擬','service cases'):t('例配對模擬盲測','paired simulations')}</span>
     <label>{t('堵塞井數','Clogged inlets')}
      <span className="studySelect">
       <select value={count} data-cohort onChange={e=>filter(e.target.value as Group|'all')}>
@@ -44,48 +59,86 @@ export function DrainStrategies({t,verifiedCount,back}:{t:Txt;verifiedCount?:num
     </label>
    </div>
    <div className="studyMetrics" role="group" aria-label={t('比較指標','Comparison metric')}>
-    {metrics.map(id=><button key={id} data-metric={id} onClick={()=>measure(id)} aria-pressed={metric===id}>{labels[id]}</button>)}
+    {repairs?repairMetrics.map(id=><button key={id} data-metric={id} onClick={()=>measureRepair(id)} aria-pressed={metric===id}>{labels[id]}</button>):
+      metrics.map(id=><button key={id} data-metric={id} onClick={()=>measure(id)} aria-pressed={metric===id}>{labels[id]}</button>)}
    </div>
    <div className="studyPlot" aria-live="polite" aria-atomic="true">
     <div className="studyAxis" aria-hidden="true">
-      {(visits?[0,maxVisits/3,2*maxVisits/3,maxVisits]:[0,25,50,75,100]).map(n=><span key={n}>{n}{visits?'':'%'}</span>)}
+      {axis.map(label=><span key={label}>{label}</span>)}
     </div>
-    {rows.map(({id,result})=>{
-      const value=result[metric]/result.n
+    {policies.map(id=>{
+      const result=locations(id),job=service[id][count]
+      const value=repairs?(repairMetric==='complete'?job.complete/job.n:job[repairMetric]):result[locationMetric]/result.n
+      const fraction=metric==='visits'?value/maxVisits:metric==='peak'?value/depthMax:value
+      const score=metric==='visits'?value.toFixed(2):metric==='peak'?value.toFixed(2)+' cm':percent(value)
       return <div key={id} className="studyRow" data-policy={id}>
        <div className="studyName"><strong>{names[id]}</strong>
         {id==='pulsed'&&<small>{t('預設','Default')}</small>}
-        <b data-score>{visits?value.toFixed(2):percent(value)}</b>
+        <b data-score>{score}</b>
        </div>
        <div className="studyTrack" aria-hidden="true">
-        <div style={{width:100*value/(visits?maxVisits:1)+'%'}}/>
+        <div style={{width:100*fraction+'%'}}/>
        </div>
-       <div className="studyCounts">
+       {repairs?<div className="studyCounts">
+        <span>{number(job.complete)} {t('完全疏通','clear')}</span>
+        <span>{number(job.n-job.complete)} {t('仍有堵塞','still clogged')}</span>
+        <span>{number(job.agreement)} {t('複查正確','correct rechecks')}</span>
+       </div>:<div className="studyCounts">
         <span>{number(result.exact)} {t('定位正確','exact')}</span>
         <span>{number(result.wrong)} {t('判錯','wrong')}</span>
         <span>{number(result.abstain)} {t('未確定','unresolved')}</span>
-       </div>
+       </div>}
       </div>
     })}
    </div>
    <div className="studyNote">
-    <p>{saved===0?
-      t('這組案例中，限額檢查與完整查證的平均次數和完整定位率相同。',
-        'Full verification and the limited budget had the same average visits and exact location rate for this group.'):
-      t('與完整查證相比，限額檢查平均每例少用 '+saved.toFixed(2)+' 次，但有 '+unresolved+' 例未能確定位置。',
-        'The limited budget saved '+saved.toFixed(2)+' visits per case over full verification but left '+unresolved+' cases unresolved.')}</p>
+    {repairs?<RepairNote t={t} count={count} metric={repairMetric}/>:
+      <LocationNote t={t} full={locations('pulsed')} limited={locations('limited')}/>}
     <button data-study-jump onClick={()=>filter(count==='4-12'?'all':'4-12')}>
      {count==='4-12'?t('查看全部案例','See all cases'):t('查看 4–12 處堵塞','Explore 4–12 clogs')}<ArrowRight size={16}/>
     </button>
    </div>
-   <details className="studySource">
+   <details className="studySource" key={repairs?'repairs':'locations'}>
     <summary>{t('資料來源及計分方式','Source and scoring')}</summary>
+    {repairs?<><p>{t('這是另一組輕微堵塞模擬。三種策略使用相同的堵塞和降雨設定。即使只等待，也會計入平均值並複查。',
+      'These separate simulations paired the same mild clogs and rain across all three policies. Waiting counts in the averages and still triggers a recheck.')}</p>
+     <p>{t('完全疏通指所有井口均無堵塞。複查會判斷是否仍有堵塞。峰值為各案例按所選方案模擬的全區最高積水深度，再取平均。',
+      'All clear means no clogs remained. The recheck tests whether any remained. Peak depth averages the district maximum in each case under the selected plan.')}</p>
+     <code>reports/service.csv · light<br/>reports/economy-service.csv</code>
+    </>:<>
     <p>{t('已發佈的模擬盲測，同一組案例以相同的天氣、堵塞和感測雜訊種子重播。篩選只會更改圖表，不影響本次檢查。',
       'Published simulation results. Each strategy faced the same weather, clogs and sensor noise seeds. Filters only change this chart.')}</p>
     <p>{t('必須找出全部堵塞井口且不多報，才算定位正確。未確定也計入分母和平均檢查次數。這裡只評估位置，不評估堵塞程度、預測或疏通結果。',
       'An exact set includes every clogged inlet and no others. Unresolved cases count in all averages and rates. These scores cover locations only. Severity, forecasts and repairs are separate.')}</p>
     <p>{t('完整和限額策略使用錯時補水。原版使用原有區域量測。','Full and limited checks use pulsed district feeds. The original uses the earlier district measurement.')}</p>
     <code>reports/economy-holdout.json · light</code>
+    </>}
    </details>
  </section>
+}
+
+type Outcome={n:number;visits:number;abstain:number}
+function LocationNote({t,full,limited}:{t:Txt;full:Outcome;limited:Outcome}){
+ const saved=(full.visits-limited.visits)/full.n
+ const unresolved=number(limited.abstain)
+ return <p>{saved===0?
+   t('這組案例中，限額檢查與完整查證的平均次數和完整定位率相同。',
+     'Full verification and the limited budget had the same average visits and exact location rate for this group.'):
+   t('與完整查證相比，限額檢查平均每例少用 '+saved.toFixed(2)+' 次，但有 '+unresolved+' 例未能確定位置。',
+     'The limited budget saved '+saved.toFixed(2)+' visits per case over full verification but left '+unresolved+' cases unresolved.')}</p>
+}
+
+function RepairNote({t,count,metric}:{t:Txt;count:Group|'all';metric:typeof repairMetrics[number]}){
+ const full=service.pulsed[count],limited=service.limited[count]
+ if(metric==='peak'){
+   const depth=full.untreated.toFixed(2)
+   return <p>{t('同一批暴雨若不處理，平均最高積水為 '+depth+' cm。圖中比較各方案的模擬峰值，越低越好。',
+     'With no intervention, the same storms averaged a peak of '+depth+' cm. Lower bars mean shallower flooding.')}</p>
+ }
+ if(policies.every(id=>service[id][count].complete===full.n))return <p>{t('這組案例中，三種策略都疏通了所有堵塞井口。','All three strategies cleared every clogged inlet in this group.')}</p>
+ const waits=number(limited.waits)
+ return <p>{metric==='visits'?
+   t('與完整查證相比，限額檢查平均每例少用 '+(full.visits-limited.visits).toFixed(2)+' 次，其中 '+waits+' 例只等待。',
+     'The limited budget saved '+(full.visits-limited.visits).toFixed(2)+' visits per case over full verification. It chose to wait in '+waits+' cases.'):
+   t('限額檢查有 '+waits+' 例只等待。複查正確指出這些案例仍有堵塞。','The limited policy chose to wait in '+waits+' cases. The recheck correctly flagged remaining clogs in each one.')}</p>
 }

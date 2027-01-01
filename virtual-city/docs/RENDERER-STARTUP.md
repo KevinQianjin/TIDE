@@ -134,16 +134,35 @@ preview URL ending in `?lang=en`. Select **Explore 4–12 clogs**, then
 Choose an individual clog count for a closer look. After verification,
 the inspection details offer a shortcut to the matching count.
 
-The chart uses the published [localisation results](../reports/economy-holdout.json)
-for the same [synthetic cases](../reports/economy-holdout.csv) under each policy.
-It includes unresolved cases in the visit averages and both rates. It does
-not rerun the current job or change the server policy. Opening the menu
-pauses automatic inspection. Choose **Resume** to continue.
+**Location checks** compares the [20,000 synthetic localisation cases](../reports/economy-holdout.json).
+Unresolved cases count in the visit averages and both rates. **Repair outcomes**
+uses a separate set of 256 mild-clog service cases. Append `&study=repairs`
+to open that comparison directly. Switching studies keeps the clog-count
+filter. Read the sample size above the chart each time you switch.
+
+The repair chart pairs the [original](../reports/service.csv) and
+[updated](../reports/economy-service.csv) service trials by case ID, clogs
+and rainfall. **All clear** counts cases with no clogs remaining. A recheck
+is correct when it detects whether any clogs remain. A case that waits for
+service can still have a correct recheck. **Peak depth** shows the mean of
+the simulated district peaks under each plan, in centimetres. The note
+compares those peaks with the same storms without intervention.
+
+The build includes only group summaries. The chart does not rerun the
+current job or change the server policy. Opening the menu pauses automatic
+inspection. Choose **Resume** to continue.
 
 在建置好的預覽版中，從城市或平面圖選「**… → 雨水渠檢查策略**」。
 按「**查看 4–12 處堵塞**」及「**未確定率**」，或選擇個別堵塞井數。
 完成複查後，檢查詳情內的按鈕會直接開啟相同堵塞井數的組別。
-圖表來自同一批已發佈的模擬定位盲測，未確定的案例也計入平均次數及兩項比率。
+「**堵塞定位**」使用 20,000 例模擬盲測，未確定的案例也計入平均次數及兩項比率。
+「**疏通結果**」另用 256 例輕微堵塞模擬。網址加上 `&study=repairs` 可直接開啟。
+切換時會保留堵塞井數，請留意圖表上方的樣本數。
+
+疏通模擬按案例編號、堵塞和降雨設定配對。「**完全疏通率**」計算沒有殘留堵塞的案例比例。
+若只等待而仍有堵塞，複查能指出仍有堵塞，也算判斷正確。「**平均峰值**」取各案例
+按所選方案模擬的全區最高積水深度，再求平均。下方說明提供相同暴雨下不處理的對照值。
+建置時只將分組統計加入網頁。
 查看圖表不會重跑本次檢查或改動伺服器策略。開啟選單會暫停自動檢查，
 按「**繼續檢查**」即可恢復。
 

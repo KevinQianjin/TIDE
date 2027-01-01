@@ -176,6 +176,8 @@ The simulation assumes synchronized feed equipment is already installed. The rep
 
 Full verification located all faults in the [original 256 mild blockage cases](reports/economy-service.json), averaging 5.45 checks. The forecast metrics below come from those 256 end-to-end simulations.
 
+In the [source preview](docs/RENDERER-STARTUP.md#drain-strategies), choose **… → Drain strategies → Repair outcomes** to compare clearance, visits and peak water depth on those same cases. The limited policy waited in 15 cases. All 15 rechecks correctly reported that clogs remained.
+
 | 30-minute forecast | No action | Model-selected plan |
 | --- | ---: | ---: |
 | Mean absolute error in district peak depth | 0.132 cm | 0.117 cm |

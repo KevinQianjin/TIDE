@@ -2,9 +2,11 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwind from '@tailwindcss/vite'
 import { fileURLToPath } from 'node:url'
+import { repairStudy } from './repairStudy'
 
 export default defineConfig({
   plugins: [react(),tailwind()],
+  define: { __DRAIN_REPAIRS__:JSON.stringify(repairStudy()) },
   resolve: { alias: { '@':fileURLToPath(new URL('./src',import.meta.url)) } },
   build: {
     target:'es2022', assetsDir:'static', chunkSizeWarningLimit:830,

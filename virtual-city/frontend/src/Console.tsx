@@ -27,14 +27,17 @@ const supplyProgress=(s:State):Progress=>({
  phase:s.phase??(s.result?'verified':s.recommended?'checking':'located')
 })
 const emptySupply:InitialSupply={sites:[],severity:1,load:1,levels:{},editing:null}
-type Panel='more'|'time'|'details'|'help'|'inside'|'strategies'|'verifiedStrategies'|null
+type Panel='more'|'time'|'details'|'help'|'inside'|'strategies'|'repairs'|'verifiedStrategies'|null
 
 export function Console({net,state:s,send,busy,error,clear}:Room){
  const {cn,language,t}=useLocale()
  const clock=useCityClock()
  const [route,routeTo]=useState<Route>('city')
  const [flat,setFlat]=useState(()=>new URLSearchParams(location.search).get('view')==='map')
- const [panel,popup]=useState<Panel>(()=>new URLSearchParams(location.search).get('study')==='drains'?'strategies':null)
+ const [panel,popup]=useState<Panel>(()=>{
+   const study=new URLSearchParams(location.search).get('study')
+   return study==='repairs'?'repairs':study==='drains'?'strategies':null
+ })
  const [motion,play]=useState(!matchMedia('(prefers-reduced-motion: reduce)').matches)
  const [flow,animate]=useState(true)
  const [full,screen]=useState(!!document.fullscreenElement)
@@ -295,8 +298,8 @@ export function Console({net,state:s,send,busy,error,clear}:Room){
    </div>}
    {panel==='more'&&<MoreMenu {...{t,close,motion,flow,full}} network={!city} play={()=>play(!motion)} animate={()=>animate(!flow)}
       openMap={flat?undefined:switchView} reset={flat?undefined:overview} fullscreen={fullScreen} help={()=>popup('help')} strategies={()=>popup('strategies')}/>}
-   {(panel==='strategies'||panel==='verifiedStrategies')&&<Sheet t={t} title={t('雨水渠檢查策略','Drain strategies')} close={close}>
-      <DrainStrategies t={t} verifiedCount={panel==='verifiedStrategies'?f.state?.validation?.points?.length:undefined}
+   {(panel==='strategies'||panel==='repairs'||panel==='verifiedStrategies')&&<Sheet t={t} title={t('雨水渠檢查策略','Drain strategies')} close={close}>
+      <DrainStrategies t={t} startRepairs={panel==='repairs'} verifiedCount={panel==='verifiedStrategies'?f.state?.validation?.points?.length:undefined}
         back={panel==='verifiedStrategies'?()=>popup('details'):undefined}/>
     </Sheet>}
    {panel==='time'&&<Sheet t={t} small title={t('城市時間','City time')} close={close}><ClockControls t={t} clock={clock} weather={city||supply}/></Sheet>}

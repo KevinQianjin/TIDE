@@ -154,6 +154,9 @@ try{
  const beforeStudy=sent.length
  await tap('[data-verified-strategies]')
  assert.equal(await el('[data-cohort]').inputValue(),'1-1')
+ await tap('[data-study=repairs]')
+ assert.equal(await el('[data-cohort]').inputValue(),'1-1')
+ assert.equal(await el('[data-cases] b').textContent(),'64')
  await tap('[data-study-jump]')
  await tap('[data-study-back]')
  await el('[data-verified]').waitFor()

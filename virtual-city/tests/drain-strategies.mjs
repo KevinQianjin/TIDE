@@ -1,4 +1,4 @@
-/** Read-only comparison of the published localisation trials in both views. */
+/** Read-only comparisons of the published localisation and service studies. */
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import path from 'node:path'
@@ -15,6 +15,21 @@ const click=q=>el(q).click()
 const cases=['all','4-12',...Array.from({length:12},(_,i)=>(i+1)+'-'+(i+1))]
 const num=n=>n.toLocaleString('en-US')
 const policies=['pulsed','limited','previous']
+const report=name=>fs.readFileSync(path.join(root,'reports',name),'utf8')
+const service={...JSON.parse(report('economy-service.json')),previous:JSON.parse(report('service.json')).light}
+// Check filters independently against the flat published exports. For the
+// whole cohort, also reconcile with the official JSON service summaries.
+function trials(file){
+ const [head,...rows]=report(file).trim().split(/\r?\n/)
+ const keys=head.split(',')
+ return rows.map(line=>{
+   const cells=line.split(',')
+   const get=k=>cells[keys.indexOf(k)]
+   return {task:get('task'),id:get('policy')??'previous',count:+get('count'),complete:+get('remaining')===0,
+     flag:+get('flag')===1,visits:+get('visits'),peak:+get('afterCm'),before:+get('untreatedCm')}
+ }).filter(row=>row.task==='light')
+}
+const jobs=trials('service.csv').concat(trials('economy-service.csv'))
 async function open(){
  await click('[data-menu]')
  await click('[data-strategies]')
@@ -26,6 +41,39 @@ async function inspect(count,metric){
    const score=metric==='visits'?(row.visits/row.n).toFixed(2):num(100*row[metric]/row.n)+'%'
    return {id,score,counts:[row.exact,row.wrong,row.abstain].map(num)}
  })
+ const fractions=policies.map(id=>{
+   const row=count==='all'?light[id]:light[id].count[count]
+   return row[metric]/row.n/(metric==='visits'?light.previous.max:1)
+ })
+ const full=light.pulsed
+ await chart(count,metric,expected,fractions,count==='all'?full.n:full.count[count].n)
+}
+async function inspectRepairs(count,metric){
+ const [lo,hi]=count==='all'?[1,12]:count.split('-').map(Number)
+ const rows=jobs.filter(j=>j.count>=lo&&j.count<=hi)
+ const n=rows.length/policies.length
+ const before=rows.reduce((s,r)=>s+r.before,0)/rows.length
+ const fractions=[]
+ const expected=policies.map(id=>{
+   const group=rows.filter(j=>j.id===id)
+   assert.equal(group.length,n)
+   const complete=group.filter(j=>j.complete).length
+   const agreed=group.filter(j=>j.complete!==j.flag).length
+   const visits=group.reduce((s,r)=>s+r.visits,0)/n
+   const peak=group.reduce((s,r)=>s+r.peak,0)/n
+   if(count==='all'){
+     const summary=service[id]
+     assert.deepEqual([n,complete,agreed,visits],[summary.n,summary.complete,summary.postCheckAgreement,summary.meanVisits])
+     assert.ok(Math.abs(summary.peakAfter-peak)<1e-7&&Math.abs(summary.peakBefore-before)<1e-7)
+   }
+   fractions.push(metric==='complete'?complete/n:metric==='peak'?peak/Math.ceil(before):visits/light.previous.max)
+   const score=metric==='complete'?num(100*complete/n)+'%':metric==='peak'?peak.toFixed(2)+' cm':visits.toFixed(2)
+   return {id,score,counts:[complete,n-complete,agreed].map(num)}
+ })
+ if(metric==='peak')assert.ok((await el('.studyNote').innerText()).includes(before.toFixed(2)+' cm'))
+ await chart(count,metric,expected,fractions,n)
+}
+async function chart(count,metric,expected,fractions,n){
  const actual=await el('[data-policy]').evaluateAll(nodes=>nodes.map(node=>({
    id:node.dataset.policy,score:node.querySelector('[data-score]').textContent,
    counts:[...node.querySelectorAll('.studyCounts span')].map(s=>s.textContent.split(' ')[0])
@@ -37,13 +85,10 @@ async function inspect(count,metric){
    [track.getBoundingClientRect().width,track.firstElementChild.getBoundingClientRect().width]))
  assert.equal(widths.length,policies.length)
  widths.forEach(([track,bar],i)=>{
-   const data=light[policies[i]]
-   const row=count==='all'?data:data.count[count]
-   const ratio=row[metric]/row.n/(metric==='visits'?light.previous.max:1)
+   const ratio=fractions[i]
    assert.ok(track>0&&Math.abs(track*ratio-bar)<0.1,[count,metric,policies[i],track,bar,ratio].join(' '))
  })
- const full=light.pulsed
- assert.ok((await el('[data-cases]').innerText()).includes(num(count==='all'?full.n:full.count[count].n)))
+ assert.equal(await el('[data-cases] b').textContent(),num(n))
 }
 async function fits(){
  assert.deepEqual(await el('.sheetBody').evaluate(body=>{
@@ -72,11 +117,35 @@ try{
      await inspect(count,metric)
    }
  }
+ await click('[data-study=repairs]')
+ await inspectRepairs('12-12','complete')
+ await click('[data-study=locations]')
+ await inspect('12-12','abstain')
+ await click('[data-study=repairs]')
+ for(const metric of ['complete','visits','peak']){
+   await click('[data-metric='+metric+']')
+   for(const count of cases){
+     await el('[data-cohort]').selectOption(count)
+     await inspectRepairs(count,metric)
+     if(count==='all'&&metric==='complete')await snap('repairs-all')
+   }
+ }
+ await fits()
+ console.log('PASS clearance, rechecks, visits and peak depths across',cases.length,'groups match the service trials')
  await page.keyboard.press('Escape')
  await el('[data-strategy-study]').waitFor({state:'detached'})
  assert.deepEqual(posts,[])
  console.log('PASS all',cases.length,'case groups and all metrics match the three published strategy summaries')
  await page.setViewportSize({width:375,height:812})
+ await page.goto(origin+'/?view=map&study=repairs')
+ await el('[data-study=repairs][aria-pressed=true]').waitFor()
+ await inspectRepairs('all','complete')
+ await el('[data-study-jump]').tap()
+ await el('[data-metric=peak]').tap()
+ await inspectRepairs('4-12','peak')
+ await fits()
+ await snap('repairs-phone')
+ await el('[data-close]').tap()
  await page.goto(origin+'/?view=map&study=drains')
  await page.getByRole('dialog',{name:'雨水渠檢查策略'}).waitFor()
  await inspect('all','visits')
@@ -99,6 +168,8 @@ try{
  await fits()
  await snap('strategies-phone')
  await page.setViewportSize({width:320,height:568})
+ await el('[data-study=repairs]').tap()
+ await inspectRepairs('10-10','complete')
  await el('.studySource summary').tap()
  await fits()
  await page.setViewportSize({width:640,height:360})
