@@ -1,0 +1,192 @@
+{
+  "synthetic": true,
+  "sourceSha256": "7b3e03495d8a4b854f293e47efc81f4152c4269f20ad00fefe0867519dd8d571",
+  "cases": 15,
+  "horizonSeconds": 1800,
+  "rainEndSeconds": 270,
+  "extraVisits": 142,
+  "firstFinishSeconds": 190,
+  "lastFinishSeconds": 200,
+  "noRepair": {
+    "meanPeakCm": 8.064007,
+    "meanSpillM3": 64.508715,
+    "clogsLeft": 161
+  },
+  "delays": [
+    {
+      "extraSeconds": 0,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.38786,
+      "meanSpillM3": 57.810248,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 5,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.422623,
+      "meanSpillM3": 58.239708,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 10,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.463402,
+      "meanSpillM3": 58.676103,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 15,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.504813,
+      "meanSpillM3": 59.11647,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 20,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.549463,
+      "meanSpillM3": 59.56065,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 25,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.592733,
+      "meanSpillM3": 60.004669,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 30,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.634776,
+      "meanSpillM3": 60.448505,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 35,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.682346,
+      "meanSpillM3": 60.892137,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 40,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.730067,
+      "meanSpillM3": 61.33554,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 45,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.777744,
+      "meanSpillM3": 61.778686,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 50,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.825144,
+      "meanSpillM3": 62.221547,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 55,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.872301,
+      "meanSpillM3": 62.664089,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 60,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.91961,
+      "meanSpillM3": 63.106277,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 65,
+      "lowerPeaks": 13,
+      "meanPeakCm": 7.967221,
+      "meanSpillM3": 63.553801,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 70,
+      "lowerPeaks": 8,
+      "meanPeakCm": 8.014343,
+      "meanSpillM3": 64.010837,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 75,
+      "lowerPeaks": 7,
+      "meanPeakCm": 8.042613,
+      "meanSpillM3": 64.290298,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 80,
+      "lowerPeaks": 0,
+      "meanPeakCm": 8.064007,
+      "meanSpillM3": 64.508715,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 85,
+      "lowerPeaks": 0,
+      "meanPeakCm": 8.064007,
+      "meanSpillM3": 64.508715,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 90,
+      "lowerPeaks": 0,
+      "meanPeakCm": 8.064007,
+      "meanSpillM3": 64.508715,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 95,
+      "lowerPeaks": 0,
+      "meanPeakCm": 8.064007,
+      "meanSpillM3": 64.508715,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 100,
+      "lowerPeaks": 0,
+      "meanPeakCm": 8.064007,
+      "meanSpillM3": 64.508715,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 105,
+      "lowerPeaks": 0,
+      "meanPeakCm": 8.064007,
+      "meanSpillM3": 64.508715,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 110,
+      "lowerPeaks": 0,
+      "meanPeakCm": 8.064007,
+      "meanSpillM3": 64.508715,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 115,
+      "lowerPeaks": 0,
+      "meanPeakCm": 8.064007,
+      "meanSpillM3": 64.508715,
+      "clogsLeft": 0
+    },
+    {
+      "extraSeconds": 120,
+      "lowerPeaks": 0,
+      "meanPeakCm": 8.064007,
+      "meanSpillM3": 64.508715,
+      "clogsLeft": 0
+    }
+  ]
+}
