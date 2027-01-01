@@ -1,0 +1,61 @@
+.stormStudy{--wait:#ffd08c;--acted:#6af3db;--prior:#adc7ff}
+.stormTitle,.stormLegend,.stormStep{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.stormTitle{font-size:14px;font-weight:650;margin:10px 0;color:var(--glass-soft)}
+.stormTitle strong{font-size:21px;color:white;white-space:nowrap}
+.stormGraph{display:flex;gap:9px;align-items:stretch;padding:3px 0}
+.stormTicks{display:flex;flex-direction:column;justify-content:space-between;text-align:right;line-height:1;
+ margin:-5px 0;font-size:11px;font-weight:620;color:var(--glass-soft)}
+.stormPlot{
+ position:relative;flex:1;height:104px;background:linear-gradient(transparent calc(50% - .5px),var(--glass-line) 50%,transparent calc(50% + .5px));
+ border-block:1px solid var(--glass-line)
+}
+.stormColumns{position:absolute;inset:0;display:flex}
+.stormColumns span{position:relative;flex:1;display:flex;align-items:end;justify-content:center;--tone:var(--acted)}
+.stormColumns span[data-waited=true]{--tone:var(--wait)}
+.stormColumns i{background:var(--tone);width:clamp(1px,80%,36px);max-width:100%;opacity:.64;border-radius:3px 3px 0 0}
+.stormColumns i::after{content:"";display:block;height:1px;background:var(--tone);border-radius:inherit}
+.stormColumns [data-current=true]{background:#e0f4ff16;outline:1px solid white;outline-offset:0;z-index:1}
+.stormColumns [data-current=true] i{opacity:1}
+.stormColumns [data-current=true]::before{
+ content:"";position:absolute;bottom:100%;left:50%;transform:translateX(-50%);border:5px solid transparent;border-top-color:white
+}
+/* The native thumb travels between the centres of the first and last columns. */
+.stormPlot input[type=range]{
+ position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;
+ cursor:ew-resize;appearance:none;opacity:0;touch-action:pan-y;z-index:2
+}
+.stormPlot input::-webkit-slider-thumb{appearance:none;width:var(--column);height:24px}
+.stormPlot input::-moz-range-thumb{width:var(--column);height:24px;border:none}
+.stormPlot:has(:focus-visible){outline:2px solid var(--glass-key);outline-offset:4px}
+.stormLegend{justify-content:flex-start;gap:13px;font-size:12px;color:var(--glass-soft);margin:10px 0;font-weight:570}
+.stormLegend span::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--wait);margin-right:5px}
+.stormLegend span+span::before{background:var(--acted)}
+.stormLegend small{margin-left:auto;font-size:inherit}
+.stormStep{border-radius:15px;background:#01162585;padding:4px}
+.stormStep button{display:grid;place-items:center;flex:none;background:var(--glass-inset);color:var(--glass-key);width:42px;height:42px;border-radius:12px}
+.stormStep button:hover:enabled{background:var(--glass-over)}
+.stormStep button:disabled{opacity:.42;cursor:default}
+.stormStep button:focus-visible{outline:2px solid var(--glass-key)}
+.stormStep div{display:flex;align-items:baseline;justify-content:center;flex-wrap:wrap;gap:2px 12px}
+.stormStep span,.stormStudy thead{color:var(--glass-soft);font-size:12px}
+.stormStudy table{width:100%;border-collapse:collapse;text-align:right;margin:8px 0 5px}
+.stormStudy th,.stormStudy td{padding:7px 0 7px 6px;vertical-align:middle;text-align:right}
+.stormStudy th:first-child{padding-left:0;text-align:left}
+.stormStudy tbody tr{border-top:1px solid var(--glass-line);color:var(--acted)}
+.stormStudy [data-storm-policy=limited]{color:var(--wait)}
+.stormStudy [data-storm-policy=previous]{color:var(--prior)}
+.stormStudy td{font-size:16px;font-weight:680}
+.stormStudy th small{display:block;color:var(--glass-soft);font-size:12px;font-weight:540}
+.drainStudy p.stormFinding{font-size:14px;line-height:1.45;background:#d8f6ff0f;border:1px solid var(--glass-line);
+ margin:2px 0;padding:10px 12px;color:#f5fbff;border-radius:14px}
+@media(max-width:480px){
+ .stormTitle{font-size:13px;margin:6px 0 9px}
+ .stormTitle strong{font-size:17px}
+ .stormPlot{height:85px}
+ .stormLegend{font-size:11px;gap:9px;flex-wrap:wrap}
+ .stormStep div{flex-direction:column;align-items:center;gap:0}
+ .stormStudy tbody th{font-size:13px}
+ .stormStudy td{font-size:14px}
+ .stormStudy thead,.stormStudy th small{font-size:11px}
+ .drainStudy p.stormFinding{font-size:13px}
+}

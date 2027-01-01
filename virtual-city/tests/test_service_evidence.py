@@ -142,6 +142,28 @@ def test_service_reconciliation_and_independent_costs(results,key):
             assert 0<=sum(int(row[prefix+k]) for k in ("tp","fp","fn"))<=48
 
 
+def test_drain_repair_study_uses_matched_service_trials(results):
+    baseline,groups=results
+    original={r["id"]:r for r in groups["light"]}
+    doc=json.loads((REPORT/"economy-service.json").read_bytes())
+    assert doc["synthetic"] and doc["seed"]==baseline["seed"]
+    with (REPORT/"economy-service.csv").open(encoding="utf-8",newline="") as source:
+        trials=list(csv.DictReader(source))
+    assert Counter(r["policy"] for r in trials)=={"pulsed":len(original),"limited":len(original)}
+    for policy in ("pulsed","limited"):
+        rows=[row for row in trials if row["policy"]==policy]
+        assert {r["id"] for r in rows}==original.keys()
+        check_totals(doc[policy],rows,"light")
+        for row in rows:
+            previous=original[row["id"]]
+            assert all(row[k]==previous[k] for k in ("task","sites","count","loss","cells","origins","untreatedCm"))
+            # Waiting leaves the clogs in place. A positive recheck in these
+            # cases is a correct flag, not evidence of successful clearance.
+            wait=row["option"]=="wait"
+            assert wait==bool(int(row["abstain"]))==bool(int(row["remaining"]))
+            assert int(row["flag"])==int(wait)
+
+
 def test_controlled_packet_equivalence():
     proof=json.loads((REPORT/"service-boundary.json").read_bytes())
     assert proof["synthetic"] and proof["separateProcess"] and proof["blankOpening"]

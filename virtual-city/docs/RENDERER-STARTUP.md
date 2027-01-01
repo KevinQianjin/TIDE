@@ -123,12 +123,122 @@ command above afterward. `--help` lists preview selection and ordinary server
 options. A missing `index.html` or a selection outside `.work` fails before
 server startup. `--check` also checks the referenced web assets.
 
+<a id="drain-strategies"></a>
+
+## Compare drain strategies / 比較雨水渠檢查策略
+
+In the [built preview](#play-the-built-preview), open **… → Drain strategies**
+from the city or map. To start there, append `&study=drains` to the English
+preview URL ending in `?lang=en`. Select **Explore 4–12 clogs**, then
+**Unresolved** to see how often a strategy left the locations uncertain.
+Choose an individual clog count for a closer look. After verification,
+the inspection details offer a shortcut to the matching count.
+
+**Location checks** compares the [20,000 synthetic localisation cases](../reports/economy-holdout.json).
+Unresolved cases count in the visit averages and both rates. **Repair outcomes**
+uses a separate set of 256 mild-clog service cases. Append `&study=repairs`
+to open that comparison directly. Switching studies keeps the clog-count
+filter. Read the sample size above the chart each time you switch.
+
+The repair chart pairs the [original](../reports/service.csv) and
+[updated](../reports/economy-service.csv) service trials by case ID, clogs
+and rainfall. **All clear** counts cases with no clogs remaining. A recheck
+is correct when it detects whether any clogs remain. A case that waits for
+service can still have a correct recheck. **Peak depth** shows the mean of
+the simulated district peaks under each plan, in centimetres. The note
+compares those peaks with the same storms without intervention.
+
+Select **All**, then switch between **Avg. visits** and **Peak depth**.
+The limited policy saved 142 visits over full verification, all in the 15
+cases where it waited. With the same storms, 13 of those 15 peaks were
+higher. The increase averaged 0.68 cm across the 15 waits, including two
+ties. The bars still cover all 256 cases. Changing the clog count updates
+both the bars and the comparison below them.
+
+**95% ranges** shows how much uncertainty surrounds each estimate. Try
+**Repair outcomes → 11 clogged inlets → All clear**. Full verification
+cleared all five cases, yet its interval extends down to 56.6%. Changing one
+outcome would move the rate by 20 percentage points. Each range describes
+one strategy in simulation. Overlap alone cannot establish whether the
+strategies differ because they share the same cases.
+
+Rates use Wilson intervals. Location visits use the published normal
+approximation. For repair visits and peak depth, the build draws 10,000
+bootstrap samples with replacement, keeping the original number of cases
+with 1, 2, 3 and 4–12 clogs within the filter. Each strategy uses the same
+draws. The middle 95% of the resulting means gives the displayed range.
+Small or uniform samples can understate variation. **No observed spread**
+means the sampled endpoints coincide.
+
+Select **Storms**, or append `&study=storms` to the English preview URL.
+Each bar shows one simulated storm, ordered by the limited policy's peak
+depth. Tap or drag on the chart, use the previous and next buttons, or
+focus the chart and press the arrow keys. **Home** selects the highest
+peak and **End** the lowest. The table compares the same storm and clogs
+under each strategy. Depth differences use the original unrounded values.
+
+**Waits only** starts with the 15 cases where the limited policy waited.
+The last two show why a dry surface can be misleading. Both have zero peak
+depth, yet their rechecks found blocked inlets. The study ends at that
+recheck and does not simulate a subsequent repair. Clear **Waits only** to
+see the selected storm among all 256 cases. The number is its rank in the
+current selection. Groups without waits show every case in the group.
+
+The storm view includes only the clog count and each strategy's action,
+visits, remaining clogs and peak depth from the public reports. Case IDs,
+rain settings and site details stay in the build process. Exploring results
+does not rerun the current job or change the server policy. Opening the menu
+pauses automatic inspection. Choose **Resume** to continue.
+
+在建置好的預覽版中，從城市或平面圖選「**… → 雨水渠檢查策略**」。
+按「**查看 4–12 處堵塞**」及「**未確定率**」，或選擇個別堵塞井數。
+完成複查後，檢查詳情內的按鈕會直接開啟相同堵塞井數的組別。
+「**堵塞定位**」使用 20,000 例模擬盲測，未確定的案例也計入平均次數及兩項比率。
+「**疏通結果**」另用 256 例輕微堵塞模擬。網址加上 `&study=repairs` 可直接開啟。
+切換時會保留堵塞井數，請留意圖表上方的樣本數。
+
+疏通模擬按案例編號、堵塞和降雨設定配對。「**完全疏通率**」計算沒有殘留堵塞的案例比例。
+若只等待而仍有堵塞，複查能指出仍有堵塞，也算判斷正確。「**平均峰值**」取各案例
+按所選方案模擬的全區最高積水深度，再求平均。下方說明提供相同暴雨下不處理的對照值。
+
+選擇「**全部**」，再切換「**平均次數**」及「**平均峰值**」。限額檢查比完整查證
+少檢查 142 次，全部來自選擇等待的 15 例。對照相同暴雨下的完整查證結果，
+其中 13 例的峰值較高，2 例相同。這 15 例的峰值平均高出 0.68 cm。圖表仍顯示
+全部 256 例。更改堵塞井數時，圖表及下方的比較會一起更新。
+
+「**95% 區間**」顯示各策略在模擬中的估計有多大不確定性。在「**疏通結果**」把
+堵塞井數設為 11，再選「**完全疏通率**」。完整查證在 5 例中全部成功，區間下限
+仍只有 56.6%。改變一例的結果就會令疏通率相差 20 個百分點。各策略使用相同案例，
+不能單憑區間是否重疊判斷策略之間的差異是否顯著。
+
+比率使用 Wilson 區間。堵塞定位的平均檢查次數使用已發佈的常態近似區間。
+疏通模擬的平均檢查次數及平均峰值則在建置時有放回地重抽樣 10,000 次，
+保留篩選後各組（1、2、3 及 4–12 處堵塞）的案例數。各策略使用相同的抽樣，
+取各次平均值中間的 95% 作為區間。樣本很少或數值相同時，可能低估變異。
+「**未見變異**」表示抽樣所得的區間上下限相同。
+
+選「**逐場比較**」，或在網址加上 `?study=storms`。每條柱代表一場模擬，按限額
+檢查的積水峰值由高至低排列。可輕觸或拖曳圖表、按左右按鈕，或聚焦圖表後使用
+方向鍵。**Home** 跳至最高峰值，**End** 跳至最低峰值。表格對照同一場暴雨及
+相同堵塞下的各項結果。峰值差以未經四捨五入的數值計算。
+
+預設「**只看等待**」列出限額檢查暫不疏通的 15 例。最後兩場的積水峰值為零，
+複查仍發現有堵塞。模擬止於複查，沒有推算日後維修的結果。取消勾選即可在
+全部 256 例中查看同一場暴雨。編號代表當前排序。組內沒有等待案例時，會顯示
+該組所有案例。
+
+逐場資料只包含公開報告的堵塞井數、各策略採取的行動、檢查次數、殘留堵塞井數
+及積水峰值。案例編號、降雨設定及井口位置只用於建置。
+查看圖表不會重跑本次檢查或改動伺服器策略。開啟選單會暫停自動檢查，
+按「**繼續檢查**」即可恢復。
+
 ## Run the renderer checks
 
 From `virtual-city`:
 
 ```powershell
 node --experimental-strip-types --test tests/glass-startup.test.mjs
+node --experimental-strip-types --test tests/study-ranges.test.mjs
 $env:BBX_TEST_WEB='.work/renderer-preview-async'
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py glass-startup-browser.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py glass-startup-fallback.mjs
@@ -136,6 +246,8 @@ $env:BBX_TEST_WEB='.work/renderer-preview-async'
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-recovery.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-retry.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py network-map.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py drain-strategies.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py storm-outcomes.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py navigation.mjs
 ```
 

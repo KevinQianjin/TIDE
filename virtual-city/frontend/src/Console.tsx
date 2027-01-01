@@ -19,6 +19,7 @@ import {SectionLab} from './SectionLab'
 import {useStorm} from './DrainPanel'
 import {useFlood,emptyDrain} from './flood'
 import {FloodPanel,FloodReadings} from './FloodPanel'
+import {DrainStrategies} from './DrainStrategies'
 
 export type Room={net:Network;state:State;error:string;busy:boolean;live:boolean;send:(cmd:Command)=>Promise<State>;clear:()=>void}
 const supplyProgress=(s:State):Progress=>({
@@ -26,14 +27,17 @@ const supplyProgress=(s:State):Progress=>({
  phase:s.phase??(s.result?'verified':s.recommended?'checking':'located')
 })
 const emptySupply:InitialSupply={sites:[],severity:1,load:1,levels:{},editing:null}
-type Panel='more'|'time'|'details'|'help'|'inside'|null
+type Panel='more'|'time'|'details'|'help'|'inside'|'strategies'|'repairs'|'storms'|'verifiedStrategies'|null
 
 export function Console({net,state:s,send,busy,error,clear}:Room){
  const {cn,language,t}=useLocale()
  const clock=useCityClock()
  const [route,routeTo]=useState<Route>('city')
  const [flat,setFlat]=useState(()=>new URLSearchParams(location.search).get('view')==='map')
- const [panel,popup]=useState<Panel>(null)
+ const [panel,popup]=useState<Panel>(()=>{
+   const study=new URLSearchParams(location.search).get('study')
+   return study==='storms'||study==='repairs'?study:study==='drains'?'strategies':null
+ })
  const [motion,play]=useState(!matchMedia('(prefers-reduced-motion: reduce)').matches)
  const [flow,animate]=useState(true)
  const [full,screen]=useState(!!document.fullscreenElement)
@@ -293,10 +297,14 @@ export function Console({net,state:s,send,busy,error,clear}:Room){
          start={startSupply} lens={toggleLens} details={()=>show('details')} restart={resetSupply} before={()=>compare(!before)}/>}
    </div>}
    {panel==='more'&&<MoreMenu {...{t,close,motion,flow,full}} network={!city} play={()=>play(!motion)} animate={()=>animate(!flow)}
-      openMap={flat?undefined:switchView} reset={flat?undefined:overview} fullscreen={fullScreen} help={()=>popup('help')}/>}
+      openMap={flat?undefined:switchView} reset={flat?undefined:overview} fullscreen={fullScreen} help={()=>popup('help')} strategies={()=>popup('strategies')}/>}
+   {(panel==='strategies'||panel==='repairs'||panel==='storms'||panel==='verifiedStrategies')&&<Sheet t={t} title={t('雨水渠檢查策略','Drain strategies')} close={close}>
+      <DrainStrategies t={t} start={panel==='repairs'||panel==='storms'?panel:'locations'} verifiedCount={panel==='verifiedStrategies'?f.state?.validation?.points?.length:undefined}
+        back={panel==='verifiedStrategies'?()=>popup('details'):undefined}/>
+    </Sheet>}
    {panel==='time'&&<Sheet t={t} small title={t('城市時間','City time')} close={close}><ClockControls t={t} clock={clock} weather={city||supply}/></Sheet>}
    {panel==='details'&&<Sheet t={t} title={drain&&f.state?.forecast?t('排水方案與複查','Drainage options and checks'):t('檢查詳情','Inspection details')} close={close}>
-      {drain&&f.state?<FloodReadings {...{t,f,close}}/>:<SupplyReadings {...{d,t,net}}/>}
+      {drain&&f.state?<FloodReadings {...{t,f,close}} strategies={()=>popup('verifiedStrategies')}/>:<SupplyReadings {...{d,t,net}}/>}
     </Sheet>}
    {panel==='inside'&&drain&&!f.state&&<SectionLab t={t} sim={storm} motion={motion} language={()=>language(!cn)} close={()=>{storm.seek(180);close()}}/>}
    {panel==='help'&&<Help {...{t,close,flat}}/>}

@@ -160,7 +160,7 @@ export function FloodPanel({t,f,sim,motion,start,reset,home,details,scan,closeNo
  </InspectionBar>
 }
 
-export function FloodReadings({t,f,close}:{t:Txt;f:FloodControls;close:()=>void}){
+export function FloodReadings({t,f,close,strategies}:{t:Txt;f:FloodControls;close:()=>void;strategies:()=>void}){
  const d=f.state!,a=d.agent,v=d.validation
  const choose=(o:Option)=>{close();if(o.id!==d.selected)void f.request('preview',o.id)}
  return <div className="jobDetails" data-drain-report>
@@ -181,6 +181,9 @@ export function FloodReadings({t,f,close}:{t:Txt;f:FloodControls;close:()=>void}
     <p>{t('峰值預測誤差','Peak error')}　{cm(v.error)}</p>
     <p>{t('複查水位回落異常','Slow drawdown on recheck')}　{list(v.flagged)}</p>
     <p>{t('雨量估計平均絕對誤差','Mean absolute rain error')}　{fmt(v.gaugeMae,2)} mm/h</p>
+    <button className="studyLink" data-verified-strategies onClick={strategies}>
+     {t('比較雨水渠檢查策略','Compare drain strategies')}<ChevronRight size={16}/>
+    </button>
    </div>}
    {d.forecast&&<div className="drainMethods">
     <h3>{v?t('疏通紀錄','Service record'):t('選擇疏通方式','Select a method')}</h3>

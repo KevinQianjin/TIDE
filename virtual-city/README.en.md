@@ -163,6 +163,8 @@ On the same 20,000 cases, the previous policy visited all 12 inlets in 18,996 ca
 
 An experimental budget policy averaged 4.94 checks and reached 94.565% exact matches. It stopped early with 1,085 unresolved cases, all involving 9–12 blockages. Full verification remains the default to preserve coverage of these cases.
 
+In a [source preview](docs/RENDERER-STARTUP.md#drain-strategies), open **… → Drain strategies** and choose **Explore 4–12 clogs**. Switch between average visits, exact sets and unresolved cases. After a drain recheck, **Compare drain strategies** in the inspection details opens the group with the same number of clogged inlets.
+
 The simulation assumes synchronized feed equipment is already installed. The reported costs exclude installation and energy. In a separate stress test, adding a persistent feed error with a standard deviation of 0.25% reduced full verification to 465 correct cases out of 1,024.
 
 [Validation report in Chinese](reports/economy-validation.md) · [Trial records](reports/economy-holdout.csv) · [Instrument sensitivity](reports/economy-controls.json)
@@ -173,6 +175,10 @@ The simulation assumes synchronized feed equipment is already installed. The rep
 <summary>30-minute forecasts, rendering performance and reproduction</summary>
 
 Full verification located all faults in the [original 256 mild blockage cases](reports/economy-service.json), averaging 5.45 checks. The forecast metrics below come from those 256 end-to-end simulations.
+
+In the [source preview](docs/RENDERER-STARTUP.md#drain-strategies), choose **… → Drain strategies → Repair outcomes** to compare clearance, visits and peak water depth on those same cases. The limited policy waited in 15 cases. All 15 rechecks correctly reported that clogs remained.
+
+Choose **Storms** and drag across the chart to compare the strategies on one storm at a time. Try the last two cases with **Waits only** checked. Both recorded zero peak water depth even though the limited policy left inlets clogged.
 
 | 30-minute forecast | No action | Model-selected plan |
 | --- | ---: | ---: |

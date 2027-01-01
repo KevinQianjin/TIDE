@@ -173,6 +173,7 @@ def test_accounting_all_blind_episodes_including_early_referrals():
     for filename,expected in result["files"].items():
         assert sha256((ROOT/filename).read_bytes()).hexdigest()==expected
     values={}
+    paired={}
     with (folder/"economy-holdout.csv").open(encoding="utf8",newline="") as source:
         for row in csv.DictReader(source):
             name,kind=row["group"],row["model"]
@@ -195,13 +196,27 @@ def test_accounting_all_blind_episodes_including_early_referrals():
                 assert not int(row["hits"])
             assert int(row["abstain"])==int(not resolved)
             assert int(row["exact"])==int(resolved and truth==proposed)
-            items.append((n,int(row["exact"]),int(row["abstain"])))
-    for (name,kind),rows in values.items():
-        reported=result[name][kind]
-        visits,correct,uncertain=map(sum,zip(*rows))
+            if name=="light":
+                assert paired.setdefault(row["i"],row["truth"])==row["truth"]
+                assert len(truth)==int(row["count"])
+            items.append((n,int(row["exact"]),int(row["abstain"]),len(truth)))
+
+    def check_totals(rows,reported):
+        visits,correct,uncertain,_=map(sum,zip(*rows))
         assert len(rows)==reported["n"] and correct==reported["exact"]
         assert uncertain==reported["abstain"]
+        assert len(rows)-correct-uncertain==reported["wrong"]
         assert visits==reported["visits"] and visits/len(rows)==pytest.approx(reported["mean"])
+
+    for (name,kind),rows in values.items():
+        reported=result[name][kind]
+        check_totals(rows,reported)
+        if name=="light" and kind in ("pulsed","limited","previous"):
+            # Check every chart filter, including the overlapping dense group.
+            assert len(rows)==len(paired)
+            for key,group in reported["count"].items():
+                lo,hi=map(int,key.split("-"))
+                check_totals([r for r in rows if lo<=r[3]<=hi],group)
     for kind in ("pulsed","limited"):
         assert result["light"][kind]["n"]==20000
         assert result["light"][kind]["wilson95"][0]>.90
