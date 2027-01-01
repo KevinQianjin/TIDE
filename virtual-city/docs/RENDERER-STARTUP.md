@@ -13,11 +13,21 @@ this extension uses the previous synchronous path.
 已移除的表面及已取消的動畫不會重新加入。初始化失敗時保留 CSS 外觀；
 不支援非同步編譯狀態查詢的瀏覽器沿用原有同步流程。
 
-No shader constants, material settings, city geometry, physics or inference
-rules change. This optimization targets the initial glass-program link wait;
-it does not remove other rendering costs or guarantee startup time on every
-graphics adapter. The optional hybrid material has additional compilation work
-outside this initial-program change.
+The city renderer also starts compiling visible materials before the first
+draw. It checks program completion in the normal frame loop. The loading
+message stays visible while the language and scene controls are usable.
+Map targets appear after projection onto the first rendered scene. If parallel
+compilation is unavailable, the renderer draws directly. After eight seconds
+of waiting it also falls back to the ordinary draw path, which can still
+block. Shader diagnostics run as usual. If WebGL loses its context while
+waiting, compilation starts again after restoration.
+
+城市首幀會預先編譯可見物件，期間仍可切換語言及場景。首個畫面繪製後才會顯示
+地圖標記。若瀏覽器不支援平行編譯，或等候達八秒，便沿用一般繪製流程。
+
+Shader constants, material settings, city geometry and model rules are
+unchanged. Shadow passes, texture uploads and the optional hybrid material
+can still cause stalls. Times depend on the adapter and driver.
 
 ## Build a separate preview
 
@@ -72,6 +82,7 @@ node --experimental-strip-types --test tests/glass-startup.test.mjs
 $env:BBX_TEST_WEB='.work/renderer-preview-async'
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py glass-startup-browser.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py glass-startup-fallback.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-startup.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py navigation.mjs
 ```
 
@@ -86,6 +97,11 @@ inspecting its GPU appearance. Local navigation reports are written under
 The fallback browser test also exercises an unavailable parallel-compile
 extension and context loss during initialization. Its forced context loss can
 emit expected shader warnings; both cases must leave the real controls usable.
+
+The city test holds program completion pending, disables the extension,
+forces the timeout and restores a lost context after a mobile resize and a
+scene switch. It checks that diagnostics run and that a tap on a projected
+station changes the local setup without submitting it.
 
 ## Measure the packaged baseline and preview
 
@@ -102,15 +118,18 @@ $env:BBX_TEST_WEB='.work/renderer-preview-async'
 The measurement script fixes the presentation clock, uses the same viewport
 and touch setting, and creates a fresh browser profile for each run. It records
 dock readiness, a real language-change action, final glass readiness, long tasks
-and native link-query durations under `.work/startup-profiles`. It does not
-inject a world, measurement or answer into the model. Fresh profiles do not
+and native link-query durations under `.work/startup-profiles`. The city draw
+timestamp records the first draw call to the city canvas's default framebuffer
+relative to navigation start. It excludes offscreen passes and does not measure
+when a physical display presents the frame. The log wait sums time spent in
+city `getProgramInfoLog` calls during the observation. Fresh profiles do not
 prove the graphics driver's caches are cold. Its observation window is separate
 from the navigation test's acceptance timeout. Treat local timings as
 observations on the reported adapter, not a cross-device benchmark.
 The final glass timestamp is its confirmation after the input action; if glass
 was already ready at the dock, it is an upper bound on its first appearance.
 
-## Local observations
+## Local observations before city precompilation
 
 On the recorded AMD Radeon integrated adapter through ANGLE/D3D11, the paired
 measurements used baseline/preview followed by preview/baseline. Both used the
@@ -135,3 +154,24 @@ checking, the held-compilation browser test, unsupported-extension and
 context-loss browser cases, and the bilingual navigation regression with
 shared-glass checks in 13 views. Both upstream shader constants were compared
 unchanged, and all nine tracked packaged frontend files retained their hashes.
+
+## City compilation measurements
+
+This second comparison starts with the preview at `d8ebcb7`, which already
+has asynchronous glass. Both versions used the updated profiler, a fresh
+Chrome profile per observation, the same 1440 × 900 touch viewport and the
+same AMD Radeon adapter through ANGLE/D3D11. The order below is the run order.
+All times are in milliseconds.
+
+| Preview | Dock | Language changed | First city draw | Longest task | City log wait | Glass confirmed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previous A | 4242 | 4820 | 3461 | 2717 | 2234 | 9986 |
+| City precompile A | 2269 | 4088 | 3463 | 964 | 652 | 9966 |
+| City precompile B | 3997 | 4840 | 3441 | 1192 | 884 | 15023 |
+| Previous B | 4255 | 5979 | 4192 | 3268 | 2672 | 13548 |
+
+The longest task averaged 2992.5 ms before and 1078 ms after. The city draw
+was almost unchanged in the first pair and earlier in the second. Glass
+confirmation averaged 11767 ms before and 12494.5 ms after. The clearest
+benefit here was a shorter uninterrupted pause. This small sample does
+not predict startup time or glass readiness on other machines.

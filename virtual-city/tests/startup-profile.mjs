@@ -19,6 +19,34 @@ try{
    }
    window.__startupTasks=[]
    window.__startupLinks=[]
+   window.__cityLogWaits=[]
+   window.__cityDraw=null
+   const proto=WebGL2RenderingContext.prototype
+   const info=proto.getProgramInfoLog
+   proto.getProgramInfoLog=function(program){
+     const start=performance.now(),value=info.call(this,program)
+     if(this.canvas.className==='city')window.__cityLogWaits.push(performance.now()-start)
+     return value
+   }
+   // Ignore reflection maps, shadow passes and the glass renderer. Avoid a
+   // synchronous framebuffer query while timing the first on-screen draw.
+   const offscreen=new WeakSet(),bind=proto.bindFramebuffer
+   proto.bindFramebuffer=function(target,buffer){
+     const result=bind.call(this,target,buffer)
+     if(target!==this.READ_FRAMEBUFFER){
+       if(buffer)offscreen.add(this)
+       else offscreen.delete(this)
+     }
+     return result
+   }
+   for(const method of ['drawElements','drawArrays','drawElementsInstanced','drawArraysInstanced']){
+     const draw=proto[method]
+     proto[method]=function(...args){
+       const result=draw.apply(this,args)
+       if(window.__cityDraw===null&&this.canvas.className==='city'&&!offscreen.has(this))window.__cityDraw=performance.now()
+       return result
+     }
+   }
    new PerformanceObserver(list=>window.__startupTasks.push(...list.getEntries().map(entry=>({start:entry.startTime,duration:entry.duration})))).observe({entryTypes:['longtask']})
    const original=WebGL2RenderingContext.prototype.getProgramParameter
    WebGL2RenderingContext.prototype.getProgramParameter=function(program,parameter){
@@ -39,11 +67,13 @@ try{
  const languageChanged=Date.now()-start
  await page.waitForFunction(()=>[...document.querySelectorAll('.harbourGlass')].every(node=>node.hasAttribute('data-glass-ready')))
  const glassReady=Date.now()-start
+ await page.waitForFunction(()=>window.__cityDraw!==null)
  await page.waitForTimeout(100)
  const details=await page.evaluate(()=>{
    const gl=document.querySelector('canvas.city').getContext('webgl2')
    const extension=gl.getExtension('WEBGL_debug_renderer_info')
-   return {tasks:window.__startupTasks,linkQueries:window.__startupLinks,
+   return {tasks:window.__startupTasks,linkQueries:window.__startupLinks,cityLogWaits:window.__cityLogWaits,
+     cityDraw:window.__cityDraw,
      renderer:extension?gl.getParameter(extension.UNMASKED_RENDERER_WEBGL):'unavailable',
      devicePixelRatio,ua:navigator.userAgent,cityClock:document.querySelector('.cityClock').innerText}
  })
@@ -51,6 +81,8 @@ try{
  const summary={label,preview:process.env.BBX_TEST_WEB??null,loadedMs:loaded,
    dockReadyMs:dockReady,languageChangedMs:languageChanged,glassReadyMs:glassReady,
    pendingFacesAtDock:pending,
+   firstCityDrawMs:Math.round(details.cityDraw),
+   cityLogWaitMs:Math.round(details.cityLogWaits.reduce((sum,ms)=>sum+ms,0)),
    maximumGlassLinkQueryMs:Math.max(0,...details.linkQueries.filter(query=>!query.canvas).map(query=>query.duration)),
    maximumLongTaskMs:Math.max(0,...details.tasks.map(task=>task.duration)),
    renderer:details.renderer}

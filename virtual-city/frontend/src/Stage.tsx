@@ -98,6 +98,10 @@ export function Stage({net,d,t,choose,frame,control,map,pinpoint=()=>{}}:{pinpoi
         }
       }}
       onDoubleClick={()=>{if(!map.editing){map.close();go('home')}}} onPointerLeave={e=>{if(e.pointerType!=='touch')aiming(-1,-1)}} onWheel={()=>aiming(-1,-1)} aria-label={t('海隅灣三維街區，可拖動旋轉，滾輪縮放','Victoria Reach. Drag to orbit, scroll to zoom.')}/>
+    {!bad&&<div role="status" className="cityLoading">
+      <img width={48} height={48} src="/icon.svg" alt=""/>
+      {t('正在載入海隅灣…','Loading Victoria Reach…')}
+    </div>}
     {bad&&<div className="render-warning">{t('無法啟動 3D。請用支援 WebGL 2 的瀏覽器並開啟硬體加速。','3D unavailable. Enable hardware acceleration in a WebGL 2 browser.')}</div>}
     <DistrictMeters {...{d,t,net}}/>
     <IncidentWindow {...{d,t,net,pinpoint}} frame={()=>control.current?.fitDetail()}/>
