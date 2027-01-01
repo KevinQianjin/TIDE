@@ -109,4 +109,14 @@ try{
  assert.equal(posts.length,requests)
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(warnings,[])
  console.log('PASS restored street camera and unchanged inspection, no repeat measurement or repair')
+ // This time the old device never returns. Rebuild only the view.
+ await ready.evaluate(c=>c.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext())
+ await page.locator('[data-retry-city]').tap()
+ await ready.waitFor()
+ await incident.waitFor()
+ await checkPixels(await page.locator('.incidentViewport').boundingBox())
+ assert.deepEqual(await state(),before)
+ assert.equal(posts.length,requests)
+ assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(warnings,[])
+ console.log('PASS manual street view restart with identical inspection state and no submissions')
 }finally{await context.close()}

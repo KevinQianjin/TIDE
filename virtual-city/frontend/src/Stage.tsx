@@ -1,5 +1,5 @@
 import {useEffect,useRef,useState} from 'react'
-import {CloudRain,ArrowRight,ArrowUp,ArrowDown,ArrowLeft,Crosshair,Waves,Pipette,Ship,BusFront,Footprints,ScanLine,Check,ChevronUp,Camera} from 'lucide-react'
+import {CloudRain,ArrowRight,ArrowUp,ArrowDown,ArrowLeft,Crosshair,Waves,Pipette,Ship,BusFront,Footprints,ScanLine,Check,ChevronUp,Camera,RotateCw} from 'lucide-react'
 import {HarbourGlass} from './HarbourGlass'
 import {GlassButtonGroupItem} from '@/components/liquid-glass'
 import {leakSize} from './model'
@@ -13,21 +13,38 @@ import {DistrictMeters,IncidentWindow} from './SurveyScene'
 
 export function Stage({net,d,t,choose,frame,control,map,pinpoint=()=>{}}:{pinpoint?:(i:number)=>void;map:MapControl;net:Network;d:Display;t:Txt;choose:(i:number)=>void;frame:(fps:number)=>void;control:{current:HarbourView|null}}){
  const canvas=useRef<HTMLCanvasElement>(null),pins=useRef<HTMLDivElement>(null),north=useRef<HTMLDivElement>(null)
- const [bad,note]=useState(false)
- useEffect(()=>{
-   try{control.current=new HarbourView(canvas.current!,net,pins.current!,frame,north.current)}
-   catch(e){console.error(e);note(true)}
-   return ()=>{control.current?.dispose();control.current=null}
- },[net])
- useEffect(()=>{control.current?.set(d)},[d])
+ const [attempt,restart]=useState(0)
+ const [notice,notify]=useState<'loading'|'recovering'|'stalled'|'unavailable'>('loading')
+ const canRetry=notice==='stalled'||notice==='unavailable'
  const [angle,setAngle]=useState('port')
- useEffect(()=>{
-   const c=canvas.current
-   const end=(e:Event)=>setAngle((e as CustomEvent).detail||'custom')
-   c?.addEventListener('trackingend',end)
-   return()=>c?.removeEventListener('trackingend',end)
- },[])
  const tap=useRef<{id:number;x:number;y:number;menu:boolean}|null>(null)
+ useEffect(()=>{
+   const c=canvas.current!
+   let timer=0
+   const lost=()=>{
+     tap.current=null
+     notify('recovering')
+     window.clearTimeout(timer)
+     timer=window.setTimeout(()=>notify('stalled'),5000)
+   }
+   const restored=()=>{window.clearTimeout(timer);notify('loading')}
+   const end=(e:Event)=>setAngle((e as CustomEvent).detail||'custom')
+   try{control.current=HarbourView.create(c,net,pins.current!,frame,north.current)}
+   catch(e){console.error(e);control.current=null}
+   if(!control.current){notify('unavailable');return}
+   notify('loading')
+   c.addEventListener('webglcontextlost',lost)
+   c.addEventListener('webglcontextrestored',restored)
+   c.addEventListener('trackingend',end)
+   return()=>{
+     window.clearTimeout(timer)
+     c.removeEventListener('webglcontextlost',lost)
+     c.removeEventListener('webglcontextrestored',restored)
+     c.removeEventListener('trackingend',end)
+     control.current?.dispose();control.current=null
+   }
+ },[net,attempt])
+ useEffect(()=>{control.current?.set(d)},[d,net,attempt])
  const [anglesOpen,showAngles]=useState(false)
  const anglesRef=useRef<HTMLDialogElement>(null)
  useEffect(()=>{
@@ -55,8 +72,8 @@ export function Stage({net,d,t,choose,frame,control,map,pinpoint=()=>{}}:{pinpoi
    if(id<0&&hit.id<0)return
    pickPipe({id,x:Math.max(10,Math.min(innerWidth-222,x+17)),y:Math.max(78,Math.min(innerHeight-146,y-100))})
  }
- useEffect(()=>{pickPipe({id:-1,x:0,y:0});control.current?.pipeAt(-1,-1)},[d.view,d.layer,d.step,d.state.episode,storm?.surface])
- useEffect(()=>{setAngle('port');showAngles(false)},[d.view,d.state.episode,d.immersive])
+ useEffect(()=>{pickPipe({id:-1,x:0,y:0});control.current?.pipeAt(-1,-1)},[d.view,d.layer,d.step,d.state.episode,storm?.surface,attempt])
+ useEffect(()=>{setAngle('port');showAngles(false)},[d.view,d.state.episode,d.immersive,attempt])
  useEffect(()=>{
    const key=(e:KeyboardEvent)=>{if(e.key==='Escape'&&!d.immersive&&!document.querySelector('dialog[open]'))setAngle('port')}
    window.addEventListener('keydown',key)
@@ -73,7 +90,7 @@ export function Stage({net,d,t,choose,frame,control,map,pinpoint=()=>{}}:{pinpoi
    :(d.dispatch?.sites.length??0)>=5||d.state.config.mode==='map'&&d.layer==='scan'&&heat&&
     ((truth?.truth.sites?.length??0)>=5||d.summary.location.filter(p=>p>.12).length>=5)
  return <>
-    <canvas ref={canvas} className="city" style={{cursor:drain?'pointer':scan&&probe?'crosshair':undefined}}
+    <canvas key={attempt} ref={canvas} className="city" style={{cursor:drain?'pointer':scan&&probe?'crosshair':undefined}}
       onPointerMove={e=>{
         const p=tap.current
         if(p&&Math.hypot(p.x-e.clientX,p.y-e.clientY)>7)tap.current=null
@@ -98,12 +115,19 @@ export function Stage({net,d,t,choose,frame,control,map,pinpoint=()=>{}}:{pinpoi
         }
       }}
       onDoubleClick={()=>{if(!map.editing){map.close();go('home')}}} onPointerLeave={e=>{if(e.pointerType!=='touch')aiming(-1,-1)}} onWheel={()=>aiming(-1,-1)} aria-label={t('海隅灣三維街區，可拖動旋轉，滾輪縮放','Victoria Reach. Drag to orbit, scroll to zoom.')}/>
-    {!bad&&<div role="status" className="cityLoading">
+    <div className="cityLoading" data-retry={canRetry||undefined}>
       <img width={48} height={48} src="/icon.svg" alt=""/>
-      <span>{t('正在載入海隅灣…','Loading Victoria Reach…')}</span>
-      <span>{t('正在恢復三維畫面…','Restoring the 3D view…')}</span>
-    </div>}
-    {bad&&<div className="render-warning">{t('無法啟動 3D。請用支援 WebGL 2 的瀏覽器並開啟硬體加速。','3D unavailable. Enable hardware acceleration in a WebGL 2 browser.')}</div>}
+      <div role="status">
+        {notice==='unavailable'?t('無法啟動三維畫面','3D view unavailable'):
+          notice==='loading'?t('正在載入海隅灣…','Loading Victoria Reach…'):t('正在恢復三維畫面…','Restoring the 3D view…')}
+        {canRetry&&<p>{notice==='unavailable'?
+          t('請在支援 WebGL 2 的瀏覽器開啟硬體加速，然後再試。','Enable hardware acceleration in a WebGL 2 browser and try again.'):
+          t('可繼續等候，或重啟畫面。重啟會重設視角，保留目前的設定。','You can wait or restart the view. Restarting resets the camera and keeps your setup.')}</p>}
+      </div>
+      {canRetry&&<button type="button" data-retry-city onClick={()=>{notify('loading');restart(n=>n+1)}}>
+        <RotateCw size={17} aria-hidden/>{t('重啟三維畫面','Restart 3D')}
+      </button>}
+    </div>
     <DistrictMeters {...{d,t,net}}/>
     <IncidentWindow {...{d,t,net,pinpoint}} frame={()=>control.current?.fitDetail()}/>
     <div ref={pins} className="pins" data-testid="pins" data-inset={d.dispatch?.focus} data-surveying={!!d.district||d.shot==='city'||undefined}

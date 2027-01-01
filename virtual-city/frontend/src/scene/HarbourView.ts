@@ -28,7 +28,6 @@ type Tour={from:T.Vector3;to:T.Vector3;focus:T.Vector3;target:T.Vector3;z0:numbe
 export class HarbourView{
   readonly camera=new T.PerspectiveCamera(39,1,.25,7200)
   private scene=new T.Scene()
-  private renderer:T.WebGLRenderer
   private controls:OrbitControls
   private pilot:StreetPilot
   private section=new T.Plane(new T.Vector3(0,0,-1),280)
@@ -86,9 +85,21 @@ export class HarbourView{
   private glassTimer=0
   private revision=1
   private glassRevision=0
-  constructor(private canvas:HTMLCanvasElement,private net:Network,private pins:HTMLElement,private onFrame:(fps:number)=>void, private north:HTMLElement|null){
-    const r=this.renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'})
+  // Request the device before constructing buildings and loading local images.
+  // A failed retry should not build a second scene that can never be drawn.
+  static create(canvas:HTMLCanvasElement,net:Network,pins:HTMLElement,onFrame:(fps:number)=>void,north:HTMLElement|null){
+    // Three requests an alpha channel even for an opaque scene. Request the
+    // same buffer explicitly so a missing device is a normal null result.
+    const context=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'})
+    if(!context||context.isContextLost())return null
+    const renderer=new T.WebGLRenderer({canvas,context})
+    try{return new HarbourView(renderer,canvas,net,pins,onFrame,north)}
+    catch(error){renderer.dispose();throw error}
+  }
+  private constructor(private renderer:T.WebGLRenderer,private canvas:HTMLCanvasElement,private net:Network,private pins:HTMLElement,private onFrame:(fps:number)=>void,private north:HTMLElement|null){
+    const r=this.renderer
     const gl=r.getContext()
+    r.setClearAlpha(1)
     // Request the extension alongside the other renderer capabilities, before
     // the controls start compiling shaders on their separate WebGL context.
     this.parallel=this.parallelShaders()
@@ -146,7 +157,6 @@ export class HarbourView{
   private contextLost=()=>{
     this.startup='lost'
     this.canvas.removeAttribute('data-city-ready')
-    this.canvas.setAttribute('data-city-recovering','')
     this.last=this.fpsStart=this.fps=this.pacedTicks=0
     // Detach Three's disposal listeners before a resize can delete old GL
     // handles in the restored context. Keep the CPU scene and camera intact.
@@ -154,6 +164,7 @@ export class HarbourView{
   }
   private contextRestored=()=>{
     // Three registered its listener first and has rebuilt the extension cache.
+    this.renderer.setClearAlpha(1)
     this.parallel=this.parallelShaders()
     this.renderer.shadowMap.needsUpdate=true
     this.cube.invalidate()
@@ -690,7 +701,6 @@ export class HarbourView{
     }
     if(updateLabels)this.project()
     if(this.startup!=='ready'){
-      this.canvas.removeAttribute('data-city-recovering')
       this.canvas.setAttribute('data-city-ready','')
       this.startup='ready'
     }
@@ -756,7 +766,6 @@ export class HarbourView{
   dispose(){
     this.disposed=true
     this.canvas.removeAttribute('data-city-ready')
-    this.canvas.removeAttribute('data-city-recovering')
     this.canvas.removeEventListener('webglcontextlost',this.contextLost)
     this.canvas.removeEventListener('webglcontextrestored',this.contextRestored)
     document.removeEventListener('visibilitychange',this.visibility)
