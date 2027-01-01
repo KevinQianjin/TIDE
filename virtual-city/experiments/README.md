@@ -23,3 +23,30 @@ For the default `pulsed` policy, follow the [four replay commands](../docs/VALID
 | [`.\experiments\REPRODUCE.bat`](REPRODUCE.bat) | 原始棋盤的 1,000 個世界 / Original 1,000-world board evaluation | [Board results](../app/docs/RESULTS.md) |
 
 安裝工具在 [`scripts/INSTALL.bat`](../scripts/INSTALL.bat)。一般啟動會準備所需環境。The standard launch prepares the runtime automatically.
+
+<a id="replay-runtime"></a>
+## OpenBLAS 與重播結果 · OpenBLAS and the recorded results
+
+在支援 x86-64-v3 的電腦上，`VERIFY.bat` 和 `experiments\RESEARCH.bat` 會為主程式和獨立決策程序選用 OpenBLAS 的 Haswell 核心。若無法確認處理器支援，則沿用自動選擇，逐位元組比對仍可能失敗。一般啟動方式不變。
+
+OpenBLAS can round the same calculation differently on different CPUs, even
+with one thread. In district world 56, change scenario, adaptive policy, seed 7,
+QA and QB belong to the same class under the standard probes. Their final
+probabilities are so close that rounding can reverse the winning label while
+leaving the probe sequence unchanged. Small differences also affect the exact
+pressure and forecast errors saved in the service and flood recordings.
+
+On machines where the bundled NumPy detects x86-64-v3 support, `VERIFY.bat`
+and `experiments\RESEARCH.bat` select the Haswell kernel before OpenBLAS
+loads. Isolated decision processes use the same kernel. If support cannot be
+confirmed, the launchers announce native dispatch and keep all comparisons
+strict. Other launchers and direct Python runs retain their normal defaults.
+
+To run only the evidence tests with the replay settings, open a fresh Windows
+Command Prompt in `virtual-city` and run these commands. Close that prompt afterward
+to discard the local environment settings.
+
+```bat
+call scripts\environment.cmd replay
+"%BBPY%" -I -B -X utf8 -m pytest -q -p no:cacheprovider tests\test_evidence.py
+```

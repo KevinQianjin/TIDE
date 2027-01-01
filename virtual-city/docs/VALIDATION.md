@@ -10,6 +10,9 @@ Use a writable folder on Windows 10 or 11 x64 with Windows PowerShell, `tar.exe`
 
 Run these in the `virtual-city` directory of a source checkout. [Research launchers](../experiments/README.md) and [reference reports](../reports/README.md) are indexed separately. In older release ZIPs, run the research launchers from the edition root without the `experiments\` prefix. Only the optional browser tests and frontend development require Node.js.
 
+For exact replay across different CPUs, see [OpenBLAS and the recorded results](../experiments/README.md#replay-runtime).
+不同處理器的逐位元組重播設定請參閱 [OpenBLAS 與重播結果](../experiments/README.md#replay-runtime)。
+
 | Command | Purpose |
 | --- | --- |
 | `START.bat --check --port 0` | Prepare the offline runtime, test the local server and exit. |

@@ -1,6 +1,6 @@
 @echo off
 setlocal EnableExtensions DisableDelayedExpansion
-call "%~dp0scripts\environment.cmd"
+call "%~dp0scripts\environment.cmd" replay
 if errorlevel 1 goto fail
 "%BBPY%" -I -B -X utf8 scripts\bootstrap.py --verify
 if errorlevel 1 goto fail
