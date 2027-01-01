@@ -133,6 +133,8 @@ export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;start
       'These separate simulations paired the same mild clogs and rain across all three policies. Waiting counts in the averages and still triggers a recheck.')}</p>
      <p>{t('完全疏通指所有井口均無堵塞。複查會判斷是否仍有堵塞。峰值為各案例按所選方案模擬的全區最高積水深度，再取平均。',
       'All clear means no clogs remained. The recheck tests whether any remained. Peak depth averages the district maximum in each case under the selected plan.')}</p>
+     <p>{t('等待案例的比較只使用限額檢查選擇等待的案例，對照同一場暴雨下完整查證的結果。平均峰值差包括兩者水深相同的案例。',
+      'For the cases where the limited policy waited, we compare the same storms under full verification. The average peak difference includes ties.')}</p>
      <code>reports/service.csv · light<br/>reports/economy-service.csv</code>
     </>:<>
     <p>{t('已發佈的模擬盲測，同一組案例以相同的天氣、堵塞和感測雜訊種子重播。篩選只會更改圖表，不影響本次檢查。',
@@ -159,15 +161,26 @@ function LocationNote({t,full,limited}:{t:Txt;full:Outcome;limited:Outcome}){
 
 function RepairNote({t,count,metric}:{t:Txt;count:Group|'all';metric:typeof repairMetrics[number]}){
  const full=service.pulsed[count],limited=service.limited[count]
+ const paired=limited.whenWaiting,waits=number(limited.waits)
  if(metric==='peak'){
    const depth=full.untreated.toFixed(2)
-   return <p>{t('同一批暴雨若不處理，平均最高積水為 '+depth+' cm。圖中比較各方案的模擬峰值，越低越好。',
-     'With no intervention, the same storms averaged a peak of '+depth+' cm. Lower bars mean shallower flooding.')}</p>
+   const change=paired&&((paired.meanChange>0?'+':'')+paired.meanChange.toFixed(2)+' cm')
+   return <p>{t('若不處理，平均最高積水為 '+depth+' cm。',
+     'Without intervention, peaks averaged '+depth+' cm. ')}
+     {paired?<span data-wait-comparison>{t(
+       '限額檢查選擇等待的 '+waits+' 例中，有 '+number(paired.higher)+' 例的峰值高於完整查證。這 '+waits+' 例的平均差為 '+change+'。',
+       'Where the limited policy waited, '+number(paired.higher)+' of '+waits+' peaks were higher than with full verification. The difference averaged '+change+' across all '+waits+'.'
+     )}</span>:t('圖中數值越低，積水越淺。','Lower bars mean shallower flooding.')}</p>
  }
  if(policies.every(id=>service[id][count].complete===full.n))return <p>{t('這組案例中，三種策略都疏通了所有堵塞井口。','All three strategies cleared every clogged inlet in this group.')}</p>
- const waits=number(limited.waits)
- return <p>{metric==='visits'?
-   t('與完整查證相比，限額檢查平均每例少用 '+(full.visits-limited.visits).toFixed(2)+' 次，其中 '+waits+' 例只等待。',
-     'The limited budget saved '+(full.visits-limited.visits).toFixed(2)+' visits per case over full verification. It chose to wait in '+waits+' cases.'):
-   t('限額檢查有 '+waits+' 例只等待。複查正確指出這些案例仍有堵塞。','The limited policy chose to wait in '+waits+' cases. The recheck correctly flagged remaining clogs in each one.')}</p>
+ if(metric==='visits'&&paired){
+   const mean=(full.visits-limited.visits).toFixed(2)
+   const saved=number(paired.saved),other=number(paired.otherSaved)
+   return <p data-wait-comparison>{t(
+     '與完整查證相比，限額檢查平均每例少檢查 '+mean+' 次。選擇等待的 '+waits+' 例共節省 '+saved+' 次，其餘案例共節省 '+other+' 次。',
+     'The limited policy averaged '+mean+' fewer visits than full verification. It saved '+saved+' visits in the '+waits+' cases where it waited and '+other+' in the remaining cases.'
+   )}</p>
+ }
+ return <p>{t('限額檢查有 '+waits+' 例只等待。複查正確指出這些案例仍有堵塞。',
+   'The limited policy chose to wait in '+waits+' cases. The recheck correctly flagged remaining clogs in each one.')}</p>
 }

@@ -148,6 +148,13 @@ service can still have a correct recheck. **Peak depth** shows the mean of
 the simulated district peaks under each plan, in centimetres. The note
 compares those peaks with the same storms without intervention.
 
+Select **All**, then switch between **Avg. visits** and **Peak depth**.
+The limited policy saved 142 visits over full verification, all in the 15
+cases where it waited. With the same storms, 13 of those 15 peaks were
+higher. The increase averaged 0.68 cm across the 15 waits, including two
+ties. The bars still cover all 256 cases. Changing the clog count updates
+both the bars and the comparison below them.
+
 **95% ranges** shows how much uncertainty surrounds each estimate. Try
 **Repair outcomes → 11 clogged inlets → All clear**. Full verification
 cleared all five cases, yet its interval extends down to 56.6%. Changing one
@@ -177,6 +184,11 @@ inspection. Choose **Resume** to continue.
 疏通模擬按案例編號、堵塞和降雨設定配對。「**完全疏通率**」計算沒有殘留堵塞的案例比例。
 若只等待而仍有堵塞，複查能指出仍有堵塞，也算判斷正確。「**平均峰值**」取各案例
 按所選方案模擬的全區最高積水深度，再求平均。下方說明提供相同暴雨下不處理的對照值。
+
+選擇「**全部**」，再切換「**平均次數**」及「**平均峰值**」。限額檢查比完整查證
+少檢查 142 次，全部來自選擇等待的 15 例。對照相同暴雨下的完整查證結果，
+其中 13 例的峰值較高，2 例相同。這 15 例的峰值平均高出 0.68 cm。圖表仍顯示
+全部 256 例。更改堵塞井數時，圖表及下方的比較會一起更新。
 
 「**95% 區間**」顯示各策略在模擬中的估計有多大不確定性。在「**疏通結果**」把
 堵塞井數設為 11，再選「**完全疏通率**」。完整查證在 5 例中全部成功，區間下限

@@ -66,11 +66,32 @@ function summarize(rows:Row[]){
    untreated:total('untreatedCm')/n,peak:total('afterCm')/n,...meanRanges(rows)}
 }
 
-function byCount(data:Map<string,Row>){
+// Condition on the limited policy's decision. Compare those same storms
+// under full verification, including ties in the average depth change.
+function waitComparison(rows:Row[],full:Map<string,Row>){
+ let waits=0,saved=0,otherSaved=0,higher=0,delta=0
+ for(const row of rows){
+   const reference=full.get(row.id)
+   assert(reference,'Unpaired service case')
+   const difference=Number(reference.visits)-Number(row.visits)
+   if(row.option!=='wait'){
+     otherSaved+=difference
+     continue
+   }
+   waits++
+   saved+=difference
+   const change=Number(row.afterCm)-Number(reference.afterCm)
+   if(change>0)higher++
+   delta+=change
+ }
+ return waits?{saved,otherSaved,higher,meanChange:delta/waits}:null
+}
+
+function byCount<T>(data:Map<string,Row>,measure:(rows:Row[])=>T){
  const rows=[...data.values()]
- const groups:Record<string,ReturnType<typeof summarize>>={all:summarize(rows)}
- groups['4-12']=summarize(rows.filter(r=>Number(r.count)>=4))
- for(let k=1;k<=12;k++)groups[k+'-'+k]=summarize(rows.filter(r=>Number(r.count)===k))
+ const groups:Record<string,T>={all:measure(rows)}
+ groups['4-12']=measure(rows.filter(r=>Number(r.count)>=4))
+ for(let k=1;k<=12;k++)groups[k+'-'+k]=measure(rows.filter(r=>Number(r.count)===k))
  return groups
 }
 
@@ -91,7 +112,12 @@ export function repairStudy(){
      for(const field of ['count','visits','remaining','flag','afterCm','untreatedCm']){
        assert(row[field] && Number.isFinite(Number(row[field])),'Invalid service field: '+field)
      }
+     assert(row.option,'Missing service decision')
    }
  }
- return {pulsed:byCount(pulsed),limited:byCount(limited),previous:byCount(previous)}
+ return {
+   pulsed:byCount(pulsed,summarize),
+   limited:byCount(limited,rows=>({...summarize(rows),whenWaiting:waitComparison(rows,pulsed)})),
+   previous:byCount(previous,summarize)
+ }
 }

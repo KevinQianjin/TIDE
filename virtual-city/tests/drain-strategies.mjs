@@ -26,6 +26,7 @@ function trials(file){
    const cells=line.split(',')
    const get=k=>cells[keys.indexOf(k)]
    return {task:get('task'),id:get('policy')??'previous',count:+get('count'),complete:+get('remaining')===0,
+     caseId:get('id'),wait:get('option')==='wait',
      flag:+get('flag')===1,visits:+get('visits'),peak:+get('afterCm'),before:+get('untreatedCm')}
  }).filter(row=>row.task==='light')
 }
@@ -81,7 +82,30 @@ async function inspectRepairs(count,metric){
    return {id,score,counts:[complete,n-complete,agreed].map(num)}
  })
  if(metric==='peak')assert.ok((await el('.studyNote').innerText()).includes(before.toFixed(2)+' cm'))
+ await checkWaiting(rows,metric)
  await chart(count,metric,expected,fractions,n,ranges)
+}
+async function checkWaiting(rows,metric){
+ const limited=rows.filter(j=>j.id==='limited'),waits=limited.filter(j=>j.wait)
+ const note=el('[data-wait-comparison]')
+ if(metric==='complete'||!waits.length){
+   assert.equal(await note.count(),0)
+   return
+ }
+ const full=j=>rows.find(r=>r.id==='pulsed'&&r.caseId===j.caseId)
+ const text=await note.textContent()
+ const values=text.match(/[+\-]?\d+(?:\.\d+)?/g).map(Number)
+ const n=waits.length
+ if(metric==='visits'){
+   const saved=group=>group.reduce((s,j)=>s+full(j).visits-j.visits,0)
+   const mean=Number((saved(limited)/limited.length).toFixed(2))
+   const a=saved(waits),b=saved(limited.filter(j=>!j.wait))
+   assert.deepEqual(values,text.includes('限額')?[mean,n,a,b]:[mean,a,n,b])
+ }else{
+   const higher=waits.filter(j=>j.peak>full(j).peak).length
+   const mean=Number((waits.reduce((s,j)=>s+(j.peak-full(j).peak),0)/n).toFixed(2))
+   assert.deepEqual(values,text.includes('限額')?[n,higher,n,mean]:[higher,n,mean,n])
+ }
 }
 async function chart(count,metric,expected,fractions,n,ranges){
  const actual=await el('[data-policy]').evaluateAll(nodes=>nodes.map(node=>({
@@ -167,7 +191,7 @@ try{
    for(const count of cases){
      await el('[data-cohort]').selectOption(count)
      await inspectRepairs(count,metric)
-     if(count==='all'&&metric==='complete')await snap('repairs-all')
+     if(count==='all')await snap(metric==='complete'?'repairs-all':'repairs-'+metric)
    }
  }
  await el('[data-cohort]').selectOption('11-11')
@@ -185,6 +209,7 @@ try{
  assert.ok(await el('[data-ranges]').isChecked())
  await inspect('11-11','abstain')
  console.log('PASS interval bounds, small-sample warning and keyboard toggle')
+ console.log('PASS matched visits and peak changes for waits, including ties and groups without waits')
  await fits()
  console.log('PASS clearance, rechecks, visits and peak depths across',cases.length,'groups match the service trials')
  await page.keyboard.press('Escape')
@@ -228,6 +253,12 @@ try{
  await el('[data-ranges]').tap()
  await inspectRepairs('10-10','complete')
  await el('[data-ranges]').tap()
+ await fits()
+ await el('[data-metric=visits]').tap()
+ await inspectRepairs('10-10','visits')
+ await fits()
+ await el('[data-metric=peak]').tap()
+ await inspectRepairs('10-10','peak')
  await fits()
  await el('.studySource summary').tap()
  await fits()

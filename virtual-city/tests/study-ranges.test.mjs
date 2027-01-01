@@ -5,6 +5,7 @@ import {repairStudy} from '../frontend/repairStudy.ts'
 import {wilson95} from '../frontend/src/studyRanges.ts'
 
 const {light}=JSON.parse(readFileSync(new URL('../reports/economy-holdout.json',import.meta.url),'utf8'))
+const study=repairStudy()
 
 test('Wilson bounds match the published location study, including perfect scores',()=>{
  for(const policy of ['pulsed','limited','previous']){
@@ -20,7 +21,6 @@ test('Wilson bounds match the published location study, including perfect scores
 })
 
 test('the service bootstrap preserves the designed case mix and is reproducible',()=>{
- const study=repairStudy()
  assert.deepEqual(repairStudy(),study)
  // Independent resampling of the published CSVs with fixed stratum sizes.
  assert.deepEqual(study.pulsed.all.visits95,[5.296875,5.59375])
@@ -42,4 +42,24 @@ test('the service bootstrap preserves the designed case mix and is reproducible'
  assert.deepEqual(limited.visits95,[3,11])
  assert.deepEqual(full.peak95,study.previous['11-11'].peak95)
  assert.deepEqual(full.peak95.map(x=>x.toFixed(6)),['7.434718','12.026759'])
+})
+
+test('wait comparisons include tied peaks and reconcile with total visits saved',()=>{
+ const all=study.limited.all
+ assert.equal(all.waits,15)
+ assert.equal(all.whenWaiting.saved,142)
+ assert.equal(all.whenWaiting.higher,13)
+ assert.equal(all.whenWaiting.meanChange.toFixed(6),'0.676148')
+ for(const [key,job] of Object.entries(study.limited)){
+   const paired=job.whenWaiting
+   if(job.waits===0){
+     assert.equal(paired,null)
+     continue
+   }
+   const full=study.pulsed[key]
+   assert.equal(paired.saved+paired.otherSaved,Math.round((full.visits-job.visits)*job.n))
+   assert.equal(paired.otherSaved,0)
+   // In this study the non-waiting cases also have identical depths.
+   assert.ok(Math.abs((job.peak-full.peak)*job.n-paired.meanChange*job.waits)<1e-8)
+ }
 })
