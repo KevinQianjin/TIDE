@@ -1,9 +1,8 @@
 /** Perform the identical user gestures on both networks. Only the physical
  * settings, measurement count and optional drainage timeline may differ. */
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import {setRange,space} from './ui-steps.mjs'
 import fs from 'node:fs'
-import path from 'node:path'
 import assert from 'node:assert/strict'
 const {context,page:p,errors,external,snap}=await launch(1280,800,{hasTouch:true})
 const el=q=>p.locator(q).first(),tap=q=>el(q).tap()
@@ -141,7 +140,7 @@ try{
  assert.deepEqual(result.supply.flow,result.drains.flow)
  assert.deepEqual(errors,[])
  assert.deepEqual(external,[])
- fs.writeFileSync(path.join(root,'reports','parity.json'),JSON.stringify({...result,errors,external},null,2)+'\n')
+ fs.writeFileSync(artifact('parity.json'),JSON.stringify({...result,errors,external},null,2)+'\n')
 }catch(e){
  await snap('parity-failure',p,200)
  console.log((await el('body').innerText()).slice(-350))

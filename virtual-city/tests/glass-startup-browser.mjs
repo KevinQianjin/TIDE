@@ -1,7 +1,6 @@
 /** Hold renderer completion pending; use real controls before releasing it. */
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import assert from 'node:assert/strict'
-import path from 'node:path'
 const {context,page,errors,external}=await launch(1440,900,{hasTouch:true})
 const posts=[]
 page.on('request',request=>{if(request.method()==='POST')posts.push(request.url())})
@@ -31,13 +30,13 @@ try{
      const rect=node.getBoundingClientRect(),hit=document.elementFromPoint(rect.x+rect.width/2,rect.y+rect.height/2)
      return rect.width>0&&rect.height>0&&rect.left>=0&&rect.right<=innerWidth&&rect.top>=0&&rect.bottom<=innerHeight&&node.contains(hit)?[]:[node.outerHTML.slice(0,100)]
    })),[])
-   await page.screenshot({path:path.join(root,`.work/glass-startup-fallback-${label}.png`)})
+   await page.screenshot({path:artifact(`glass-startup-fallback-${label}.png`)})
  }
  assert.equal(await page.evaluate(()=>window.__prematureGlassLinks),0)
  await page.evaluate(()=>{window.__glassReleased=true})
  await page.waitForFunction(()=>[...document.querySelectorAll('.harbourGlass')].every(node=>node.hasAttribute('data-glass-ready')))
  assert.equal(await page.locator('.language').evaluate(node=>getComputedStyle(node).color),'rgb(255, 255, 255)')
- await page.screenshot({path:path.join(root,'.work/glass-startup-ready-mobile.png')})
+ await page.screenshot({path:artifact('glass-startup-ready-mobile.png')})
  assert.deepEqual(posts,[])
  assert.deepEqual(errors,[])
  assert.deepEqual(external,[])

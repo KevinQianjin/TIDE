@@ -1,10 +1,10 @@
 import {build} from '../frontend/node_modules/esbuild/lib/main.js'
 import path from 'node:path'
+import {artifact} from './run-output.mjs'
 import {pathToFileURL} from 'node:url'
-import {writeFile,mkdir} from 'node:fs/promises'
+import {writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-const script=path.resolve('.work','scene-validation.mjs')
-await mkdir(path.dirname(script),{recursive:true})
+const script=artifact('scene-validation.mjs')
 await build({stdin:{contents:`
  import {residents,signals,traffic} from './mobility'
  import {waterfront} from './harbour'
@@ -204,5 +204,5 @@ const report={cameras,scene:'Victoria Reach',weather:'art-directed civil time',u
    minVesselCentreDistance:round(fleetGap),minMooringClearance:round(mooredGap),minDockClearance:round(dockGap),
    journeys:routes.map(round),maximumTravelPer0_1s:maxSteps.map(round),minimumDistanceFromLand:minShore.map(round),
    widestSolarDirectionStep:round(worstShift),solar,moments}
-await writeFile('reports/motion.json',JSON.stringify(report,null,2)+'\n')
+await writeFile(artifact('motion.json'),JSON.stringify(report,null,2)+'\n')
 console.log('Live geometry checks passed',JSON.stringify({...report,solar:undefined,moments:undefined}))

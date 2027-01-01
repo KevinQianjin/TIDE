@@ -1,7 +1,6 @@
 import {setRange} from './ui-steps.mjs'
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import assert from 'node:assert/strict'
-import path from 'node:path'
 import fs from 'node:fs'
 const capacity=process.argv.includes('--capacity')
 const edge=process.argv.includes('--edge')
@@ -104,5 +103,5 @@ try{
   assert.equal(errors.length,0,errors.join('\\n'))
   assert.deepEqual(external,[])
   console.log('Checks',report.profiles.street.samples.at(-1).traffic)
-  fs.writeFileSync(path.join(root,'reports',capacity?'frames-capacity.json':process.argv.includes('--stress')?'flood-frames-stress.json':edge?'flood-frames-edge.json':'flood-frames.json'),JSON.stringify(report,null,2)+'\n')
+  fs.writeFileSync(artifact(capacity?'frames-capacity.json':process.argv.includes('--stress')?'flood-frames-stress.json':edge?'flood-frames-edge.json':'flood-frames.json'),JSON.stringify(report,null,2)+'\n')
 }finally{await context.close()}

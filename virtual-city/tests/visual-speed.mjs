@@ -1,6 +1,5 @@
 /** Real-time check of the current harbour renderer, no simulated clock. */
-import {launch,root,origin} from './browser.mjs'
-import path from 'node:path'
+import {launch,artifact,origin} from './browser.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
 const [tag='trial',independent='free',size='1440',mode='all']=process.argv.slice(2)
@@ -64,6 +63,6 @@ try{
    await read('rain-boat')
  }
  assert.deepEqual(errors,[]);assert.deepEqual(external,[])
- fs.writeFileSync(path.join(root,'.work',tag+'.json'),JSON.stringify(report,null,2)+'\n')
+ fs.writeFileSync(artifact(tag+'.json'),JSON.stringify(report,null,2)+'\n')
  console.log('PASS',report.gpu)
 }finally{await context.close()}

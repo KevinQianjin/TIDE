@@ -1,9 +1,8 @@
 /** Can every site still be reached in a fully populated map? */
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import {setRange} from './ui-steps.mjs'
 import {textBounds} from './text-bounds.mjs'
 import assert from 'node:assert/strict'
-import path from 'node:path'
 import fs from 'node:fs'
 assert(process.env.BBX_TEST_URL)
 const {context,page:p,errors,external,snap}=await launch(1440,900,{hasTouch:true})
@@ -132,7 +131,7 @@ try{
   assert.deepEqual(errors,[])
   assert.deepEqual(external,[])
   assert(rows.every(r=>r.ok),JSON.stringify(rows.filter(r=>!r.ok)))
-  fs.writeFileSync(path.join(root,'reports','map-density.json'),JSON.stringify({rows,errors,external,
+  fs.writeFileSync(artifact('map-density.json'),JSON.stringify({rows,errors,external,
      repaired:confirmation.result.truth.sites,cleared:after.validation.clearedSites},null,2)+'\n')
 } catch(e){
   await snap('density-failure',p,300)

@@ -1,8 +1,7 @@
 /** Withhold a real HTTP response after the measurement is charged. A pause
  * or background event may finish this visit, never authorize the next one. */
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import fs from 'node:fs'
-import path from 'node:path'
 import assert from 'node:assert/strict'
 assert(process.env.BBX_TEST_URL)
 const {context,page:p,errors,external,snap}=await launch()
@@ -80,7 +79,7 @@ try{
  await click('[data-manhole=D10]')
  await interrupt('drains','pagehide')
  assert.deepEqual(errors,[]);assert.deepEqual(external,[])
- fs.writeFileSync(path.join(root,'reports','pause.json'),JSON.stringify({proof,calls,errors,external},null,2)+'\n')
+ fs.writeFileSync(artifact('pause.json'),JSON.stringify({proof,calls,errors,external},null,2)+'\n')
 }catch(e){await snap('pause-error',p,100);throw e}finally{
  for(const done of release)done()
  await context.close()

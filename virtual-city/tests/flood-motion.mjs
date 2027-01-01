@@ -1,10 +1,10 @@
 import {build} from '../frontend/node_modules/esbuild/lib/main.js'
 import path from 'node:path'
+import {artifact} from './run-output.mjs'
 import {pathToFileURL} from 'node:url'
-import {writeFile,mkdir} from 'node:fs/promises'
+import {writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-const script=path.resolve('.work','flood-road.mjs')
-await mkdir(path.dirname(script),{recursive:true})
+const script=artifact('flood-road.mjs')
 await build({stdin:{contents:`
  import {residents,signals,traffic} from './mobility'
  import {waterfront} from './harbour'
@@ -171,5 +171,5 @@ for(let i=0;i<=ticks;i++){
 assert([...measures,...queues].every(v=>v.curb>0&&v.gap>0&&v.wrongLights===0&&v.collisions===0&&v.closestWalker>.32&&v.maxCarStep<2.6))
 assert(measures.some(v=>v.detours>0&&v.slow>0&&v.crossings>0))
 assert.equal(queues.length,15)
-await writeFile('reports/supply-traffic.json',JSON.stringify(queues,null,2)+'\n')
-await writeFile('reports/flood-traffic.json',JSON.stringify(measures,null,2)+'\n')
+await writeFile(artifact('supply-traffic.json'),JSON.stringify(queues,null,2)+'\n')
+await writeFile(artifact('flood-traffic.json'),JSON.stringify(measures,null,2)+'\n')

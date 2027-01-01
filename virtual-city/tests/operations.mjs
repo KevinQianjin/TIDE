@@ -1,7 +1,6 @@
 /** Drive both dispatches from a cold city without hidden answer shortcuts. */
-import {launch,root,origin} from './browser.mjs'
+import {launch,artifact,origin} from './browser.mjs'
 import {setRange} from './ui-steps.mjs'
-import path from 'node:path'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 assert(process.env.BBX_TEST_URL)
@@ -24,7 +23,7 @@ p.on('request',q=>{
 const save=async(k,delay=610)=>{
  await wait(delay);await p.mouse.move(1,1)
  const lang=await el('html').getAttribute('lang')
- await p.screenshot({path:path.join(root,'reports','gallery','job-'+k+'-'+lang+'.png')})
+ await p.screenshot({path:artifact('gallery','job-'+k+'-'+lang+'.png')})
 }
 try{
  await p.goto(origin)
@@ -188,7 +187,7 @@ try{
  assert.equal(await p.locator('[data-configured]').count(),0)
  assert.equal(await p.locator('[data-centre]').count(),0)
  assert.deepEqual(errors,[]);assert.deepEqual(external,[])
- fs.writeFileSync(path.join(root,'reports',en?'operations-en.json':'operations.json'),JSON.stringify({requests:history.map(r=>r.op),
+ fs.writeFileSync(artifact(en?'operations-en.json':'operations.json'),JSON.stringify({requests:history.map(r=>r.op),
   supply:{levels:after.result.truth.levels,steps:locked.records.length,estimated:locked.summary.choice,verification:after.result.verification},
   drain:{steps:forecast.agent.count,opening:blank.pending.kind,route:forecast.agent.history.map(r=>[r.site,r.purpose]),estimated:forecast.agent.points,pick:forecast.selected,selected:checked.selected,
    verified:checked.validation.clearedSites},errors,external},null,2)+'\n')

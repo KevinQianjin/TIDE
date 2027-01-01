@@ -1,9 +1,8 @@
 /** End-to-end, both networks, with paired measurements, city reconstruction and a live street camera. */
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import {setRange} from './ui-steps.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import path from 'node:path'
 const {context,page:p,errors,external,snap}=await launch(1440,900)
 const el=q=>p.locator(q).first(),wait=ms=>p.waitForTimeout(ms)
 const click=async q=>{await el(q).click();await p.mouse.move(0,0)}
@@ -15,7 +14,7 @@ p.on('console',r=>{if(r.type()==='error')console.log('GL',r.text().slice(0,1200)
 p.setDefaultTimeout(33000)
 const save=async(k,ms=80)=>{
  await wait(ms)
- await p.screenshot({path:path.join(root,'reports','gallery','route-'+k+'.png')})
+ await p.screenshot({path:artifact('gallery','route-'+k+'.png')})
 }
 async function run(kind){
  const water=kind==='supply',endpoint=water?'state':'flood'
@@ -162,7 +161,7 @@ try{
  await run('drains')
  assert.deepEqual(errors,[])
  assert.deepEqual(external,[])
- fs.writeFileSync(path.join(root,'reports','scene-flow.json'),JSON.stringify({scenes,errors,external},null,2)+'\n')
+ fs.writeFileSync(artifact('scene-flow.json'),JSON.stringify({scenes,errors,external},null,2)+'\n')
  console.log('PASS real district values, ordered lens expansion, mixed leaks, traffic, receding water, recheck')
 }catch(e){await snap('route-failure',p,190);console.log(errors.slice(0,3),String(await p.locator('body').innerText()).slice(-410));throw e}
 finally{await context.close()}

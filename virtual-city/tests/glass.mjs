@@ -1,8 +1,7 @@
 /** Verify the glass shaders on the actual city background across both languages. */
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import {textBounds} from './text-bounds.mjs'
 import fs from 'node:fs'
-import path from 'node:path'
 import assert from 'node:assert/strict'
 const {context,page:p,errors,external,snap}=await launch(1440,900,{hasTouch:true})
 const el=q=>p.locator(q).first()
@@ -20,7 +19,7 @@ async function glass(){
   }))
 }
 const save=async name=>{await p.mouse.move(1,1);await wait(410)
- await p.screenshot({path:path.join(root,'reports','gallery','glass-'+name+'.png')})}
+ await p.screenshot({path:artifact('gallery','glass-'+name+'.png')})}
 try{
  p.setDefaultTimeout(20000)
  await p.goto(origin)
@@ -61,7 +60,7 @@ try{
  await el('main.photoMode').waitFor()
  await escape()
  await el('.launchItems').waitFor()
- fs.writeFileSync(path.join(root,'reports','glass.json'),JSON.stringify({log,errors,external},null,2)+'\n')
+ fs.writeFileSync(artifact('glass.json'),JSON.stringify({log,errors,external},null,2)+'\n')
  assert.deepEqual(errors,[]);assert.deepEqual(external,[])
  assert(log.every(r=>!r.overflow.length&&r.exposed.every(x=>x.ready&&x.bezel)))
  console.log('PASS three glass buttons and one transparent glass menu across lighting and touch sizes')

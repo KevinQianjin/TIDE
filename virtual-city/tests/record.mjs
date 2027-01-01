@@ -1,5 +1,5 @@
 /** Record only the isolated loopback browser tab. Audio is never requested. */
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,root,artifact} from './browser.mjs'
 import {spawn} from 'node:child_process'
 import {once} from 'node:events'
 import assert from 'node:assert/strict'
@@ -16,10 +16,7 @@ const width=1600,height=900,rate=30
 const video=city?'harbour':kind
 const ffmpeg=process.env.BBX_FFMPEG || path.join(root,'.work','ffmpeg.exe')
 assert(fs.existsSync(ffmpeg),'Set BBX_FFMPEG to the local ffmpeg executable.')
-const base=path.join(root,'reports')
-const out=path.join(root,'.work',video+'-capture.mp4')
-const gallery=path.join(base,'gallery')
-fs.mkdirSync(gallery,{recursive:true})
+const out=artifact(video+'-capture.mp4')
 // Native refresh for continuous keyboard travel. Isolated UI recordings
 // can opt out of a power-saving 24 Hz clock. Encoded timing is wall time.
 const independentClock=process.argv.includes('--free')||!city&&!process.argv.includes('--native')
@@ -28,7 +25,7 @@ const cdp=await context.newCDPSession(p)
 const shots=[]; let proc,done,frames=0,delivered=0,dropped=0,active=null
 const click=async val=>p.getByText(val,{exact:true}).first().click()
 const visible=async sel=>p.locator(sel).first().waitFor({state:'visible'})
-const shot=async name=>p.screenshot({path:path.join(gallery,name+'.png'),animations:'allow'})
+const shot=async name=>p.screenshot({path:artifact('gallery',name+'.png'),animations:'allow'})
 const wait=ms=>p.waitForTimeout(ms)
 const clock=async name=>{
  await p.locator('.cityClock').first().click()
@@ -60,7 +57,7 @@ cdp.on('Page.screencastFrame',({data,metadata,sessionId})=>{
  delivered++
  for(const [t,key] of active.cutaways){
    if(now-active.stamp<t*1000 || active.saved.has(key))continue
-   fs.writeFileSync(path.join(root,'.work',video+'-'+key+'.jpg'),active.last)
+   fs.writeFileSync(artifact(video+'-'+key+'.jpg'),active.last)
    active.saved.add(key)
  }
 })
@@ -97,9 +94,9 @@ try{
  assert.equal(code,0)
  assert.deepEqual(errors,[])
  assert.deepEqual(external,[])
- fs.copyFileSync(out,path.join(base,video+'.mp4'))
+ fs.renameSync(out,artifact(video+'.mp4'))
  const log={clock:(independentClock?'Vsync off in the isolated capture tab. ':'Default browser clock. ')+'Wall time resampled to 30 fps. See shots for actual acquisition rates.',file:video+'.mp4',width,height,rate,frames,delivered,dropped,seconds:frames/rate,shots,trace,errors,external}
- fs.writeFileSync(path.join(base,video+'.json'),JSON.stringify(log,null,2)+'\n')
+ fs.writeFileSync(artifact(video+'.json'),JSON.stringify(log,null,2)+'\n')
  console.log('PASS video',video,log.seconds,'sec',delivered,'source frames')
 }finally{
  if(proc && !proc.stdin.writableEnded)proc.stdin.end()

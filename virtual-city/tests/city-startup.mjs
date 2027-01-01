@@ -1,7 +1,6 @@
 /** Keep real scene controls usable while the first Three.js programs link. */
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import assert from 'node:assert/strict'
-import path from 'node:path'
 
 for(const mode of ['pending','restore','unsupported','timeout']){
  const {context,page,errors,external}=await launch(1440,900,{hasTouch:true})
@@ -40,7 +39,7 @@ for(const mode of ['pending','restore','unsupported','timeout']){
      assert.equal(await page.locator('.cityLoading').innerText(),'正在載入海隅灣…')
      assert.equal(await page.evaluate(()=>window.cityTest.logs),0)
      assert.equal(await ready.count(),0)
-     await page.screenshot({path:path.join(root,'.work/city-preparing.png')})
+     await page.screenshot({path:artifact('city-preparing.png')})
      await page.evaluate(()=>{window.cityTest.release=true})
    }
    if(mode==='restore'){
@@ -66,7 +65,7 @@ for(const mode of ['pending','restore','unsupported','timeout']){
    const {polls,logs}=await page.evaluate(()=>window.cityTest)
    assert.equal(polls>0,mode!=='unsupported')
    assert.ok(logs>0,'Shader diagnostics must run on the first draw')
-   if(mode==='pending')await page.screenshot({path:path.join(root,'.work/city-first.png')})
+   if(mode==='pending')await page.screenshot({path:artifact('city-first.png')})
    if(mode!=='restore')await page.locator('.cityStart').tap()
    await page.locator('[data-route=supply]').waitFor()
    await page.locator('[data-station=QA]').tap()
