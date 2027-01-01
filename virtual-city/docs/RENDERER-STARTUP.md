@@ -123,6 +123,30 @@ command above afterward. `--help` lists preview selection and ordinary server
 options. A missing `index.html` or a selection outside `.work` fails before
 server startup. `--check` also checks the referenced web assets.
 
+<a id="drain-strategies"></a>
+
+## Compare drain strategies / 比較雨水渠檢查策略
+
+In the [built preview](#play-the-built-preview), open **… → Drain strategies**
+from the city or map. To start there, append `&study=drains` to the English
+preview URL ending in `?lang=en`. Select **Explore 4–12 clogs**, then
+**Unresolved** to see how often a strategy left the locations uncertain.
+Choose an individual clog count for a closer look. After verification,
+the inspection details offer a shortcut to the matching count.
+
+The chart uses the published [localisation results](../reports/economy-holdout.json)
+for the same [synthetic cases](../reports/economy-holdout.csv) under each policy.
+It includes unresolved cases in the visit averages and both rates. It does
+not rerun the current job or change the server policy. Opening the menu
+pauses automatic inspection. Choose **Resume** to continue.
+
+在建置好的預覽版中，從城市或平面圖選「**… → 雨水渠檢查策略**」。
+按「**查看 4–12 處堵塞**」及「**未確定率**」，或選擇個別堵塞井數。
+完成複查後，檢查詳情內的按鈕會直接開啟相同堵塞井數的組別。
+圖表來自同一批已發佈的模擬定位盲測，未確定的案例也計入平均次數及兩項比率。
+查看圖表不會重跑本次檢查或改動伺服器策略。開啟選單會暫停自動檢查，
+按「**繼續檢查**」即可恢復。
+
 ## Run the renderer checks
 
 From `virtual-city`:
@@ -136,6 +160,7 @@ $env:BBX_TEST_WEB='.work/renderer-preview-async'
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-recovery.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-retry.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py network-map.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py drain-strategies.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py navigation.mjs
 ```
 

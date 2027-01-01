@@ -1,6 +1,6 @@
 import type {Txt} from './model'
 import {useRef,useEffect} from 'react'
-import {Droplets,CloudRain,Camera,Maximize2,Minimize2,Scan,MoveRight,Clapperboard,Check,HelpCircle,Map} from 'lucide-react'
+import {Droplets,CloudRain,Camera,Maximize2,Minimize2,Scan,MoveRight,Clapperboard,Check,HelpCircle,Map,ChartColumn} from 'lucide-react'
 import {HarbourGlass} from './HarbourGlass'
 
 export type Route='city'|'supply'|'drains'
@@ -25,8 +25,8 @@ export function HomeDock({t,route,explore}:Launch){
 }
 
 type Props={t:Txt;close:()=>void;network:boolean;motion:boolean;flow:boolean;reset?:()=>void;openMap?:()=>void;
- play:()=>void;animate:()=>void;full:boolean;fullscreen:()=>void;help:()=>void}
-export function MoreMenu({t,close,network,motion,flow,reset,openMap,play,animate,full,fullscreen,help}:Props){
+ play:()=>void;animate:()=>void;full:boolean;fullscreen:()=>void;help:()=>void;strategies:()=>void}
+export function MoreMenu({t,close,network,motion,flow,reset,openMap,play,animate,full,fullscreen,help,strategies}:Props){
  const ref=useRef<HTMLDialogElement>(null)
  useEffect(()=>{
    const dialog=ref.current!
@@ -44,6 +44,7 @@ export function MoreMenu({t,close,network,motion,flow,reset,openMap,play,animate
      <hr/>
      <button data-motion role="switch" aria-checked={motion} onClick={play}><Clapperboard/>{t('動態效果','Motion')}{motion&&<Check/>}</button>
      {network&&<button data-flow role="switch" aria-checked={flow} onClick={animate}><MoveRight/>{t('顯示流向','Flow arrows')}{flow&&<Check/>}</button>}
+     <button data-strategies aria-haspopup="dialog" onClick={pick(strategies)}><ChartColumn/>{t('雨水渠檢查策略','Drain strategies')}</button>
      <button data-help onClick={pick(help)}><HelpCircle/>{t('操作提示','Controls')}</button>
     </div>
   </HarbourGlass>

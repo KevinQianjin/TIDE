@@ -163,6 +163,8 @@ On the same 20,000 cases, the previous policy visited all 12 inlets in 18,996 ca
 
 An experimental budget policy averaged 4.94 checks and reached 94.565% exact matches. It stopped early with 1,085 unresolved cases, all involving 9–12 blockages. Full verification remains the default to preserve coverage of these cases.
 
+In a [source preview](docs/RENDERER-STARTUP.md#drain-strategies), open **… → Drain strategies** and choose **Explore 4–12 clogs**. Switch between average visits, exact sets and unresolved cases. After a drain recheck, **Compare drain strategies** in the inspection details opens the group with the same number of clogged inlets.
+
 The simulation assumes synchronized feed equipment is already installed. The reported costs exclude installation and energy. In a separate stress test, adding a persistent feed error with a standard deviation of 0.25% reduced full verification to 465 correct cases out of 1,024.
 
 [Validation report in Chinese](reports/economy-validation.md) · [Trial records](reports/economy-holdout.csv) · [Instrument sensitivity](reports/economy-controls.json)
