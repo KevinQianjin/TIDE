@@ -66,12 +66,13 @@ function SupplySetup({draft:d,net,t,pending,customize}:Pick<Props,'net'|'t'|'pen
  </div>
 }
 type Props={
+ flat:boolean
  draft:InitialSupply|null;customize:(draft:InitialSupply)=>void;start:()=>void;pending:boolean
  d:Display;net:Network;t:Txt;check:Inspection;home:()=>void;lens:()=>void
  details:()=>void;repair:()=>void;restart:()=>void;before:()=>void
 }
 
-export function QuickSurvey({d,net,t,check,draft,customize,start,pending,details,repair,home,lens,restart,before}:Props){
+export function QuickSurvey({d,net,t,check,draft,customize,start,pending,details,repair,home,lens,restart,before,flat}:Props){
  const {state:s,summary}=d
  const {auto}=check
  const ready=!draft&&!s.recommended
@@ -96,7 +97,7 @@ export function QuickSurvey({d,net,t,check,draft,customize,start,pending,details
     district?count?t('雙點合計流量 · L/s','Shared flow · L/s'):t('7 組流量計 · J06','7 meters · J06'):
     summary.ambiguous?t('加測碼頭支線','Checking quay branch'):last?t('已檢查 ','')+count+t(' 次 · ',' visits · ')+fmt(last.reading[0])+' kPa':
       t('讀取水壓與流量','Pressure and flow')
- const tools=ready?<button data-switch-ground onClick={lens} className="islandKey switchGround" title={t('切換地面與地下 (R)','Street or below (R)')}>
+ const tools=flat?null:ready?<button data-switch-ground onClick={lens} className="islandKey switchGround" title={t('切換地面與地下 (R)','Street or below (R)')}>
       <Layers2/>{d.layer==='surface'?t('地下','Below'):t('地面','Street')}</button>:
     !auto&&!district&&<button data-layer={d.layer==='lens'?'scan':'lens'} onClick={lens} className="islandKey lensKey"
    aria-label={d.layer==='lens'?t('全網','Network'):t('透視鏡','Lens')} title={t('透視鏡 (L)','Lens (L)')}>

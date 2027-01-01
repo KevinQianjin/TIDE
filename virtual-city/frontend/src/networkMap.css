@@ -1,0 +1,83 @@
+.cityChoices{display:flex;gap:8px;justify-content:center}
+.cityLoading .cityChoices button{padding-inline:14px}
+.cityChoices button[data-retry-city]{background:#e8f7ff;color:#063450}
+.cityChoices button[data-retry-city]:hover{background:#fff}
+@media(max-width:370px){.cityLoading .cityChoices button{padding-inline:11px;font-size:13px;gap:5px}}
+
+.app.serviceUI[data-map-only]{
+ display:flex;flex-direction:column;align-items:center;padding:0 12px max(12px,env(safe-area-inset-bottom));gap:14px;
+ color:#f5fcff;background:radial-gradient(ellipse at 50% 30%,#11405b 0%,#071d31 80%);
+}
+.app[data-map-only] .brand{display:none}
+.app.serviceUI[data-map-only] :is(.surveyPane,.launchStrip.harbourDock){
+ position:relative;left:auto;transform:none;bottom:auto;top:auto;right:auto;flex:none;margin:0;
+}
+.app[data-map-only] .networkMap{display:flex;flex-direction:column;min-height:0;flex:1;width:100%;align-items:center}
+.networkMap header{display:flex;align-items:center;gap:12px;width:100%;padding:0 160px 0 12px;min-height:82px}
+.networkMap header>svg{color:#7dffe1}
+.networkMap h2{font-size:20px;line-height:1.3;font-weight:730}
+.networkMap h2 span{background:#75f8da1a;border:1px solid #70ebda6b;color:#9ff8e9;display:inline-block;vertical-align:middle;border-radius:6px;padding:2px 6px;font-size:11px}
+.networkMap header p{font-size:14px;font-weight:560;color:#bdd4e7}
+.plotSpace{width:100%;min-height:0;flex:1;display:flex;justify-content:center;align-items:safe center;overflow:auto}
+.networkPlot{
+ position:relative;isolation:isolate;overflow:hidden;flex:none;width:min(100%,1100px,150vh);height:100%;max-height:800px;min-height:156px;
+ border-radius:22px;box-shadow:inset 0 0 0 1px #6bc8e638,0 12px 45px #00122260;
+ background:repeating-linear-gradient(-25deg,transparent 0 7px,#3b95ae22 7px 8px),linear-gradient(100deg,#105471,#0a3e5a);
+ container-type:size;touch-action:manipulation;
+}
+.networkPlot>svg,.networkPlot>.mapWater,.networkPlot>.mapRainCell{position:absolute;pointer-events:none}
+.networkPlot>svg{inset:0;width:100%;height:100%}
+.mapWater{image-rendering:pixelated;mix-blend-mode:screen}
+.mapRainCell{
+ transform:translate(-50%,-50%);display:flex;align-items:center;justify-content:center;gap:3px;
+ font-size:12px;min-width:100px;min-height:100px;width:26%;aspect-ratio:1;color:white;font-weight:750;
+ border-radius:50%;background:radial-gradient(#8478ef99,#6f82e191 62%,#9685ff26);border:1.5px dashed #b7b8ff;
+}
+.mapTerminal,.networkPlot .mapSite{position:absolute;transform:translate(-50%,-50%);font-variant-numeric:tabular-nums}
+.mapTerminal{font-size:clamp(10px,1.7cqw,13px);font-weight:800;letter-spacing:.06em;color:#a2f0e5;background:#0d3349;padding:2px 4px;border-radius:5px}
+.networkPlot .mapSite{
+ width:clamp(46px,12cqw,88px);min-height:clamp(43px,12cqh,55px);padding:4px 2px;
+ border-radius:13px;border:1.5px solid #79dcdd;box-shadow:0 2px 8px #00182fbf,0 0 0 3px #0d354a;
+ color:#edffff;background:#10435b;cursor:pointer;line-height:1.3;text-align:center;
+}
+.networkPlot .mapSite:disabled{opacity:1;cursor:default}
+.networkPlot .mapSite b{display:flex;align-items:center;justify-content:center;gap:3px;font-weight:760;font-size:clamp(12px,2.4cqw,17px)}
+.networkPlot .mapSite small{display:block;color:inherit;font-size:clamp(10px,1.7cqw,13px);font-weight:680;white-space:nowrap}
+.networkPlot .mapSite .place{display:block;font-size:11px;color:#b9ddf0;font-weight:550}
+.networkPlot .mapSite[data-configured],.networkPlot .mapSite[data-report]{background:#a62346;border-color:#ffb1b8;color:white}
+.networkPlot .mapSite[data-fixed]{background:#086752;border-color:#afffd5}
+.networkPlot .mapSite[data-active],.networkPlot .mapSite:focus-visible{outline:3px solid #ffe681;outline-offset:3px}
+.networkPlot .mapSite:enabled:hover{filter:brightness(1.25)}
+.mapPairs{position:absolute;inset:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:center;justify-content:center;gap:8px;padding:12px;background:#041e34bc}
+.mapPairs>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:10px 16px;border-radius:12px;background:#103c53;border:1px solid #429e9d;font-size:clamp(12px,2cqw,17px)}
+.mapPairs span{color:#96ffec}
+@container (max-width:760px) or (max-height:400px){
+ .networkPlot .mapSite .place{display:none}
+}
+@container (max-width:480px){
+ .networkPlot .mapSite{width:clamp(43px,16cqw,58px);border-radius:10px}
+ .networkPlot .mapSite b svg{display:none}
+ .mapPairs>div{flex-direction:column;padding:3px}
+}
+@container (max-height:320px){
+ .networkPlot .mapSite{min-height:32px;height:clamp(32px,18cqh,46px);padding:0;line-height:1.1;border-radius:9px}
+ .networkPlot .mapSite b{font-size:12px}
+ .networkPlot .mapSite small{font-size:10px}
+ .mapPairs{gap:3px;padding:3px}
+ .mapPairs>div{padding:1px 5px;font-size:11px}
+}
+@media(max-width:620px){
+ .app.serviceUI[data-map-only]{gap:10px;padding-inline:6px}
+ .networkMap header{padding:10px 147px 6px 5px;min-height:68px}
+ .networkMap header>svg{display:none}
+ .networkMap h2{font-size:16px}
+ .networkMap header p{font-size:12px;line-height:1.3}
+}
+@media(max-height:480px) and (orientation:landscape){
+ .app.serviceUI[data-map-only]{gap:5px;padding-bottom:6px}
+ .networkMap header{min-height:54px;padding-block:0}
+ .networkMap header>svg{display:none}
+ .networkMap h2{font-size:15px}
+ .networkMap header p{font-size:12px}
+ .networkPlot{border-radius:14px}
+}

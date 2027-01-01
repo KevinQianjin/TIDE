@@ -11,7 +11,7 @@ import {siteName, fmt, type Display, type Network, type Txt} from './model'
 
 import {DistrictMeters,IncidentWindow} from './SurveyScene'
 
-export function Stage({net,d,t,choose,frame,control,map,pinpoint=()=>{}}:{pinpoint?:(i:number)=>void;map:MapControl;net:Network;d:Display;t:Txt;choose:(i:number)=>void;frame:(fps:number)=>void;control:{current:HarbourView|null}}){
+export function Stage({net,d,t,choose,frame,control,map,openMap,pinpoint=()=>{}}:{openMap:()=>void;pinpoint?:(i:number)=>void;map:MapControl;net:Network;d:Display;t:Txt;choose:(i:number)=>void;frame:(fps:number)=>void;control:{current:HarbourView|null}}){
  const canvas=useRef<HTMLCanvasElement>(null),pins=useRef<HTMLDivElement>(null),north=useRef<HTMLDivElement>(null)
  const [attempt,restart]=useState(0)
  const [notice,notify]=useState<'loading'|'recovering'|'stalled'|'unavailable'>('loading')
@@ -124,9 +124,12 @@ export function Stage({net,d,t,choose,frame,control,map,pinpoint=()=>{}}:{pinpoi
           t('請在支援 WebGL 2 的瀏覽器開啟硬體加速，然後再試。','Enable hardware acceleration in a WebGL 2 browser and try again.'):
           t('可繼續等候，或重啟畫面。重啟會重設視角，保留目前的設定。','You can wait or restart the view. Restarting resets the camera and keeps your setup.')}</p>}
       </div>
-      {canRetry&&<button type="button" data-retry-city onClick={()=>{notify('loading');restart(n=>n+1)}}>
-        <RotateCw size={17} aria-hidden/>{t('重啟三維畫面','Restart 3D')}
-      </button>}
+      {canRetry&&<div className="cityChoices">
+        <button type="button" data-open-map onClick={openMap}>{t('使用平面圖','Use 2D map')}</button>
+        <button type="button" data-retry-city onClick={()=>{notify('loading');restart(n=>n+1)}}>
+          <RotateCw size={17} aria-hidden/>{t('重啟三維畫面','Restart 3D')}
+        </button>
+      </div>}
     </div>
     <DistrictMeters {...{d,t,net}}/>
     <IncidentWindow {...{d,t,net,pinpoint}} frame={()=>control.current?.fitDetail()}/>

@@ -53,6 +53,32 @@ Shader constants, material settings, city geometry and model rules are
 unchanged. Shadow passes, texture uploads and the optional hybrid material
 can still cause stalls. Times depend on the adapter and driver.
 
+## Inspect on a 2D map / 使用平面圖檢查
+
+Choose **Use 2D map** on the recovery screen or in the **…** menu. To start
+directly in this view, append `&view=map` to the preview URL ending in
+`?lang=en` or use `/?view=map` on the same server. Select **3D** to try the
+city again. Switching views keeps the draft and inspection in the current
+tab. Opening the menu pauses an automatic check. Choose **Resume** to continue.
+
+在恢復畫面或「**…**」選單按「**使用平面圖**」。若要直接開啟平面圖，可在
+以 `?lang=en` 結尾的預覽網址加上 `&view=map`，或在同一伺服器開啟
+`/?view=map`。按「**3D**」可再試三維畫面。切換時會保留分頁內的草稿及
+檢查進度。開啟選單會暫停自動檢查，按「繼續」即可恢復。
+
+In **Supply**, tap sites to set leaks. In **Drains**, tap an inlet to set a
+blockage or tap open ground to place a rain centre. Run the check, inspect
+the readings and confirm work as in the city. The map uses the same server
+and measurements. Drain labels show mean street depth in centimetres at the
+selected time. The drawing is schematic, with extra space between the two
+quays. It works without WebGL. Explore mode, the lens and the pipe scanner
+require the 3D view.
+
+在「供水」點測點設定漏水。在「雨水渠」點井口設定堵塞，或點空地放置雨心。
+檢查、查看讀數及確認修復的流程與三維畫面相同，沿用同一伺服器及量測資料。
+預測時井口標籤顯示所選時間的平均路面積水深度（厘米）。平面圖是示意圖，
+兩個碼頭之間特意留有空間，無需 WebGL 即可操作。漫遊、透視鏡及管內掃描需使用三維畫面。
+
 ## Build a separate preview
 
 From `virtual-city/frontend`, with the locked dependencies installed:
@@ -109,6 +135,7 @@ $env:BBX_TEST_WEB='.work/renderer-preview-async'
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-startup.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-recovery.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-retry.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py network-map.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py navigation.mjs
 ```
 
@@ -142,6 +169,11 @@ replacement. It exercises keyboard and touch input, checks the supply draft
 after an old canvas recovers late and lets automatic recovery finish while
 the retry button is available in Drains. The page must stay open with no
 setup submission.
+
+The map check starts in 2D, switches to a working city and returns via the
+menu. It then denies WebGL in the browser and runs both inspections on the
+disposable server. It checks touch targets, draft retention, paired readings,
+verification and the two D10 depths in [the reference case](examples/d10.json).
 
 ## Measure the packaged baseline and preview
 

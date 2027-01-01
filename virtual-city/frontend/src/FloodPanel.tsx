@@ -19,7 +19,7 @@ const subtitle=(option:Option,t:Txt)=>option.kind==='wait'?t('保留現況','Lea
     option.id==='mechanical'?t('清理定位到的堵塞','Clear the identified obstructions'):
     t('同步清淤，在 ','Clear all targets and pump at ')+code(option.site)+t(' 抽水','')
 
-type Props={t:Txt;motion:boolean;f:FloodControls;sim:StormControls;home:()=>void;start:()=>void;reset:()=>void;
+type Props={t:Txt;motion:boolean;flat:boolean;f:FloodControls;sim:StormControls;home:()=>void;start:()=>void;reset:()=>void;
   details:()=>void;scan:()=>void;closeNote:()=>void}
 
 function RainControls({sim,t,disabled,closeNote}:{sim:StormControls;t:Txt;disabled:boolean;closeNote:()=>void}){
@@ -111,7 +111,7 @@ function ForecastTrack({f,t,ground}:{f:FloodControls;t:Txt;ground:React.ReactNod
   </div>
 }
 
-export function FloodPanel({t,f,sim,motion,start,reset,home,details,scan,closeNote}:Props){
+export function FloodPanel({t,f,sim,motion,start,reset,home,details,scan,closeNote,flat}:Props){
  const d=f.state,a=d?.agent,v=d?.validation
  const points=blocked(sim.event)
  const warning=points.some(p=>p.clog<35)
@@ -143,9 +143,9 @@ export function FloodPanel({t,f,sim,motion,start,reset,home,details,scan,closeNo
     methodName(chosen.id,t)+(chosen.eligible===false?t(' · 可能殘留',' · Partial risk'):''):undefined
  const surface=d?f.surface:sim.surface
  const toggle=()=>{closeNote();if(!d)sim.above(!sim.surface);else f.ground()}
- const ground=<button className="islandKey switchGround" data-switch-ground title={t('切換地面與地下 (R)','Street or below (R)')} onClick={toggle}>
+ const ground=flat?null:<button className="islandKey switchGround" data-switch-ground title={t('切換地面與地下 (R)','Street or below (R)')} onClick={toggle}>
      <Layers2/>{surface?t('地下','Below'):t('地面','Street')}</button>
- const tools=f.auto?district?<div className="sectorCheck" data-sector-check role="img" aria-label={t('讀取六組共用儀表','Reading six paired meters')}>
+ const tools=flat?null:f.auto?district?<div className="sectorCheck" data-sector-check role="img" aria-label={t('讀取六組共用儀表','Reading six paired meters')}>
      {a?.pairs.map((pair,i)=><span style={{animationDelay:i*.1+'s'}} key={pair[0]}/>)}</div>:
     f.inspecting>=0?<Echo {...{f,t,motion}}/>:null:district?null:
     <>{!d&&<button className="islandKey switchGround inspectInside" data-open-scan onClick={scan} title={t('管內掃描 (C)','Inside pipe (C)')}><ScanLine/>{t('管內','Inside')}</button>}{ground}</>
