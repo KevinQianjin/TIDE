@@ -53,6 +53,21 @@ def read_json(path, *, metadata=False):
     return data, value
 
 
+def require_success(folder):
+    path = folder / "outcome.json"
+    if not path.exists():
+        raise ValueError(f"{folder.name}: unverified (unfinished or older run). Wait for completion or rerun the check.")
+    _, outcome = read_json(path, metadata=True)
+    if isinstance(outcome, dict):
+        status, code = outcome.get("status"), outcome.get("exitCode")
+        if status == "passed" and type(code) is int and code == 0:
+            return
+        if status in ("failed", "timeout", "interrupted", "runner-error"):
+            detail = f" (exit {code})" if type(code) is int else ""
+            raise ValueError(f"{folder.name}: {status}{detail}")
+    raise ValueError(f"{folder.name}: invalid outcome.json")
+
+
 def metadata(folder):
     _, info = read_json(folder / "run.json", metadata=True)
     if not isinstance(info, dict) or not all(isinstance(info.get(k), str) and info[k] for k in ("script", "node")):
@@ -110,10 +125,11 @@ def locate(root, selector, latest=False):
         folder = runs / path if path.parent == Path(".") else root / path
     if folder.parent != runs or folder.resolve() != folder or not folder.is_dir():
         raise ValueError("Select a direct child of .work/test-runs")
+    require_success(folder)
     info = metadata(folder)
     if latest and info["script"] != selector:
         raise ValueError(f"{folder.name}: script does not match run.json")
-    names = {p.name for p in folder.glob("*.json")} - {"run.json"}
+    names = {p.name for p in folder.glob("*.json")} - {"run.json", "outcome.json"}
     if not names:
         raise ValueError(f"{folder.name}: no result JSON files")
     script = info["script"]

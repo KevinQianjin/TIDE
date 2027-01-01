@@ -23,6 +23,7 @@ def run(root, name="parity-ABC123", script="parity.mjs", **extra):
     folder.mkdir(parents=True)
     info = dict(script=script, node="v24.24.0", **extra)
     (folder / "run.json").write_text(json.dumps(info))
+    (folder / "outcome.json").write_text('{"status":"passed","exitCode":0}')
     return folder
 
 
@@ -95,6 +96,36 @@ def test_latest_never_skips_incomplete_or_confuses_variants(edition, capsys):
         os.utime(folder, (100+i, 100+i))
     assert compare.main(["--latest", "operations.mjs"], root=edition) == 2
     assert new.name in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("outcome,reason", [
+    (None, "unverified"),
+    ({"status": "failed", "exitCode": 1}, "failed (exit 1)"),
+    ({"status": "interrupted"}, "interrupted"),
+    ({"status": "timeout"}, "timeout"),
+    ({"status": "runner-error"}, "runner-error"),
+    ({"status": "passed", "exitCode": False}, "invalid outcome"),
+    ({"status": "passed", "exitCode": 1}, "invalid outcome"),
+    ({"status": "passed"}, "invalid outcome"),
+])
+def test_identical_json_requires_success_on_both_sides(edition, capsys, outcome, reason):
+    old = run(edition, "parity-OLD123")
+    latest = run(edition, "parity-NEW123")
+    for folder in (old, latest, edition / "reports"):
+        (folder / "parity.json").write_text("{}")
+    marker = latest / "outcome.json"
+    if outcome is None:
+        marker.unlink()
+    else:
+        marker.write_text(json.dumps(outcome))
+    os.utime(old, (100, 100))
+    before = inventory(edition)
+    for args in (["--latest", "parity.mjs"], ["--against", latest.name, old.name]):
+        assert compare.main(["--json", *args], root=edition) == 2
+        error, = json.loads(capsys.readouterr().out)
+        assert reason in error["error"] and latest.name in error["error"]
+        assert "files" not in error
+    assert inventory(edition) == before
 
 
 @pytest.mark.parametrize("raw", ["{", '{"n":1,"n":2}', "[NaN]", "[Infinity]"])

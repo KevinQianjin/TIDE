@@ -89,17 +89,23 @@ can remain intact while testing a source change.
 
 Node checks in `tests/` save new results under
 `.work/test-runs/<script>-<unique suffix>/`. Look for **Test output** in the
-terminal. Each invocation gets its own directory on the first write, even if
-another copy is running. JSON, screenshots, generated test bundles and any
-recordings stay together. Runs that stop early can leave partial files, so
-check the exit status before using the results. The labelled startup profiler
-retains its separate `.work/startup-profiles/<label>/` folders.
+terminal. Each invocation gets its own directory, even if another copy is
+running. JSON, screenshots, generated test bundles and any recordings stay
+together. The labelled startup profiler retains its separate
+`.work/startup-profiles/<label>/` folders.
 
-Each run folder contains `run.json` with the entry script and Node version.
+The first artifact creates `run.json` with the entry script and Node version.
 For runs launched through `tests/run_ui.py`, the browser section records the
 frontend type, SHA-256 of its `index.html`, drainage policy and fixed sensor
 seed (null when random). The index digest identifies the entry page only.
 Browser profiles are temporary. Keep local outputs out of commits.
+
+Check `outcome.json` before using a report. A check can save JSON and then
+fail an assertion. Standalone Node checks write the outcome on exit. The
+private browser runner waits for server shutdown before recording a pass.
+It also records timeouts, interruptions and runner errors, even if the check
+failed before saving any artifacts. A missing outcome means the check is
+still running, stopped abruptly or predates this tracking.
 
 For example, run these commands from `virtual-city` after installing the
 frontend dependencies and preparing the Windows runtime. The first checks
@@ -121,9 +127,11 @@ after the name go to the script unchanged.
 
 在 `tests/` 執行 Node 測試後，可在終端機的 **Test output** 找到本次輸出目錄。
 同一測試同時執行也會分開儲存。結果、截圖及錄影保留在 `.work/test-runs/`，
-不會覆寫 `reports/` 內的參考資料。中斷的測試可能只留下部分檔案，請先核對
-結束狀態。啟動效能測試仍按標籤儲存在 `.work/startup-profiles/`。
-每次的 `run.json` 記錄腳本及 Node 版本。透過測試伺服器執行時，還會記錄
+不會覆寫 `reports/` 內的參考資料。請先查看 `outcome.json`，因為寫入結果後
+測試仍可能失敗。瀏覽器測試須待測試伺服器正常關閉後才會記錄成功。
+若沒有此檔案，測試可能仍在執行、突然中斷或早於此功能推出。
+啟動效能測試仍按標籤儲存在 `.work/startup-profiles/`。
+首次輸出時，`run.json` 會記錄腳本及 Node 版本。透過測試伺服器執行時，還會記錄
 前端類別、入口頁摘要、排水策略及固定感測種子。上述兩次瀏覽器測試分別
 使用預設的 `pulsed` 和上一版 `original`，排水檢查分別為四次及五次。
 若要對照舊版紀錄，請把 `--drain-policy original` 放在腳本名稱前。
@@ -160,20 +168,24 @@ recording timings and floating-point results can vary across runs.
 | --- | --- |
 | `0` | All selected result JSON files match byte for byte. |
 | `1` | At least one file differs. `FORMAT` means equal JSON values with different bytes. |
-| `2` | A run is missing, invalid, incomplete or has no comparable reference. |
+| `2` | A run failed, is unverified or invalid, or has no comparable reference. |
 
 `--latest` uses directory modification time, including unfinished folders.
-For a stable comparison, pass an explicit folder. Each input needs `run.json`
-and the result files. Check the test exit status separately. The comparison
-excludes metadata, screenshots and videos from the byte match.
+It never falls back to an earlier success. For a stable comparison, pass an
+explicit folder. Each local input, including a local reference, needs
+`run.json`, the result files and an `outcome.json` with `status` set to
+`passed` and `exitCode` set to `0`. Rerun older checks to get a verified
+result. The byte match excludes metadata, screenshots and videos.
 
 在 `virtual-city` 執行上述指令，可唯讀比對本機測試和已發佈的 JSON 紀錄。
 `--latest` 按目錄修改時間選取最近一次輸出，可能包含未完成的測試。
 要重複比對同一組結果，可指定目錄名稱。以 `--against` 指定另一個同腳本
 的本機紀錄作基準，變化按「基準 → 本次」顯示。請核對策略、種子及前端版本。
 結束碼 `0` 代表結果逐位元組相同，`1` 代表有差異（包括格式差異），
-`2` 代表輸入有誤或缺少對照。比對不包括截圖、影片和執行環境資料；
-測試本身是否成功，請另查測試結束狀態。
+`2` 代表測試失敗、未能確認成功、輸入有誤或缺少對照。所有本機紀錄
+（包括本機基準）的 `outcome.json` 都必須顯示 `passed` 且結束碼為 `0`。
+若最新一次未通過，工具不會改用上一次成功的結果。舊版紀錄需重新執行測試。
+比對不包括截圖、影片和執行環境資料。
 
 ### Python 開發環境 · Python development
 
