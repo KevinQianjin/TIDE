@@ -1,10 +1,10 @@
 import {build} from '../frontend/node_modules/esbuild/lib/main.js'
 import path from 'node:path'
+import {artifact} from './run-output.mjs'
 import {pathToFileURL} from 'node:url'
-import {writeFile,mkdir} from 'node:fs/promises'
+import {writeFile} from 'node:fs/promises'
 import assert from 'node:assert/strict'
-const script=path.resolve('.work','wet-validation.mjs')
-await mkdir(path.dirname(script),{recursive:true})
+const script=artifact('wet-validation.mjs')
 await build({stdin:{contents:`
  import {residents,signals,traffic} from './mobility'
  export {tyreSpray} from './tyreSpray'
@@ -105,5 +105,5 @@ for(let node=0;node<12;node++){
   reopening.push({site:node,held,largest,left,population:routes.drivers.length})
 }
 const result={umbrellas,tyres,reopening}
-await writeFile('reports/weather-motion.json',JSON.stringify(result,null,2)+'\n')
+await writeFile(artifact('weather-motion.json'),JSON.stringify(result,null,2)+'\n')
 console.log(JSON.stringify(result))

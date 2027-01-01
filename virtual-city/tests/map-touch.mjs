@@ -1,9 +1,8 @@
 /** Authored points stay on the map. Notes stay local. */
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import {textBounds} from './text-bounds.mjs'
 import {setRange} from './ui-steps.mjs'
 import fs from 'node:fs'
-import path from 'node:path'
 import assert from 'node:assert/strict'
 if(!process.env.BBX_TEST_URL)throw Error('Use tests/run_ui.py')
 const {context,page:p,errors,external,snap}=await launch(1440,900,{hasTouch:true})
@@ -16,7 +15,7 @@ const read=async key=>await(await p.request.get(origin+'/api/'+key)).json()
 const state=()=>read('state'),flood=()=>read('flood')
 const notes=[]
 const ok=s=>{notes.push(s);console.log('PASS',s)}
-const photo=async n=>{await p.mouse.move(1,1);await wait(500);await p.screenshot({path:path.join(root,'reports','gallery',n+'.png')})}
+const photo=async n=>{await p.mouse.move(1,1);await wait(500);await p.screenshot({path:artifact('gallery',n+'.png')})}
 async function node(s){
  const c=await el('[data-'+(s[0]==='D'?'manhole':'station')+'='+s+'] + .stem + .targetDot').boundingBox()
  assert(c,s)
@@ -172,7 +171,7 @@ try{
  assert(!JSON.stringify(sent).includes('mark'))
  assert.deepEqual(errors,[]);assert.deepEqual(external,[])
  ok('Off-node rainfall placement, relocation, touch controls, no flag in the dispatch')
- fs.writeFileSync(path.join(root,'reports','map-touch.json'),JSON.stringify({notes,points:[a,b,c],settings:sent.settings,errors,external},null,2)+'\n')
+ fs.writeFileSync(artifact('map-touch.json'),JSON.stringify({notes,points:[a,b,c],settings:sent.settings,errors,external},null,2)+'\n')
 }catch(e){
  await snap('touch-failure',p,160)
  console.error((await p.locator('body').innerText()).slice(-450))

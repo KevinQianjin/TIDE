@@ -118,8 +118,9 @@ loopback server and an isolated browser profile. The startup test holds
 compilation pending while exercising actual language controls and touch hit
 areas, then checks finished glass rendering. Navigation still checks the
 shared material and controls; it waits explicitly for glass readiness before
-inspecting its GPU appearance. Local navigation reports are written under
-`.work/navigation`, separate from reference results.
+inspecting its GPU appearance. Each navigation run prints its own
+[test output folder](VALIDATION.md#test-output) containing `navigation.json`
+and `browser.json`.
 The fallback browser test also exercises an unavailable parallel-compile
 extension and context loss during initialization. Its forced context loss can
 emit expected shader warnings; both cases must leave the real controls usable.

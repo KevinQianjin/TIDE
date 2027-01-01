@@ -1,8 +1,7 @@
 /** Empty tab control. Never inject FPS updates, device emulation or page timers. */
-import {launch,root} from './browser.mjs'
+import {launch,artifact} from './browser.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import path from 'node:path'
 const engines={chrome:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',edge:'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe'}
 const report={}
 for(const [key,exe] of Object.entries(engines)){
@@ -26,4 +25,4 @@ for(const [key,exe] of Object.entries(engines)){
  }finally{await context.close()}
 }
 assert(Object.keys(report).length)
-fs.writeFileSync(path.join(root,'reports','empty-tabs.json'),JSON.stringify(report,null,2)+'\n')
+fs.writeFileSync(artifact('empty-tabs.json'),JSON.stringify(report,null,2)+'\n')

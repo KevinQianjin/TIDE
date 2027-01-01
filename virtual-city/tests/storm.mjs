@@ -1,11 +1,11 @@
 import {build} from '../frontend/node_modules/esbuild/lib/main.js'
 import path from 'node:path'
+import {artifact} from './run-output.mjs'
 import {execFileSync} from 'node:child_process'
 import {pathToFileURL} from 'node:url'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
-const out=path.resolve('.work','storm-model.mjs')
-fs.mkdirSync(path.dirname(out),{recursive:true})
+const out=artifact('storm-model.mjs')
 await build({entryPoints:['frontend/src/storm.ts'],bundle:true,format:'esm',platform:'node',outfile:out})
 const {dropRain,setLoss,lossAt,blocked,rainScale,setIntensity,placeRain,rainCells,localRate,peakRain,routeRain,hydraulicSection,conduits,inlets,initialRain,DURATION}=await import(pathToFileURL(out))
 assert.equal(inlets.length,13)
@@ -129,4 +129,4 @@ for(const event of events)for(const frame of routeRain(event))for(const row of f
  maxDelta[name]=Math.max(maxDelta[name],diff)
 }
 console.log('PASS storm routing',{worlds,samples,worst,maxDelta})
-fs.writeFileSync('reports/drainage.json',JSON.stringify({worlds,samples,worst,crossCheck:{values:p/8,maxDelta},units:'seconds, mm/h, % capacity removed, instantaneous L/s and cumulative m3',table},null,2)+'\n')
+fs.writeFileSync(artifact('drainage.json'),JSON.stringify({worlds,samples,worst,crossCheck:{values:p/8,maxDelta},units:'seconds, mm/h, % capacity removed, instantaneous L/s and cumulative m3',table},null,2)+'\n')

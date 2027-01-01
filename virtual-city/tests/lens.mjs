@@ -1,12 +1,11 @@
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import assert from 'node:assert/strict'
-import path from 'node:path'
 const {context,page:p,snap,errors,external}=await launch(1600,900,{hasTouch:true})
 const wait=ms=>p.waitForTimeout(ms)
 const hit=async word=>p.getByText(word,{exact:true}).first().click()
 const layer=async key=>p.locator('[data-layer='+key+']').click()
 const pin=async key=>p.locator('[data-station='+key+'] + .stem + .targetDot').boundingBox()
-const gallery=async file=>p.screenshot({path:path.join(root,'reports/gallery',file+'.png')})
+const gallery=async file=>p.screenshot({path:artifact('gallery',file+'.png')})
 try{
  p.setDefaultTimeout(14500)
  await p.goto(origin,{waitUntil:'domcontentloaded'})

@@ -1,7 +1,6 @@
 /** Home, utilities, one entry per task, common material, keyboard and touch. */
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import {textBounds} from './text-bounds.mjs'
-import path from 'node:path'
 import fs from 'node:fs'
 import assert from 'node:assert/strict'
 const {context,page:p,snap,errors,external}=await launch(1440,900,{hasTouch:true})
@@ -112,9 +111,7 @@ try{
    return {ua:navigator.userAgent,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'WebGL2'}
  })
  assert.deepEqual(errors,[]);assert.deepEqual(external,[])
- const output=path.join(root,'.work','navigation')
- fs.mkdirSync(output,{recursive:true})
- fs.writeFileSync(path.join(output,'navigation.json'),JSON.stringify({...report,errors,external},null,2)+'\n')
- fs.writeFileSync(path.join(output,'browser.json'),JSON.stringify({engine:{version:context.browser()?.version(),...engine},errors,external},null,2)+'\n')
+ fs.writeFileSync(artifact('navigation.json'),JSON.stringify({...report,errors,external},null,2)+'\n')
+ fs.writeFileSync(artifact('browser.json'),JSON.stringify({engine:{version:context.browser()?.version(),...engine},errors,external},null,2)+'\n')
  console.log('PASS shared liquid glass face, tint, blur, bezel, shadow and text colour in',report.faces.length,'views')
 }catch(e){await snap('navigation-failure',p,180);throw e}finally{await context.close()}

@@ -1,5 +1,4 @@
-import path from 'node:path'
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import assert from 'node:assert/strict'
 const {context,page:p,errors,external,snap}=await launch(1440,900)
 const camera=name=>p.locator('[data-camera="'+name+'"]').first().click()
@@ -32,7 +31,7 @@ try{
    await p.mouse.move(0,0)
    await p.keyboard.press('h')
    await p.waitForTimeout(1790)
-   const shot=async suffix=>p.screenshot({path:path.join(root,'reports','gallery','rain-'+subject+suffix+'.png')})
+   const shot=async suffix=>p.screenshot({path:artifact('gallery','rain-'+subject+suffix+'.png')})
    await shot('')
    await snap('rain-'+subject+'-2',p,870)
    await snap('rain-'+subject+'-3',p,1270)

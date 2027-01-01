@@ -1,10 +1,9 @@
 /** Check actual controls, ink, hit tests, and primary actions in both languages. */
 import {textBounds} from './text-bounds.mjs'
 import {setRange} from './ui-steps.mjs'
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'
-import path from 'node:path'
 assert(process.env.BBX_TEST_URL)
 const {context,page:p,errors,external,snap}=await launch(1440,900,{hasTouch:true})
 const el=s=>p.locator(s).first()
@@ -63,7 +62,7 @@ async function group(label,photos=false){
        if(findings.length<=15)await snap('bounds-'+label+'-'+lang+'-'+width,p,70)
      }else if(photos&&width===390){
        await wait(1050)
-       await p.screenshot({path:path.join(root,'reports','gallery','phone-'+label+'-'+lang+'.png')})
+       await p.screenshot({path:artifact('gallery','phone-'+label+'-'+lang+'.png')})
      }
    }
  }
@@ -146,7 +145,7 @@ try{
  await click('[data-before]')
  await group('drain-before')
  await click('[data-before]')
- fs.writeFileSync(path.join(root,'reports','layout.json'),JSON.stringify({cases,findings,errors,external},null,2)+'\n')
+ fs.writeFileSync(artifact('layout.json'),JSON.stringify({cases,findings,errors,external},null,2)+'\n')
  assert.deepEqual(errors,[]);assert.deepEqual(external,[])
  assert.equal(findings.length,0,JSON.stringify(findings.slice(0,2)))
  assert.equal(cases.length,306)

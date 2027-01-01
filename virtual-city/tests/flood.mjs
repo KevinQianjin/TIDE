@@ -1,8 +1,7 @@
 /** A deliberately incomplete flush. Detect the residual in a fresh test. */
 import {setRange} from './ui-steps.mjs'
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import assert from 'node:assert/strict'
-import path from 'node:path'
 import fs from 'node:fs'
 assert(process.env.BBX_TEST_URL)
 const {context,page:p,errors,external,snap}=await launch(1440,900,{hasTouch:true})
@@ -13,7 +12,7 @@ const read=async()=>await(await p.request.get(origin+'/api/flood')).json()
 const wait=ms=>p.waitForTimeout(ms)
 const save=async(name,ms=510)=>{
  await wait(ms)
- await p.screenshot({path:path.join(root,'reports','gallery','forecast-'+name+'.png')})
+ await p.screenshot({path:artifact('gallery','forecast-'+name+'.png')})
 }
 const sent=[]
 p.on('request',r=>{
@@ -126,7 +125,7 @@ try{
  const proof={case:'D10',rain:140,loss:82,history:agent.history,confidence:agent.confidence,
    recommendation:forecast.recommended,timeline,options:forecast.options,chosen:manual.selected,
    validation:v,errors,external}
- fs.writeFileSync(path.join(root,'reports','forecast.json'),JSON.stringify(proof,null,2)+'\n')
+ fs.writeFileSync(artifact('forecast.json'),JSON.stringify(proof,null,2)+'\n')
  console.log('PASS explicit alternative selection. Incomplete jet flushing leaves 17 percentage points and is flagged on retest')
 }catch(e){
  await snap('flood-error',p,180)

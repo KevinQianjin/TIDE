@@ -2,8 +2,7 @@
  * Reproducible views of the local 3D renderer. Runs through the toolbar.
  * These frames deliberately use the browser clock, never use them as FPS.
  */
-import {launch,root,origin} from './browser.mjs'
-import path from 'node:path'
+import {launch,artifact,origin} from './browser.mjs'
 import assert from 'node:assert/strict'
 const [tag='look',scenario='tyres',lang='zh-Hant',device='desktop']=process.argv.slice(2)
 assert(/^[a-z0-9-]+$/.test(tag))
@@ -22,7 +21,7 @@ const key=async s=>{
 const shoot=async(label,t=0)=>{
  await step(t)
  if(errors.length)throw Error(errors[0])
- await p.screenshot({path:path.join(root,'.work',tag+'-'+label+'.png'),timeout:16000})
+ await p.screenshot({path:artifact(tag+'-'+label+'.png'),timeout:16000})
  console.log('Captured',label)
 }
 const clock=async(t,rain=false)=>{

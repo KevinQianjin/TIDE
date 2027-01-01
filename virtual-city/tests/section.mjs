@@ -1,7 +1,6 @@
 import {liveRain,setRange,space,spill} from './ui-steps.mjs'
-import {launch,origin,root} from './browser.mjs'
+import {launch,origin,artifact} from './browser.mjs'
 import assert from 'node:assert/strict'
-import path from 'node:path'
 import fs from 'node:fs'
 const {page:p,context,errors,external,snap}=await launch(1600,900,{hasTouch:true})
 const el=s=>p.locator(s).first()
@@ -10,7 +9,7 @@ const text=s=>el(s).innerText()
 const numeric=async s=>parseFloat(await text(s))
 const state=async()=>await(await p.request.get(origin+'/api/state')).json()
 const wait=(ms)=>p.waitForTimeout(ms)
-const shot=async name=>{await p.mouse.move(4,4);await wait(885);await p.screenshot({path:path.join(root,'reports','gallery',name+'.png')})}
+const shot=async name=>{await p.mouse.move(4,4);await wait(885);await p.screenshot({path:artifact('gallery',name+'.png')})}
 const seek=val=>p.locator('[data-section-time]').evaluate((n,v)=>{
  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,'value').set.call(n,v)
  n.dispatchEvent(new Event('input',{bubbles:true}))
@@ -104,5 +103,5 @@ try{
  assert.deepEqual(errors,[])
  assert.deepEqual(external,[])
  console.log('PASS empty, half, full, change, rotate, controls, EN/zh-Hant, touch, resize, Esc, pressure state')
- fs.writeFileSync(path.join(root,'reports','section.json'),JSON.stringify({station:'D11',second:360,depthRatioPercent:100,discharge:308,overflow:464,clearPercent:57.3,at87s:level,pressurePreserved:true,viewports:[1600,940,390,320,740],errors,external},null,2)+'\n')
+ fs.writeFileSync(artifact('section.json'),JSON.stringify({station:'D11',second:360,depthRatioPercent:100,discharge:308,overflow:464,clearPercent:57.3,at87s:level,pressurePreserved:true,viewports:[1600,940,390,320,740],errors,external},null,2)+'\n')
 }finally{await context.close()}

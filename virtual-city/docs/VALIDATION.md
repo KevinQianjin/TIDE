@@ -83,6 +83,53 @@ For an isolated preview and responsive shader-startup checks, see
 [renderer startup / 畫面初始化](RENDERER-STARTUP.md). The packaged browser assets
 can remain intact while testing a source change.
 
+<a id="test-output"></a>
+
+### 本機測試輸出 · Local test output
+
+Node checks in `tests/` save new results under
+`.work/test-runs/<script>-<unique suffix>/`. Look for **Test output** in the
+terminal. Each invocation gets its own directory on the first write, even if
+another copy is running. JSON, screenshots, generated test bundles and any
+recordings stay together. Runs that stop early can leave partial files, so
+check the exit status before using the results. The labelled startup profiler
+retains its separate `.work/startup-profiles/<label>/` folders.
+
+Each run folder contains `run.json` with the entry script and Node version.
+For runs launched through `tests/run_ui.py`, the browser section records the
+frontend type, SHA-256 of its `index.html`, drainage policy and fixed sensor
+seed (null when random). The index digest identifies the entry page only.
+Browser profiles are temporary. Keep local outputs out of commits.
+
+For example, run these commands from `virtual-city` after installing the
+frontend dependencies and preparing the Windows runtime. The first checks
+the output paths, the second compares JavaScript and Python storm routing,
+and the last two exercise the browser using temporary loopback servers.
+
+```powershell
+node --test tests/run-output.test.mjs
+node tests/storm.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py parity.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py --drain-policy original parity.mjs
+```
+
+The first browser run uses the default `pulsed` policy. The second replays the
+previous `original` policy. In the fixed-seed parity case these require four
+and five drain visits respectively. The [archived run](../reports/parity.json)
+matches the latter. Put the runner option before the script name. Arguments
+after the name go to the script unchanged.
+
+在 `tests/` 執行 Node 測試後，可在終端機的 **Test output** 找到本次輸出目錄。
+同一測試同時執行也會分開儲存。結果、截圖及錄影保留在 `.work/test-runs/`，
+不會覆寫 `reports/` 內的參考資料。中斷的測試可能只留下部分檔案，請先核對
+結束狀態。啟動效能測試仍按標籤儲存在 `.work/startup-profiles/`。
+每次的 `run.json` 記錄腳本及 Node 版本。透過測試伺服器執行時，還會記錄
+前端類別、入口頁摘要、排水策略及固定感測種子。上述兩次瀏覽器測試分別
+使用預設的 `pulsed` 和上一版 `original`，排水檢查分別為四次及五次。
+若要對照舊版紀錄，請把 `--drain-policy original` 放在腳本名稱前。
+
+### Python 開發環境 · Python development
+
 For a Python development environment, activate a virtual environment with Python 3.11+ and run these commands from the `virtual-city` directory.
 
 ```sh
