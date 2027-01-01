@@ -1,8 +1,9 @@
-import {useState} from 'react'
-import {ChevronDown,ArrowRight,ChevronLeft,LocateFixed,Wrench} from 'lucide-react'
+import {useMemo,useState} from 'react'
+import {ChevronDown,ArrowRight,ChevronLeft,CloudRain,LocateFixed,Wrench} from 'lucide-react'
 import type {Txt} from './model'
 import {light} from '../../reports/economy-holdout.json'
 import {wilson95} from './studyRanges'
+import {StormOutcomes} from './StormOutcomes'
 import './drainStrategies.css'
 
 // Only the three launchable policies, all scored on the same synthetic cases.
@@ -18,9 +19,32 @@ const maxVisits=Math.max(...policies.map(id=>light[id].max))
 const number=(n:number)=>n.toLocaleString('en-US')
 const percent=(ratio:number)=>number(100*ratio)+'%'
 
-export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;startRepairs:boolean;verifiedCount?:number;back?:()=>void}){
- const [count,filter]=useState<Group|'all'>(()=>groups.find(key=>key===`${verifiedCount}-${verifiedCount}`)??'all')
- const [repairs,showRepairs]=useState(startRepairs)
+type Study='locations'|'repairs'|'storms'
+export function DrainStrategies({t,start,verifiedCount,back}:{t:Txt;start:Study;verifiedCount?:number;back?:()=>void}){
+ const [count,setCount]=useState<Group|'all'>(()=>groups.find(key=>key===`${verifiedCount}-${verifiedCount}`)??'all')
+ const [study,openStudy]=useState(start)
+ const [waitsOnly,showWaits]=useState(true)
+ const [rank,selectStorm]=useState(0)
+ const repairs=study!=='locations'
+ const storms=useMemo(()=>{
+   if(count==='all')return service.storms
+   const [lo,hi]=count.split('-').map(Number)
+   return service.storms.filter(row=>row.clogs>=lo&&row.clogs<=hi)
+ },[count])
+ const held=useMemo(()=>storms.filter(row=>row.limited.option==='wait'),[storms])
+ const waits=held.length
+ const waiting=waitsOnly&&waits>0
+ const shown=waiting?held:storms
+ function filter(next:Group|'all'){
+   setCount(next)
+   selectStorm(0)
+ }
+ function toggleWaits(checked:boolean){
+   // Ranks change between the wait subset and the full set. Both lists
+   // reference the same objects, so the UI needs no published trial IDs.
+   selectStorm(Math.max(0,(checked?held:storms).indexOf(shown[rank])))
+   showWaits(checked)
+ }
  const [ranges,showRanges]=useState(true)
  const [locationMetric,measure]=useState<typeof metrics[number]>('visits')
  const [repairMetric,measureRepair]=useState<typeof repairMetrics[number]>('complete')
@@ -41,19 +65,25 @@ export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;start
     <ChevronLeft size={16}/>{t('返回複查結果','Back to verification')}
    </button>}
    <div className="studyModes" role="group" aria-label={t('模擬研究','Simulation study')}>
-    <button data-study="locations" aria-pressed={!repairs} onClick={()=>showRepairs(false)}>
+    <button data-study="locations" aria-pressed={study==='locations'} onClick={()=>openStudy('locations')}>
      <LocateFixed size={16}/>{t('堵塞定位','Location checks')}
     </button>
-    <button data-study="repairs" aria-pressed={repairs} onClick={()=>showRepairs(true)}>
+    <button data-study="repairs" aria-pressed={study==='repairs'} onClick={()=>openStudy('repairs')}>
      <Wrench size={16}/>{t('疏通結果','Repair outcomes')}
+    </button>
+    <button data-study="storms" aria-pressed={study==='storms'} onClick={()=>openStudy('storms')}>
+     <CloudRain size={16}/>{t('逐場比較','Storms')}
     </button>
    </div>
    <div className="studyFilter">
     <span data-cases aria-live="polite"><b>{number(n)}</b> {repairs?t('例疏通模擬','service cases'):t('例配對模擬盲測','paired simulations')}</span>
-    <label className="studyToggle">
+    {study==='storms'?<label className="studyToggle">
+     <input type="checkbox" data-waits-only disabled={!waits} checked={waiting} onChange={e=>toggleWaits(e.target.checked)}/>
+     {t('只看等待','Waits only')} ({waits})
+    </label>:<label className="studyToggle">
      <input type="checkbox" data-ranges checked={ranges} onChange={e=>showRanges(e.target.checked)}/>
      {t('95% 區間','95% ranges')}
-    </label>
+    </label>}
     <label>{t('堵塞井數','Clogged inlets')}
      <span className="studySelect">
       <select value={count} data-cohort onChange={e=>filter(e.target.value as Group|'all')}>
@@ -66,6 +96,7 @@ export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;start
      </span>
     </label>
    </div>
+   {study==='storms'?<StormOutcomes t={t} names={names} storms={shown} index={rank} select={selectStorm}/>:<>
    <div className="studyMetrics" role="group" aria-label={t('比較指標','Comparison metric')}>
     {repairs?repairMetrics.map(id=><button key={id} data-metric={id} onClick={()=>measureRepair(id)} aria-pressed={metric===id}>{labels[id]}</button>):
       metrics.map(id=><button key={id} data-metric={id} onClick={()=>measure(id)} aria-pressed={metric===id}>{labels[id]}</button>)}
@@ -145,6 +176,7 @@ export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;start
     <code>reports/economy-holdout.json · light</code>
     </>}
    </details>
+   </>}
  </section>
 }
 

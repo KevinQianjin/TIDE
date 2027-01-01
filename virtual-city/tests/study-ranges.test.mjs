@@ -26,7 +26,7 @@ test('the service bootstrap preserves the designed case mix and is reproducible'
  assert.deepEqual(study.pulsed.all.visits95,[5.296875,5.59375])
  assert.deepEqual(study.limited.all.visits95,[4.69921875,5.08203125])
  assert.deepEqual(study.previous.all.visits95,[12.96875,13.0546875])
- for(const groups of Object.values(study)){
+ for(const groups of [study.pulsed,study.limited,study.previous]){
    assert.deepEqual(Object.keys(groups).sort(),['all',...Object.keys(light.pulsed.count)].sort())
    for(const job of Object.values(groups)){
      for(const metric of ['visits','peak']){
@@ -62,4 +62,29 @@ test('wait comparisons include tied peaks and reconcile with total visits saved'
    // In this study the non-waiting cases also have identical depths.
    assert.ok(Math.abs((job.peak-full.peak)*job.n-paired.meanChange*job.waits)<1e-8)
  }
+})
+
+function trialRows(file){
+ const [header,...rows]=readFileSync(new URL('../reports/'+file,import.meta.url),'utf8').trim().split(/\r?\n/)
+ const columns=header.split(',')
+ return rows.map(line=>{
+   const fields=line.split(',')
+   const value=key=>fields[columns.indexOf(key)]
+   return {policy:value('policy')??'previous',id:Number(value('id')),task:value('task'),clogs:Number(value('count')),
+     result:{option:value('option'),visits:Number(value('visits')),remaining:Number(value('remaining')),peak:Number(value('afterCm'))}}
+ }).filter(r=>r.task==='light')
+}
+
+test('every storm matches all three public outcomes with no case identifiers or setup fields',()=>{
+ const all=trialRows('service.csv').concat(trialRows('economy-service.csv'))
+ const result=(id,policy)=>all.find(row=>row.id===id&&row.policy===policy).result
+ const expected=all.filter(r=>r.policy==='limited').sort((a,b)=>a.id-b.id).map(r=>({
+   clogs:r.clogs,limited:r.result,previous:result(r.id,'previous'),pulsed:result(r.id,'pulsed')
+ }))
+ expected.sort((a,b)=>b.limited.peak-a.limited.peak||a.pulsed.peak-b.pulsed.peak)
+ assert.equal(expected.length,study.limited.all.n)
+ assert.deepEqual(study.storms,expected)
+ const waits=study.storms.filter(r=>r.limited.option==='wait')
+ assert.equal(waits.length,study.limited.all.waits)
+ assert.equal(waits.filter(r=>r.limited.peak===r.pulsed.peak&&r.limited.remaining>0).length,2)
 })

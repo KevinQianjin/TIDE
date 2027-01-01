@@ -1,4 +1,4 @@
-/** Build-time only. Send the chart aggregate counts, never per-case setups. */
+/** Build-time only. Send published outcomes, never per-case setups. */
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
 
@@ -95,6 +95,17 @@ function byCount<T>(data:Map<string,Row>,measure:(rows:Row[])=>T){
  return groups
 }
 
+// Deliberately project the public scores. Pairing IDs, rain cells, sites,
+// losses and inspection paths stay in the build process.
+function outcome(row:Row){
+ const {option}=row
+ assert(option==='wait'||option==='jet'||option==='pump'||option==='mechanical','Unknown service decision')
+ const visits=Number(row.visits),remaining=Number(row.remaining),peak=Number(row.afterCm)
+ assert(Number.isInteger(visits)&&visits>0&&Number.isInteger(remaining)&&remaining>=0
+   &&remaining<=Number(row.count)&&peak>=0,'Invalid storm outcome')
+ return {option,visits,remaining,peak} as const
+}
+
 export function repairStudy(){
  const previous=index(lightCases('service.csv'))
  const current=lightCases('economy-service.csv')
@@ -115,7 +126,15 @@ export function repairStudy(){
      assert(row.option,'Missing service decision')
    }
  }
+ const storms=[...previous.keys()].sort((a,b)=>Number(a)-Number(b)).map(id=>{
+   const clogs=Number(previous.get(id)!.count)
+   assert(Number.isInteger(clogs)&&clogs>=1&&clogs<=12,'Invalid storm group')
+   return {clogs,pulsed:outcome(pulsed.get(id)!),limited:outcome(limited.get(id)!),previous:outcome(previous.get(id)!)}
+ })
+ // For equal limited peaks, retain the most affected storm first.
+ storms.sort((a,b)=>b.limited.peak-a.limited.peak||a.pulsed.peak-b.pulsed.peak)
  return {
+   storms,
    pulsed:byCount(pulsed,summarize),
    limited:byCount(limited,rows=>({...summarize(rows),whenWaiting:waitComparison(rows,pulsed)})),
    previous:byCount(previous,summarize)

@@ -178,6 +178,8 @@ Full verification located all faults in the [original 256 mild blockage cases](r
 
 In the [source preview](docs/RENDERER-STARTUP.md#drain-strategies), choose **… → Drain strategies → Repair outcomes** to compare clearance, visits and peak water depth on those same cases. The limited policy waited in 15 cases. All 15 rechecks correctly reported that clogs remained.
 
+Choose **Storms** and drag across the chart to compare the strategies on one storm at a time. Try the last two cases with **Waits only** checked. Both recorded zero peak water depth even though the limited policy left inlets clogged.
+
 | 30-minute forecast | No action | Model-selected plan |
 | --- | ---: | ---: |
 | Mean absolute error in district peak depth | 0.132 cm | 0.117 cm |

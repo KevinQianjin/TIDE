@@ -170,9 +170,25 @@ draws. The middle 95% of the resulting means gives the displayed range.
 Small or uniform samples can understate variation. **No observed spread**
 means the sampled endpoints coincide.
 
-The build includes only group summaries. The chart does not rerun the
-current job or change the server policy. Opening the menu pauses automatic
-inspection. Choose **Resume** to continue.
+Select **Storms**, or append `&study=storms` to the English preview URL.
+Each bar shows one simulated storm, ordered by the limited policy's peak
+depth. Tap or drag on the chart, use the previous and next buttons, or
+focus the chart and press the arrow keys. **Home** selects the highest
+peak and **End** the lowest. The table compares the same storm and clogs
+under each strategy. Depth differences use the original unrounded values.
+
+**Waits only** starts with the 15 cases where the limited policy waited.
+The last two show why a dry surface can be misleading. Both have zero peak
+depth, yet their rechecks found blocked inlets. The study ends at that
+recheck and does not simulate a subsequent repair. Clear **Waits only** to
+see the selected storm among all 256 cases. The number is its rank in the
+current selection. Groups without waits show every case in the group.
+
+The storm view includes only the clog count and each strategy's action,
+visits, remaining clogs and peak depth from the public reports. Case IDs,
+rain settings and site details stay in the build process. Exploring results
+does not rerun the current job or change the server policy. Opening the menu
+pauses automatic inspection. Choose **Resume** to continue.
 
 在建置好的預覽版中，從城市或平面圖選「**… → 雨水渠檢查策略**」。
 按「**查看 4–12 處堵塞**」及「**未確定率**」，或選擇個別堵塞井數。
@@ -201,7 +217,18 @@ inspection. Choose **Resume** to continue.
 取各次平均值中間的 95% 作為區間。樣本很少或數值相同時，可能低估變異。
 「**未見變異**」表示抽樣所得的區間上下限相同。
 
-建置時只將分組統計加入網頁。
+選「**逐場比較**」，或在網址加上 `?study=storms`。每條柱代表一場模擬，按限額
+檢查的積水峰值由高至低排列。可輕觸或拖曳圖表、按左右按鈕，或聚焦圖表後使用
+方向鍵。**Home** 跳至最高峰值，**End** 跳至最低峰值。表格對照同一場暴雨及
+相同堵塞下的各項結果。峰值差以未經四捨五入的數值計算。
+
+預設「**只看等待**」列出限額檢查暫不疏通的 15 例。最後兩場的積水峰值為零，
+複查仍發現有堵塞。模擬止於複查，沒有推算日後維修的結果。取消勾選即可在
+全部 256 例中查看同一場暴雨。編號代表當前排序。組內沒有等待案例時，會顯示
+該組所有案例。
+
+逐場資料只包含公開報告的堵塞井數、各策略採取的行動、檢查次數、殘留堵塞井數
+及積水峰值。案例編號、降雨設定及井口位置只用於建置。
 查看圖表不會重跑本次檢查或改動伺服器策略。開啟選單會暫停自動檢查，
 按「**繼續檢查**」即可恢復。
 
@@ -220,6 +247,7 @@ $env:BBX_TEST_WEB='.work/renderer-preview-async'
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-retry.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py network-map.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py drain-strategies.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py storm-outcomes.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py navigation.mjs
 ```
 
