@@ -119,16 +119,56 @@ omits `higherPeaks` when the count is zero.
 13 場峰值下降，但平均減幅較小。升幅和降幅採用相同的數值容差。峰值升高場數
 為零時，統計會省略 `higherPeaks` 欄位。
 
+## Spill at individual inlets / 各井口的溢流量
+
+Open **Inlet map** from the timing chart or use `?lang=en&study=spill`
+in the source preview. The direct link starts with the original rain
+and zero extra delay. At **D05**, the mean spill falls from 5.363 to
+5.186 m³, yet five storms have more spill there. Five have less and
+five are similar. Switch to **Less spill** to compare the counts, then
+move the extra delay to 80 s. Both counts reach zero at every inlet.
+
+在派工時間圖選擇「**井口溢流圖**」，或在預覽版使用 `?study=spill`。
+直接開啟時採用原降雨和零額外等候。**D05** 的平均溢流量從 5.363 降至
+5.186 m³，但有 5 場溢流量增加，另有 5 場減少、5 場相若。切換至「**溢流減少**」
+比較各井口的場數，再將額外等候調至 80 秒。此時每個井口的增加和減少場數都為零。
+
+The [map replay](spill_map.py) sums each inlet's spill after the shared
+checkpoint. It compares jet flushing with no repair **within each storm**
+before averaging. An increase or decrease of at least 0.01 m³ counts
+in the corresponding direction. Smaller changes count as similar.
+The means include all 15 storms and use unthresholded volumes.
+
+The headline counts storms with both a reduction in total spill
+greater than 0.00000001 m³ and an increase of at least 0.01 m³ at
+one or more inlets. It counts each storm once. Several inlets can
+increase together, so adding their counts can overstate the number of
+affected storms. Arrows show the drainage network's pipe directions.
+The [aggregate](spill-map.json) describes where water left the pipes.
+It cannot track individual water parcels or infer street depth from spill.
+
+[井口重播](spill_map.py)按井口累計共同起點後的溢流量，**逐場**比較高壓沖洗
+和不疏通的結果，再取平均。增加或減少至少 0.01 m³ 才計入相應場數，較小的差異
+列為相若。平均值使用全部 15 場的原始溢流量。
+
+頁首統計總溢流量減少超過 0.00000001 m³、同時至少一個井口增加 0.01 m³
+或以上的場數，每場只算一次。同一場暴雨可有多個井口的溢流量增加，因此不可把各井
+的場數直接相加。箭頭表示管道的下游方向。[統計資料](spill-map.json)顯示水在哪些
+井口溢出，不能追蹤個別水流或據此推算街道水深。
+
 ## Reproduce / 重現
 
 From `virtual-city`, use PowerShell. The first command checks the original
-rain alone. The second checks the original and all alternatives.
+rain alone. The second checks all rain settings. The third verifies the
+map against all of those timing results and each storm's spill totals.
 在 `virtual-city` 以 PowerShell 執行。第一項只核對原降雨，第二項核對全部降雨設定。
+第三項按所有派工結果和逐場溢流總量核對井口圖。
 
 ```powershell
 .\runtime\python\python.exe -I -B -X utf8 experiments\dispatch_delay.py
 .\runtime\python\python.exe -I -B -X utf8 experiments\dispatch_delay.py --rain
-.\runtime\python\python.exe -I -B -X utf8 -m pytest -q -p no:cacheprovider tests/test_dispatch_delay.py
+.\runtime\python\python.exe -I -B -X utf8 experiments\spill_map.py
+.\runtime\python\python.exe -I -B -X utf8 -m pytest -q -p no:cacheprovider tests/test_dispatch_delay.py tests/test_spill_map.py
 ```
 
 The [replay](dispatch_delay.py) verifies matching inputs, inspection order,

@@ -1,5 +1,6 @@
 import {useState} from 'react'
-import {ChevronDown,ChevronLeft,Minus,Plus,RotateCcw} from 'lucide-react'
+import {ChartLine,ChevronDown,ChevronLeft,Map as MapIcon,Minus,Plus,RotateCcw} from 'lucide-react'
+import {SpillFinding,SpillMap,useSpillMap} from './SpillMap'
 import type {Txt} from './model'
 import result from '../../experiments/dispatch-delay.json'
 import rain from '../../experiments/dispatch-rain.json'
@@ -22,11 +23,13 @@ const scales={meanPeakCm:ceiling('meanPeakCm',.2),meanSpillM3:ceiling('meanSpill
 const x=(s:number)=>100*s/last
 const clock=(s:number)=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 
-export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
- const [extra,choose]=useState(60)
+export function DispatchDelay({t,startMap,back}:{t:Txt;startMap:boolean;back:()=>void}){
+ const [mapped,openMap]=useState(startMap)
+ const [extra,choose]=useState(startMap?0:60)
  const [metric,setMetric]=useState<Metric>('meanPeakCm')
  const [rainEndSeconds,setEnd]=useState(original.rainEndSeconds)
  const [intensity,setIntensity]=useState(original.intensityPercent)
+ const spill=useSpillMap(rainEndSeconds,intensity,extra)
  const selected=settings.find(v=>v.rainEndSeconds===rainEndSeconds&&v.intensityPercent===intensity)!
  const {delays,noRepair}=selected
  const top=scales[metric]
@@ -43,16 +46,24 @@ export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
    [t('平均溢流量','Mean spill'),noRepair.meanSpillM3.toFixed(2)+' m³',row.meanSpillM3.toFixed(2)+' m³'],
    [t('殘留堵塞總數','Total clogs left'),noRepair.clogsLeft,row.clogsLeft]
  ]
- return <section className="delayStudy" data-delay-study>
+ const slider=<input type="range" min={0} max={last} step={step} value={extra} data-delay
+   aria-label={t('額外等候時間，秒','Extra dispatch delay in seconds')}
+   aria-valuetext={mapped?seconds:seconds+', '+headline} onChange={e=>choose(e.target.valueAsNumber)}/>
+ return <section className="delayStudy" data-delay-study data-mapped={mapped||undefined}>
    <div className="delayNav">
      <button className="studyLink" data-delay-back autoFocus onClick={back}>
        <ChevronLeft size={16}/>{t('逐場比較','Storms')}
      </button>
-     <span>{t('模擬實驗 · '+cases+' 場暴雨','Experiment · '+cases+' simulated storms')}</span>
+     <button className="studyLink" data-toggle-spill onClick={()=>openMap(!mapped)}>
+       {mapped?<ChartLine size={16}/>:<MapIcon size={16}/>}
+       {mapped?t('派工時間圖','Timing chart'):t('井口溢流圖','Inlet map')}
+     </button>
    </div>
-   <h3>{t('如果延遲派工會怎樣？','What if crews leave later?')}</h3>
-   <p>{t('從限額檢查決定等待的時刻起，改變餘下的降雨。各場的疏通計劃維持不變。',
-     'Change the rain after the limited policy decides to wait. Each storm keeps its original repair plan.')}</p>
+   <h3>{mapped?t('哪些井口的溢流量改變了？','Where does spill change?'):
+     t('如果延遲派工會怎樣？','What if crews leave later?')}</h3>
+   {mapped?<SpillFinding t={t} moved={spill.row.lessTotalWithIncrease}/>:
+     <p>{t('從限額檢查決定等待的時刻起，改變 '+cases+' 場模擬的餘下降雨。各場的疏通計劃維持不變。',
+       'Change the rain after the limited policy decides to wait. All '+cases+' simulated storms keep their original repair plans.')}</p>}
    <div className="delayRain">
      <label>{t('餘下降雨時間','Rain left (min:sec)')}
        <span className="studySelect">
@@ -73,6 +84,7 @@ export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
        <RotateCcw size={15} aria-hidden="true"/>{t('原降雨','Original rain')}
      </button>
    </div>
+   {!mapped&&<>
    <div className="delayReadout">
      <div className="studyMetrics" role="group" aria-label={t('比較指標','Chart metric')}>
        <button data-peak-curve aria-pressed={metric==='meanPeakCm'} onClick={()=>setMetric('meanPeakCm')}>
@@ -101,23 +113,23 @@ export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
        <div className="delayCursor" style={{left:x(extra)+'%'}} aria-hidden="true">
          <i style={{top:y(drop)+'%'}}/>
        </div>
-       <input type="range" min={0} max={last} step={step} value={extra} data-delay
-         aria-label={t('額外等候時間，秒','Extra dispatch delay in seconds')}
-         aria-valuetext={seconds+', '+headline} onChange={e=>choose(e.target.valueAsNumber)}/>
+       {slider}
        <div className="delayTicks" aria-hidden="true">
          {delays.filter(r=>r.extraSeconds%30===0).map(r=><span key={r.extraSeconds}>{r.extraSeconds}s</span>)}
        </div>
      </div>
    </div>
+   </>}
    <div className="delayAdjust">
      <button aria-label={t('減少等候時間','Decrease delay')} data-delay-less disabled={!extra} onClick={()=>choose(extra-step)}>
        <Minus size={17}/>
      </button>
-     <span>{t('額外等候','Extra delay')} <b data-extra>{seconds}</b></span>
+     <span>{t('額外等候','Extra delay')} <b data-extra>{seconds}</b>{mapped&&slider}</span>
      <button aria-label={t('增加等候時間','Increase delay')} data-delay-more disabled={extra===last} onClick={()=>choose(extra+step)}>
        <Plus size={17}/>
      </button>
    </div>
+   {mapped?<SpillMap t={t} state={spill}/>:<>
    <div className="delayTimes">
      <span>{t('完成疏通','Clearance')} <b data-finish>{finish}</b></span>
      <span>{t('雨停','Rain ends')} <b>{clock(rainEndSeconds)}</b></span>
@@ -150,5 +162,6 @@ export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
        'Each '+step+'-second step is a separate replay. We average each storm’s maximum depth and total spill over the next '+result.horizonSeconds/60+' minutes. Clogs left is a sum across storms. These experimental results are separate from the published scores.')}</p>
      <code>experiments/dispatch_delay.py</code>
    </details>
+   </>}
  </section>
 }
