@@ -53,4 +53,8 @@ def main():
         finally:
             server.should_exit=True
             worker.join(4)
+            if worker.is_alive():
+                server.force_exit=True
+                worker.join(2)
+                raise RuntimeError('Browser test server did not shut down cleanly')
 if __name__=='__main__':sys.exit(main())

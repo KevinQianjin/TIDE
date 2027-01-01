@@ -20,6 +20,25 @@ Run these in the `virtual-city` directory of a source checkout. [Research launch
 | `VERIFY.bat` | Check bundled dependencies, run the Python tests, verify the original board model and check its report. The first run builds three reference tables locally. |
 | `experiments\SERVICE.bat` | Replay 1,024 supply cases and the previous drainage benchmark using the original district meters. Check that identical observations give identical decisions across hidden setups. |
 
+### Event-feed lifecycle
+
+```powershell
+.\runtime\python\python.exe -I -B -X utf8 -m pytest -q -p no:cacheprovider tests/test_events.py tests/test_protocol.py
+```
+
+The WebSocket feed sends revision numbers only. After its existing origin and
+pairing checks, it observes client disconnection while waiting for a revision
+change or the existing idle heartbeat. Disconnection releases the handler and
+its wait tasks without waiting for that heartbeat. Client frames do not become
+operations. HTTP operation validation and model state remain unchanged.
+
+The regressions use real loopback WebSocket connections for closed/active
+client shutdown, reconnects, notifications to another client, idle heartbeats,
+pairing-key validation and origin rejection. Nonlocal-peer classification is
+exercised through a local ASGI wrapper; this does not certify physical LAN
+devices. The browser-test runner also fails if its owned server cannot stop
+cleanly, so a successful browser interaction does not hide a cleanup failure.
+
 ## 完整查證與重播 · Full verification and replay
 
 `START.bat` and `START-EN.bat` use full verification for drainage. The simulation changes the water feed after the second sample of the shared meter. The observer must test each proposed site and check a clear inlet when one exists. The supply workflow is unchanged.
