@@ -218,18 +218,37 @@ def create_app(*,lan=False,port=8740,drain_policy='pulsed'):
             await ws.close(code=1008)
             return
         await ws.accept()
+        disconnected=None
         try:
             if not local(ws):
                 if not secrets.compare_digest(await asyncio.wait_for(ws.receive_text(),timeout=5),pin):
                     await ws.close(code=1008)
                     return
+            async def wait_disconnect():
+                # This feed accepts no operations. Consume frames only to observe closure.
+                while True:
+                    if (await ws.receive())['type']=='websocket.disconnect':
+                        return
+            disconnected=asyncio.create_task(wait_disconnect())
             while True:
                 event=changed
                 await ws.send_json({"revision":version})
-                try: await asyncio.wait_for(event.wait(),timeout=12)
-                except asyncio.TimeoutError: pass
+                notification=asyncio.create_task(event.wait())
+                try:
+                    done,_=await asyncio.wait((notification,disconnected),timeout=12,
+                        return_when=asyncio.FIRST_COMPLETED)
+                    if disconnected in done:
+                        disconnected.result()
+                        return
+                finally:
+                    notification.cancel()
+                    await asyncio.gather(notification,return_exceptions=True)
         except (WebSocketDisconnect,asyncio.TimeoutError,RuntimeError,OSError):
             pass
+        finally:
+            if disconnected is not None:
+                disconnected.cancel()
+                await asyncio.gather(disconnected,return_exceptions=True)
 
     @app.get("/")
     @app.get("/field")

@@ -98,6 +98,20 @@ export class FinishPass{
          vertexShader:'varying vec2 st;void main(){st=uv;gl_Position=vec4(position.xy,0.,1.);}',fragmentShader:film}))
    this.quad.frustumCulled=false;this.screen.add(this.quad)
  }
+ compile(r:T.WebGLRenderer,compileWorld:()=>void){
+   // Select the offscreen colour space without retaining a framebuffer from
+   // before a possible context loss or resize during compilation.
+   const previous=r.getRenderTarget()
+   const scratch=new T.WebGLRenderTarget(1,1,{depthBuffer:false})
+   try{
+     r.setRenderTarget(scratch)
+     compileWorld()
+   }finally{
+     r.setRenderTarget(previous)
+     scratch.dispose()
+   }
+   r.compile(this.screen,this.camera)
+ }
  render(r:T.WebGLRenderer,world:T.Scene,view:T.PerspectiveCamera,night:number,urban:boolean,xray=false){
    r.getDrawingBufferSize(this.dims)
    this.target.setSize(this.dims.x,this.dims.y)

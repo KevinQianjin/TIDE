@@ -28,7 +28,6 @@ type Tour={from:T.Vector3;to:T.Vector3;focus:T.Vector3;target:T.Vector3;z0:numbe
 export class HarbourView{
   readonly camera=new T.PerspectiveCamera(39,1,.25,7200)
   private scene=new T.Scene()
-  private renderer:T.WebGLRenderer
   private controls:OrbitControls
   private pilot:StreetPilot
   private section=new T.Plane(new T.Vector3(0,0,-1),280)
@@ -81,12 +80,29 @@ export class HarbourView{
   private height=800
   private width=1280
   private disposed=false
+  private parallel:KHR_parallel_shader_compile|null
+  private startup:'new'|'ready'|'lost'|(()=>boolean)='new'
   private glassTimer=0
   private revision=1
   private glassRevision=0
-  constructor(private canvas:HTMLCanvasElement,private net:Network,private pins:HTMLElement,private onFrame:(fps:number)=>void, private north:HTMLElement|null){
-    const r=this.renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:false,preserveDrawingBuffer:true,powerPreference:'high-performance'})
+  // Request the device before constructing buildings and loading local images.
+  // A failed retry should not build a second scene that can never be drawn.
+  static create(canvas:HTMLCanvasElement,net:Network,pins:HTMLElement,onFrame:(fps:number)=>void,north:HTMLElement|null){
+    // Three requests an alpha channel even for an opaque scene. Request the
+    // same buffer explicitly so a missing device is a normal null result.
+    const context=canvas.getContext('webgl2',{alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'high-performance'})
+    if(!context||context.isContextLost())return null
+    const renderer=new T.WebGLRenderer({canvas,context})
+    try{return new HarbourView(renderer,canvas,net,pins,onFrame,north)}
+    catch(error){renderer.dispose();throw error}
+  }
+  private constructor(private renderer:T.WebGLRenderer,private canvas:HTMLCanvasElement,private net:Network,private pins:HTMLElement,private onFrame:(fps:number)=>void,private north:HTMLElement|null){
+    const r=this.renderer
     const gl=r.getContext()
+    r.setClearAlpha(1)
+    // Request the extension alongside the other renderer capabilities, before
+    // the controls start compiling shaders on their separate WebGL context.
+    this.parallel=this.parallelShaders()
     const dbg=gl.getExtension('WEBGL_debug_renderer_info')
     const engine=dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):''
     this.slow=/swiftshader|llvmpipe|software/i.test(engine)
@@ -129,8 +145,32 @@ export class HarbourView{
     this.observer=new ResizeObserver(()=>this.resize())
     this.observer.observe(canvas)
     this.resize()
+    canvas.addEventListener('webglcontextlost',this.contextLost)
+    canvas.addEventListener('webglcontextrestored',this.contextRestored)
     document.addEventListener('visibilitychange',this.visibility)
     this.frame=requestAnimationFrame(this.draw)
+  }
+  private parallelShaders(){
+    const ext=this.renderer.extensions
+    return ext.has('KHR_parallel_shader_compile')?ext.get('KHR_parallel_shader_compile'):null
+  }
+  private contextLost=()=>{
+    this.startup='lost'
+    this.canvas.removeAttribute('data-city-ready')
+    this.last=this.fpsStart=this.fps=this.pacedTicks=0
+    // Detach Three's disposal listeners before a resize can delete old GL
+    // handles in the restored context. Keep the CPU scene and camera intact.
+    this.releaseGraphics();this.air.release()
+  }
+  private contextRestored=()=>{
+    // Three registered its listener first and has rebuilt the extension cache.
+    this.renderer.setClearAlpha(1)
+    this.parallel=this.parallelShaders()
+    this.renderer.shadowMap.needsUpdate=true
+    this.cube.invalidate()
+    this.revision++
+    this.startup='new'
+    this.dirty=true
   }
   private visibility=()=>{this.hidden=document.hidden;this.last=0;this.dirty=true}
   private resize(){
@@ -539,6 +579,10 @@ export class HarbourView{
     if(this.disposed)return
     this.frame=requestAnimationFrame(this.draw)
     if(this.hidden||this.canvas.parentElement?.dataset.section==='on'){this.last=0;this.fpsStart=0;this.fps=0;this.pacedTicks=0;this.dirty=true;return}
+    // Context restoration creates new programs. Never poll the old handles or
+    // expose projected map targets before the replacement frame is drawn.
+    if(this.startup==='lost'||(this.startup!=='ready'&&this.renderer.getContext().isContextLost()))return
+    if(typeof this.startup==='function'&&this.startup())return
     const motion=this.state?.motion!==false
     const interacting=this.pilot.moving||this.moving
     if(!this.dirty&&!interacting&&(!motion||now-this.last<(this.slow?78:15.2)))return
@@ -586,7 +630,7 @@ export class HarbourView{
     }
     this.air.u.uClock.value=this.t
     this.air.range(this.camera.position.distanceTo(this.controls.target),!show)
-    const moved=!!interacting||!!this.rig.mode||this.pilot.active||this.cameraChanged()
+    const moved=!!interacting||!!this.rig.mode||this.pilot.active||this.cameraChanged()||this.startup!=='ready'
     const updateLabels=this.dirty||moved||this.examining
     this.dirty=false
     if(show){
@@ -610,6 +654,15 @@ export class HarbourView{
     if(show&&this.air.surfaces.changed()){
       this.renderer.shadowMap.needsUpdate=true
       this.cube.invalidate()
+    }
+    if(this.startup==='new'){
+      const pending=this.prepare()
+      if(pending){
+        this.startup=pending
+        this.dirty=true
+        this.last=0
+        return
+      }
     }
     if(show&&!this.slow)this.cube.update(this.renderer,this.scene)
     this.weather.reflect(this.renderer,this.scene,this.camera,show&&!this.slow&&this.wet>0,moved,this.quality)
@@ -647,6 +700,10 @@ export class HarbourView{
       this.glassTimer=window.setTimeout(()=>{if(!this.disposed)window.dispatchEvent(new Event('resize'))},155)
     }
     if(updateLabels)this.project()
+    if(this.startup!=='ready'){
+      this.canvas.setAttribute('data-city-ready','')
+      this.startup='ready'
+    }
     if(!this.fpsStart)this.fpsStart=now
     else this.fps++
     if(now-this.fpsStart>1500){
@@ -676,13 +733,46 @@ export class HarbourView{
       this.fpsStart=now;this.fps=0;this.pacedTicks=0
     }
   }
+  private prepare(){
+    const r=this.renderer,gl=r.getContext()
+    const extension=this.parallel
+    if(!extension)return
+    // Three's compile() normally visits hidden layers too. Supply a traversal
+    // of the visible objects while retaining the real scene's lighting and fog.
+    const visible=new T.Group()
+    visible.traverse=visit=>this.scene.traverseVisible(visit)
+    const compile=()=>r.compile(visible,this.camera,this.scene)
+    if(this.final)this.final.compile(r,compile)
+    else compile()
+    // Use the view's frame loop so disposal also cancels readiness checks.
+    const pending=r.info.programs?.slice()
+    if(!pending?.length)return
+    const until=performance.now()+8000
+    return ()=>{
+      if(performance.now()>=until)return false
+      while(pending.length){
+        const {program}=pending[pending.length-1]
+        if(program&&!gl.getProgramParameter(program,extension.COMPLETION_STATUS_KHR))return true
+        pending.pop()
+      }
+      return false
+    }
+  }
+  private releaseGraphics(){
+    this.detail.dispose();this.leaks.dispose();this.lens?.dispose();this.final?.dispose()
+    this.cube.dispose();this.water.dispose();this.weather.dispose()
+    cleanup(this.scene);this.sun.shadow.dispose()
+  }
   dispose(){
     this.disposed=true
+    this.canvas.removeAttribute('data-city-ready')
+    this.canvas.removeEventListener('webglcontextlost',this.contextLost)
+    this.canvas.removeEventListener('webglcontextrestored',this.contextRestored)
     document.removeEventListener('visibilitychange',this.visibility)
     window.clearTimeout(this.glassTimer)
     cancelAnimationFrame(this.frame);this.observer.disconnect()
     window.clearTimeout(this.relight)
-    this.detail.dispose();this.leaks.dispose();this.lens?.dispose();this.final?.dispose();this.cube.dispose();this.air.dispose();this.water.dispose();this.weather.dispose()
-    this.pilot.dispose();this.controls.dispose();cleanup(this.scene);this.sun.shadow.dispose();this.renderer.dispose()
+    this.releaseGraphics();this.air.dispose()
+    this.pilot.dispose();this.controls.dispose();this.renderer.dispose()
   }
 }

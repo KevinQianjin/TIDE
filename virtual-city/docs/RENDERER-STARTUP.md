@@ -1,0 +1,218 @@
+# Renderer startup / 畫面初始化
+
+The development renderer can keep controls responsive while the liquid-glass
+shader compiles. It polls
+[`KHR_parallel_shader_compile`](https://registry.khronos.org/webgl/extensions/KHR_parallel_shader_compile/)
+completion before asking for link status. The existing CSS appearance remains
+until the glass draws. Mounted surfaces and active animation drivers attach
+when compilation completes; removed surfaces and cancelled drivers are not
+replayed. Failed initialization retains the CSS fallback. A browser without
+this extension uses the previous synchronous path.
+
+開發版可在玻璃材質編譯期間保留 CSS 外觀及操作能力，待編譯完成後才繪製玻璃。
+已移除的表面及已取消的動畫不會重新加入。初始化失敗時保留 CSS 外觀；
+不支援非同步編譯狀態查詢的瀏覽器沿用原有同步流程。
+
+The city renderer also starts compiling visible materials before the first
+draw. It checks program completion in the normal frame loop. The loading
+message stays visible while the language and scene controls are usable.
+Map targets appear after projection onto the first rendered scene. If parallel
+compilation is unavailable, the renderer draws directly. After eight seconds
+of waiting it also falls back to the ordinary draw path, which can still
+block. Shader diagnostics run as usual.
+
+城市首幀會預先編譯可見物件，期間仍可切換語言及場景。首個畫面繪製後才會顯示
+地圖標記。若瀏覽器不支援平行編譯，或等候達八秒，便沿用一般繪製流程。
+
+If the city loses its WebGL context during startup or later, the preview
+shows **Restoring the 3D view…** and hides the projected targets and street
+inset. The renderer keeps the scene, camera and local edits in memory. Once
+the browser restores the context, the renderer uploads the textures again
+and redraws the current view, even with Motion off. The targets reappear
+after projection. Recovery itself sends no inspection or repair commands.
+
+若 WebGL 在載入期間或運行中中斷，預覽會顯示「正在恢復三維畫面…」，並暫時
+隱藏地圖標記及街景近照。瀏覽器恢復 WebGL 後，即使已關閉動態效果，畫面也會
+重繪，保留原有視角及尚未提交的設定。恢復畫面不會發出檢查或修復指令。
+
+## Restart the view / 重啟三維畫面
+
+If the device is still unavailable after five seconds, choose **Restart 3D**
+or wait for automatic recovery. The button also appears immediately if the
+city cannot start. A restart creates a fresh canvas and resets the camera.
+It keeps the current setup and inspection in the same browser tab. A page
+reload discards unsubmitted edits. The new view still needs WebGL 2. If a
+retry fails, check hardware acceleration before trying again.
+
+若等候五秒後仍未恢復，可按「**重啟三維畫面**」，或繼續等候瀏覽器自動恢復。
+若三維畫面無法啟動，按鈕會立即出現。重啟只會建立新畫布並重設視角，
+同一分頁內的設定及檢查進度會保留。重新載入整個網頁會失去尚未提交的設定。
+新畫面仍需 WebGL 2。若重試失敗，請檢查瀏覽器有否開啟硬體加速。
+
+Shader constants, material settings, city geometry and model rules are
+unchanged. Shadow passes, texture uploads and the optional hybrid material
+can still cause stalls. Times depend on the adapter and driver.
+
+## Build a separate preview
+
+From `virtual-city/frontend`, with the locked dependencies installed:
+
+```powershell
+npm ci
+npm run check
+npm run build -- --outDir ../.work/renderer-preview-async
+```
+
+Use a new preview directory. This leaves `frontend/dist` and its packaged assets
+intact.
+
+## Play the built preview
+
+From `virtual-city`, run:
+
+```powershell
+.\scripts\PREVIEW.bat --port 0
+```
+
+This opens the built preview in English and keeps its server running. Leave
+the terminal open and use the complete URL it prints. Add `--lang zh-Hant` for
+Traditional Chinese. Use `--web .work/your-preview` to select another built
+frontend inside the edition's `.work`. The backend and model data remain those
+of the source checkout. The terminal labels this as a development preview.
+The regular `START` launchers continue to serve the packaged frontend.
+
+在 `virtual-city` 執行 `scripts\PREVIEW.bat --port 0`，即可開啟已建置的開發預覽。
+保留命令視窗，並使用這次啟動顯示的完整網址。加上 `--lang zh-Hant` 可使用繁體中文；
+以 `--web .work/your-preview` 選擇同版本 `.work` 內的其他建置。
+預覽沿用原始碼目錄中的後端和模型資料，一般 `START` 啟動器仍使用原包網頁。
+
+For a startup check that exits afterward:
+
+```powershell
+.\scripts\PREVIEW.bat --check --port 0
+```
+
+This check does not leave a playable server running. Use the normal preview
+command above afterward. `--help` lists preview selection and ordinary server
+options. A missing `index.html` or a selection outside `.work` fails before
+server startup. `--check` also checks the referenced web assets.
+
+## Run the renderer checks
+
+From `virtual-city`:
+
+```powershell
+node --experimental-strip-types --test tests/glass-startup.test.mjs
+$env:BBX_TEST_WEB='.work/renderer-preview-async'
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py glass-startup-browser.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py glass-startup-fallback.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-startup.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-recovery.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-retry.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py navigation.mjs
+```
+
+`BBX_TEST_WEB` is a test-runner option restricted to built previews under
+`.work`; it does not change the normal launcher. Each runner owns a temporary
+loopback server and an isolated browser profile. The startup test holds
+compilation pending while exercising actual language controls and touch hit
+areas, then checks finished glass rendering. Navigation still checks the
+shared material and controls; it waits explicitly for glass readiness before
+inspecting its GPU appearance. Local navigation reports are written under
+`.work/navigation`, separate from reference results.
+The fallback browser test also exercises an unavailable parallel-compile
+extension and context loss during initialization. Its forced context loss can
+emit expected shader warnings; both cases must leave the real controls usable.
+
+The city test holds program completion pending, disables the extension,
+forces the timeout and restores a lost context after a mobile resize and a
+scene switch. It checks that diagnostics run and that a tap on a projected
+station changes the local setup without submitting it.
+
+The recovery test forces repeated resets after the first frame with reduced
+motion. It taps the old location during a reset, checks the draft and tries
+the new marker after restoration for both Supply and Drains. It also runs a
+fixed-seed supply inspection on the disposable server, resets the graphics
+while viewing J11, samples the restored inset for image content and compares
+the complete server state and request count before and after both automatic
+recovery and a manual restart.
+
+The retry test makes WebGL 2 unavailable at startup and again during a
+replacement. It exercises keyboard and touch input, checks the supply draft
+after an old canvas recovers late and lets automatic recovery finish while
+the retry button is available in Drains. The page must stay open with no
+setup submission.
+
+## Measure the packaged baseline and preview
+
+With the preview environment variable removed, the test runner serves the
+packaged assets. Use new labels to retain each observation:
+
+```powershell
+Remove-Item Env:\BBX_TEST_WEB -ErrorAction SilentlyContinue
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py startup-profile.mjs baseline-one
+$env:BBX_TEST_WEB='.work/renderer-preview-async'
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py startup-profile.mjs preview-one
+```
+
+The measurement script fixes the presentation clock, uses the same viewport
+and touch setting, and creates a fresh browser profile for each run. It records
+dock readiness, a real language-change action, final glass readiness, long tasks
+and native link-query durations under `.work/startup-profiles`. The city draw
+timestamp records the first draw call to the city canvas's default framebuffer
+relative to navigation start. It excludes offscreen passes and does not measure
+when a physical display presents the frame. The log wait sums time spent in
+city `getProgramInfoLog` calls during the observation. Fresh profiles do not
+prove the graphics driver's caches are cold. Its observation window is separate
+from the navigation test's acceptance timeout. Treat local timings as
+observations on the reported adapter, not a cross-device benchmark.
+The final glass timestamp is its confirmation after the input action; if glass
+was already ready at the dock, it is an upper bound on its first appearance.
+
+## Local observations before city precompilation
+
+On the recorded AMD Radeon integrated adapter through ANGLE/D3D11, the paired
+measurements used baseline/preview followed by preview/baseline. Both used the
+fixed presentation clock and fresh browser profiles described above.
+
+| Run | Dock ready (ms) | Language change completed (ms) | Glass confirmed after input (ms) | Maximum glass link query (ms) |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline one | 7084 | 8343 | 8347 | 3354.399999976158 |
+| Preview one | 3981 | 4534 | 9335 | 7.5 |
+| Preview two | 3886 | 5245 | 10572 | 7.799999952316284 |
+| Baseline two | 7193 | 7845 | 7851 | 3074.5 |
+
+Mean observed dock readiness was 7138.5 ms for the baseline and 3933.5 ms for
+the preview. These few local observations support improved early interaction
+on this adapter. They do not establish a general performance distribution.
+Glass confirmation was later in the preview runs: the purpose is responsive
+controls during compilation, not a claim that compilation itself finishes
+sooner. Other initial rendering stalls remain.
+
+Validation on the local preview passed the six startup unit tests, TypeScript
+checking, the held-compilation browser test, unsupported-extension and
+context-loss browser cases, and the bilingual navigation regression with
+shared-glass checks in 13 views. Both upstream shader constants were compared
+unchanged, and all nine tracked packaged frontend files retained their hashes.
+
+## City compilation measurements
+
+This second comparison starts with the preview at `d8ebcb7`, which already
+has asynchronous glass, and ends at `e9e3969`, before the later recovery
+changes. Both versions used the updated profiler, a fresh
+Chrome profile per observation, the same 1440 × 900 touch viewport and the
+same AMD Radeon adapter through ANGLE/D3D11. The order below is the run order.
+All times are in milliseconds.
+
+| Preview | Dock | Language changed | First city draw | Longest task | City log wait | Glass confirmed |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Previous A | 4242 | 4820 | 3461 | 2717 | 2234 | 9986 |
+| City precompile A | 2269 | 4088 | 3463 | 964 | 652 | 9966 |
+| City precompile B | 3997 | 4840 | 3441 | 1192 | 884 | 15023 |
+| Previous B | 4255 | 5979 | 4192 | 3268 | 2672 | 13548 |
+
+The longest task averaged 2992.5 ms before and 1078 ms after. The city draw
+was almost unchanged in the first pair and earlier in the second. Glass
+confirmation averaged 11767 ms before and 12494.5 ms after. The clearest
+benefit here was a shorter uninterrupted pause. This small sample does
+not predict startup time or glass readiness on other machines.

@@ -15,6 +15,7 @@ p.on('request',r=>{if(r.method()==='POST')posts.push(r.url())})
 async function face(selector){
  const node=el(selector)
  await node.waitFor()
+ await el(selector+'[data-glass-ready]').waitFor()
  await wait(550)
  const value=await node.evaluate(e=>{
    const s=getComputedStyle(e)
@@ -111,7 +112,9 @@ try{
    return {ua:navigator.userAgent,renderer:ext?gl.getParameter(ext.UNMASKED_RENDERER_WEBGL):'WebGL2'}
  })
  assert.deepEqual(errors,[]);assert.deepEqual(external,[])
- fs.writeFileSync(path.join(root,'reports','navigation.json'),JSON.stringify({...report,errors,external},null,2)+'\n')
- fs.writeFileSync(path.join(root,'reports','browser.json'),JSON.stringify({engine:{version:context.browser()?.version(),...engine},errors,external},null,2)+'\n')
+ const output=path.join(root,'.work','navigation')
+ fs.mkdirSync(output,{recursive:true})
+ fs.writeFileSync(path.join(output,'navigation.json'),JSON.stringify({...report,errors,external},null,2)+'\n')
+ fs.writeFileSync(path.join(output,'browser.json'),JSON.stringify({engine:{version:context.browser()?.version(),...engine},errors,external},null,2)+'\n')
  console.log('PASS shared liquid glass face, tint, blur, bezel, shadow and text colour in',report.faces.length,'views')
 }catch(e){await snap('navigation-failure',p,180);throw e}finally{await context.close()}

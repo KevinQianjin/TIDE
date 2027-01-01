@@ -26,6 +26,8 @@ Run commands from the `virtual-city` folder. [Compare both editions](../README.e
 2. Leave the terminal open. Use Chrome or Edge with WebGL 2. If the browser does not open automatically, copy the local URL printed in the terminal.
 3. Select **Supply** or **Drains**, place faults on the map and press **Start AI check** once. Pause at any time. Once the model locates a fault, select its marker for a street-level view.
 
+If the page says the connection was refused, follow the [local startup help](docs/STARTUP.md).
+
 | Task | Control |
 | --- | --- |
 | Traditional Chinese | Run `START.bat` or switch languages at the top right |
