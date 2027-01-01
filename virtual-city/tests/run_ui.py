@@ -25,7 +25,7 @@ def main():
         application.WEB=preview
     # This is a private TEST server, bound to a disposable random port. Only
     # the simulator sees this fixture. Production has no fixture selection API.
-    if script in ("scene-flow.mjs","parity.mjs","operations.mjs","operations-en.mjs","layout.mjs","flood.mjs",
+    if script in ("city-recovery.mjs","scene-flow.mjs","parity.mjs","operations.mjs","operations-en.mjs","layout.mjs","flood.mjs",
                   "flood-perf.mjs","record.mjs","weather-reel.mjs","interrupted.mjs","density.mjs","scan.mjs"):
         import types, secrets
         import harbour.flood.routes as routes

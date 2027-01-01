@@ -82,7 +82,7 @@ export class HarbourView{
   private width=1280
   private disposed=false
   private parallel:KHR_parallel_shader_compile|null
-  private startup:'new'|'ready'|(()=>boolean)='new'
+  private startup:'new'|'ready'|'lost'|(()=>boolean)='new'
   private glassTimer=0
   private revision=1
   private glassRevision=0
@@ -91,7 +91,7 @@ export class HarbourView{
     const gl=r.getContext()
     // Request the extension alongside the other renderer capabilities, before
     // the controls start compiling shaders on their separate WebGL context.
-    this.parallel=r.extensions.has('KHR_parallel_shader_compile')?r.extensions.get('KHR_parallel_shader_compile'):null
+    this.parallel=this.parallelShaders()
     const dbg=gl.getExtension('WEBGL_debug_renderer_info')
     const engine=dbg?gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL):''
     this.slow=/swiftshader|llvmpipe|software/i.test(engine)
@@ -134,8 +134,32 @@ export class HarbourView{
     this.observer=new ResizeObserver(()=>this.resize())
     this.observer.observe(canvas)
     this.resize()
+    canvas.addEventListener('webglcontextlost',this.contextLost)
+    canvas.addEventListener('webglcontextrestored',this.contextRestored)
     document.addEventListener('visibilitychange',this.visibility)
     this.frame=requestAnimationFrame(this.draw)
+  }
+  private parallelShaders(){
+    const ext=this.renderer.extensions
+    return ext.has('KHR_parallel_shader_compile')?ext.get('KHR_parallel_shader_compile'):null
+  }
+  private contextLost=()=>{
+    this.startup='lost'
+    this.canvas.removeAttribute('data-city-ready')
+    this.canvas.setAttribute('data-city-recovering','')
+    this.last=this.fpsStart=this.fps=this.pacedTicks=0
+    // Detach Three's disposal listeners before a resize can delete old GL
+    // handles in the restored context. Keep the CPU scene and camera intact.
+    this.releaseGraphics();this.air.release()
+  }
+  private contextRestored=()=>{
+    // Three registered its listener first and has rebuilt the extension cache.
+    this.parallel=this.parallelShaders()
+    this.renderer.shadowMap.needsUpdate=true
+    this.cube.invalidate()
+    this.revision++
+    this.startup='new'
+    this.dirty=true
   }
   private visibility=()=>{this.hidden=document.hidden;this.last=0;this.dirty=true}
   private resize(){
@@ -546,12 +570,7 @@ export class HarbourView{
     if(this.hidden||this.canvas.parentElement?.dataset.section==='on'){this.last=0;this.fpsStart=0;this.fps=0;this.pacedTicks=0;this.dirty=true;return}
     // Context restoration creates new programs. Never poll the old handles or
     // expose projected map targets before the replacement frame is drawn.
-    if(this.startup!=='ready'&&this.renderer.getContext().isContextLost()){
-      this.startup='new'
-      this.dirty=true
-      this.last=0
-      return
-    }
+    if(this.startup==='lost'||(this.startup!=='ready'&&this.renderer.getContext().isContextLost()))return
     if(typeof this.startup==='function'&&this.startup())return
     const motion=this.state?.motion!==false
     const interacting=this.pilot.moving||this.moving
@@ -600,7 +619,7 @@ export class HarbourView{
     }
     this.air.u.uClock.value=this.t
     this.air.range(this.camera.position.distanceTo(this.controls.target),!show)
-    const moved=!!interacting||!!this.rig.mode||this.pilot.active||this.cameraChanged()
+    const moved=!!interacting||!!this.rig.mode||this.pilot.active||this.cameraChanged()||this.startup!=='ready'
     const updateLabels=this.dirty||moved||this.examining
     this.dirty=false
     if(show){
@@ -671,6 +690,7 @@ export class HarbourView{
     }
     if(updateLabels)this.project()
     if(this.startup!=='ready'){
+      this.canvas.removeAttribute('data-city-recovering')
       this.canvas.setAttribute('data-city-ready','')
       this.startup='ready'
     }
@@ -728,14 +748,22 @@ export class HarbourView{
       return false
     }
   }
+  private releaseGraphics(){
+    this.detail.dispose();this.leaks.dispose();this.lens?.dispose();this.final?.dispose()
+    this.cube.dispose();this.water.dispose();this.weather.dispose()
+    cleanup(this.scene);this.sun.shadow.dispose()
+  }
   dispose(){
     this.disposed=true
     this.canvas.removeAttribute('data-city-ready')
+    this.canvas.removeAttribute('data-city-recovering')
+    this.canvas.removeEventListener('webglcontextlost',this.contextLost)
+    this.canvas.removeEventListener('webglcontextrestored',this.contextRestored)
     document.removeEventListener('visibilitychange',this.visibility)
     window.clearTimeout(this.glassTimer)
     cancelAnimationFrame(this.frame);this.observer.disconnect()
     window.clearTimeout(this.relight)
-    this.detail.dispose();this.leaks.dispose();this.lens?.dispose();this.final?.dispose();this.cube.dispose();this.air.dispose();this.water.dispose();this.weather.dispose()
-    this.pilot.dispose();this.controls.dispose();cleanup(this.scene);this.sun.shadow.dispose();this.renderer.dispose()
+    this.releaseGraphics();this.air.dispose()
+    this.pilot.dispose();this.controls.dispose();this.renderer.dispose()
   }
 }

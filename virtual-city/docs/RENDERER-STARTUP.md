@@ -19,11 +19,24 @@ message stays visible while the language and scene controls are usable.
 Map targets appear after projection onto the first rendered scene. If parallel
 compilation is unavailable, the renderer draws directly. After eight seconds
 of waiting it also falls back to the ordinary draw path, which can still
-block. Shader diagnostics run as usual. If WebGL loses its context while
-waiting, compilation starts again after restoration.
+block. Shader diagnostics run as usual.
 
 城市首幀會預先編譯可見物件，期間仍可切換語言及場景。首個畫面繪製後才會顯示
 地圖標記。若瀏覽器不支援平行編譯，或等候達八秒，便沿用一般繪製流程。
+
+If the city loses its WebGL context during startup or later, the preview
+shows **Restoring the 3D view…** and hides the projected targets and street
+inset. The renderer keeps the scene, camera and local edits in memory. Once
+the browser restores the context, the renderer uploads the textures again
+and redraws the current view, even with Motion off. The targets reappear
+after projection. Recovery itself sends no inspection or repair commands.
+If the browser never restores the context, this automatic recovery cannot
+finish. Reloading the page discards unsubmitted edits.
+
+若 WebGL 在載入期間或運行中中斷，預覽會顯示「正在恢復三維畫面…」，並暫時
+隱藏地圖標記及街景近照。瀏覽器恢復 WebGL 後，即使已關閉動態效果，畫面也會
+重繪，保留原有視角及尚未提交的設定。恢復畫面不會發出檢查或修復指令。
+若瀏覽器未能恢復 WebGL，重新載入網頁會失去尚未提交的設定。
 
 Shader constants, material settings, city geometry and model rules are
 unchanged. Shadow passes, texture uploads and the optional hybrid material
@@ -83,6 +96,7 @@ $env:BBX_TEST_WEB='.work/renderer-preview-async'
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py glass-startup-browser.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py glass-startup-fallback.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-startup.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py city-recovery.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py navigation.mjs
 ```
 
@@ -102,6 +116,13 @@ The city test holds program completion pending, disables the extension,
 forces the timeout and restores a lost context after a mobile resize and a
 scene switch. It checks that diagnostics run and that a tap on a projected
 station changes the local setup without submitting it.
+
+The recovery test forces repeated resets after the first frame with reduced
+motion. It taps the old location during a reset, checks the draft and tries
+the new marker after restoration for both Supply and Drains. It also runs a
+fixed-seed supply inspection on the disposable server, resets the graphics
+while viewing J11, samples the restored inset for image content and compares
+the complete server state and request count before and after recovery.
 
 ## Measure the packaged baseline and preview
 
@@ -158,7 +179,8 @@ unchanged, and all nine tracked packaged frontend files retained their hashes.
 ## City compilation measurements
 
 This second comparison starts with the preview at `d8ebcb7`, which already
-has asynchronous glass. Both versions used the updated profiler, a fresh
+has asynchronous glass, and ends at `e9e3969`, before the later recovery
+changes. Both versions used the updated profiler, a fresh
 Chrome profile per observation, the same 1440 × 900 touch viewport and the
 same AMD Radeon adapter through ANGLE/D3D11. The order below is the run order.
 All times are in milliseconds.

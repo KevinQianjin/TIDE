@@ -75,5 +75,7 @@ export function surfaceLibrary(){
    if(!pending&&dirty){dirty=false;return true}
    return false
  }
- return {get,changed,dispose(){disposed=true;for(const t of textures.values())t.dispose();textures.clear()}}
+ // A GPU reset releases uploads but must not cancel pending local images.
+ function release(){for(const t of textures.values())t.dispose()}
+ return {get,changed,release,dispose(){disposed=true;release();textures.clear()}}
 }

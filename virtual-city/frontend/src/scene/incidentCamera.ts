@@ -150,5 +150,5 @@ export class IncidentCamera{
      r.render(this.screen,this.ortho)
    }finally{r.setViewport(this.previous);r.autoClear=clear}
  }
- dispose(){this.target.dispose();this.surface.geometry.dispose();this.surface.material.dispose()}
+ dispose(){this.clock=-1;this.target.dispose();this.surface.geometry.dispose();this.surface.material.dispose()}
 }

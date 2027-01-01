@@ -16,7 +16,8 @@ svg.lucide{flex-shrink:0;stroke-width:1.9}
 .city:active{cursor:grabbing}
 .cityLoading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;font-weight:700;background:radial-gradient(ellipse at 25% 25%,#d7f0f5,transparent 58%),linear-gradient(135deg,#88c1cd,#407799)}
 .city[data-city-ready]+.cityLoading{display:none}
-.city:not([data-city-ready])~.pins{visibility:hidden}
+.city:not([data-city-recovering])+.cityLoading span:last-child,.city[data-city-recovering]+.cityLoading span:first-of-type{display:none}
+.city:not([data-city-ready])~:is(.pins,.pipeTrace,.districtOverlay,.incidentWindow,.incidentLeader){visibility:hidden}
 .pins{pointer-events:none;overflow:hidden;z-index:1}
 .pinSpot{position:absolute;inset:0 auto auto 0;will-change:transform}
 .pinSpot.active,.pinSpot.truth{z-index:4}

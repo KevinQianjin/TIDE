@@ -128,5 +128,9 @@ export function atmosphere(){
    }
  }
  mode(610)
- return {sun,fill,fog,dome,u,surfaces,mode,range,dispose(){surfaces.dispose();u.skyNoise.value.dispose();u.hydro.value.dispose()}}
+ function releaseNoise(){u.skyNoise.value.dispose();u.hydro.value.dispose()}
+ return {sun,fill,fog,dome,u,surfaces,mode,range,
+   release(){surfaces.release();releaseNoise()},
+   dispose(){surfaces.dispose();releaseNoise()}
+ }
 }
