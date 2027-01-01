@@ -17,6 +17,7 @@ set "PYTHONHOME="
 set "OPENBLAS_NUM_THREADS=1"
 set "OMP_NUM_THREADS=1"
 set "MKL_NUM_THREADS=1"
+if /i "%~1"=="replay" set "OPENBLAS_CORETYPE="
 if not exist "%TEMP%" mkdir "%TEMP%"
 if not exist "%HOME%" mkdir "%HOME%"
 if not exist "%XDG_CACHE_HOME%" mkdir "%XDG_CACHE_HOME%"
@@ -24,7 +25,7 @@ if not exist "%BBPY%" goto setup
 if not exist "runtime\python\python314._pth" goto setup
 if not exist "runtime\lib\numpy\__init__.py" goto setup
 if not exist "runtime\lib\fastapi\__init__.py" goto setup
-if exist "runtime\.ready-3146-v1" exit /b 0
+if exist "runtime\.ready-3146-v1" goto ready
 
 :setup
 echo TIDE - Preparing the local Windows runtime. No download is required.
@@ -38,4 +39,13 @@ if errorlevel 1 exit /b 2
 "%BBPY%" -I -B -X utf8 -c "from harbour.server import create_app; import numpy,websockets"
 if errorlevel 1 exit /b 2
 echo OK>runtime\.ready-3146-v1
+
+:ready
+if /i not "%~1"=="replay" exit /b 0
+rem Probe in a separate process. OpenBLAS selects its kernels on first import.
+"%BBPY%" -I -B -X utf8 -m harbour.replay_runtime
+rem Exit 3 requests native dispatch. Other probe errors stop the replay.
+if "%errorlevel%"=="3" exit /b 0
+if errorlevel 1 exit /b 2
+set "OPENBLAS_CORETYPE=Haswell"
 exit /b 0

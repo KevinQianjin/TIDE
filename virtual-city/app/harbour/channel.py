@@ -12,6 +12,8 @@ import json
 import subprocess
 import weakref
 
+from .replay_runtime import supports_reference_kernel
+
 APP=Path(__file__).resolve().parents[1]
 
 
@@ -37,6 +39,9 @@ class Channel:
         if isolated:
             env={name:os.environ[name] for name in ("SYSTEMROOT","WINDIR","TMP","TEMP") if name in os.environ}
             env.update(OPENBLAS_NUM_THREADS="1",OMP_NUM_THREADS="1",MKL_NUM_THREADS="1")
+            # Match the replay process without forwarding arbitrary environment values.
+            if os.environ.get("OPENBLAS_CORETYPE")=="Haswell" and supports_reference_kernel():
+                env["OPENBLAS_CORETYPE"]="Haswell"
             command=[sys.executable,"-I","-B","-X","utf8","-c",
                      "import sys;sys.path.insert(0,sys.argv[1]);from harbour.decision import main;main(sys.argv[2])",
                      str(APP),kind]
