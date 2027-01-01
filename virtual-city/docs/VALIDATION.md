@@ -128,6 +128,53 @@ after the name go to the script unchanged.
 使用預設的 `pulsed` 和上一版 `original`，排水檢查分別為四次及五次。
 若要對照舊版紀錄，請把 `--drain-policy original` 放在腳本名稱前。
 
+### 比對測試紀錄 · Compare saved runs
+
+From `virtual-city`, compare the latest saved reports with their published
+counterparts. These commands only read local files. The first uses the
+storm and parity runs above. The second prints every parity difference
+as JSON for another tool.
+
+```powershell
+.\runtime\python\python.exe -I -B -X utf8 scripts\compare_runs.py --latest storm.mjs parity.mjs
+.\runtime\python\python.exe -I -B -X utf8 scripts\compare_runs.py --latest parity.mjs --json
+```
+
+To compare two local runs, use the folder names printed beside **Test output**
+or their full paths. After running both parity commands, this example uses
+the older of the two most recent directories as the reference.
+
+```powershell
+$runs = Get-ChildItem .work\test-runs\parity-* -Directory | Sort-Object LastWriteTime -Descending
+.\runtime\python\python.exe -I -B -X utf8 scripts\compare_runs.py --against ($runs[1].FullName) ($runs[0].FullName)
+```
+
+Both local runs must come from the same script and contain the same report
+names. The output shows the reference first, then the observed values.
+For example, `/drains/checks  5 -> 4` is the change in the parity case
+from the original policy to the pulsed policy. Check the displayed policy,
+seed and frontend before interpreting a difference. Live traffic counts,
+recording timings and floating-point results can vary across runs.
+
+| Exit | Meaning |
+| --- | --- |
+| `0` | All selected result JSON files match byte for byte. |
+| `1` | At least one file differs. `FORMAT` means equal JSON values with different bytes. |
+| `2` | A run is missing, invalid, incomplete or has no comparable reference. |
+
+`--latest` uses directory modification time, including unfinished folders.
+For a stable comparison, pass an explicit folder. Each input needs `run.json`
+and the result files. Check the test exit status separately. The comparison
+excludes metadata, screenshots and videos from the byte match.
+
+在 `virtual-city` 執行上述指令，可唯讀比對本機測試和已發佈的 JSON 紀錄。
+`--latest` 按目錄修改時間選取最近一次輸出，可能包含未完成的測試。
+要重複比對同一組結果，可指定目錄名稱。以 `--against` 指定另一個同腳本
+的本機紀錄作基準，變化按「基準 → 本次」顯示。請核對策略、種子及前端版本。
+結束碼 `0` 代表結果逐位元組相同，`1` 代表有差異（包括格式差異），
+`2` 代表輸入有誤或缺少對照。比對不包括截圖、影片和執行環境資料；
+測試本身是否成功，請另查測試結束狀態。
+
 ### Python 開發環境 · Python development
 
 For a Python development environment, activate a virtual environment with Python 3.11+ and run these commands from the `virtual-city` directory.
