@@ -30,7 +30,42 @@ npm run build -- --outDir ../.work/renderer-preview-async
 ```
 
 Use a new preview directory. This leaves `frontend/dist` and its packaged assets
-intact. From `virtual-city`:
+intact.
+
+## Play the built preview
+
+From `virtual-city`, run:
+
+```powershell
+.\scripts\PREVIEW.bat --port 0
+```
+
+This opens the built preview in English and keeps its server running. Leave
+the terminal open and use the complete URL it prints. Add `--lang zh-Hant` for
+Traditional Chinese. Use `--web .work/your-preview` to select another built
+frontend inside the edition's `.work`. The backend and model data remain those
+of the source checkout. The terminal labels this as a development preview.
+The regular `START` launchers continue to serve the packaged frontend.
+
+在 `virtual-city` 執行 `scripts\PREVIEW.bat --port 0`，即可開啟已建置的開發預覽。
+保留命令視窗，並使用這次啟動顯示的完整網址。加上 `--lang zh-Hant` 可使用繁體中文；
+以 `--web .work/your-preview` 選擇同版本 `.work` 內的其他建置。
+預覽沿用原始碼目錄中的後端和模型資料，一般 `START` 啟動器仍使用原包網頁。
+
+For a startup check that exits afterward:
+
+```powershell
+.\scripts\PREVIEW.bat --check --port 0
+```
+
+This check does not leave a playable server running. Use the normal preview
+command above afterward. `--help` lists preview selection and ordinary server
+options. A missing `index.html` or a selection outside `.work` fails before
+server startup. `--check` also checks the referenced web assets.
+
+## Run the renderer checks
+
+From `virtual-city`:
 
 ```powershell
 node --experimental-strip-types --test tests/glass-startup.test.mjs

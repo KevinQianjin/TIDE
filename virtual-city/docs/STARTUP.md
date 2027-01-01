@@ -9,6 +9,9 @@ For the Hong Kong edition, use its own launcher and printed URL.
 本機網址只會在對應服務仍然運行時有效。這份說明適用於**虛擬城市版**；
 香港版請使用該版本的啟動器及其顯示的網址。
 
+For the separate source-build frontend, see [play the development preview](RENDERER-STARTUP.md#play-the-built-preview).
+原始碼建置的網頁另見[開發預覽啟動方式](RENDERER-STARTUP.md#play-the-built-preview)。
+
 ## Start and keep running / 啟動並保持運行
 
 From the extracted `virtual-city` folder, run:
