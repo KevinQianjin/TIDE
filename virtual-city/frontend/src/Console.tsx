@@ -13,6 +13,7 @@ import {toast} from './Materials'
 import type {Network,State,View,Command,Display,ScanLayer,Txt} from './model'
 import type {HarbourView} from './scene/HarbourView'
 import {Stage} from './Stage'
+import {NetworkMap} from './NetworkMap'
 import {makeDispatch,readDistrict} from './SurveyScene'
 import {SectionLab} from './SectionLab'
 import {useStorm} from './DrainPanel'
@@ -31,6 +32,7 @@ export function Console({net,state:s,send,busy,error,clear}:Room){
  const {cn,language,t}=useLocale()
  const clock=useCityClock()
  const [route,routeTo]=useState<Route>('city')
+ const [flat,setFlat]=useState(()=>new URLSearchParams(location.search).get('view')==='map')
  const [panel,popup]=useState<Panel>(null)
  const [motion,play]=useState(!matchMedia('(prefers-reduced-motion: reduce)').matches)
  const [flow,animate]=useState(true)
@@ -87,6 +89,10 @@ export function Console({net,state:s,send,busy,error,clear}:Room){
  function toggleLens(){stop();markers.close();useLens(!lens)}
  const home=()=>go('city')
  function leave(){cinema(false);hideUI(false);display.current?.go('home')}
+ function switchView(){
+   markers.close();useLens(false);cinema(false);hideUI(false)
+   setFlat(v=>!v)
+ }
  function fullScreen(){
    const p=document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()
    p.catch(()=>toast.info(t('請按 F11 切換全螢幕','Use F11 for full screen')))
@@ -182,8 +188,9 @@ export function Console({net,state:s,send,busy,error,clear}:Room){
    },
    choose:p=>{
      if(!p.edge&&supply&&dispatch?.sites.includes(p.id)){markers.close();pinpoint(p.id);return}
-     if(!p.edge&&drain&&f.state?.forecast&&p.id<12&&(!f.surface||f.focus!==p.id)){
-       f.street(p.id)
+     if(!p.edge&&drain&&f.state?.forecast&&p.id<12&&(flat||!f.surface||f.focus!==p.id)){
+       if(flat&&f.focus===p.id)f.select(-1)
+       else f.street(p.id)
        return
      }
      if(!p.edge&&supply&&draft){leak(p.id);return}
@@ -229,11 +236,11 @@ export function Console({net,state:s,send,busy,error,clear}:Room){
      if(key==='2')go('supply')
      if(key==='3')go('drains')
      if(key==='0')overview()
-     if(key==='l'&&supply&&shot==='network')toggleLens()
-     if(key==='r'&&drain&&shot==='network')ground()
-      if(key==='r'&&ready)toggleLens()
-     if(key==='c'&&drain)openScanner()
-     if(key==='p'&&city)immersive?leave():cinema(true)
+     if(!flat&&key==='l'&&supply&&shot==='network')toggleLens()
+     if(!flat&&key==='r'&&drain&&shot==='network')ground()
+     if(!flat&&key==='r'&&ready)toggleLens()
+     if(!flat&&key==='c'&&drain)openScanner()
+     if(!flat&&key==='p'&&city)immersive?leave():cinema(true)
      if(key==='h'&&immersive)hideUI(!hidden)
      if(key===' '&&!active.closest('button')){
        e.preventDefault()
@@ -254,12 +261,13 @@ export function Console({net,state:s,send,busy,error,clear}:Room){
  const lit=city||layer==='lens'||surface
  return <main className={'app serviceUI page-survey '+(cn?'cn':'en')+(immersive?' photoMode':'')+(hidden?' photoHidden':'')+
      (lit&&(minutes<375||minutes>=1110||drain&&surface)?' twilight':'')}
-   data-view={view} data-route={route} data-compact="on" data-design={supply&&draft?'on':'off'} data-quick={supply?'on':'off'}
+   data-map-only={flat||undefined} data-view={view} data-route={route} data-compact="on" data-design={supply&&draft?'on':'off'} data-quick={supply?'on':'off'}
    data-guided={following?'on':'off'} data-auto={following?'on':'off'} data-section={panel==='inside'?'on':'off'}
    data-drain={drain?'on':'off'} data-flood={drain&&f.state?'on':'off'} data-surface-active={surface?'on':'off'} data-shot={following||shot!=='network'?shot:surface?'result':city?'home':'network'} data-detail-site={dispatch?.focus}
    data-scan={city||surface?'off':'on'} data-lens={layer==='lens'?'on':'off'}>
-   <Stage {...{net,d,t,map,pinpoint}} control={display} frame={fps} choose={()=>{}}/>
-   {city&&!immersive&&<HomeDock t={t} route={go} explore={()=>cinema(true)}/>}
+   {flat?<NetworkMap {...{net,d,t,map}}/>:
+    <Stage {...{net,d,t,map,pinpoint}} control={display} frame={fps} choose={()=>{}} openMap={switchView}/>}
+   {city&&!immersive&&<HomeDock t={t} route={go} explore={flat?undefined:()=>cinema(true)}/>}
    {immersive&&<div className="photoTools">
      <button className="glassBacking exploreReturn" aria-label={t('退出漫遊','Leave explore mode')} title="Esc" onClick={leave}><Minimize2/>{t('返回','Back')}</button>
      <button className="subBtn glassBacking" onClick={e=>{e.currentTarget.blur();hideUI(!hidden)}}>{hidden?t('顯示','Show'):t('隱藏','Hide')}</button>
@@ -269,7 +277,8 @@ export function Console({net,state:s,send,busy,error,clear}:Room){
    </div>
    <div className="topActions">
     <HarbourGlass className="utilityGroup" label={t('工具','Utilities')}>
-     {lit&&<><ClockButton t={t} clock={clock} projected={drain&&f.state?.forecast?minutes:undefined} open={()=>show('time')}/><GlassButtonGroupSeparator/></>}
+     {flat?<><GlassButtonGroupItem data-try-city aria-label={t('試用三維畫面','Try 3D view')} onClick={switchView}>3D</GlassButtonGroupItem><GlassButtonGroupSeparator/></>:
+       lit&&<><ClockButton t={t} clock={clock} projected={drain&&f.state?.forecast?minutes:undefined} open={()=>show('time')}/><GlassButtonGroupSeparator/></>}
      <GlassButtonGroupItem title={t('English','繁體中文')} aria-label={t('English','繁體中文')} onClick={()=>language(!cn)}><span className="language">{t('EN','繁')}</span></GlassButtonGroupItem>
      {!immersive&&<>
        <GlassButtonGroupSeparator/>
@@ -279,22 +288,32 @@ export function Console({net,state:s,send,busy,error,clear}:Room){
    </div>
 
    {!city&&<div className="surveyPane">
-     {drain?<FloodPanel {...{t,f,home,motion}} sim={storm} start={startDrains} reset={resetDrains} closeNote={markers.close} scan={()=>openScanner()} details={()=>show('details')}/>:
-       <QuickSurvey {...{d,net,t,check,draft,home,repair}} pending={submitting||busy} customize={v=>{markers.close();setDraft(v)}}
+     {drain?<FloodPanel {...{t,f,home,motion,flat}} sim={storm} start={startDrains} reset={resetDrains} closeNote={markers.close} scan={()=>openScanner()} details={()=>show('details')}/>:
+       <QuickSurvey {...{d,net,t,check,draft,home,repair,flat}} pending={submitting||busy} customize={v=>{markers.close();setDraft(v)}}
          start={startSupply} lens={toggleLens} details={()=>show('details')} restart={resetSupply} before={()=>compare(!before)}/>}
    </div>}
    {panel==='more'&&<MoreMenu {...{t,close,motion,flow,full}} network={!city} play={()=>play(!motion)} animate={()=>animate(!flow)}
-      reset={overview} fullscreen={fullScreen} help={()=>popup('help')}/>}
+      openMap={flat?undefined:switchView} reset={flat?undefined:overview} fullscreen={fullScreen} help={()=>popup('help')}/>}
    {panel==='time'&&<Sheet t={t} small title={t('城市時間','City time')} close={close}><ClockControls t={t} clock={clock} weather={city||supply}/></Sheet>}
    {panel==='details'&&<Sheet t={t} title={drain&&f.state?.forecast?t('排水方案與複查','Drainage options and checks'):t('檢查詳情','Inspection details')} close={close}>
       {drain&&f.state?<FloodReadings {...{t,f,close}}/>:<SupplyReadings {...{d,t,net}}/>}
     </Sheet>}
    {panel==='inside'&&drain&&!f.state&&<SectionLab t={t} sim={storm} motion={motion} language={()=>language(!cn)} close={()=>{storm.seek(180);close()}}/>}
-   {panel==='help'&&<Help {...{t,close}}/>}
+   {panel==='help'&&<Help {...{t,close,flat}}/>}
    {error&&<div className="err" role="alert">{explain(error,cn)}<button aria-label={t('關閉','Close')} onClick={clear}><X/></button></div>}
  </main>
 }
-function Help({t,close}:{t:Txt;close:()=>void}){
+function Help({t,close,flat}:{t:Txt;close:()=>void;flat:boolean}){
+ if(flat)return <Sheet {...{t,close}} title={t('平面圖操作','2D map controls')}>
+  <div className="jobDetails">
+   <h3>{t('供水與雨水渠','Supply and drains')}</h3>
+   <p>{t('按 1 返回首頁，2 選供水，3 選雨水渠。點測點加入或移除漏水或堵塞，並在下方調整程度。','Press 1 for home, 2 for Supply or 3 for Drains. Tap a site to add or remove a fault. Adjust its size below.')}</p>
+   <p>{t('在雨水渠平面圖點空地可加入雨心，亦可在降雨選單選擇位置。','In Drains, tap open ground to place a rain centre or choose a location in the rain menu.')}</p>
+   <h3>{t('檢查與複查','Inspection and verification')}</h3>
+   <p>{t('按空白鍵開始、暫停或繼續。點摘要查看讀數，拖動時間軸比較積水。確認方案後才進行修復及複查。','Space starts, pauses or resumes an inspection. Select the summary for readings. Scrub the timeline to compare flooding. Work and verification require confirmation.')}</p>
+   <p>{t('這是虛構街區示意圖，僅供模擬。按 3D 可嘗試切換到三維畫面。','This schematic shows a fictional district. Select 3D to try the city view.')}</p>
+  </div>
+ </Sheet>
  return <Sheet {...{t,close}} title={t('操作提示','Controls')}>
   <div className="jobDetails">
    <h3>{t('1　城市','1　City')}</h3>
