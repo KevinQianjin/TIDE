@@ -16,6 +16,8 @@
 // COPY THIS FILE VERBATIM. Do not rewrite or "simplify" the shader: the look comes
 // from the exact constants below. MIT — https://github.com/bilalgursen/liquid-glass
 
+import {deferredEngine, programComplete} from './engine-startup'
+
 export type Rgb = [number, number, number]
 export type Rgba = [number, number, number, number]
 
@@ -2140,7 +2142,16 @@ void main() {
 }
 `
 
-function createEngine(): GlassEngine | null {
+type EngineProgram = {
+  glCanvas: HTMLCanvasElement
+  gl: WebGL2RenderingContext
+  vs: WebGLShader
+  fs: WebGLShader
+  program: WebGLProgram
+  compile: (type: number, src: string) => WebGLShader | null
+}
+
+function compileEngineProgram(): EngineProgram | null {
   const glCanvas = document.createElement('canvas')
   const gl = glCanvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false })
   if (!gl) return null
@@ -2151,8 +2162,6 @@ function createEngine(): GlassEngine | null {
     gl.compileShader(s)
     return s
   }
-  /** A program of the glass, and what is kept of it: where its uniforms are and what they hold. */
-  type Drawing = { program: WebGLProgram; at: Map<string, WebGLUniformLocation | null>; held: Map<string, [number, number, number, number]>; frostPassAt: WebGLUniformLocation | null; frostPassHeld: number }
   const vs = compile(gl.VERTEX_SHADER, VERTEX)
   const fs = compile(gl.FRAGMENT_SHADER, FRAGMENT)
   const program = gl.createProgram()
@@ -2160,6 +2169,12 @@ function createEngine(): GlassEngine | null {
   gl.attachShader(program, vs)
   gl.attachShader(program, fs)
   gl.linkProgram(program)
+  return {glCanvas, gl, vs, fs, program, compile}
+}
+
+function createEngine({glCanvas, gl, vs, fs, program, compile}: EngineProgram): GlassEngine | null {
+  /** A program of the glass, and what is kept of it: where its uniforms are and what they hold. */
+  type Drawing = { program: WebGLProgram; at: Map<string, WebGLUniformLocation | null>; held: Map<string, [number, number, number, number]>; frostPassAt: WebGLUniformLocation | null; frostPassHeld: number }
   // A shader's own status is asked for only when linking fails: every such question waits for
   // the GPU, and a program that linked has answered it.
   if (!gl.getProgramParameter(program, gl.LINK_STATUS)) {
@@ -2585,34 +2600,7 @@ function createEngine(): GlassEngine | null {
   let dead = false
 
   // Colour resolving: paint any CSS colour into a 1×1 canvas and read it back.
-  const probeCanvas = document.createElement('canvas')
-  probeCanvas.width = probeCanvas.height = 1
-  const probe = probeCanvas.getContext('2d', { willReadFrequently: true })
-  // A colour that means the same on every page and in every theme is resolved once: a scroll
-  // or a hover asks for the same few again and again, and asking touches the DOM.
-  const ABSOLUTE = /^(?:#[0-9a-f]{3,8}|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^()]*\)|black|white|transparent)$/i
-  const resolved = new Map<string, Rgba>()
-  const resolveColor = (css: string): Rgba => {
-    if (!probe) return [1, 1, 1, 1]
-    const fixed = ABSOLUTE.test(css) && !/currentcolor/i.test(css)
-    const known = fixed ? resolved.get(css) : undefined
-    if (known) return [known[0], known[1], known[2], known[3]]
-    const span = document.createElement('span')
-    span.style.color = css
-    // Measured on <body>, never inside a host whose children are observed.
-    document.body.appendChild(span)
-    const computed = getComputedStyle(span).color
-    span.remove()
-    probe.clearRect(0, 0, 1, 1)
-    probe.fillStyle = computed
-    probe.fillRect(0, 0, 1, 1)
-    const [r, g, b, a] = probe.getImageData(0, 0, 1, 1).data
-    if (fixed) {
-      if (resolved.size > 400) resolved.clear()
-      resolved.set(css, [r / 255, g / 255, b / 255, a / 255])
-    }
-    return [r / 255, g / 255, b / 255, a / 255]
-  }
+  const resolveColor = colorResolver()
 
   // Cursor light: shared, fades in on the first mouse move, out when the pointer leaves.
   const pointer = { x: 0, y: 0, active: false, moved: false, mix: 0 }
@@ -4096,9 +4084,57 @@ function createEngine(): GlassEngine | null {
 
 let engine: GlassEngine | null | undefined
 
+// The same CSS-to-RGBA calculation is available before and after GPU startup.
+function colorResolver(): (css: string) => Rgba {
+  const canvas = document.createElement('canvas')
+  canvas.width = canvas.height = 1
+  const probe = canvas.getContext('2d', {willReadFrequently: true})
+  const absolute = /^(?:#[0-9a-f]{3,8}|(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color)\([^()]*\)|black|white|transparent)$/i
+  const resolved = new Map<string, Rgba>()
+  return css => {
+    if (!probe) return [1, 1, 1, 1]
+    const fixed = absolute.test(css) && !/currentcolor/i.test(css)
+    const known = fixed ? resolved.get(css) : undefined
+    if (known) return [...known]
+    const span = document.createElement('span')
+    span.style.color = css
+    document.body.appendChild(span)
+    const computed = getComputedStyle(span).color
+    span.remove()
+    probe.clearRect(0, 0, 1, 1)
+    probe.fillStyle = computed
+    probe.fillRect(0, 0, 1, 1)
+    const [r, g, b, a] = probe.getImageData(0, 0, 1, 1).data
+    const result: Rgba = [r / 255, g / 255, b / 255, a / 255]
+    if (fixed) {
+      if (resolved.size > 400) resolved.clear()
+      resolved.set(css, [...result])
+    }
+    return result
+  }
+}
+
 /** The shared engine (created on first use, client only). `null` = no WebGL2: use the CSS look. */
 export function getGlassEngine(): GlassEngine | null {
   if (typeof window === 'undefined') return null
-  if (engine === undefined) engine = createEngine()
+  if (engine === undefined) {
+    const pending = compileEngineProgram()
+    if (!pending) return (engine = null)
+    const parallel = pending.gl.getExtension('KHR_parallel_shader_compile')
+    if (!parallel) return (engine = createEngine(pending))
+    const starting = programComplete(pending.gl, pending.program, parallel).then(complete => {
+      const ready = complete ? createEngine(pending) : null
+      if (!ready) {
+        pending.gl.deleteProgram(pending.program)
+        pending.gl.deleteShader(pending.vs)
+        pending.gl.deleteShader(pending.fs)
+      }
+      return ready
+    })
+    const deferred = deferredEngine(starting, colorResolver(), () => {
+      if (engine === deferred) engine = null
+    })
+    engine = deferred
+  }
   return engine
 }

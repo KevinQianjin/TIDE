@@ -60,6 +60,10 @@ npm test
 npm run build
 ```
 
+For an isolated preview and responsive shader-startup checks, see
+[renderer startup / 畫面初始化](RENDERER-STARTUP.md). The packaged browser assets
+can remain intact while testing a source change.
+
 For a Python development environment, activate a virtual environment with Python 3.11+ and run these commands from the `virtual-city` directory.
 
 ```sh
