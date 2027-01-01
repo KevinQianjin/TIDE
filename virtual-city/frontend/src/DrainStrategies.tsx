@@ -2,6 +2,7 @@ import {useState} from 'react'
 import {ChevronDown,ArrowRight,ChevronLeft,LocateFixed,Wrench} from 'lucide-react'
 import type {Txt} from './model'
 import {light} from '../../reports/economy-holdout.json'
+import {wilson95} from './studyRanges'
 import './drainStrategies.css'
 
 // Only the three launchable policies, all scored on the same synthetic cases.
@@ -20,6 +21,7 @@ const percent=(ratio:number)=>number(100*ratio)+'%'
 export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;startRepairs:boolean;verifiedCount?:number;back?:()=>void}){
  const [count,filter]=useState<Group|'all'>(()=>groups.find(key=>key===`${verifiedCount}-${verifiedCount}`)??'all')
  const [repairs,showRepairs]=useState(startRepairs)
+ const [ranges,showRanges]=useState(true)
  const [locationMetric,measure]=useState<typeof metrics[number]>('visits')
  const [repairMetric,measureRepair]=useState<typeof repairMetrics[number]>('complete')
  const names={pulsed:t('完整查證','Full verification'),limited:t('限額檢查','Limited budget'),previous:t('原版','Original')}
@@ -27,9 +29,11 @@ export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;start
    complete:t('完全疏通率','All clear'),peak:t('平均峰值','Peak depth')}
  const metric=repairs?repairMetric:locationMetric
  const locations=(id:typeof policies[number])=>count==='all'?light[id]:light[id].count[count]
- const cases=number(repairs?service.pulsed[count].n:locations('pulsed').n)
+ const n=repairs?service.pulsed[count].n:locations('pulsed').n
  const untreated=service.pulsed[count].untreated
- const depthMax=Math.ceil(Math.max(untreated,...policies.map(id=>service[id][count].peak)))
+ // Keep a common scale when ranges are hidden or shown.
+ const depthMax=Math.ceil(Math.max(untreated,...policies.map(id=>service[id][count].peak95[1])))
+ const scale=metric==='visits'?maxVisits:metric==='peak'?depthMax:1
  const axis=metric==='visits'?[0,maxVisits/3,2*maxVisits/3,maxVisits]:
    metric==='peak'?[0,depthMax/2,depthMax].map(n=>n+' cm'):['0%','25%','50%','75%','100%']
  return <section className="drainStudy" data-strategy-study>
@@ -45,7 +49,11 @@ export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;start
     </button>
    </div>
    <div className="studyFilter">
-    <span data-cases aria-live="polite"><b>{cases}</b> {repairs?t('例疏通模擬','service cases'):t('例配對模擬盲測','paired simulations')}</span>
+    <span data-cases aria-live="polite"><b>{number(n)}</b> {repairs?t('例疏通模擬','service cases'):t('例配對模擬盲測','paired simulations')}</span>
+    <label className="studyToggle">
+     <input type="checkbox" data-ranges checked={ranges} onChange={e=>showRanges(e.target.checked)}/>
+     {t('95% 區間','95% ranges')}
+    </label>
     <label>{t('堵塞井數','Clogged inlets')}
      <span className="studySelect">
       <select value={count} data-cohort onChange={e=>filter(e.target.value as Group|'all')}>
@@ -69,16 +77,22 @@ export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;start
     {policies.map(id=>{
       const result=locations(id),job=service[id][count]
       const value=repairs?(repairMetric==='complete'?job.complete/job.n:job[repairMetric]):result[locationMetric]/result.n
-      const fraction=metric==='visits'?value/maxVisits:metric==='peak'?value/depthMax:value
+      const [low,high]=repairs?
+        (repairMetric==='complete'?wilson95(job.complete,job.n):repairMetric==='peak'?job.peak95:job.visits95):
+        (locationMetric==='exact'?result.wilson95:locationMetric==='visits'?result.mean95:wilson95(result.abstain,result.n))
       const score=metric==='visits'?value.toFixed(2):metric==='peak'?value.toFixed(2)+' cm':percent(value)
+      const bounds=metric==='visits'?number(low)+'–'+number(high):
+        metric==='peak'?low.toFixed(2)+'–'+high.toFixed(2)+' cm':percent(low)+'–'+percent(high)
       return <div key={id} className="studyRow" data-policy={id}>
        <div className="studyName"><strong>{names[id]}</strong>
         {id==='pulsed'&&<small>{t('預設','Default')}</small>}
         <b data-score>{score}</b>
        </div>
        <div className="studyTrack" aria-hidden="true">
-        <div style={{width:100*fraction+'%'}}/>
+        <div style={{width:100*value/scale+'%'}}/>
+        {ranges&&high>low&&<i className="studyWhisker" style={{left:100*low/scale+'%',width:100*(high-low)/scale+'%'}}/>}
        </div>
+       <div className="studyFoot">
        {repairs?<div className="studyCounts">
         <span>{number(job.complete)} {t('完全疏通','clear')}</span>
         <span>{number(job.n-job.complete)} {t('仍有堵塞','still clogged')}</span>
@@ -88,10 +102,18 @@ export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;start
         <span>{number(result.wrong)} {t('判錯','wrong')}</span>
         <span>{number(result.abstain)} {t('未確定','unresolved')}</span>
        </div>}
+       {ranges&&<span data-range>{high===low?t('未見變異','No observed spread'):bounds}</span>}
+       </div>
       </div>
     })}
    </div>
    <div className="studyNote">
+    {ranges&&n<10&&<p className="studySmall" data-small-sample>
+      {metric==='complete'?
+        t('只有 '+n+' 例。每一例相當於 '+number(100/n)+' 個百分點。',
+          'Only '+n+' cases. One case changes the clearance rate by '+number(100/n)+' percentage points.'):
+        t('只有 '+n+' 例，平均值可能受單一案例影響。','Only '+n+' cases. A single case can shift the average.')}
+    </p>}
     {repairs?<RepairNote t={t} count={count} metric={repairMetric}/>:
       <LocationNote t={t} full={locations('pulsed')} limited={locations('limited')}/>}
     <button data-study-jump onClick={()=>filter(count==='4-12'?'all':'4-12')}>
@@ -100,6 +122,13 @@ export function DrainStrategies({t,startRepairs,verifiedCount,back}:{t:Txt;start
    </div>
    <details className="studySource" key={repairs?'repairs':'locations'}>
     <summary>{t('資料來源及計分方式','Source and scoring')}</summary>
+    <p>{t('橫線是各策略在模擬案例中的 95% 區間。策略使用相同案例，不能單憑區間重疊判斷差異是否顯著。',
+      'Each line shows a 95% range for one strategy. The cases are paired, so overlap alone cannot tell you if the strategies differ significantly.')}</p>
+    <p>{t('比率使用 Wilson 區間。','Rates use Wilson intervals. ')}
+      {repairs?t('平均值取 10,000 次分層重抽樣結果的中間 95%。樣本很少或數值相同時，可能低估變異。',
+        'For averages we show the middle 95% of 10,000 resampled means, preserving the mix of clog groups. Small or identical samples can understate variation.'):
+        t('平均檢查次數使用已發佈的常態近似區間。','Average visits use the published normal approximation.')}
+    </p>
     {repairs?<><p>{t('這是另一組輕微堵塞模擬。三種策略使用相同的堵塞和降雨設定。即使只等待，也會計入平均值並複查。',
       'These separate simulations paired the same mild clogs and rain across all three policies. Waiting counts in the averages and still triggers a recheck.')}</p>
      <p>{t('完全疏通指所有井口均無堵塞。複查會判斷是否仍有堵塞。峰值為各案例按所選方案模擬的全區最高積水深度，再取平均。',

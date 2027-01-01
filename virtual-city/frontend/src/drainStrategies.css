@@ -16,6 +16,8 @@
 .studyFilter{justify-content:space-between;flex-wrap:wrap;gap:7px 12px;color:var(--glass-soft);font-weight:550;font-size:13px}
 .studyFilter b{color:white;font-weight:750}
 .studyFilter label{gap:9px}
+.studyFilter .studyToggle{cursor:pointer;gap:6px;min-height:38px}
+.studyToggle input{width:16px;height:16px;cursor:pointer;accent-color:var(--glass-key)}
 .studySelect{position:relative}
 .studySelect select{
  appearance:none;border-radius:12px;border:1px solid var(--glass-line);padding:0 26px 0 12px;
@@ -35,11 +37,21 @@
 .studyName{gap:9px;font-size:15px}
 .studyName small{font-size:11px;font-weight:660;color:var(--series);border-radius:7px;background:#52e7cf1c;padding:3px 6px}
 .studyName b{margin-left:auto;font-size:21px;line-height:1.2;letter-spacing:-.02em;color:var(--series)}
-.studyTrack{height:9px;border-radius:9px;background:#ecf8ff1c;margin:7px 0}
+.studyTrack{position:relative;height:9px;border-radius:9px;background:#ecf8ff1c;margin:9px 0}
 .studyTrack>div{height:100%;border-radius:inherit;background:var(--series)}
+.studyWhisker,.studyWhisker::before,.studyWhisker::after{
+ position:absolute;background:white;box-shadow:0 0 0 1px #001e34d9;border-radius:2px
+}
+.studyWhisker{top:3.5px;height:2px}
+.studyWhisker::before,.studyWhisker::after{content:"";top:-6px;height:14px;width:2px}
+.studyWhisker::before{left:-1px}
+.studyWhisker::after{right:-1px}
+.studyFoot{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:4px 8px}
+.studyFoot [data-range]{font-weight:660;font-size:12px;color:var(--series)}
 .studyCounts{flex-wrap:wrap;gap:3px 14px;font-size:12px;font-weight:550;color:var(--glass-soft)}
 .studyNote{margin:5px 0 6px;border-radius:16px;background:#d8f6ff0f;border:1px solid #e3f8ff1f;padding:12px 15px 4px}
 .drainStudy .studyNote p{font-size:14px;margin:0;line-height:1.45;color:#f5fbff}
+.drainStudy .studyNote p.studySmall{color:#ffd08c;margin-bottom:5px}
 .studyNote button,.studyLink,.studySource summary{color:var(--glass-key);font-size:13px;font-weight:690}
 .studyNote button,.studyLink{display:flex;align-items:center;gap:6px;min-height:40px}
 .studyLink[data-study-back]{margin:-8px 0 6px}
@@ -49,8 +61,8 @@
 @media(max-width:480px){
  .studyModes{margin-bottom:10px}
  .studyModes button{font-size:12px;gap:4px}
- .studyFilter>span{width:100%}
- .studyFilter label{justify-content:space-between;width:100%}
+ .studyFilter{gap:2px 6px;font-size:12px}
+ .studyFilter label:not(.studyToggle){justify-content:space-between;width:100%}
  .studyMetrics{margin-top:10px}
  .studyMetrics button{font-size:12px;overflow-wrap:anywhere}
  .studyRow{padding:7px 0 10px}

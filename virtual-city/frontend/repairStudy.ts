@@ -24,6 +24,37 @@ function index(rows:Row[]){
  return cases
 }
 
+// Reproduce the service experiment's fixed mix of 1, 2, 3 and 4–12 clogs.
+// Sorting by case ID and restarting the same stream per policy keeps each
+// draw paired even if one of the input files is reordered.
+function meanRanges(rows:Row[]){
+ const samples=[1,2,3,4].map(k=>rows.filter(r=>Math.min(4,Number(r.count))===k)
+   .sort((a,b)=>Number(a.id)-Number(b.id))
+   .map(r=>({visits:Number(r.visits),peak:Number(r.afterCm)})))
+ const draws=10000
+ const visits=new Float64Array(draws),peaks=new Float64Array(draws)
+ let state=1
+ for(let i=0;i<draws;i++){
+   let v=0,p=0
+   for(const group of samples){
+     for(let j=0;j<group.length;j++){
+       state=state*48271%2147483647
+       const sample=group[Math.floor(state/2147483647*group.length)]
+       v+=sample.visits
+       p+=sample.peak
+     }
+   }
+   visits[i]=v/rows.length
+   peaks[i]=p/rows.length
+ }
+ const middle=(values:Float64Array)=>{
+   values.sort()
+   const trim=draws/40
+   return [values[trim],values[draws-1-trim]]
+ }
+ return {visits95:middle(visits),peak95:middle(peaks)}
+}
+
 function summarize(rows:Row[]){
  const total=(field:string)=>rows.reduce((sum,row)=>sum+Number(row[field]),0)
  const n=rows.length
@@ -32,7 +63,7 @@ function summarize(rows:Row[]){
  const agreement=rows.filter(r=>(r.remaining!=='0')===(r.flag==='1')).length
  const waits=rows.filter(r=>r.option==='wait').length
  return {n,complete,agreement,waits,visits:total('visits')/n,
-   untreated:total('untreatedCm')/n,peak:total('afterCm')/n}
+   untreated:total('untreatedCm')/n,peak:total('afterCm')/n,...meanRanges(rows)}
 }
 
 function byCount(data:Map<string,Row>){

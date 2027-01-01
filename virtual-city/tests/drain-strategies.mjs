@@ -36,8 +36,10 @@ async function open(){
  await el('[data-strategy-study]').waitFor()
 }
 async function inspect(count,metric){
+ const ranges=[]
  const expected=policies.map(id=>{
    const row=count==='all'?light[id]:light[id].count[count]
+   ranges.push(metric==='visits'?row.mean95:metric==='exact'?row.wilson95:rateBounds(row.abstain,row.n))
    const score=metric==='visits'?(row.visits/row.n).toFixed(2):num(100*row[metric]/row.n)+'%'
    return {id,score,counts:[row.exact,row.wrong,row.abstain].map(num)}
  })
@@ -46,14 +48,21 @@ async function inspect(count,metric){
    return row[metric]/row.n/(metric==='visits'?light.previous.max:1)
  })
  const full=light.pulsed
- await chart(count,metric,expected,fractions,count==='all'?full.n:full.count[count].n)
+ await chart(count,metric,expected,fractions,count==='all'?full.n:full.count[count].n,ranges)
+}
+function rateBounds(k,n){
+ const z=1.959963984540054
+ const middle=k+z*z/2,delta=z*Math.sqrt(k*(n-k)/n+z*z/4)
+ return [middle-delta,middle+delta].map(v=>Number((v/(n+z*z)).toFixed(7)))
 }
 async function inspectRepairs(count,metric){
  const [lo,hi]=count==='all'?[1,12]:count.split('-').map(Number)
  const rows=jobs.filter(j=>j.count>=lo&&j.count<=hi)
  const n=rows.length/policies.length
  const before=rows.reduce((s,r)=>s+r.before,0)/rows.length
- const fractions=[]
+ const fractions=[],ranges=[]
+ const scale=parseFloat(await el('.studyAxis span').last().textContent())
+ if(metric==='peak')assert.ok(scale>=before)
  const expected=policies.map(id=>{
    const group=rows.filter(j=>j.id===id)
    assert.equal(group.length,n)
@@ -66,14 +75,15 @@ async function inspectRepairs(count,metric){
      assert.deepEqual([n,complete,agreed,visits],[summary.n,summary.complete,summary.postCheckAgreement,summary.meanVisits])
      assert.ok(Math.abs(summary.peakAfter-peak)<1e-7&&Math.abs(summary.peakBefore-before)<1e-7)
    }
-   fractions.push(metric==='complete'?complete/n:metric==='peak'?peak/Math.ceil(before):visits/light.previous.max)
+   fractions.push(metric==='complete'?complete/n:metric==='peak'?peak/scale:visits/light.previous.max)
+   if(metric==='complete')ranges.push(rateBounds(complete,n))
    const score=metric==='complete'?num(100*complete/n)+'%':metric==='peak'?peak.toFixed(2)+' cm':visits.toFixed(2)
    return {id,score,counts:[complete,n-complete,agreed].map(num)}
  })
  if(metric==='peak')assert.ok((await el('.studyNote').innerText()).includes(before.toFixed(2)+' cm'))
- await chart(count,metric,expected,fractions,n)
+ await chart(count,metric,expected,fractions,n,ranges)
 }
-async function chart(count,metric,expected,fractions,n){
+async function chart(count,metric,expected,fractions,n,ranges){
  const actual=await el('[data-policy]').evaluateAll(nodes=>nodes.map(node=>({
    id:node.dataset.policy,score:node.querySelector('[data-score]').textContent,
    counts:[...node.querySelectorAll('.studyCounts span')].map(s=>s.textContent.split(' ')[0])
@@ -89,6 +99,36 @@ async function chart(count,metric,expected,fractions,n){
    assert.ok(track>0&&Math.abs(track*ratio-bar)<0.1,[count,metric,policies[i],track,bar,ratio].join(' '))
  })
  assert.equal(await el('[data-cases] b').textContent(),num(n))
+ const enabled=await el('[data-ranges]').isChecked()
+ if(!enabled){
+   assert.equal(await el('.studyWhisker,[data-range]').count(),0)
+   return
+ }
+ const scale=metric==='visits'?light.previous.max:metric==='peak'?parseFloat(await el('.studyAxis span').last().textContent()):1
+ const intervals=await el('[data-policy]').evaluateAll(nodes=>nodes.map(node=>{
+   const track=node.querySelector('.studyTrack').getBoundingClientRect()
+   const whisker=node.querySelector('.studyWhisker')?.getBoundingClientRect()
+   return {label:node.querySelector('[data-range]').textContent,
+     ends:whisker?[(whisker.left-track.left)/track.width,(whisker.right-track.left)/track.width]:null}
+ }))
+ intervals.forEach(({label,ends},i)=>{
+   const bounds=ranges[i]
+   if(!ends){
+     assert.equal(metric,'visits')
+     if(bounds)assert.equal(bounds[0],bounds[1])
+     assert.match(label,/No observed spread|未見變異/)
+     return
+   }
+   assert.ok(ends[0]>=-0.0002&&ends[1]<=1.0002)
+   assert.ok(ends[0]<=fractions[i]+0.0002&&ends[1]>=fractions[i]-0.0002)
+   const values=label.split('–').map(parseFloat)
+   assert.equal(values.length,2)
+   for(const j of [0,1]){
+     if(bounds)assert.ok(Math.abs(ends[j]-bounds[j]/scale)<0.0002)
+     const value=values[j]/(scale===1?100:scale)
+     assert.ok(Math.abs(ends[j]-value)<0.0015)
+   }
+ })
 }
 async function fits(){
  assert.deepEqual(await el('.sheetBody').evaluate(body=>{
@@ -130,6 +170,21 @@ try{
      if(count==='all'&&metric==='complete')await snap('repairs-all')
    }
  }
+ await el('[data-cohort]').selectOption('11-11')
+ await click('[data-metric=complete]')
+ await inspectRepairs('11-11','complete')
+ assert.match(await el('[data-small-sample]').textContent(),/5 cases.*20 percentage points/)
+ assert.equal(await el('[data-policy=pulsed] [data-range]').textContent(),'56.552%–100%')
+ await snap('repairs-small')
+ await el('[data-ranges]').uncheck()
+ await inspectRepairs('11-11','complete')
+ await click('[data-study=locations]')
+ await inspect('11-11','abstain')
+ await el('[data-ranges]').focus()
+ await page.keyboard.press('Space')
+ assert.ok(await el('[data-ranges]').isChecked())
+ await inspect('11-11','abstain')
+ console.log('PASS interval bounds, small-sample warning and keyboard toggle')
  await fits()
  console.log('PASS clearance, rechecks, visits and peak depths across',cases.length,'groups match the service trials')
  await page.keyboard.press('Escape')
@@ -170,6 +225,10 @@ try{
  await page.setViewportSize({width:320,height:568})
  await el('[data-study=repairs]').tap()
  await inspectRepairs('10-10','complete')
+ await el('[data-ranges]').tap()
+ await inspectRepairs('10-10','complete')
+ await el('[data-ranges]').tap()
+ await fits()
  await el('.studySource summary').tap()
  await fits()
  await page.setViewportSize({width:640,height:360})

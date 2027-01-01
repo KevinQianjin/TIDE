@@ -148,6 +148,21 @@ service can still have a correct recheck. **Peak depth** shows the mean of
 the simulated district peaks under each plan, in centimetres. The note
 compares those peaks with the same storms without intervention.
 
+**95% ranges** shows how much uncertainty surrounds each estimate. Try
+**Repair outcomes → 11 clogged inlets → All clear**. Full verification
+cleared all five cases, yet its interval extends down to 56.6%. Changing one
+outcome would move the rate by 20 percentage points. Each range describes
+one strategy in simulation. Overlap alone cannot establish whether the
+strategies differ because they share the same cases.
+
+Rates use Wilson intervals. Location visits use the published normal
+approximation. For repair visits and peak depth, the build draws 10,000
+bootstrap samples with replacement, keeping the original number of cases
+with 1, 2, 3 and 4–12 clogs within the filter. Each strategy uses the same
+draws. The middle 95% of the resulting means gives the displayed range.
+Small or uniform samples can understate variation. **No observed spread**
+means the sampled endpoints coincide.
+
 The build includes only group summaries. The chart does not rerun the
 current job or change the server policy. Opening the menu pauses automatic
 inspection. Choose **Resume** to continue.
@@ -162,6 +177,18 @@ inspection. Choose **Resume** to continue.
 疏通模擬按案例編號、堵塞和降雨設定配對。「**完全疏通率**」計算沒有殘留堵塞的案例比例。
 若只等待而仍有堵塞，複查能指出仍有堵塞，也算判斷正確。「**平均峰值**」取各案例
 按所選方案模擬的全區最高積水深度，再求平均。下方說明提供相同暴雨下不處理的對照值。
+
+「**95% 區間**」顯示各策略在模擬中的估計有多大不確定性。在「**疏通結果**」把
+堵塞井數設為 11，再選「**完全疏通率**」。完整查證在 5 例中全部成功，區間下限
+仍只有 56.6%。改變一例的結果就會令疏通率相差 20 個百分點。各策略使用相同案例，
+不能單憑區間是否重疊判斷策略之間的差異是否顯著。
+
+比率使用 Wilson 區間。堵塞定位的平均檢查次數使用已發佈的常態近似區間。
+疏通模擬的平均檢查次數及平均峰值則在建置時有放回地重抽樣 10,000 次，
+保留篩選後各組（1、2、3 及 4–12 處堵塞）的案例數。各策略使用相同的抽樣，
+取各次平均值中間的 95% 作為區間。樣本很少或數值相同時，可能低估變異。
+「**未見變異**」表示抽樣所得的區間上下限相同。
+
 建置時只將分組統計加入網頁。
 查看圖表不會重跑本次檢查或改動伺服器策略。開啟選單會暫停自動檢查，
 按「**繼續檢查**」即可恢復。
@@ -172,6 +199,7 @@ From `virtual-city`:
 
 ```powershell
 node --experimental-strip-types --test tests/glass-startup.test.mjs
+node --experimental-strip-types --test tests/study-ranges.test.mjs
 $env:BBX_TEST_WEB='.work/renderer-preview-async'
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py glass-startup-browser.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py glass-startup-fallback.mjs
