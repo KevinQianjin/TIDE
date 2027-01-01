@@ -1,26 +1,43 @@
 import {useState} from 'react'
-import {ChevronLeft,Minus,Plus} from 'lucide-react'
+import {ChevronDown,ChevronLeft,Minus,Plus,RotateCcw} from 'lucide-react'
 import type {Txt} from './model'
 import result from '../../experiments/dispatch-delay.json'
+import rain from '../../experiments/dispatch-rain.json'
 import './dispatchDelay.css'
 
-const {delays,noRepair,cases,firstFinishSeconds,lastFinishSeconds,rainEndSeconds}=result
-const last=delays.at(-1)!.extraSeconds
-const step=delays[1].extraSeconds
-const reduction=(row:typeof delays[number])=>noRepair.meanPeakCm-row.meanPeakCm
-const top=Math.ceil(Math.max(...delays.map(reduction))*5)/5
+const {cases,firstFinishSeconds,lastFinishSeconds}=result
+const original={...result,intensityPercent:100}
+const settings=[original,...rain.variants]
+const durations=[...new Set(settings.map(v=>v.rainEndSeconds))].sort((a,b)=>a-b)
+const intensities=[...new Set(settings.map(v=>v.intensityPercent))].sort((a,b)=>b-a)
+const last=result.delays.at(-1)!.extraSeconds
+const step=result.delays[1].extraSeconds
+type Metric='meanPeakCm'|'meanSpillM3'
+// Each metric keeps one vertical scale across all rain settings, including flat curves.
+function ceiling(metric:Metric,unit:number){
+ const drops=settings.flatMap(v=>v.delays.map(d=>v.noRepair[metric]-d[metric]))
+ return Math.ceil(Math.max(unit,...drops)/unit)*unit
+}
+const scales={meanPeakCm:ceiling('meanPeakCm',.2),meanSpillM3:ceiling('meanSpillM3',2)}
 const x=(s:number)=>100*s/last
-const y=(v:number)=>100*(1-v/top)
-const line=delays.map(r=>x(r.extraSeconds)+','+y(reduction(r))).join(' ')
 const clock=(s:number)=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 
 export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
  const [extra,choose]=useState(60)
+ const [metric,setMetric]=useState<Metric>('meanPeakCm')
+ const [rainEndSeconds,setEnd]=useState(original.rainEndSeconds)
+ const [intensity,setIntensity]=useState(original.intensityPercent)
+ const selected=settings.find(v=>v.rainEndSeconds===rainEndSeconds&&v.intensityPercent===intensity)!
+ const {delays,noRepair}=selected
+ const top=scales[metric]
+ const y=(v:number)=>100*(1-v/top)
+ const line=delays.map(r=>x(r.extraSeconds)+','+y(noRepair[metric]-r[metric])).join(' ')
  const row=delays[extra/step]
- const drop=reduction(row)
+ const higher='higherPeaks' in row?row.higherPeaks??0:0
+ const drop=noRepair[metric]-row[metric]
  const seconds=t(extra+' 秒',extra+' s')
  const finish=clock(firstFinishSeconds+extra)+'–'+clock(lastFinishSeconds+extra)
- const headline=drop.toFixed(3)+' cm'
+ const headline=metric==='meanPeakCm'?drop.toFixed(3)+' cm':drop.toFixed(2)+' m³'
  const metrics=[
    [t('平均峰值','Mean peak'),noRepair.meanPeakCm.toFixed(3)+' cm',row.meanPeakCm.toFixed(3)+' cm'],
    [t('平均溢流量','Mean spill'),noRepair.meanSpillM3.toFixed(2)+' m³',row.meanSpillM3.toFixed(2)+' m³'],
@@ -34,15 +51,44 @@ export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
      <span>{t('模擬實驗 · '+cases+' 場暴雨','Experiment · '+cases+' simulated storms')}</span>
    </div>
    <h3>{t('如果延遲派工會怎樣？','What if crews leave later?')}</h3>
-   <p>{t('重播限額檢查選擇等待的全部案例。完成餘下檢查後，調整派工前的額外等候時間。',
-     'Replay every case where the limited policy waited. Finish the inspections, then vary the delay before dispatch.')}</p>
+   <p>{t('從限額檢查決定等待的時刻起，改變餘下的降雨。各場的疏通計劃維持不變。',
+     'Change the rain after the limited policy decides to wait. Each storm keeps its original repair plan.')}</p>
+   <div className="delayRain">
+     <label>{t('餘下降雨時間','Rain left (min:sec)')}
+       <span className="studySelect">
+         <select data-rain-duration value={rainEndSeconds} onChange={e=>setEnd(Number(e.target.value))}>
+           {durations.map(s=><option key={s} value={s}>{clock(s)}</option>)}
+         </select><ChevronDown size={15} aria-hidden="true"/>
+       </span>
+     </label>
+     <label>{t('原雨強百分比','Rain intensity')}
+       <span className="studySelect">
+         <select data-rain-intensity value={intensity} onChange={e=>setIntensity(Number(e.target.value))}>
+           {intensities.map(p=><option key={p} value={p}>{p}%</option>)}
+         </select><ChevronDown size={15} aria-hidden="true"/>
+       </span>
+     </label>
+     <button data-rain-reset disabled={selected===original}
+       onClick={()=>{setEnd(original.rainEndSeconds);setIntensity(original.intensityPercent)}}>
+       <RotateCcw size={15} aria-hidden="true"/>{t('原降雨','Original rain')}
+     </button>
+   </div>
    <div className="delayReadout">
-     <span>{t('比不疏通少的平均峰值','Mean peak reduction vs no repair')}</span>
-     <strong data-reduction>{headline}</strong>
+     <div className="studyMetrics" role="group" aria-label={t('比較指標','Chart metric')}>
+       <button data-peak-curve aria-pressed={metric==='meanPeakCm'} onClick={()=>setMetric('meanPeakCm')}>
+         {t('積水峰值','Peak depth')}
+       </button>
+       <button data-spill-curve aria-pressed={metric==='meanSpillM3'} onClick={()=>setMetric('meanSpillM3')}>
+         {t('溢流量','Spill volume')}
+       </button>
+     </div>
+     <span>{t('比不疏通平均減少','Mean reduction vs no repair')}
+       <strong data-reduction>{headline}</strong>
+     </span>
    </div>
    <div className="delayGraph">
      <div className="delayScale" aria-hidden="true">
-       {[top,top/2,0].map(v=><span key={v}>{v}</span>)}
+       {[top,top/2,0].map(v=><span key={v}>{Number(v.toFixed(2))}</span>)}
      </div>
      <div className="delayArea">
        <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
@@ -83,13 +129,21 @@ export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
        <th scope="row">{label}</th><td>{left}</td><td>{right}</td>
      </tr>)}</tbody>
    </table>
-   <p className="delayNote" role="status" data-effect>{row.lowerPeaks===0?
+   <p className="delayNote" role="status" data-effect>{higher>0?
+     t(cases+' 場中有 '+row.lowerPeaks+' 場的峰值較不疏通低，'+higher+' 場較高，'+(cases-higher-row.lowerPeaks)+' 場相同。',
+       row.lowerPeaks+' of '+cases+' storms had a lower peak than with no repair. '+higher+' had a higher peak and '+(cases-higher-row.lowerPeaks)+' were unchanged.'):
+     row.lowerPeaks>0?
+     t(cases+' 場中有 '+row.lowerPeaks+' 場的峰值較不疏通低。所有堵塞都已疏通。',
+       row.lowerPeaks+' of '+cases+' storms had a lower peak than with no repair. All clogs cleared.'):
+     firstFinishSeconds+extra>=rainEndSeconds?
      t('所有堵塞都已疏通，但這批模擬在雨停時或之後才完成，沒有一場的積水峰值下降。',
        'All clogs cleared, but crews finished at or after the rain ended. None of these storms had a lower peak.'):
-     t(cases+' 場中有 '+row.lowerPeaks+' 場的峰值較不疏通低。所有堵塞都已疏通。',
-       row.lowerPeaks+' of '+cases+' storms had a lower peak than with no repair. All clogs cleared.')}</p>
+     t('沒有一場的積水峰值下降，但平均溢流量減少了 '+(noRepair.meanSpillM3-row.meanSpillM3).toFixed(2)+' m³。',
+       'None of these storms had a lower peak. Mean spill fell by '+(noRepair.meanSpillM3-row.meanSpillM3).toFixed(2)+' m³.')}</p>
    <details className="studySource">
      <summary>{t('時間和比較基準','How the timing works')}</summary>
+     <p>{t('原降雨會再持續 '+clock(original.rainEndSeconds)+'（分:秒）。雨強按各場原本的雨強計算。兩組從相同水位開始，使用相同的餘下降雨，並沿用原定檢查和疏通地點。',
+       'The original rain continues for '+clock(original.rainEndSeconds)+' (min:sec). Intensity is a percentage of each storm’s original rate. Both runs start with the same water and receive the same rain. Inspections and repair targets stay fixed.')}</p>
      <p>{t('時間由限額檢查停止時計起（分:秒）。完整查證再用 '+result.extraVisits+' 次檢查，才按原定地點派員高壓沖洗。即使額外等候為零，仍包括檢查、行程和準備時間。',
        'Times start when the limited policy stops (min:sec). Full verification adds '+result.extraVisits+' inspections across the cases before dispatch to the recorded targets. Zero extra delay still includes inspection, travel and setup.')}</p>
      <p>{t('每 '+step+' 秒一個模擬點。比較相同降雨下 '+result.horizonSeconds/60+' 分鐘內的最高積水深度及溢流總量，再取平均。殘留堵塞為所有案例的總數。實驗獨立於已發佈的分數。',

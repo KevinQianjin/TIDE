@@ -188,7 +188,9 @@ From **Storms**, choose **Explore repair timing** or use `&study=delay`.
 This [separate experiment](../experiments/DISPATCH-DELAY.md) holds the
 sample fixed at all 15 waits regardless of the clog filter. Drag the
 chart or press the arrow keys to change the extra dispatch delay. Compare
-75 and 80 seconds, then choose **Storms** to return to the same selection.
+75 and 80 seconds. Keep the delay at 80, extend **Rain left** to 5:30
+and try 50% intensity. Switch from **Peak depth** to **Spill volume**.
+**Original rain** resets the weather. **Storms** returns to the same selection.
 
 The storm view includes only the clog count and each strategy's action,
 visits, remaining clogs and peak depth from the public reports. Case IDs,
@@ -236,7 +238,9 @@ pauses automatic inspection. Choose **Resume** to continue.
 在「**逐場比較**」按「**試算延遲派工的影響**」，或使用 `?study=delay`。
 這項[獨立實驗](../experiments/DISPATCH-DELAY.md)固定使用全部 15 場等待案例，
 不受堵塞井數篩選影響。拖曳圖表或使用方向鍵，比較額外等候 75 秒和 80 秒
-的結果。按「**逐場比較**」即可返回先前選取的暴雨。
+的結果。維持等候 80 秒，把餘下降雨時間延長至 5:30，雨強調至 50%，並從
+「**積水峰值**」切換至「**溢流量**」。按「**原降雨**」可還原降雨設定。
+按「**逐場比較**」即可返回先前選取的暴雨。
 
 逐場資料只包含公開報告的堵塞井數、各策略採取的行動、檢查次數、殘留堵塞井數
 及積水峰值。案例編號、降雨設定及井口位置只用於建置。

@@ -72,8 +72,64 @@ def test_reject_mismatched_storm_scan_history_or_plan():
         list(study.pairs(csv_rows(full, early, early)))
 
 
-@pytest.mark.parametrize("extra", [0, 75, 80])
-def test_checkpoint_replay_matches_uninterrupted_flow_and_street_depths(extra):
+def test_rain_variants_leave_the_observed_intervals_and_input_unchanged():
+    early, _ = pairs[0]
+    at = START + study.SECONDS * int(early["visits"])
+    boundary = study.plant_for(early).boundary
+    original = boundary.copy()
+    for seconds, percent in [study.ORIGINAL, *study.VARIANTS]:
+        variant = study.future_rain(boundary, at, seconds, percent)
+        np.testing.assert_array_equal(boundary, original)
+        np.testing.assert_array_equal(variant[:at + 1], original[:at + 1])
+        assert np.all(variant[at + 1:at + seconds + 1] == original[at] * percent / 100)
+        assert not variant[at + seconds + 1:].any()
+        if (seconds, percent) == study.ORIGINAL:
+            np.testing.assert_array_equal(variant, original)
+    for invalid in [(-1, 100), (270, 0), (270, 125), (330.0, 75), (210, 50.0)]:
+        with pytest.raises(ValueError, match="rain setting"):
+            study.future_rain(boundary, at, *invalid)
+    with pytest.raises(ValueError, match="original constant"):
+        study.future_rain(boundary, at + 1, *study.ORIGINAL)
+
+
+def test_rain_sweep_covers_all_pairs_with_a_separate_control_for_each():
+    reference = json.loads(study.SNAPSHOT.read_bytes())
+    data = json.loads(study.RAIN_SNAPSHOT.read_bytes())
+    assert data["sourceSha256"] == reference["sourceSha256"] == hashlib.sha256(raw).hexdigest()
+    runs = [dict(reference, intensityPercent=100), *data["variants"]]
+    settings = [(r["rainEndSeconds"], r["intensityPercent"]) for r in runs]
+    assert sorted(settings) == [(s, p) for s in (210, 270, 330) for p in (50, 75, 100)]
+    for run in runs:
+        control = run["noRepair"]
+        assert control["clogsLeft"] == reference["noRepair"]["clogsLeft"]
+        assert [d["extraSeconds"] for d in run["delays"]] == list(study.DELAYS)
+        for row in run["delays"]:
+            assert row["clogsLeft"] == 0 and row["lowerPeaks"] >= 0
+            assert 0 <= row.get("higherPeaks", 0) <= len(pairs) - row["lowerPeaks"]
+            for key in ("meanPeakCm", "meanSpillM3"):
+                assert 0 <= row[key] <= control[key]
+            if row["lowerPeaks"] == 0 and row["extraSeconds"] + reference["firstFinishSeconds"] < run["rainEndSeconds"]:
+                assert control["meanSpillM3"] - row["meanSpillM3"] >= .005
+
+
+def test_longer_rain_can_hide_a_higher_peak_in_a_lower_mean(monkeypatch):
+    monkeypatch.setattr(study, "DELAYS", (0, 30))
+    run = study.experiment(raw, (330, 100))
+    variants = json.loads(study.RAIN_SNAPSHOT.read_bytes())["variants"]
+    expected = next(v for v in variants if (v["rainEndSeconds"], v["intensityPercent"]) == (330, 100))
+    assert run["noRepair"] == expected["noRepair"]
+    assert run["delays"] == [d for d in expected["delays"] if d["extraSeconds"] in study.DELAYS]
+    now, later = run["delays"]
+    assert now["meanPeakCm"] < later["meanPeakCm"] < run["noRepair"]["meanPeakCm"]
+    assert now["lowerPeaks"] == 12 and now["higherPeaks"] == 1
+    assert later["lowerPeaks"] == 13 and later.get("higherPeaks", 0) == 0
+
+
+@pytest.mark.parametrize("extra,seconds,percent", [
+    (0, 270, 100), (75, 270, 100), (80, 270, 100),
+    (0, 210, 50), (80, 330, 75), (120, 330, 100),
+])
+def test_checkpoint_replay_matches_uninterrupted_flow_and_street_depths(extra, seconds, percent):
     early, full = max(pairs, key=lambda pair: float(pair[0]["afterCm"]))
     plant = study.plant_for(early)
     at = START + study.SECONDS * int(early["visits"])
@@ -81,12 +137,16 @@ def test_checkpoint_replay_matches_uninterrupted_flow_and_street_depths(extra):
     method = study.Method("jet", first, tuple(others))
     plan = study.TimedJet("jet", first, tuple(others),
                           (int(full["visits"]) - int(early["visits"])) * study.SECONDS + extra)
-    result = study.rollout(plant, at, plan)
+    rain = study.future_rain(plant.boundary, at, seconds, percent)
+    result = study.rollout(plant, at, plan, rain=rain)
 
     # Route continuously from time zero, using the full policy's absolute
     # decision time. No stored pipe volumes or water grid from the replay.
     finish = START + int(full["visits"]) * study.SECONDS + method.delay + extra
-    pipes = route(plant.cases, plant.boundary[:at + HORIZON + 1],
+    intervals = np.arange(at + HORIZON + 1)
+    continuous = np.where(intervals <= at, plant.boundary[:len(intervals)],
+                          np.where(intervals <= at + seconds, plant.boundary.max() * percent / 100, 0))
+    pipes = route(plant.cases, continuous,
                   catchment=plant.pipes.catchment, clear=first, additional=tuple(others),
                   delay=finish, restore=method.restore)
     water = streets(pipes)

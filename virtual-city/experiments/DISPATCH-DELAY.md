@@ -71,13 +71,63 @@ assumptions. It gives no operational deadline for a real district.
 每場相對不疏通的峰值下降超過 0.0000001 cm 才計入，以排除數值誤差。
 結果取決於模擬降雨、網格及派工假設，不能用作實際地區的派工時限。
 
+## Change the remaining rain / 改變餘下的降雨
+
+Keep the delay at **80 s** and change **Rain left** from **4:30** to
+**5:30**. At full intensity, 13 storms now have lower peaks. Reduce
+**Rain intensity** to **50%** and switch the chart to **Spill volume**.
+No peak falls, yet the mean spill falls by 0.64 m³. **Original rain**
+restores the published rainfall while keeping your metric and delay.
+
+將額外等候維持在 **80 秒**，把「**餘下降雨時間**」從 **4:30** 調至 **5:30**。
+維持原來雨強時，有 13 場的峰值下降。把雨強降至 **50%**，切換至「**溢流量**」。
+此時沒有一場的峰值下降，平均溢流量卻減少了 0.64 m³。按「**原降雨**」可還原
+原來的降雨，並保留所選指標和等候時間。
+
+The [additional runs](dispatch-rain.json) change only the rain **after**
+the decision to wait. Each storm keeps its first 210 seconds of rain,
+its spatial pattern, its initial water, and the recorded repair plan.
+The remaining rain lasts 210, 270 or 330 seconds at 50%, 75% or 100%
+of that storm's rate. Every setting has its own no-repair control.
+The original 270 s at 100% uses the unchanged reference aggregate.
+The simulator never asks the policy to make a new decision under the
+altered rain. These runs measure the sensitivity of a fixed plan.
+
+[額外模擬](dispatch-rain.json)只改變決定等待**之後**的降雨。每場保留首 210 秒
+的降雨、雨區分布、起始水量及原定疏通計劃。其後降雨持續 210、270 或 330 秒，
+雨強為該場原雨強的 50%、75% 或 100%。每個設定都有相同降雨下的不疏通對照組。
+270 秒及 100% 的組合沿用原始統計。模擬只測試固定計劃在不同降雨下的結果，
+不會要求策略根據新降雨重新決策。
+
+| Rain left / 餘下時間 | Intensity / 雨強 | Lower peaks at 80 s / 等候 80 秒後峰值下降場數 | Mean peak reduction / 平均峰值減幅 (cm) | Mean spill reduction / 平均溢流減幅 (m³) |
+| --- | ---: | ---: | ---: | ---: |
+| 3:30 | 100% | 0 | 0.000 | 0.00 |
+| 4:30 | 100% | 0 | 0.000 | 0.00 |
+| 5:30 | 100% | 13 | 0.460 | 4.90 |
+| 5:30 | 75% | 12 | 0.261 | 3.36 |
+| 5:30 | 50% | 0 | 0.000 | 0.64 |
+
+**Check the counts as well as the mean.** With 5:30 of full rain left
+and no extra delay, the mean peak fell by 1.027 cm. Twelve storms had
+a lower peak, one had a higher peak and two were unchanged. With 30 s
+of extra delay, 13 peaks fell and the mean benefit was smaller. We
+count increases using the same tolerance as decreases. The aggregate
+omits `higherPeaks` when the count is zero.
+
+**比較平均值時也要看場數。** 餘下 5:30 按原雨強降雨且沒有額外等候時，平均峰值
+降低了 1.027 cm。當中 12 場峰值下降，1 場升高，2 場不變。額外等候 30 秒時，
+13 場峰值下降，但平均減幅較小。升幅和降幅採用相同的數值容差。峰值升高場數
+為零時，統計會省略 `higherPeaks` 欄位。
+
 ## Reproduce / 重現
 
-From `virtual-city`, run the following in PowerShell. Both commands are read-only.
-在 `virtual-city` 以 PowerShell 執行以下指令。兩者均不會改寫已發佈的檔案。
+From `virtual-city`, use PowerShell. The first command checks the original
+rain alone. The second checks the original and all alternatives.
+在 `virtual-city` 以 PowerShell 執行。第一項只核對原降雨，第二項核對全部降雨設定。
 
 ```powershell
 .\runtime\python\python.exe -I -B -X utf8 experiments\dispatch_delay.py
+.\runtime\python\python.exe -I -B -X utf8 experiments\dispatch_delay.py --rain
 .\runtime\python\python.exe -I -B -X utf8 -m pytest -q -p no:cacheprovider tests/test_dispatch_delay.py
 ```
 
