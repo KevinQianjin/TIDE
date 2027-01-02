@@ -1,0 +1,838 @@
+{
+  "inputs": {
+    "serviceSha256": "7b3e03495d8a4b854f293e47efc81f4152c4269f20ad00fefe0867519dd8d571",
+    "model": {
+      "sourceSha256": {
+        "hydro.py": "37c0a90421fb0f1db8632bad58fcbbdb97f01a824ebe40bf5709bf6dc14b1995",
+        "terrain.py": "e9abf89ff2e3e009d5d27792ae8059aa78ff363b003da900dc1c1cb3ba7bd3b0",
+        "network.json": "97b597709fb240b57eb8a8c43082c0aaf7e4bb51ffdda178c162e8893d0b9f66"
+      },
+      "tableSha256": {
+        "A": "08249f43a1832f06f017992013b78e3c8994701ed23bc0f935d8b8c6546e5e58",
+        "FULL": "88fbbba8cb20beb07b36a74d4b1a20af8c89deb92c1220998f6dd48a68b62288",
+        "MAXIMUM": "50145cd37c4734abad44a0def3d09cc0db17d77231f9e1e6e6fdbc426844e895",
+        "VOL": "174d11a023aea7b7d4e6bf950cd2f34c22949ee57703abbe0e62c93c1348728f",
+        "RATE": "868d0bdbc43a6c0e884f3f3b7db8f98243f079a185317ac6c10ce0034188e8df",
+        "ROUTE": "87c06c8944da603a98b0c5f5feead1dfdffa062e5535b7c683f0493385c4c56b"
+      }
+    },
+    "geometrySha256": {
+      "routes": "a439ef8991341782ceb23dceb13e47f9f16d161a12ae6a0eaab576d2fb0f2813",
+      "maximum": "5f1e1abbb6b3ef1bda772eae0a85e87320f06baeb4fe5a7539de26f6e53376e7",
+      "offset": "56e781b3ed9dbb613398466a71f0e6a59e85790b0d9e4bd75150d642e8c7141a",
+      "volume": "b01f51a5469e576bfe98e2d65c0dea7167b3f67ec60bf2acc1aaebe6d2883780",
+      "rate": "2a3393f5a060816bfcf62cc769b6cf4293135e5793a024258785b2cead01ec99",
+      "full": "ba25a6da18582acd83d9483a0fc1d21dc88152ba6825ad7f21b0f743c2a80f8e"
+    },
+    "destinations": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      9,
+      12,
+      12,
+      10
+    ],
+    "diametersM": [
+      0.32,
+      0.32,
+      0.32,
+      0.32,
+      0.41,
+      0.41,
+      0.41,
+      0.41,
+      0.6,
+      0.65,
+      0.87,
+      0.6
+    ],
+    "maxRainMmH": 180,
+    "stressLossPct": 60
+  },
+  "recorded": {
+    "success": {
+      "trials": 240,
+      "plans": 240,
+      "together": {
+        "changedPlans": 0,
+        "meanSpillM3": 30.455519,
+        "meanPeakCm": 5.0379,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "capacity": {
+        "changedPlans": 148,
+        "meanSpillM3": 30.208774,
+        "meanPeakCm": 5.0195,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "basin": {
+        "changedPlans": 148,
+        "meanSpillM3": 30.306953,
+        "meanPeakCm": 5.025766,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "path": {
+        "changedPlans": 148,
+        "meanSpillM3": 30.336724,
+        "meanPeakCm": 5.026255,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      }
+    },
+    "failedOutlet": {
+      "trials": 108,
+      "plans": 88,
+      "together": {
+        "changedPlans": 0,
+        "meanSpillM3": 22.568122,
+        "meanPeakCm": 5.155669,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "capacity": {
+        "changedPlans": 77,
+        "meanSpillM3": 22.116973,
+        "meanPeakCm": 5.12496,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "basin": {
+        "changedPlans": 77,
+        "meanSpillM3": 22.509296,
+        "meanPeakCm": 5.150119,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "path": {
+        "changedPlans": 77,
+        "meanSpillM3": 22.522194,
+        "meanPeakCm": 5.150119,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      }
+    },
+    "failedUpstream": {
+      "trials": 612,
+      "plans": 235,
+      "together": {
+        "changedPlans": 0,
+        "meanSpillM3": 31.038072,
+        "meanPeakCm": 5.536727,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "capacity": {
+        "changedPlans": 147,
+        "meanSpillM3": 30.61473,
+        "meanPeakCm": 5.509465,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "basin": {
+        "changedPlans": 147,
+        "meanSpillM3": 30.879293,
+        "meanPeakCm": 5.525761,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "path": {
+        "changedPlans": 147,
+        "meanSpillM3": 30.927197,
+        "meanPeakCm": 5.526144,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      }
+    }
+  },
+  "stress": {
+    "success": {
+      "trials": 240,
+      "plans": 240,
+      "together": {
+        "changedPlans": 0,
+        "meanSpillM3": 182.35167,
+        "meanPeakCm": 14.671002,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "capacity": {
+        "changedPlans": 148,
+        "meanSpillM3": 178.470556,
+        "meanPeakCm": 14.388203,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "basin": {
+        "changedPlans": 148,
+        "meanSpillM3": 179.317653,
+        "meanPeakCm": 14.419816,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "path": {
+        "changedPlans": 148,
+        "meanSpillM3": 179.549249,
+        "meanPeakCm": 14.441321,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      }
+    },
+    "failedOutlet": {
+      "trials": 108,
+      "plans": 88,
+      "together": {
+        "changedPlans": 0,
+        "meanSpillM3": 220.358555,
+        "meanPeakCm": 21.057624,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "capacity": {
+        "changedPlans": 77,
+        "meanSpillM3": 216.984215,
+        "meanPeakCm": 21.131372,
+        "higherTotals": 5,
+        "higherPeaks": 35,
+        "higherInlets": 61,
+        "worstLocalM3": 9.686046,
+        "plansWithRise": 45
+      },
+      "basin": {
+        "changedPlans": 77,
+        "meanSpillM3": 218.290542,
+        "meanPeakCm": 20.968736,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "path": {
+        "changedPlans": 77,
+        "meanSpillM3": 218.534561,
+        "meanPeakCm": 20.986975,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      }
+    },
+    "failedUpstream": {
+      "trials": 612,
+      "plans": 235,
+      "together": {
+        "changedPlans": 0,
+        "meanSpillM3": 190.466734,
+        "meanPeakCm": 16.69946,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      },
+      "capacity": {
+        "changedPlans": 147,
+        "meanSpillM3": 185.031075,
+        "meanPeakCm": 16.482117,
+        "higherTotals": 0,
+        "higherPeaks": 3,
+        "higherInlets": 31,
+        "worstLocalM3": 4.312485,
+        "plansWithRise": 27
+      },
+      "basin": {
+        "changedPlans": 147,
+        "meanSpillM3": 186.808321,
+        "meanPeakCm": 16.51973,
+        "higherTotals": 0,
+        "higherPeaks": 3,
+        "higherInlets": 16,
+        "worstLocalM3": 4.312485,
+        "plansWithRise": 16
+      },
+      "path": {
+        "changedPlans": 147,
+        "meanSpillM3": 187.154385,
+        "meanPeakCm": 16.542169,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "worstLocalM3": 0.0,
+        "plansWithRise": 0
+      }
+    }
+  },
+  "pairs": {
+    "recorded": {
+      "inSeries": {
+        "trials": 388,
+        "plans": 110,
+        "together": {
+          "meanSpillM3": 26.845681,
+          "meanPeakCm": 5.731964,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 0,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "capacity": {
+          "meanSpillM3": 26.100861,
+          "meanPeakCm": 5.688076,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 333,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "basin": {
+          "meanSpillM3": 26.749294,
+          "meanPeakCm": 5.726714,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 321,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "path": {
+          "meanSpillM3": 26.78037,
+          "meanPeakCm": 5.726714,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 319,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        }
+      },
+      "sameOutletBranches": {
+        "trials": 244,
+        "plans": 84,
+        "together": {
+          "meanSpillM3": 30.072355,
+          "meanPeakCm": 6.202332,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 0,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "capacity": {
+          "meanSpillM3": 29.351244,
+          "meanPeakCm": 6.159201,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 209,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "basin": {
+          "meanSpillM3": 29.921119,
+          "meanPeakCm": 6.191957,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 209,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "path": {
+          "meanSpillM3": 29.989529,
+          "meanPeakCm": 6.191957,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 208,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        }
+      },
+      "differentOutlets": {
+        "trials": 748,
+        "plans": 130,
+        "together": {
+          "meanSpillM3": 28.63722,
+          "meanPeakCm": 6.013993,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 0,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "capacity": {
+          "meanSpillM3": 27.899907,
+          "meanPeakCm": 5.970683,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 675,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "basin": {
+          "meanSpillM3": 28.531668,
+          "meanPeakCm": 6.008971,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 646,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "path": {
+          "meanSpillM3": 28.581947,
+          "meanPeakCm": 6.009128,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 638,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        }
+      }
+    },
+    "stress": {
+      "inSeries": {
+        "trials": 388,
+        "plans": 110,
+        "together": {
+          "meanSpillM3": 199.364014,
+          "meanPeakCm": 17.949332,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 0,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "capacity": {
+          "meanSpillM3": 193.553477,
+          "meanPeakCm": 17.833253,
+          "higherTotals": 9,
+          "higherPeaks": 54,
+          "higherInlets": 161,
+          "worstLocalM3": 9.784633,
+          "plansWithRise": 43,
+          "earlySuccessTrials": 333,
+          "higherTotalOnlyAsPair": 4,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 51
+        },
+        "basin": {
+          "meanSpillM3": 196.24396,
+          "meanPeakCm": 17.800481,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 10,
+          "worstLocalM3": 4.312485,
+          "plansWithRise": 10,
+          "earlySuccessTrials": 321,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "path": {
+          "meanSpillM3": 196.630503,
+          "meanPeakCm": 17.823256,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 319,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        }
+      },
+      "sameOutletBranches": {
+        "trials": 244,
+        "plans": 84,
+        "together": {
+          "meanSpillM3": 191.828627,
+          "meanPeakCm": 17.481561,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 0,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "capacity": {
+          "meanSpillM3": 184.623216,
+          "meanPeakCm": 17.293465,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 37,
+          "worstLocalM3": 4.312485,
+          "plansWithRise": 21,
+          "earlySuccessTrials": 209,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "basin": {
+          "meanSpillM3": 187.674502,
+          "meanPeakCm": 17.331369,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 12,
+          "worstLocalM3": 4.312485,
+          "plansWithRise": 9,
+          "earlySuccessTrials": 209,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "path": {
+          "meanSpillM3": 188.157594,
+          "meanPeakCm": 17.351505,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 208,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        }
+      },
+      "differentOutlets": {
+        "trials": 748,
+        "plans": 130,
+        "together": {
+          "meanSpillM3": 200.041147,
+          "meanPeakCm": 18.275248,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 0,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "capacity": {
+          "meanSpillM3": 193.880714,
+          "meanPeakCm": 18.203831,
+          "higherTotals": 10,
+          "higherPeaks": 95,
+          "higherInlets": 268,
+          "worstLocalM3": 9.686046,
+          "plansWithRise": 45,
+          "earlySuccessTrials": 675,
+          "higherTotalOnlyAsPair": 8,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 93
+        },
+        "basin": {
+          "meanSpillM3": 196.551107,
+          "meanPeakCm": 18.140878,
+          "higherTotals": 0,
+          "higherPeaks": 3,
+          "higherInlets": 41,
+          "worstLocalM3": 4.312485,
+          "plansWithRise": 14,
+          "earlySuccessTrials": 646,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 1
+        },
+        "path": {
+          "meanSpillM3": 196.895106,
+          "meanPeakCm": 18.164326,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 638,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        }
+      }
+    },
+    "uniqueStress": {
+      "inSeries": {
+        "trials": 347,
+        "plans": 98,
+        "together": {
+          "meanSpillM3": 199.168703,
+          "meanPeakCm": 17.880744,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 0,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "capacity": {
+          "meanSpillM3": 193.413269,
+          "meanPeakCm": 17.765929,
+          "higherTotals": 9,
+          "higherPeaks": 47,
+          "higherInlets": 143,
+          "worstLocalM3": 9.784633,
+          "plansWithRise": 40,
+          "earlySuccessTrials": 302,
+          "higherTotalOnlyAsPair": 4,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 45
+        },
+        "basin": {
+          "meanSpillM3": 195.925242,
+          "meanPeakCm": 17.737173,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 10,
+          "worstLocalM3": 4.312485,
+          "plansWithRise": 10,
+          "earlySuccessTrials": 291,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "path": {
+          "meanSpillM3": 196.357457,
+          "meanPeakCm": 17.76264,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 289,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        }
+      },
+      "sameOutletBranches": {
+        "trials": 214,
+        "plans": 70,
+        "together": {
+          "meanSpillM3": 192.043835,
+          "meanPeakCm": 17.49427,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 0,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "capacity": {
+          "meanSpillM3": 184.786756,
+          "meanPeakCm": 17.314092,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 33,
+          "worstLocalM3": 4.312485,
+          "plansWithRise": 20,
+          "earlySuccessTrials": 191,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "basin": {
+          "meanSpillM3": 187.623031,
+          "meanPeakCm": 17.354051,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 12,
+          "worstLocalM3": 4.312485,
+          "plansWithRise": 9,
+          "earlySuccessTrials": 191,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "path": {
+          "meanSpillM3": 188.173847,
+          "meanPeakCm": 17.377009,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 190,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        }
+      },
+      "differentOutlets": {
+        "trials": 672,
+        "plans": 113,
+        "together": {
+          "meanSpillM3": 200.596326,
+          "meanPeakCm": 18.283719,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 0,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        },
+        "capacity": {
+          "meanSpillM3": 194.536934,
+          "meanPeakCm": 18.215993,
+          "higherTotals": 10,
+          "higherPeaks": 83,
+          "higherInlets": 239,
+          "worstLocalM3": 9.686046,
+          "plansWithRise": 42,
+          "earlySuccessTrials": 611,
+          "higherTotalOnlyAsPair": 8,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 81
+        },
+        "basin": {
+          "meanSpillM3": 197.005237,
+          "meanPeakCm": 18.158854,
+          "higherTotals": 0,
+          "higherPeaks": 3,
+          "higherInlets": 41,
+          "worstLocalM3": 4.312485,
+          "plansWithRise": 14,
+          "earlySuccessTrials": 585,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 1
+        },
+        "path": {
+          "meanSpillM3": 197.388141,
+          "meanPeakCm": 18.184953,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "higherInlets": 0,
+          "worstLocalM3": 0.0,
+          "plansWithRise": 0,
+          "earlySuccessTrials": 577,
+          "higherTotalOnlyAsPair": 0,
+          "higherPeakOnlyAsPair": 0,
+          "higherByOneMm": 0
+        }
+      }
+    }
+  }
+}

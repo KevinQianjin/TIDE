@@ -94,13 +94,15 @@ def geometry(links, width):
         raise ValueError("Changed eligible outlet crews")
     length = np.linalg.norm(h.XZ[dest] - h.XZ[:h.N], axis=1)
     slope = (h.Z[dest] - h.Z[:h.N]) / length
-    if not np.all(slope > 0):
-        raise ValueError("Non-descending link")
-
-    # Rebuild the same circular-section tables as hydro.py for each layout.
-    # Leave the running city, its rating curves and its routing matrix alone.
     d = h.D.copy()
     d[TERMINAL] = width / 1000
+    return hydraulic_tables(dest, length, slope, d)
+
+
+def hydraulic_tables(dest, length, slope, d):
+    """Build circular-section tables for a dry replay. Every export routes outside."""
+    if not np.all(slope > 0):
+        raise ValueError("Non-descending link")
     area = d**2 * (h.THETA - np.sin(h.THETA)) / 8
     wet = h.THETA * d / 2
     radius = np.divide(area, wet, out=np.zeros_like(area), where=wet > 0)
@@ -201,7 +203,7 @@ def vary_recovery(s):
     return replace(s, release=release, after=after)
 
 
-def replay(g, s):
+def route_arrays(g, s):
     """Run all schedules side by side from a dry city. No flow changes at t itself."""
     storage = np.zeros((len(s.rain), *s.release.shape))
     flow = np.zeros_like(storage)
@@ -217,6 +219,12 @@ def replay(g, s):
         level = last - flow[k] + incoming[k] + transfer
         np.maximum(level - g.maximum, 0., out=spill[k])
         np.minimum(level, g.maximum, out=storage[k])
+    return storage, flow, spill
+
+
+def replay(g, s):
+    """Score the single D11 outlet with the installed water ledgers."""
+    storage, flow, spill = route_arrays(g, s)
     pipes = h.Pipes(0, s.rain, storage, flow, spill,
                     np.broadcast_to(s.before * g.full, s.release.shape),
                     np.broadcast_to(s.after * g.full, s.release.shape),
