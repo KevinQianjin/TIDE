@@ -2,6 +2,7 @@ import {useEffect,useState} from 'react'
 import {ChevronLeft,RotateCcw} from 'lucide-react'
 import type {Txt} from './model'
 import {inlets} from './storm'
+import {StormSample} from './StormSample'
 import studyUrl from '../../experiments/crew-layouts.json?url'
 import otherJets from '../../experiments/crew-other-jets.json'
 import './crewLayouts.css'
@@ -10,6 +11,11 @@ type CrewPlan='outlet'|'ready'
 type Props={t:Txt;plan:CrewPlan;compare:(k:CrewPlan)=>void;back:()=>void}
 type Study=typeof import('../../experiments/crew-layouts.json')
 const outfall=inlets.at(-1)!
+function signed(n:number){
+ const amount=Math.abs(n)
+ const precision=amount>0&&amount<.001?(amount<.0001?5:4):3
+ return (n>0?'+':n<0?'−':'')+amount.toFixed(precision)
+}
 const position=({x,z}:{x:number;z:number})=>({left:(x+140)/2.8+'%',top:(z+96)/2.24+'%'})
 
 // Keep the experiment's aggregate out of the city startup bundle.
@@ -68,6 +74,9 @@ function LayoutStudy({t,plan:crewPlan,compare,back,study}:Props&{study:Study}){
  const {earlyByInlet,outletCapacityM3s:limit,outletBoundM3s:bound}=layout.capacity
  const early=earlyByInlet.flatMap((count,i)=>count?[inlets[i].code]:[])
  const labels={outlet:t('下游優先','Outlet first'),capacity:t('按容量','Capacity'),ready:t('就緒即開','As ready')}
+ const comparable=layouts.filter(r=>r.outletMm===outletMm).map(r=>r.partial.find(a=>a.recoveredPct===recovery)??r)
+ const anyPeak=comparable.filter(r=>r[plan].higherPeaks>0).length
+ const meanPeak=comparable.filter(r=>r[plan].meanPeakCm>r.together.meanPeakCm).length
  function choose(links:number[],width:number){
    setLayout(layouts.find(l=>l.outletMm===width&&links.every((j,i)=>j===l.to[i]))!)
  }
@@ -81,8 +90,12 @@ function LayoutStudy({t,plan:crewPlan,compare,back,study}:Props&{study:Study}){
      </button>
    </div>
    <h3>{t('改變管網會怎樣？','What if the pipes change?')}</h3>
-   <p>{t('點選亮色井口改變流向。沿用 '+cases+' 場模擬的原降雨，不加派工延遲。',
-     'Select a bright inlet to redirect flow. All '+cases+' simulated storms use the original rain and no extra delay.')}</p>
+   <p className="layoutScenario" data-layout-scenario>
+     <b>{t('固定情境 · 原降雨、額外等候 0 秒、原定疏通目標。','Fixed scenario · Original rain, 0 s extra delay, recorded targets.')}</b>{' '}
+     {t('點選亮色井口改變流向。D11 是唯一出水口。不模擬回水，改接後不重新診斷堵塞。',
+       'Select a bright inlet to redirect flow. D11 is the only outlet. No backwater is modelled. Diagnosis stays fixed when the pipes change.')}
+   </p>
+   <StormSample t={t}/>
    <div className="spillMode">
      <span>{t('D11 出水管徑','D11 outlet')}</span>
      <div role="group" className="studyMetrics" aria-label={t('出水管直徑','Outlet diameter')}>
@@ -144,8 +157,7 @@ function LayoutStudy({t,plan:crewPlan,compare,back,study}:Props&{study:Study}){
      <p>{t('相對同步疏通的平均溢流量變化（m³）','Change in mean spill vs Together (m³)')}</p>
      <div role="group" aria-labelledby="repairLabel">
        {changes.map(({pct,diff})=>{
-         const amount=Math.abs(diff)
-         const value=(diff>0?'+':diff<0?'−':'')+amount.toFixed(amount>0&&amount<.001?4:3)
+         const value=signed(diff)
          return <button key={pct} data-recovery={pct} data-more={diff>0} aria-pressed={recovery===pct}
            aria-label={pct+'% · '+value+' m³'} onClick={()=>restore(pct)}>
            <b>{pct}%</b>
@@ -182,6 +194,11 @@ function LayoutStudy({t,plan:crewPlan,compare,back,study}:Props&{study:Study}){
            <td>{together.meanPeakCm.toFixed(3)} cm</td><td>{test.meanPeakCm.toFixed(3)} cm</td></tr>
        </tbody>
      </table>
+     <p className="layoutDelta" data-layout-delta>
+       <b>{labels[plan]} {t('相對同步疏通','vs Together')}</b>
+       <span>{t('平均溢流量 ','Mean spill ')}{signed(test.meanSpillM3-together.meanSpillM3)} m³</span>
+       <span>{t('平均峰值 ','Mean peak ')}{signed(10*(test.meanPeakCm-together.meanPeakCm))} mm</span>
+     </p>
      <p className="delayNote" data-layout-finding data-rise={test.higherPeaks+test.higherInlets+test.higherTotals>0}>
        {t('與同步疏通相比，'+test.higherPeaks+' 場積水峰值較高、'+test.higherTotals+' 場總溢流量較多、'+test.higherInlets+' 場個別井口溢流量較多。',
          'Compared with reopening together, '+test.higherPeaks+' of '+cases+' storms had a higher peak, '+test.higherTotals+' had more total spill and '+test.higherInlets+' had more spill at an inlet.')}
@@ -209,6 +226,10 @@ function LayoutStudy({t,plan:crewPlan,compare,back,study}:Props&{study:Study}){
    </div>
    <details className="studySource">
      <summary>{t('比較方法和限制','How to read this comparison')}</summary>
+     <p data-layout-frequency>{t('在相同管徑和恢復比例下，'+comparable.length+' 種佈局中有 '+anyPeak+' 種至少一場峰值較高，有 '+meanPeak+' 種平均峰值較高。每種佈局重用相同暴雨。',
+       'At this diameter and repair level, '+anyPeak+' of '+comparable.length+' layouts had at least one higher storm peak. '+meanPeak+' had a higher mean peak. Every layout reuses the same storms.')}</p>
+     <p>{t('設計流量只用來判斷能否提早開放，假設 D11 是唯一出水口。實際管網、回水或未完全疏通時沒有成效保證。',
+       'This eligibility rule assumes one outlet at D11. It gives no guarantee for real networks, backwater or incomplete repairs.')}</p>
      <p>{t('0% 保留 D11 原有堵塞程度，100% 完全疏通。每欄均與相同成效下的同步疏通比較。各隊按原計劃行事，其他井口的疏通成效不變。',
        'At 0% D11 keeps its original blockage. At 100% it is fully cleared. Each bar compares with Together at the same repair level. Crew schedules and all other repairs stay fixed.')}</p>
      <p>{t('按容量方案假設各支管滿流，再加上每小時 '+study.maxRainMmH+' 毫米雨量產生的本地徑流，估算流入量上限。只有下游每段管道能承受此上限，且下游疏通隊均已就緒，才可提早開放。這是設計容量的比較，沒有量度實時流量。',

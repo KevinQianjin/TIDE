@@ -30,6 +30,34 @@ PLANS = (*crew.PLANS, "capacity")
 MAX_RAIN = 180  # Upper endpoint of the public Pulse input range, mm/h.
 
 
+def model_identity():
+    """Pin the installed source and the evaluated rating tables used in this run."""
+    directory = Path(h.__file__).parent
+    sources = {name: sha256((directory / name).read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+               for name in ("hydro.py", "terrain.py", "network.json")}
+    tables = {name: sha256(np.asarray(getattr(h, name), dtype="<f8").tobytes()).hexdigest()
+              for name in ("A", "FULL", "MAXIMUM", "VOL", "RATE", "ROUTE")}
+    return dict(sourceSha256=sources, tableSha256=tables)
+
+
+def check_inputs():
+    """Check the two published aggregates without replaying the storms."""
+    source = sha256(timing.SOURCE.read_bytes()).hexdigest()
+    identity = model_identity()
+    for path in (SNAPSHOT, OTHER_JETS):
+        data = json.loads(path.read_bytes())
+        if source != data["sourceSha256"] or data.get("model") != identity:
+            raise ValueError(f"Stale service or hydraulic inputs in {path.name}")
+        if data["maxRainMmH"] != MAX_RAIN:
+            raise ValueError(f"Stale design bound in {path.name}")
+    h.Pulse(MAX_RAIN)
+    try:
+        h.Pulse(MAX_RAIN + 1)
+    except ValueError:
+        return
+    raise ValueError("Public rain range exceeds the design bound")
+
+
 def choices(i):
     """Allow one street block downhill, keeping the recorded link first."""
     if i == TERMINAL:
@@ -281,7 +309,8 @@ def experiment():
         if any(recorded[plan][key] != value for key, value in rows[0][plan].items()
                if key in recorded[plan]):
             raise ValueError("Changed original crew comparison")
-    return dict(synthetic=True, sourceSha256=ref["sourceSha256"], cases=len(storms), maxRainMmH=MAX_RAIN,
+    return dict(synthetic=True, sourceSha256=ref["sourceSha256"], model=model_identity(),
+                cases=len(storms), maxRainMmH=MAX_RAIN,
                 thresholdM3=EVENT_M3, options=list(map(list, OPTIONS)), layouts=rows)
 
 
@@ -299,14 +328,21 @@ def other_jets():
         results = list(pool.map(layout_sweep, specs, repeat(storms), [recorded, None]))
     targeted = sum(s.release[0, TERMINAL] < len(s.rain) for s in storms)
     return dict(cases=len(storms), layouts=results, targeted=int(targeted),
-                sourceSha256=sha256(raw).hexdigest())
+                sourceSha256=sha256(raw).hexdigest(), model=model_identity(), maxRainMmH=MAX_RAIN)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Print the aggregate instead of checking the snapshot")
     parser.add_argument("--other-jets", action="store_true", help="Check remaining jet plans at both diameters")
+    parser.add_argument("--check-inputs", action="store_true", help="Verify source and model identity only")
     args = parser.parse_args()
+    if args.check_inputs:
+        if args.json or args.other_jets:
+            parser.error("--check-inputs checks both snapshots without running a replay")
+        check_inputs()
+        print("PASS both samples, hydraulic and terrain sources, network, rating tables and Pulse limit")
+        return
     data = other_jets() if args.other_jets else experiment()
     expected = OTHER_JETS if args.other_jets else SNAPSHOT
     if args.json:

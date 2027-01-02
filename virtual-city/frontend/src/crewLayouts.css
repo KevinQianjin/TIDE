@@ -3,6 +3,14 @@
 .pipeLayouts .spillMode .studyMetrics{margin:0;--signal:var(--baseline)}
 .pipeLayouts .spillMode span{max-width:none}
 .pipeLayouts .studyLink:disabled{opacity:.55;text-decoration:none}
+.drainStudy .delayStudy p.layoutScenario{font-size:13px}
+.layoutScenario b{color:#fff}
+.drainStudy .delayStudy .layoutDelta{
+ display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 10px;
+ font-size:13px;padding:8px 0;color:#d2edf9
+}
+.layoutDelta b{color:white}
+.layoutDelta span{white-space:nowrap}
 .pipeGrid{
  position:relative;height:clamp(218px,28vh,248px);isolation:isolate;overflow:hidden;
  border-radius:16px;border:1px solid var(--glass-line);background:#082336

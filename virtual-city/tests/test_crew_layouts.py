@@ -27,6 +27,39 @@ original = tuple(h.DEST.tolist())
 alternate = tuple(opts[-1] for opts in layouts.OPTIONS)
 
 
+def test_input_check_rejects_drift_even_with_an_unchanged_service_file(monkeypatch, tmp_path):
+    layouts.check_inputs()
+    with monkeypatch.context() as m:
+        rate = h.RATE.copy()
+        rate[1] = np.nextafter(rate[1], np.inf)
+        m.setattr(h, "RATE", rate)
+        with pytest.raises(ValueError, match="Stale"):
+            layouts.check_inputs()
+    with monkeypatch.context() as m:
+        changed = json.loads(layouts.OTHER_JETS.read_bytes())
+        changed["model"]["sourceSha256"]["terrain.py"] = "older"
+        snapshot = tmp_path / "other.json"
+        snapshot.write_text(json.dumps(changed))
+        m.setattr(layouts, "OTHER_JETS", snapshot)
+        with pytest.raises(ValueError, match="Stale"):
+            layouts.check_inputs()
+
+
+def test_design_bound_tracks_public_pulse_and_runoff_scaling():
+    pulse = h.Pulse(layouts.MAX_RAIN)
+    with pytest.raises(ValueError):
+        h.Pulse(layouts.MAX_RAIN + 1)
+    rate = h.rain_line(pulse).max()
+    assert rate == layouts.MAX_RAIN
+    area = np.asarray(h.SPEC["catchments"]) * h.SPEC["coefficients"]
+    runoff = rate / 1000 / 3600 * area
+    np.testing.assert_allclose(runoff, rate * h.A * pulse.weights(), atol=1e-15, rtol=0)
+    for links in (original, alternate):
+        g = layouts.geometry(links, 870)
+        received = np.bincount(links, weights=g.full)[:h.N]
+        np.testing.assert_allclose(layouts.inflow_bound(g), received + runoff, atol=1e-15, rtol=0)
+
+
 def test_geometry_is_downhill_complete_and_does_not_change_the_live_lab():
     assert [i for i, opts in enumerate(layouts.OPTIONS) if len(opts) == 2] == [0, 1, 3, 4, 5, 7]
     assert len(set(product(*layouts.OPTIONS))) == 64

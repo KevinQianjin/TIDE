@@ -229,6 +229,18 @@ the live simulation, policies or published scores.
 
 ## Reproduce / 重播
 
+Use `--check-inputs` for a quick check without storm replays. Both
+aggregates record the service CSV digest, the hydraulic and terrain
+source files and network definition (LF line endings), and the evaluated
+runoff, rating, storage and routing tables (little-endian float64). A
+changed table can therefore fail the check even when the CSV is identical.
+The Pulse test verifies the public rain limit and local runoff conversion.
+
+使用 `--check-inputs` 可快速核對輸入，無須重播暴雨。兩份統計檔均記錄服務
+CSV、水力和地形程式、管網定義（統一 LF 換行）以及徑流、排水能力、蓄水和流向
+數表（小端序 float64）的雜湊值。即使 CSV 不變，數表改動亦能被偵測。
+另以 Pulse 測試核對雨強上限和本地徑流換算。
+
 Run from `virtual-city` in PowerShell. The default replay checks all
 five repair levels in the layout preview. Use `--other-jets` to check the
 second aggregate. Add `--json` to either command to print its results.
@@ -237,6 +249,7 @@ second aggregate. Add `--json` to either command to print its results.
 使用 `--other-jets` 另行核對餘下的高壓沖洗方案。兩項指令均可加上 `--json` 輸出統計結果。
 
 ```powershell
+.\runtime\python\python.exe -I -B -X utf8 experiments\crew_layouts.py --check-inputs
 .\runtime\python\python.exe -I -B -X utf8 -m pytest -q -p no:cacheprovider tests\test_crew_layouts.py
 .\runtime\python\python.exe -I -B -X utf8 experiments\crew_layouts.py
 .\runtime\python\python.exe -I -B -X utf8 experiments\crew_layouts.py --other-jets

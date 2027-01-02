@@ -37,6 +37,8 @@ async function check(row,plan,cn=false,pct=100){
      counts:all('[data-rise-at]').map(b=>[b.dataset.riseAt,Number(b.textContent)]),
      cells:all('td').map(td=>td.textContent),
      finding:node.querySelector('[data-layout-finding]').textContent,
+     signed:node.querySelector('[data-layout-delta]').textContent,
+     frequency:node.querySelector('[data-layout-frequency]').textContent,
      warning:node.querySelector('[data-layout-finding]').dataset.rise
    }
  })
@@ -69,6 +71,20 @@ async function check(row,plan,cn=false,pct=100){
  assert.equal(!!state.tradeoff,cheaper)
  if(cheaper)assert.equal(Number(state.tradeoff.match(/\d+/)[0]),group.outlet.higherInlets)
  assert.equal(state.plan,plan)
+ const name=cn?{capacity:'按容量',outlet:'下游優先',ready:'就緒即開'}:{capacity:'Capacity',outlet:'Outlet first',ready:'As ready'}
+ assert.ok(state.signed.startsWith(name[plan]+(cn?' 相對同步疏通':' vs Together')))
+ const signed=[...state.signed.matchAll(/([+−]?\d+\.\d+) (m³|mm)/g)]
+ assert.deepEqual(signed.map(m=>m[2]),['m³','mm'])
+ for(const [i,d] of [result.meanSpillM3-base.meanSpillM3,10*(result.meanPeakCm-base.meanPeakCm)].entries()){
+   const num=signed[i][1]
+   assert.equal(num.startsWith('+'),d>0)
+   assert.equal(num.startsWith('−'),d<0)
+   assert.equal(Math.sign(Number(num.replace('−','-'))),Math.sign(d))
+   assert.ok(Math.abs(d-Number(num.replace('−','-')))<=.000500001)
+ }
+ if(!cn&&plan==='outlet'&&row.outletMm===650&&pct===100){
+   assert.match(state.frequency,/32 of 64 layouts.*8 had a higher mean peak/)
+ }
  if(plan==='capacity'){
    const design=row.capacity
    assert.deepEqual(state.gauges,[design.outletCapacityM3s,design.outletBoundM3s].map(v=>v.toFixed(3)+' m³/s'))
@@ -91,6 +107,15 @@ async function check(row,plan,cn=false,pct=100){
  if(!cn)numbers.splice(1,0,data.cases)
  if(result.lowerTotalWithRise)numbers.push(result.lowerTotalWithRise)
  assert.deepEqual(state.finding.match(/\d+/g).map(Number),numbers)
+}
+async function fixedScenario(cn){
+ const notice=el('[data-layout-scenario]')
+ assert.ok(await notice.isVisible())
+ assert.equal(await notice.evaluate(n=>n.closest('details')),null)
+ const text=await notice.innerText()
+ assert.match(text,cn?/原降雨.*0 秒.*原定疏通目標.*D11 是唯一出水口.*不模擬回水.*不重新診斷/:
+   /Original rain.*0 s extra delay.*recorded targets.*D11 is the only outlet.*No backwater.*Diagnosis stays fixed/)
+ assert.ok(await el('[data-storm-sample]').isVisible())
 }
 async function fits(){
  assert.ok(await el('.sheetBody').evaluate(n=>n.scrollWidth<=n.clientWidth+1))
@@ -127,6 +152,7 @@ try{
  await snap('original')
  await width(narrow.outletMm).press('Space')
  await check(narrow,'outlet')
+ assert.match(await el('[data-layout-delta]').innerText(),/Outlet first vs Together[\s\S]*−0\.629 m³[\s\S]*\+0\.264 mm/)
  await snap('narrow')
  await recovery(0).press('Space')
  await check(narrow,'outlet',false,0)
@@ -135,6 +161,7 @@ try{
  await recovery(100).click()
  await choose('capacity').click()
  await check(narrow,'capacity')
+ assert.match(await el('[data-layout-delta]').innerText(),/Capacity vs Together[\s\S]*−0\.742 m³[\s\S]*−1\.611 mm/)
  await fits()
  await snap('capacity')
  await recovery(0).click()
@@ -194,6 +221,7 @@ try{
  await el('[data-delay]').press('End')
  await el('[data-open-layouts]').click()
  await grid.waitFor()
+ await fixedScenario(false)
  await check(original,'ready')
  await choose('outlet').click()
  await el('[data-layout-back]').click()
@@ -205,6 +233,19 @@ try{
  assert.ok(await el('[data-open-delay]').evaluate(n=>n===document.activeElement))
  console.log('PASS return focus, repair order, independent rain and delay')
  await page.setViewportSize({width:375,height:812})
+ await page.goto(origin+'/?view=map&study=crews')
+ await el('[data-rain-duration]').selectOption('330')
+ await el('[data-rain-intensity]').selectOption('50')
+ await el('[data-delay]').press('End')
+ await el('[data-open-layouts]').tap()
+ await grid.waitFor()
+ await fixedScenario(true)
+ await fits()
+ await el('[data-layout-back]').tap()
+ assert.equal(await el('[data-delay]').inputValue(),'120')
+ assert.equal(await el('[data-rain-duration]').inputValue(),'330')
+ assert.equal(await el('[data-rain-intensity]').inputValue(),'50')
+ console.log('PASS fixed-scenario notices in both languages, signed changes and restored weather')
  await page.goto(origin+'/?view=map&study=layouts&plan=capacity&outlet=650&recovery=0')
  await grid.waitFor()
  await check(narrow,'capacity',true,0)
