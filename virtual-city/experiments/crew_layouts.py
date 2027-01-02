@@ -22,8 +22,10 @@ from harbour.flood.forecast import EVENT_M3, SAMPLE, joint_error
 from harbour.flood.terrain import DT, streets
 
 SNAPSHOT = HERE / "crew-layouts.json"
+OTHER_JETS = HERE / "crew-other-jets.json"
 TERMINAL = 10  # D11 remains the only export, as in the model's water ledger.
 WIDTHS = (870, 650)  # Original bore and the narrower size used at D10, in mm.
+RECOVERY = (100, 75, 50, 25, 0)  # Percent of the lost D11 rating restored.
 PLANS = (*crew.PLANS, "capacity")
 MAX_RAIN = 180  # Upper endpoint of the public Pulse input range, mm/h.
 
@@ -159,6 +161,18 @@ def with_capacity(g, s):
     return replace(s, release=np.vstack([s.release, release]))
 
 
+def vary_recovery(s):
+    """Repeat the already scheduled jobs, changing only the effect of D11's repair."""
+    release = np.tile(s.release, (len(RECOVERY), 1))
+    after = np.broadcast_to(s.after, release.shape).copy()
+    lost = s.after[TERMINAL] - s.before[TERMINAL]
+    # The full-repair block stays bit-for-bit identical to the original replay.
+    for level, percent in enumerate(RECOVERY[1:], 1):
+        rows = slice(level * len(s.release), (level + 1) * len(s.release))
+        after[rows, TERMINAL] = s.before[TERMINAL] + lost * (percent / 100)
+    return replace(s, release=release, after=after)
+
+
 def replay(g, s):
     """Run all schedules side by side from a dry city. No flow changes at t itself."""
     storage = np.zeros((len(s.rain), *s.release.shape))
@@ -208,7 +222,7 @@ def compare(volumes, peaks):
     return results
 
 
-def evaluate(spec, storms, recorded_peaks=None):
+def evaluate(spec, storms, recorded_peaks=None, *, sweep=False):
     links, width = spec
     g = geometry(links, width)
     volumes, peaks = [], []
@@ -216,18 +230,41 @@ def evaluate(spec, storms, recorded_peaks=None):
     for base in storms:
         s = with_capacity(g, base)
         early += s.release[-1] < s.release[0]
+        unchanged = s.before[TERMINAL] == s.after[TERMINAL]
+        if sweep and not unchanged:
+            s = vary_recovery(s)
         pipes, surface = replay(g, s)
         # Exclude the decision instant's spill, include the existing street depth.
-        volumes.append(pipes.spill[s.at + 1:].sum(axis=0))
-        peaks.append(surface.series[s.at // DT:].max(axis=0) * 100)
+        spill = pipes.spill[s.at + 1:].sum(axis=0)
+        peak = surface.series[s.at // DT:].max(axis=0) * 100
+        if sweep and unchanged:
+            # A clear outlet has no lost capacity to recover at any level.
+            spill = np.tile(spill, (len(RECOVERY), 1))
+            peak = np.tile(peak, len(RECOVERY))
+        volumes.append(spill)
+        peaks.append(peak)
     if recorded_peaks is not None and not np.allclose(
             np.array(peaks)[:, 0], recorded_peaks, rtol=0, atol=crew.PEAK_TOLERANCE):
         raise ValueError("Mismatch with recorded service peaks")
-    results = compare(np.array(volumes), np.array(peaks))
+    # Each recovery level has its own simultaneous control. Always compare
+    # crews with the same final capacity on the same storm.
+    volumes = np.array(volumes)
+    peaks = np.array(peaks)
+    results = compare(volumes[:, :len(PLANS)], peaks[:, :len(PLANS)])
+    if sweep:
+        results["partial"] = []
+        for level, percent in enumerate(RECOVERY[1:], 1):
+            block = slice(level * len(PLANS), (level + 1) * len(PLANS))
+            results["partial"].append(dict(recoveredPct=percent,
+                                           **compare(volumes[:, block], peaks[:, block])))
     results["capacity"].update(earlyByInlet=early.tolist(),
                                outletCapacityM3s=round(float(g.full[TERMINAL]), 6),
                                outletBoundM3s=round(float(inflow_bound(g)[TERMINAL]), 6))
     return dict(to=list(links), outletMm=width, **results)
+
+
+def layout_sweep(spec, storms, recorded_peaks=None):
+    return evaluate(spec, storms, recorded_peaks, sweep=True)
 
 
 def experiment():
@@ -238,7 +275,7 @@ def experiment():
         raise ValueError("Unexpected service sample")
     specs = product(product(*OPTIONS), WIDTHS)
     with ProcessPoolExecutor(max_workers=4) as pool:
-        rows = list(pool.map(evaluate, specs, repeat(storms)))
+        rows = list(pool.map(layout_sweep, specs, repeat(storms)))
     recorded = ref["settings"][0]["delays"][0]
     for plan in crew.PLANS:
         if any(recorded[plan][key] != value for key, value in rows[0][plan].items()
@@ -259,27 +296,26 @@ def other_jets():
     recorded = [float(row["afterCm"]) for row in rows]
     specs = [(h.DEST.tolist(), width) for width in WIDTHS]
     with ProcessPoolExecutor(max_workers=len(specs)) as pool:
-        results = list(pool.map(evaluate, specs, repeat(storms), [recorded, None]))
-    return dict(cases=len(storms), layouts=results)
+        results = list(pool.map(layout_sweep, specs, repeat(storms), [recorded, None]))
+    targeted = sum(s.release[0, TERMINAL] < len(s.rain) for s in storms)
+    return dict(cases=len(storms), layouts=results, targeted=int(targeted),
+                sourceSha256=sha256(raw).hexdigest())
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    modes = parser.add_mutually_exclusive_group()
-    modes.add_argument("--json", action="store_true", help="Print the aggregate")
-    modes.add_argument("--other-jets", action="store_true", help="Check remaining jet plans at both diameters")
+    parser.add_argument("--json", action="store_true", help="Print the aggregate instead of checking the snapshot")
+    parser.add_argument("--other-jets", action="store_true", help="Check remaining jet plans at both diameters")
     args = parser.parse_args()
-    if args.other_jets:
-        print(json.dumps(other_jets(), allow_nan=False, indent=2))
-        return
-    data = experiment()
+    data = other_jets() if args.other_jets else experiment()
+    expected = OTHER_JETS if args.other_jets else SNAPSHOT
     if args.json:
         print(json.dumps(data, allow_nan=False))
-    elif data != json.loads(SNAPSHOT.read_bytes()):
-        raise SystemExit("Layout results differ from the preview")
+    elif data != json.loads(expected.read_bytes()):
+        raise SystemExit(f"Layout results differ from {expected.name}")
     else:
-        print(f"PASS {len(data['layouts'])} configurations, {data['cases']} storms, "
-              f"{len(PLANS)} schedules, original control and water balances")
+        print(f"PASS {expected.name}, {len(data['layouts'])} configurations, {len(RECOVERY)} repair levels, "
+              f"{data['cases']} storms, {len(PLANS)} schedules, original control and water balances")
 
 
 if __name__ == "__main__":

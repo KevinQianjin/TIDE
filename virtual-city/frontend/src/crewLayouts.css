@@ -30,6 +30,26 @@
 }
 .drainStudy .delayStudy p.layoutKey{font-size:12px;margin:5px 0}
 .layoutKey b,.layoutCapacity strong{color:var(--benefit)}
+.repairCurve{
+ padding:10px 10px 8px;margin-top:9px;border-radius:14px;border:1px solid var(--glass-line);
+ background:#082236;font-size:14px;font-weight:720
+}
+.drainStudy .delayStudy .repairCurve p,.drainStudy .delayStudy p.repairEffect{font-size:12px;font-weight:560}
+.drainStudy .delayStudy p.repairEffect{margin:6px 0}
+.repairCurve [role=group]{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-top:6px}
+.repairCurve button{
+ display:grid;gap:3px;text-align:center;border-radius:8px;padding:5px 0;
+ color:var(--glass-soft);background:#12344b;font-size:12px;--ink:var(--benefit)
+}
+.repairCurve button[data-more=true]{--ink:var(--baseline)}
+.repairCurve button[aria-pressed=true]{color:white;box-shadow:inset 0 0 0 2px #c9eeff;background:#20465f}
+.repairCurve button:hover{background:#264b65}
+.repairCurve button:focus-visible{outline:2px solid white;outline-offset:1px}
+.repairCurve i{position:relative;height:36px}
+.repairCurve i:after{content:'';position:absolute;left:6%;right:6%;top:50%;height:1px;background:#7193a8}
+.repairCurve i span{position:absolute;width:40%;left:30%;top:50%;background:var(--ink);border-radius:0 0 3px 3px}
+.repairCurve [data-more=true] i span{top:auto;bottom:50%;border-radius:3px 3px 0 0}
+.repairCurve strong{font-weight:650;color:var(--ink);white-space:nowrap}
 .pipeGrid [data-early]{box-shadow:0 0 0 2px #052335,0 0 0 4px var(--benefit)}
 .layoutCapacity{margin:10px 0 8px}
 .layoutCapacity>div{
@@ -45,6 +65,14 @@
 .layoutCapacity[data-insufficient=true]>div:first-child strong{color:var(--baseline)}
 .drainStudy .delayStudy .layoutCapacity p{font-size:12px;margin-top:5px}
 .drainStudy .delayStudy p.layoutTradeoff{color:var(--baseline);font-size:13px}
+.jetCheck{margin:12px 0;border-top:1px solid var(--glass-line);padding-top:10px}
+.jetCheck h4{font-size:14px;font-weight:720;margin-bottom:5px}
+.drainStudy .delayStudy .jetCheck p{font-size:12px;margin-bottom:3px}
+.jetCheck dl{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;gap:4px;margin:6px 0}
+.jetCheck dl div{background:var(--glass-inset);border-radius:10px;padding:6px 2px}
+.jetCheck dt{font-size:12px;color:var(--glass-soft)}
+.jetCheck dd{font-size:16px;font-weight:700}
+.jetCheck[data-risk=true] dd{color:var(--baseline)}
 .pipeLayouts th:nth-child(2){color:var(--baseline)}
 .pipeLayouts th:nth-child(3){color:var(--benefit)}
 .drainStudy .delayStudy.pipeLayouts p.delayNote[data-rise=true]{border-color:#f4bd7a80;background:#e6a85717}
@@ -56,6 +84,9 @@
  .pipeLayouts .spillMode span{font-size:12px}
 }
 @media(max-width:360px){
+ .repairCurve{padding:8px 6px}
+ .repairCurve button{font-size:11px}
+ .repairCurve [role=group]{gap:3px}
  .pipeLayouts thead th,.pipeLayouts tbody tr{font-size:11px}
  .pipeGrid button{min-height:38px}
  .pipeGrid span{padding:6px 4px}

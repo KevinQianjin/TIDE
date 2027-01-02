@@ -24,11 +24,11 @@ With the narrower pipe, **5 of 15** storms have less total spill but more
 spill at D11. Orange numbers count affected storms by inlet. Select the
 bright inlets to change their downstream connections. Try **As ready**
 to see why summing the orange numbers can overcount storms. Choose
-**Original network** to restore the pipes while keeping the selected schedule.
+**Original network** to restore the pipes and full repair while keeping the selected schedule.
 
 使用較窄的出水管時，**15 場中有 5 場**總溢流量較少，但 D11 的溢流量較多。
 橙色數字表示該井口溢流量增加的場數。點選亮色井口改變流向，再按「**就緒即開**」。
-同一場可有多個井口增加，因此不可直接相加。按「**原管網**」會還原管道並保留疏通次序。
+同一場可有多個井口增加，因此不可直接相加。按「**原管網**」會還原管道和完全疏通設定，並保留疏通次序。
 
 ## How often does the difference appear? / 多少種佈局出現差異？
 
@@ -103,6 +103,48 @@ those increases here. We developed this rule after examining these storms.
 兩項平均值均較低，但有兩場個別井口的溢流量比「同步疏通」多。
 「按容量」在這裏避免了這些增幅。此規則是觀察這批模擬結果後設計的。
 
+## What if the outlet stays clogged? / 出水口仍然堵塞會怎樣？
+
+Open `?lang=en&study=layouts&outlet=650&recovery=0`. Each bar compares the
+selected schedule with **Together** at the same repair level. A bar above
+zero means more mean spill. Try **Outlet first**, then **Capacity**.
+The values below use the original connections and the 650 mm outlet.
+
+開啟 `?study=layouts&outlet=650&recovery=0`。每欄與相同成效下的「**同步疏通**」
+比較，高於零代表平均溢流量增加。先試「**下游優先**」，再選「**按容量**」。
+下表採用原有連接和 650 mm 出水管。
+
+| Lost capacity restored / 損失容量恢復比例 | Together / 同步疏通 (m³) | Outlet first / 下游優先 (m³) | Capacity / 按容量 (m³) | As ready / 就緒即開 (m³) |
+| --- | ---: | ---: | ---: | ---: |
+| 0% | 139.830 | 139.930 | 139.830 | 140.310 |
+| 25% | 138.405 | 138.240 | 138.127 | 138.633 |
+| 50% | 137.082 | 136.753 | 136.645 | 137.112 |
+| 75% | 135.927 | 135.475 | 135.370 | 135.767 |
+| 100% | 134.882 | 134.252 | 134.140 | 134.554 |
+
+The percentage applies to the capacity **lost** at D11. If the original
+blockage removed 14% of the rating, a half repair leaves 7% missing.
+At 0% the outlet keeps carrying what it could before. We freeze every
+crew schedule before setting this outcome. All other repairs succeed.
+Changes apply on the first interval after the scheduled release.
+
+With the narrow outlet and no recovery, **Outlet first** raises mean
+spill in 24 of 64 layouts and increases total spill in at least one storm
+in every layout. **Capacity** ties **Together** on every layout because
+only D11 could open early and its flow never changes. At 870 mm, changing
+the repair level leaves the spill and peak averages unchanged in this
+sample. These are controlled tests on one grid with the same 15 storms.
+
+百分比以 D11 **損失**的容量計算。若堵塞令排水能力下降 14%，恢復一半後仍少
+7%。0% 表示維持原有排水能力。先固定各隊的疏通時間，再設定成效。其餘井口
+均完全疏通。容量變化由預定疏通時刻後的首個時段生效。
+
+在較窄出水管且未能恢復容量時，「**下游優先**」在 64 種佈局中有 24 種的
+平均溢流量較高，所有佈局均有至少一場總溢流量增加。「**按容量**」只有 D11
+可提早疏通，流量不變，故各佈局的結果均與「**同步疏通**」相同。在 870 mm
+出水管下，改變成效並不影響這批模擬的平均溢流量和平均峰值。以上比較均採用
+同一網格和相同的 15 場暴雨。
+
 ## Check on the other jet plans / 其餘高壓沖洗方案的核對
 
 We also applied the same rule on the original connections to the remaining
@@ -123,12 +165,30 @@ original 870 mm simultaneous peak against the published value in every case.
 | 650 mm | Outlet first / 下游優先 | 104.782 | 21.953 | 23 | 21 | 24 |
 | 650 mm | Capacity / 按容量 | 104.780 | 21.934 | 0 | 0 | 0 |
 
-The comparison is against **Together** at the same diameter. The rule
-assumes full design capacity after the recorded repairs. It does not
-guarantee a reduction under incomplete repairs, backwater or other networks.
+The table assumes full repairs. **58 of 240** plans target D11. To see
+what happens when that crew fails, use the original connections with
+**Capacity**, **870 mm** and **0%**. Scroll to **Separate check**. Mean
+spill falls from 35.310 to 35.209 m³ against Together. Yet 3 storms
+have a higher peak, 5 have more total spill and 5 have more spill at D11.
+At 25% recovery one storm still has a higher peak. The original 15 storms
+miss this failure mode because D11 never spills in those wide-outlet runs.
 
-各方案均與相同管徑下的「**同步疏通**」比較。規則假設完成原定疏通後可恢復設計容量。
-若疏通未完全奏效、出現回水或改用其他管網，未必有相同結果。
+The rule plans against design ratings. It does not observe the actual
+repair outcome. This [separate check](crew-other-jets.json) uses the
+same recovery percentage and diameter for each paired comparison.
+Changing an upstream connection hides these counts because the 240 plans
+were tested only on the original connections. There is no guarantee for
+other networks, different blockages or backwater.
+
+上表假設完全疏通。240 個方案中有 **58 個**派隊疏通 D11。沿用原有連接，
+選「**按容量**」、**870 mm** 和 **0%**，向下捲動至「**另行核對**」。
+相對同步疏通，平均溢流量由 35.310 降至 35.209 m³，卻有 3 場峰值較高，
+5 場總溢流量較多，5 場在 D11 溢流較多。恢復 25% 仍有一場峰值較高。
+原來 15 場暴雨在較寬管徑下 D11 均沒有溢流，因此未能顯示這種情況。
+
+方案按設計容量編排，沒有觀測實際疏通成效。[另行核對](crew-other-jets.json)
+的各項比較均採用相同恢復比例和管徑。240 個方案只在原有連接下測試，
+改變上游流向即隱藏相關場數。其他管網、堵塞情況或回水效應可能帶來不同結果。
 
 ## What stays fixed / 固定條件
 
@@ -169,12 +229,12 @@ the live simulation, policies or published scores.
 
 ## Reproduce / 重播
 
-Run from `virtual-city` in PowerShell. The default replay checks the
-preview. Use `--json` to print the aggregate or `--other-jets` for the
-separate check on the remaining jet plans.
+Run from `virtual-city` in PowerShell. The default replay checks all
+five repair levels in the layout preview. Use `--other-jets` to check the
+second aggregate. Add `--json` to either command to print its results.
 
-在 `virtual-city` 的 PowerShell 執行。預設重播會核對預覽版數據。
-加上 `--json` 可輸出統計結果，`--other-jets` 則另行核對餘下的高壓沖洗方案。
+在 `virtual-city` 的 PowerShell 執行。預設重播會核對五種成效下的佈局數據。
+使用 `--other-jets` 另行核對餘下的高壓沖洗方案。兩項指令均可加上 `--json` 輸出統計結果。
 
 ```powershell
 .\runtime\python\python.exe -I -B -X utf8 -m pytest -q -p no:cacheprovider tests\test_crew_layouts.py

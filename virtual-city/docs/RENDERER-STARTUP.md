@@ -215,6 +215,12 @@ rating with an upper bound on inflow. Green rings mark sites that opened
 early in at least one replay. Switch to **870 mm** and redirect D06 to see
 how a change upstream lets D09 open early.
 
+Open `?lang=en&study=layouts&outlet=650&recovery=0` with **Outlet first**.
+Compare the **0%** and **100%** bars. The mean spill difference changes
+sign. At **0%**, switch to **Capacity** to see why its results match
+**Together**. The percentage is the share of D11's lost capacity restored.
+The layout results load locally when you open the experiment.
+
 The storm view includes only the clog count and each strategy's action,
 visits, remaining clogs and peak depth from the public reports. Case IDs,
 rain settings and site details stay in the build process. Exploring results
@@ -281,6 +287,11 @@ pauses automatic inspection. Choose **Resume** to continue.
 在佈局圖選「**按容量**」或開啟 `?study=layouts&plan=capacity&outlet=650`。
 圖條比較 D11 的設計容量及流入量上限。綠圈標示至少一場曾提早疏通的井口。
 改用 **870 mm** 出水管並改接 D06，觀察 D09 何時可提早開放。
+
+以「**下游優先**」開啟 `?study=layouts&outlet=650&recovery=0`，比較 **0%**
+和 **100%** 的圖柱。平均溢流量之差由正變負。選 **0%** 再切換至「**按容量**」，
+查看結果為何與「**同步疏通**」相同。百分比表示 D11 損失容量的恢復比例。
+開啟實驗時才會從本機載入佈局數據。
 
 逐場資料只包含公開報告的堵塞井數、各策略採取的行動、檢查次數、殘留堵塞井數
 及積水峰值。案例編號、降雨設定及井口位置只用於建置。

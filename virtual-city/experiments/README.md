@@ -18,8 +18,8 @@ This separate experiment replays the 15 waits with different dispatch delays, ra
 [疏通次序 / Crew order](CREW-ORDER.md)沿用相同目標和最後完工時間，測試提早開放下游管道能否減少溢流。
 Compare reopening together, starting near the outfall and reopening as crews become ready. See how a lower citywide average can hide a larger increase at one inlet.
 
-[管網佈局 / Pipe layouts](CREW-LAYOUTS.md)測試 64 種流向組合和兩種出水管徑。
-Redirect upstream pipes or narrow the outlet to see when a lower mean spill comes with a higher street peak.
+[管網佈局 / Pipe layouts](CREW-LAYOUTS.md)測試 64 種流向組合、兩種出水管徑和五種疏通成效。
+Redirect upstream pipes, narrow the outlet or vary how much of its lost capacity the crew restores.
 
 ## 分項重播 · Individual replays
 

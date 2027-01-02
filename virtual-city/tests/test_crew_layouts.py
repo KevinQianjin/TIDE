@@ -159,6 +159,70 @@ def test_paired_metrics_count_a_storm_once_before_rounding():
     assert scores["higherTotals"] == 0 and scores["worstRiseM3"] == .03
 
 
+@pytest.mark.parametrize("links,width", [(original, 650), (alternate, 870)])
+def test_recovery_changes_only_d11_after_its_own_release(monkeypatch, links, width):
+    # Use a storm with a known D11 loss and exercise every scheduled opening.
+    storm = max(map(layouts.storm, pairs), key=lambda s: 1 - s.before[10])
+    assert 0 < storm.before[10] < 1
+    g = layouts.geometry(links, width)
+    scheduled = layouts.with_capacity(g, storm)
+    sweep = layouts.vary_recovery(scheduled)
+    pipes, surface = layouts.replay(g, sweep)
+    for name, value in [("OFF", g.offset), ("VOL", g.volume), ("RATE", g.rate),
+                        ("ROUTE", g.routes), ("MAXIMUM", g.maximum), ("FULL", g.full)]:
+        monkeypatch.setattr(h, name, value)
+    plans = len(layouts.PLANS)
+    for level, pct in enumerate((100, 75, 50, 25, 0)):
+        block = slice(level * plans, (level + 1) * plans)
+        np.testing.assert_array_equal(sweep.release[block], scheduled.release)
+        target = np.ones(h.N)
+        target[10] -= (1 - storm.before[10]) * (100 - pct) / 100
+        np.testing.assert_allclose(sweep.after[block], np.tile(target, (plans, 1)), atol=1e-15, rtol=0)
+        # Check the actual outlet history, including the boundary second.
+        for i, t in enumerate(scheduled.release[:, 10]):
+            k = level * plans + i
+            np.testing.assert_array_equal(pipes.flow[:t + 1, k], pipes.flow[:t + 1, i])
+            np.testing.assert_array_equal(np.delete(pipes.flow[:, k], 10, axis=1),
+                                          np.delete(pipes.flow[:, i], 10, axis=1))
+            if pct == 0 and width == 650 and layouts.PLANS[i] == "capacity":
+                np.testing.assert_array_equal(pipes.spill[:, k], pipes.spill[:, block.start])
+                np.testing.assert_array_equal(surface.series[:, k], surface.series[:, block.start])
+
+    # An independent continuation with a residual clog checks the middle
+    # level against the installed solver, without reusing the batch formula.
+    k = layouts.RECOVERY.index(50) * plans + layouts.PLANS.index("together")
+    t = sweep.release[k, 10]
+    case = h.Case.from_points((i, round((1 - f) * 100, 8)) for i, f in enumerate(storm.before) if f < 1)
+    initial = h.route([case], storm.rain[:t+1], catchment=storm.catchment)
+    left = h.Case(10, dict(case.points)[10] / 2)
+    continued = h.route([left], storm.rain[t:], elapsed=t, catchment=storm.catchment,
+                        checkpoint=(initial.volume[-1], initial.flow[-1], initial.spill[-1]))
+    for field in ("volume", "flow", "spill"):
+        np.testing.assert_allclose(getattr(pipes, field)[t:, k], getattr(continued, field)[:, 0],
+                                   atol=1e-12, rtol=0)
+
+
+def test_recovery_uses_a_new_simultaneous_control_for_each_level():
+    storms = list(map(layouts.storm, pairs))
+    sample = [min(storms, key=lambda s: s.before[10]), max(storms, key=lambda s: s.before[10])]
+    assert sample[1].before[10] == 1
+    spec = original, 650
+    sweep = layouts.layout_sweep(spec, sample)
+    partial = sweep.pop("partial")
+    assert sweep == layouts.evaluate(spec, sample)
+    for level in partial:
+        pct = level.pop("recoveredPct")
+        changed = []
+        for s in sample:
+            after = s.after.copy()
+            after[10] = 1 - (1 - s.before[10]) * (1 - pct / 100)
+            changed.append(replace(s, after=after))
+        separate = layouts.evaluate(spec, changed)
+        for plan in layouts.PLANS:
+            for key, value in level[plan].items():
+                assert separate[plan][key] == value
+
+
 def test_published_layouts_cover_every_pair_and_reproduce_original_control():
     data = json.loads(layouts.SNAPSHOT.read_bytes())
     assert data["sourceSha256"] == hashlib.sha256(raw).hexdigest()
@@ -173,6 +237,16 @@ def test_published_layouts_cover_every_pair_and_reproduce_original_control():
         for metric in ("meanPeakCm", "meanSpillM3"):
             assert rows[0][key][metric] == ref[key][metric]
     for r in rows:
+        assert [row["recoveredPct"] for row in r["partial"]] == list(layouts.RECOVERY[1:])
+        for row in r["partial"]:
+            for plan in layouts.PLANS:
+                assert row[plan].keys() == (r[plan].keys() if plan != "capacity" else r["ready"].keys())
+        if r["outletMm"] == 650:
+            failed = r["partial"][-1]
+            for key, value in failed["together"].items():
+                assert failed["capacity"][key] == value
+            assert failed["capacity"]["higherInlets"] == failed["capacity"]["higherPeaks"] == 0
+            assert failed["capacity"]["higherTotals"] == 0
         g = layouts.geometry(r["to"], r["outletMm"])
         early = sum(layouts.with_capacity(g, s).release[-1] < s.release[0] for s in storms)
         np.testing.assert_array_equal(early, r["capacity"]["earlyByInlet"])
@@ -194,3 +268,22 @@ def test_published_layouts_cover_every_pair_and_reproduce_original_control():
                     r["to"] == [*original[:5], 6, *original[6:]])
     assert redirect["capacity"]["meanPeakCm"] > redirect["outlet"]["meanPeakCm"]
     assert redirect["capacity"]["higherInlets"] < redirect["outlet"]["higherInlets"]
+
+
+def test_separate_recovery_check_uses_only_other_plans_and_original_connections():
+    check = json.loads(layouts.OTHER_JETS.read_bytes())
+    rows = list(crew.other_jets(raw))
+    assert check["sourceSha256"] == hashlib.sha256(raw).hexdigest()
+    assert check["cases"] == len(rows)
+    assert check["targeted"] == sum("10" in row["targets"].split() for row in rows)
+    assert [r["outletMm"] for r in check["layouts"]] == list(layouts.WIDTHS)
+    for layout in check["layouts"]:
+        assert layout["to"] == list(original)
+        assert [r["recoveredPct"] for r in layout["partial"]] == list(layouts.RECOVERY[1:])
+        assert layout["capacity"]["higherPeaks"] == 0
+    wide, narrow = check["layouts"]
+    assert wide["partial"][-1]["capacity"]["higherPeaks"] > 0
+    assert wide["partial"][-1]["capacity"]["higherTotals"] > 0
+    failed = narrow["partial"][-1]
+    for metric in ("meanPeakCm", "meanSpillM3"):
+        assert failed["capacity"][metric] == failed["together"][metric]
