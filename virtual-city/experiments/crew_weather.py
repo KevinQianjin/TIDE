@@ -24,6 +24,11 @@ study = tr.limits.study
 h = tr.h
 PENALTY = 10
 SNAPSHOT = HERE / "crew-weather.csv"
+SPEED_SNAPSHOT = HERE / "crew-weather-speed.csv"
+# (time assumed when assigning a carrier, actual loading time in the replay).
+# The original comparison stays in the first block.
+TIMES = (PENALTY, 5, 0)
+SETTINGS = ((PENALTY, PENALTY), *((plan, actual) for actual in TIMES[1:] for plan in (PENALTY, actual)))
 REMAINING = (35, 50, 65)
 POLICIES = ("depot", "first", "wait", *(f"{mode}{p}" for p in REMAINING for mode in ("mean", "local")))
 SCENARIOS = (*checks.miss.LOADS, "west", "east")
@@ -74,29 +79,29 @@ def options(order):
     return (None, *sorted(order.jobs, key=lambda i: (order.gates[i], i)))
 
 
-def timetable(g, order, hits, carrier):
-    return loading.schedule(g, order, hits, None if carrier is None else PENALTY, carrier=carrier)
+def timetable(g, order, hits, carrier, seconds=PENALTY):
+    return loading.schedule(g, order, hits, None if carrier is None else seconds, carrier=carrier)
 
 
-def alternatives(g, order):
+def alternatives(g, order, seconds=PENALTY):
     """Give no alarm and each single checked-site alarm equal weight."""
     jobs = options(order)
     gains = np.zeros((len(jobs), h.N))
     for hits in ((), *((i,) for i in order.sites)):
         base = timetable(g, order, hits, None)
         for k, j in enumerate(jobs[1:], 1):
-            gains[k] += base - timetable(g, order, hits, j)
+            gains[k] += base - timetable(g, order, hits, j, seconds)
     return gains / (len(order.sites) + 1)
 
 
-def assignments(g, order, signals):
-    gains = alternatives(g, order)
+def assignments(g, order, signals, seconds=PENALTY):
+    gains = alternatives(g, order, seconds)
     jobs = options(order)
     n = signals[0].shape[0]
     # Compare predicted capacity-seconds saved. Prefer dispatch without a
     # refill on ties, then earlier scheduled openings and lower site ID.
     selected = [np.argmax(np.round(demand @ gains.T, 9), axis=1) for demand in signals]
-    wait = tr.select_carrier(g, order, PENALTY)
+    wait = tr.select_carrier(g, order, seconds)
     return np.column_stack((np.zeros(n, dtype=int), np.ones(n, dtype=int),
                             np.full(n, jobs.index(wait)), *selected))
 
@@ -111,14 +116,28 @@ def storms(source):
 
 def decisions(g, order, signals, readings):
     """Freeze decisions first. Compress repeated paired outcomes for replay."""
-    choices = assignments(g, order, signals)
+    choices = np.column_stack([assignments(g, order, signals, t) for t in TIMES])
     joined = np.column_stack((choices, readings[:, order.sites]))
     groups, counts = np.unique(joined, axis=0, return_counts=True)
     jobs = options(order)
     for row, count in zip(groups, counts, strict=True):
-        carriers = tuple(jobs[j] for j in row[:len(POLICIES)])
-        hits = tuple(i for i, hit in zip(order.sites, row[len(POLICIES):], strict=True) if hit)
+        by_time = dict(zip(TIMES, row[:choices.shape[1]].reshape(len(TIMES), -1), strict=True))
+        carriers = tuple(jobs[j] for plan, _ in SETTINGS for j in by_time[plan])
+        hits = tuple(i for i, hit in zip(order.sites, row[choices.shape[1]:], strict=True) if hit)
         yield carriers, hits, int(count)
+
+
+def dispatches(g, order, hits, carriers):
+    """Same alarms and work order. Charge the actual time even on quiet runs."""
+    cache = {}
+    clocks = []
+    seconds = (actual for _, actual in SETTINGS for _policy in POLICIES)
+    for j, t in zip(carriers, seconds, strict=True):
+        key = (j, t if j is not None else None)
+        if key not in cache:
+            cache[key] = timetable(g, order, hits, j, t)
+        clocks.append(cache[key])
+    return np.stack(clocks)
 
 
 def run_case(row):
@@ -135,7 +154,7 @@ def run_case(row):
         cases = []
         for missed, order in orders:
             for carriers, hits, count in decisions(g, order, signals, readings):
-                clocks = np.stack([timetable(g, order, hits, j) for j in carriers])
+                clocks = dispatches(g, order, hits, carriers)
                 group = "complete" if missed < 0 else "onRoute" if missed in order.sites else "elsewhere"
                 cases.append((missed, group, carriers, hits, count, clocks))
         spill, peak = tr.limits.replay(g, storm, np.stack([r[-1] for r in cases]))
@@ -181,9 +200,13 @@ def plan_sensitivity(plans, weights, spill, peak):
     return stats
 
 
-def compare(trials, policy, reference):
+def column(policy, setting):
+    return SETTINGS.index(setting) * len(POLICIES) + POLICIES.index(policy)
+
+
+def compare(trials, policy, reference, setting=SETTINGS[0], baseline=SETTINGS[0]):
     values = np.array([r['count'] for r in trials])
-    j, k = POLICIES.index(policy), POLICIES.index(reference)
+    j, k = column(policy, setting), column(reference, baseline)
     chosen = np.array([r['carriers'][j] is not None for r in trials])
     switches = np.array([r['carriers'][j] != r['carriers'][k] for r in trials])
     spill = np.array([r['volume'][j] - r['volume'][k] for r in trials])
@@ -202,30 +225,57 @@ def compare(trials, policy, reference):
                 **plan_sensitivity([r["plan"] for r in trials], values, spill, peak))
 
 
-def report(bank):
+def groups(bank):
     with loading.SNAPSHOT.open(encoding="utf8", newline="") as f:
-        controls = {r["group"]: r for r in csv.DictReader(f) if int(r["loadingS"]) == PENALTY}
-    data = []
+        controls = {(r["group"], int(r["loadingS"])): r for r in csv.DictReader(f)}
     for name in SCENARIOS:
-        for group, ref in controls.items():
+        for group in ("all", "complete", "elsewhere", "onRoute"):
             trials = [r for r in bank[name] if group == "all" or r["group"] == group]
             sums = Counter()
             for r in trials:
                 sums[r["plan"], r["missed"]] += r["count"]
-            if len(sums) != int(ref['orders']) or set(sums.values()) != {checks.REPEATS}:
+            if len(sums) != int(controls[group, PENALTY]['orders']) or set(sums.values()) != {checks.REPEATS}:
                 raise ValueError("Incomplete work orders or sensor draws")
-            comparisons = [(policy, "depot") for policy in POLICIES[1:]]
-            comparisons.extend((f"local{p}", f"mean{p}") for p in REMAINING)
-            for policy, baseline in comparisons:
-                stats = compare(trials, policy, baseline)
-                if name == "stress" and policy in ("first", "wait"):
-                    fields = {"meanDeltaM3": "selectiveDeltaM3", "meanDeltaMm": "selectiveDeltaMm",
-                              "higherTotals": "selectiveHigherTotals", "higherPeaks": "selectiveHigherPeaks"}
-                    for metric, alternate in fields.items():
-                        field = metric if policy == "first" else alternate
-                        if str(stats[metric]) != ref[field]:
-                            raise ValueError(f"{name} {group} {policy} {metric} {stats[metric]} vs {ref[field]}")
-                data.append(dict(load=name, group=group, policy=policy, baseline=baseline, **stats))
+            if name == "stress":
+                for t in TIMES:
+                    ref = controls[group, t]
+                    for rule in ("first", "wait"):
+                        stats = compare(trials, rule, "depot", (t, t))
+                        fields = {"meanDeltaM3": "selectiveDeltaM3", "meanDeltaMm": "selectiveDeltaMm",
+                                  "higherTotals": "selectiveHigherTotals", "higherPeaks": "selectiveHigherPeaks"}
+                        for metric, alternate in fields.items():
+                            field = metric if rule == "first" else alternate
+                            if str(stats[metric]) != ref[field]:
+                                raise ValueError(f"Loading control changed: {group} {t} {rule} {field}")
+            yield name, group, trials
+
+
+def report(bank):
+    comparisons = [(policy, "depot") for policy in POLICIES[1:]]
+    comparisons.extend((f"local{p}", f"mean{p}") for p in REMAINING)
+    return [dict(load=name, group=group, policy=policy, baseline=baseline,
+                 **compare(trials, policy, baseline))
+            for name, group, trials in groups(bank) for policy, baseline in comparisons]
+
+
+def speed_report(bank):
+    """Pair each faster run directly with its control before aggregation."""
+    data = []
+    for name, group, trials in groups(bank):
+        for percent in REMAINING:
+            local = f"local{percent}"
+            for setting in SETTINGS[1:]:
+                planned, actual = setting
+                references = {"depot": ("depot", SETTINGS[0]), "original": (local, SETTINGS[0]),
+                              "average": (f"mean{percent}", setting)}
+                if planned == actual:
+                    references["fixed"] = (local, (PENALTY, actual))
+                for label, (rule, base) in references.items():
+                    stats = compare(trials, local, rule, setting, base)
+                    if planned == PENALTY and label == "original" and stats["differentCrew"]:
+                        raise ValueError("Changing loading time changed a frozen decision")
+                    data.append(dict(load=name, group=group, policy=local, plannedS=planned, actualS=actual,
+                                     baseline=label, **stats))
     return data
 
 
@@ -245,9 +295,7 @@ def verify_pairs(bank):
             raise ValueError("Inspection draws differ across rainfall settings")
 
 
-def render_csv(bank):
-    verify_pairs(bank)
-    rows = report(bank)
+def render_csv(rows):
     stream = io.StringIO()
     writer = csv.DictWriter(stream, fieldnames=list(rows[0]), lineterminator="\n")
     writer.writeheader()
@@ -255,9 +303,9 @@ def render_csv(bank):
     return stream.getvalue()
 
 
-def demo_html(bank, fields):
-    data = dict(fields=fields, results=report(bank), remaining=REMAINING,
-                plans=len({r["plan"] for r in bank["recorded"]}), repeats=checks.REPEATS,
+def demo_html(results, speeds, fields):
+    data = dict(fields=fields, results=results, speeds=speeds, remaining=REMAINING,
+                plans=results[0]["plans"], repeats=checks.REPEATS,
                 jobs=POLICIES, loading=PENALTY, links=study.LINKS.tolist())
     template = (HERE / "crew-weather.template.html").read_text(encoding="utf-8")
     return template.replace("__WEATHER_DATA__", json.dumps(data, separators=(",", ":"), allow_nan=False))
@@ -267,20 +315,30 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--csv", action="store_true", help="Print public paired comparisons")
+    mode.add_argument("--speed-csv", action="store_true", help="Print paired loading time comparisons")
     mode.add_argument("--demo", action="store_true", help="Write the verified offline viewer")
     args = parser.parse_args()
     bank, fields = experiment()
-    actual = render_csv(bank)
+    verify_pairs(bank)
+    results = report(bank)
+    actual = render_csv(results)
     if args.csv:
         print(actual, end="")
         return
     if actual != SNAPSHOT.read_text(encoding="utf-8"):
         raise SystemExit("Weather replay differs from the public results")
-    print("PASS loading controls, matched sensors, weather comparisons and water balances")
+    speeds = speed_report(bank)
+    accelerated = render_csv(speeds)
+    if args.speed_csv:
+        print(accelerated, end="")
+        return
+    if accelerated != SPEED_SNAPSHOT.read_text(encoding="utf-8"):
+        raise SystemExit("Faster loading replay differs from the public results")
+    print(f"PASS loading controls, matched sensors, {len(results)} weather and {len(speeds)} speed comparisons, water balances")
     if args.demo:
         output = HERE.parent / ".work" / "TIDE-crew-weather.html"
         output.parent.mkdir(exist_ok=True)
-        output.write_text(demo_html(bank, fields), encoding="utf-8")
+        output.write_text(demo_html(results, speeds, fields), encoding="utf-8")
         print(output)
 
 

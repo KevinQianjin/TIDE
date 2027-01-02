@@ -28,6 +28,22 @@ p,footer,small{color:var(--mute)}
 #storms,#capacity{display:flex;gap:6px;flex-wrap:wrap}
 #storms{margin:15px 0 6px}
 #conditions{font-size:14px;margin-bottom:13px}
+#jump{display:inline-block;color:var(--teal);font-weight:600;font-size:14px;margin:8px 0 0}
+#fast{scroll-margin-top:12px}
+#speedContext,#tradeoff,#tips{margin-top:9px;font-size:13px}
+#speedContext{font-weight:600}
+#fast tbody th{font-weight:600}
+#fast td{position:relative}
+#fast td i{display:block;height:4px;margin-top:5px;border-radius:3px;min-width:0}
+#fast td small{display:block}
+#fast td span{display:block}
+#fast th:first-child{width:24%}
+#fast tbody th small{display:block;font-weight:400}
+#tradeoff{padding:10px 12px;border-left:3px solid var(--teal);background:#f0f6f4}
+#example{margin:12px 0 0;color:var(--teal)}
+#trace{background:#fff5e9;border:1px solid #f0d4b8;border-radius:12px;margin-top:12px;padding:14px}
+#trace p{color:#644631;font-size:14px}
+#trace h3{color:#843318;font-size:16px}
 #storms button{border-radius:24px}
 .controls{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 18px;border-radius:14px;background:#e1f0ec;border:1px solid #c2e0d7}
 label,.label{font-size:13px;font-weight:600}
@@ -73,7 +89,7 @@ footer{padding:2px 0 26px}
  .controls>.row{width:100%}
  .controls select{min-width:0}
 }
-@media(max-width:560px){
+@media(max-width:650px){
  section,.controls{padding:14px}
  #storms button{font-size:12px;padding:6px 9px}
  #capacity,select{width:100%}#capacity button{flex:1}
@@ -86,7 +102,11 @@ footer{padding:2px 0 26px}
  table,tbody{display:block}
  thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
  tbody tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--edge);padding:6px 9px}
- tbody th:first-child{grid-column:1/-1;width:auto;font-weight:700}
+ tbody th:first-child,#fast th:first-child{grid-column:1/-1;width:auto;font-weight:700}
+ #fast tbody th small{display:inline;margin-left:8px}
+ #fast td:first-of-type{grid-column:1/-1}
+ #fast td:first-of-type:before{display:inline;margin-right:8px}
+ #fast .row label{width:100%}
  tbody td,tbody th{text-align:left;border:none;padding:4px 1px}
  tbody td:before{content:attr(data-label);display:block;color:var(--mute);font-weight:400}
 }
@@ -102,6 +122,7 @@ footer{padding:2px 0 26px}
  <div class="row"><span class="label" id="assume"></span><div id="capacity" role="group" aria-labelledby="assume"></div></div>
  <label class="row"><span id="include"></span><select id="orders"></select></label>
 </div>
+<a id="jump" href="#fast"></a>
 <div class="pair">
  <section class="map">
   <div class="row"><h2 id="gauges"></h2><small id="units"></small></div>
@@ -135,6 +156,23 @@ footer{padding:2px 0 26px}
  </table>
  <details><summary id="learn"></summary><p id="explain"></p></details>
 </section>
+<section id="fast" tabindex="-1">
+ <div class="row">
+  <h2 id="fastTitle"></h2>
+  <label class="row"><span id="against"></span><select id="reference"></select></label>
+ </div>
+ <p id="speedContext"></p>
+ <p id="tips"></p>
+ <table aria-labelledby="fastTitle" aria-describedby="speedContext">
+  <thead><tr><th id="speedPlan"></th><th id="pack"></th><th id="speedVolume"></th><th id="speedDepth"></th><th id="improved"></th><th id="worsened"></th></tr></thead>
+  <tbody id="speedRows"></tbody>
+ </table>
+ <p id="tradeoff" aria-live="polite"></p>
+ <button id="example" aria-controls="trace"></button>
+ <div id="trace" hidden tabindex="-1">
+  <h3 id="caseHeading"></h3><p id="caseText"></p>
+ </div>
+</section>
 <footer id="foot"></footer>
 </main>
 <script id="data" type="application/json">__WEATHER_DATA__</script>
@@ -158,10 +196,13 @@ const labels={
  assume:['Assumed remaining capacity','假設剩餘排水能力'],include:['Orders','派工單'],
  gauges:['Mean gauge estimates','平均雨量估計'],units:['mm/h · Select a site','毫米/小時 · 選擇位置'],
  meanLabel:['City average','全城平均'],localLabel:['Local gauges','區域雨量'],
- result:['Local gauges vs city average','區域雨量與全城平均比較'],
+ result:['Local gauges vs city average · 10 s','區域雨量與全城平均比較 · 10 秒'],
+ jump:['Compare faster loading ↓','比較較快裝載 ↓'],
+ fastTitle:['Does faster loading help?','加快裝載有幫助嗎？'],against:['Compare with','比較基準'],
+ speedPlan:['Loading and crew','裝載與隊伍'],improved:['Both lower','兩者下降'],worsened:['Both higher','兩者上升'],
  question:['Does the mix of plans matter?','方案組合會影響結果嗎？'],
  spillLabel:['Mean spill change (m³)','平均溢流量變化 (m³)'],peakLabel:['Mean peak change (mm)','平均最高水深變化 (mm)'],
- outcomes:['Paired outcomes','配對結果'],comparison:['Compared with no refill','與不帶補給比較'],
+ outcomes:['Paired outcomes','配對結果'],comparison:['Compared with no refill · 10 s','與不帶補給比較 · 10 秒'],
  plan:['Assignment','分配方式'],carry:['Carry refill','攜帶補給'],volume:['Spill Δ (m³)','溢流量變化 (m³)'],depth:['Peak Δ (mm)','水深變化 (mm)'],
  worse:['More spill','溢流量增加'],learn:['How the decision works','派工決策方法']
 }
@@ -197,6 +238,23 @@ buttons('capacity',d.remaining,'capacity',p=>capacity=p)
 buttons('grid',d.links.map((_,i)=>pipe(i)),'site',key=>site=Number(key.slice(1))-1)
 for(const key of Object.keys(groups))el('orders').append(new Option('',key))
 el('orders').onchange=e=>{group=e.target.value;render()}
+const references={
+ depot:['No refill','不帶補給'],
+ original:['Original 10 s plan','原定 10 秒方案'],
+ average:['City average at same speed','同速全城平均'],
+ fixed:['Keep crew at same speed','同速維持原隊伍']
+}
+for(const key of Object.keys(references))el('reference').append(new Option('',key))
+el('reference').onchange=loadingTable
+el('example').onclick=()=>{
+ load='west'
+ capacity=35
+ site=4
+ group=el('orders').value='all'
+ el('reference').value='original'
+ render()
+ el('trace').focus()
+}
 el('lang').onclick=()=>{zh=!zh;render()}
 function paths(){
  const nodes=Array.from(el('grid').children,b=>[b.offsetLeft+b.offsetWidth/2,b.offsetTop+b.offsetHeight/2])
@@ -261,6 +319,60 @@ function results(){
  put('tableIntro',t('Loading costs '+d.loading+' seconds even if the refill goes unused. The first crew always packs it. The spare-time rule only packs it if an alarm could be served sooner without delaying planned openings. “More spill” counts draws with higher citywide overflow.',
  '攜帶補給需時 '+d.loading+' 秒，即使沒有用上也一樣。最早開通的隊伍每次都帶，利用等待時間的策略只在能提早處理警報且不延誤原定工程時攜帶。「溢流量增加」表示全城溢流量上升的比例。'))
 }
+function loadingTable(){
+ const select=el('reference'),ref=select.value
+ for(const o of select.options)o.textContent=t(...references[o.value])
+ const matches=r=>r.load===load&&r.group===group&&r.policy==='local'+capacity
+ const rows=d.speeds.filter(r=>matches(r)&&r.baseline===ref)
+ if(ref==='depot'||ref==='average'){
+  const original=d.results.find(r=>matches(r)&&r.baseline===(ref==='depot'?'depot':'mean'+capacity))
+  rows.unshift({...original,actualS:d.loading,plannedS:d.loading})
+ }
+ put('speedContext',[t(...labels.localLabel),t(...storms[load]),capacity+'%',t(...groups[group]),
+   number(rows[0].trials)+t(' paired draws',' 次配對抽樣')].join(' · '))
+ put('tips',t('Keep the original 10 s assignment or replan before the report using the faster loading time. Zero seconds assumes the refill is already on board. Negative changes mean less spill or a lower peak.',
+  '維持原定 10 秒的分配，或依較短裝載時間在收到報告前重新規劃。零秒是假設補給已在車上。負值表示溢流量減少或最高水深下降。'))
+ const changes=ref==='fixed'||ref==='original'
+ put('pack',changes?t('Decision changed','改變分配'):t(...labels.carry))
+ put('speedVolume',t(...labels.volume))
+ put('speedDepth',t(...labels.depth))
+ const describeRow=r=>r.actualS===d.loading?t('Original plan','原定方案'):
+  r.plannedS===d.loading?t('Keep assignment','維持分配'):t('Replan','重新規劃')
+ const cell=(id,text,cls='')=>'<td data-label="'+el(id).textContent+'" class="'+cls+'">'+text+'</td>'
+ const metric=(id,value)=>cell(id,delta(value),sign(value))
+ const outcome=(id,count,n,color)=>cell(id,'<span>'+number(count)+'</span><small>'+pct(count,n)+
+  '</small><i aria-hidden="true" style="background:'+color+';width:'+100*count/n+'%;margin-left:auto"></i>')
+ el('speedRows').innerHTML=rows.map(r=>{
+  const n=r.trials
+  return '<tr data-planned="'+r.plannedS+'" data-actual="'+r.actualS+'"><th scope="row">'+r.actualS+t(' s',' 秒')+
+   '<small>'+describeRow(r)+'</small></th>'+cell('pack',pct(changes?r.differentCrew:r.loaded,n))+
+   metric('speedVolume',r.meanDeltaM3)+metric('speedDepth',r.meanDeltaMm)+
+   outcome('improved',r.bothLower,n,'#008371')+outcome('worsened',r.bothHigher,n,'#bb4c24')+'</tr>'
+ }).join('')
+ const notes={
+  depot:['Each row uses the same orders as the no-refill crews. Unused refills still take time to load.',
+    '各列與不帶補給的隊伍使用相同派工單。沒用上的補給仍需裝載時間。'],
+  original:['All rows are paired with the original local-gauge plan at 10 s. Keeping the assignment isolates the timing change.',
+    '各列均與原定 10 秒的區域雨量方案配對。維持分配可單獨觀察時間變化。'],
+  average:['The citywide planner follows the same timing and assignment rule as each row. Only the spatial rain information differs.',
+    '全城規劃採用各列相同的裝載時間和分配規則，只有雨量的地區資訊不同。'],
+  fixed:['Both sides load at the same speed. Only the new decision can change the result. A changed decision includes skipping a refill.',
+    '兩者裝載速度相同，結果差異只來自重新分配。改變分配亦包括改為不帶補給。']
+ }
+ put('tradeoff',t(...notes[ref]))
+ const show=load==='west'&&capacity===35&&ref==='original'&&group==='all'
+ el('example').hidden=show
+ el('trace').hidden=!show
+ put('example',t('Load West storm · 35% to trace a reversal','載入西側暴雨 · 35% 查看反例'))
+ if(show){
+  const fixed=rows.find(r=>r.plannedS===d.loading&&r.actualS===5)
+  put('caseHeading',t('D05 → D09 · Why faster can be worse','D05 → D09 · 加快裝載為何也會變差？'))
+  put('caseText',t('Keeping the assignment and cutting loading to 5 s worsened both measures in '+
+   number(fixed.bothHigher)+' of '+number(fixed.trials)+' paired draws. In plan 47 with alarms at D09 and D11, D05 opened at 60 s instead of 65 s. D09 stayed blocked until 170 s. Less water spilled at D05, but the increase downstream at D09 was larger.',
+   '維持分配，將裝載時間縮短至 5 秒後，'+number(fixed.trials)+' 次配對抽樣中有 '+number(fixed.bothHigher)+
+   ' 次兩項指標同時變差。方案 47 在 D09 和 D11 發出警報時，D05 從第 65 秒提早到第 60 秒開通。D09 直到第 170 秒才疏通。D05 的溢流量減少，但下游 D09 的增幅更大。'))
+ }
+}
 function render(){
  document.documentElement.lang=zh?'zh-Hant':'en'
  for(const [id,text] of Object.entries(labels))put(id,t(...text))
@@ -279,6 +391,7 @@ function render(){
  for(const o of el('orders').options)o.textContent=t(...groups[o.value])
  paint()
  results()
+ loadingTable()
  put('explain',t('The planners use noisy gauges before alarms arrive. They estimate how much extra water each cleared pipe could pass above the assumed remaining capacity, then multiply that flow by seconds saved. They weight no alarm and each possible single alarm equally. A tie favors no refill. The simulator can produce multiple alarms. Changing the assumption leaves actual blockages and rain fixed.',
  '規劃時只用警報發出前的含雜訊雨量。先估計疏通後高於假設剩餘排水能力的額外流量，再乘以節省的秒數。無警報及各個單一警報情況均給予相同權重。平手時不帶補給。模擬時可同時出現多個警報。調整假設不會改變實際堵塞程度或雨量。'))
  put('foot',t('Synthetic replay · '+number(d.repeats)+' repeated sensor draws per order. Shared plans and storms make these draws dependent. Order labels are only used for analysis.',
