@@ -42,6 +42,7 @@ def compare(control, repair):
     less = change <= -EVENT_M3
     less_total = change.sum(axis=1) < -TOTAL_TOLERANCE
     return dict(lessTotalWithIncrease=int((less_total & more.any(axis=1)).sum()),
+                maxRiseM3=change.max(axis=0, initial=0.).round(6).tolist(),
                 meanSpillM3=means(repair), more=more.sum(axis=0).tolist(),
                 less=less.sum(axis=0).tolist())
 

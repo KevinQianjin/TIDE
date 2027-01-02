@@ -28,6 +28,10 @@ async function fits(){
  }
 }
 async function detail(s,row,i){
+ const basis=await el('[data-spill-basis]').innerText()
+ assert.match(basis,/30-minute pipe spill vs no repair|30 分鐘管道溢流量 · 與不疏通比較/)
+ assert.match(await el('[data-spill-limit]').innerText(),/0\.01 m³.*10 L/)
+ assert.equal(await el('[data-site-max]').textContent(),row.maxRiseM3[i].toFixed(3)+' m³')
  assert.equal(await el('[data-site-name]').textContent(),data.inlets[i])
  assert.equal(await el('[data-site-control]').textContent(),s.noRepair[i].toFixed(3)+' m³')
  assert.equal(await el('[data-site-jet]').textContent(),row.meanSpillM3[i].toFixed(3)+' m³')
@@ -104,6 +108,7 @@ try{
  await page.setViewportSize({width:375,height:812})
  await page.goto(origin+'/?view=map&study=spill')
  await sites.first().waitFor()
+ await detail(base,base.delays[0],4)
  await el('[data-spill-site=D10]').tap()
  await mode('less').tap()
  await detail(base,base.delays[0],9)

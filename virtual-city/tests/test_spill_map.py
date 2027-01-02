@@ -33,6 +33,15 @@ def test_thresholds_ties_and_multiple_increases_in_a_single_storm():
         study.compare(base, jet[:-1])
 
 
+def test_maximum_is_a_positive_paired_change_even_when_the_mean_falls():
+    base = np.array([[1., 1.]] * 5)
+    jet = np.array([[1.6, .8]] + [[.8, .7]] * 4)
+    result = study.compare(base, jet)
+    assert result["meanSpillM3"][0] < 1
+    assert result["maxRiseM3"] == [.6, 0.]
+    assert result["more"] == [1, 0]
+
+
 def test_reject_missing_or_invalid_spill():
     for vector in (np.zeros(N - 1), np.ones(N), np.full(N, np.nan), np.full(N, -1)):
         with pytest.raises(ValueError, match="all spill"):
@@ -57,6 +66,7 @@ def test_every_setting_reconciles_with_the_public_timing_study():
             assert row["extraSeconds"] == total["extraSeconds"]
             assert len(row["meanSpillM3"]) == len(row["more"]) == len(row["less"]) == N
             assert min(row["meanSpillM3"]) >= 0
+            assert len(row["maxRiseM3"]) == N and min(row["maxRiseM3"]) >= 0
             assert abs(sum(row["meanSpillM3"]) - total["meanSpillM3"]) < 7e-6
             assert 0 <= row["lessTotalWithIncrease"] <= min(data["cases"], sum(row["more"]))
             for more, less in zip(row["more"], row["less"], strict=True):
