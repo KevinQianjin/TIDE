@@ -1,0 +1,45 @@
+.pipeLayouts .studyMetrics{grid-template-columns:repeat(2,1fr);margin:8px 0 5px}
+.pipeLayouts .spillMode .studyMetrics{margin:0;--signal:var(--baseline)}
+.pipeLayouts .spillMode span{max-width:none}
+.pipeLayouts .studyLink:disabled{opacity:.55;text-decoration:none}
+.pipeGrid{
+ position:relative;height:clamp(218px,28vh,248px);isolation:isolate;overflow:hidden;
+ border-radius:16px;border:1px solid var(--glass-line);background:#082336
+}
+.pipeGrid svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pipeGrid span,.pipeGrid button{
+ position:absolute;transform:translate(-50%,-50%);font-size:12px;font-weight:750;line-height:1;
+ text-align:center;white-space:nowrap
+}
+.pipeGrid span{
+ border-radius:9px;background:#092539;border:1px solid #547689;color:#c3d9e8;padding:7px
+}
+.pipeGrid .pipeOut{color:var(--baseline);border-color:#ae8b59;letter-spacing:1px;padding:4px 9px}
+.pipeGrid button{
+ border-radius:12px;min-height:40px;width:17%;max-width:74px;
+ color:#063044;background:#bcefff;box-shadow:0 3px 8px #00131db3
+}
+.pipeGrid button[aria-pressed=true]{background:var(--benefit);border:2px solid #d3fff5}
+.pipeGrid button:hover{background:white}
+.pipeGrid button:focus-visible{outline:3px solid white;outline-offset:3px}
+.pipeGrid b{
+ position:absolute;right:-8px;top:-7px;display:grid;place-items:center;border-radius:10px;
+ padding:0 4px;min-width:18px;height:18px;font-size:11px;
+ color:#3a250d;background:#ffbc71;box-shadow:0 0 0 2px #092539
+}
+.drainStudy .delayStudy p.layoutKey{font-size:12px;margin:5px 0}
+.pipeLayouts th:nth-child(2){color:var(--baseline)}
+.pipeLayouts th:nth-child(3){color:var(--benefit)}
+.drainStudy .delayStudy.pipeLayouts p.delayNote[data-rise=true]{border-color:#f4bd7a80;background:#e6a85717}
+@media(max-width:480px){
+ .pipeGrid button{width:16.5%}
+ .pipeGrid span,.pipeGrid button{font-size:11px}
+ .pipeGrid span{padding:6px}
+ .pipeLayouts .studyMetrics button{font-size:12px}
+ .pipeLayouts .spillMode span{font-size:12px}
+}
+@media(max-width:360px){
+ .pipeLayouts thead th,.pipeLayouts tbody tr{font-size:11px}
+ .pipeGrid button{min-height:38px}
+ .pipeGrid span{padding:6px 4px}
+}

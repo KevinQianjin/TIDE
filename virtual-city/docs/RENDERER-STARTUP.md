@@ -203,6 +203,12 @@ and the largest local rise, then try **80 s**. The [crew experiment](../experime
 keeps the same targets and finish times. The timing chart and inlet map
 always show **Together**, including when you return from the crew view.
 
+Choose **Try a different pipe layout** or open `?lang=en&study=layouts`.
+Switch the D11 outlet to **650 mm** and look for the orange count at D11.
+Select a bright inlet to redirect its pipe. The [layout experiment](../experiments/CREW-LAYOUTS.md)
+uses the original rain and zero extra delay. **Crew order** restores your
+previous weather and delay.
+
 The storm view includes only the clog count and each strategy's action,
 visits, remaining clogs and peak depth from the public reports. Case IDs,
 rain settings and site details stay in the build process. Exploring results
@@ -262,6 +268,10 @@ pauses automatic inspection. Choose **Resume** to continue.
 再試 **80 秒**。[疏通次序實驗](../experiments/CREW-ORDER.md)保留疏通目標及最後完工時間。
 返回派工時間圖或井口溢流圖時，圖表仍顯示「**同步疏通**」的結果。
 
+按「**試改管網佈局**」或開啟 `?study=layouts`。把 D11 出水管徑改為 **650 mm**，
+查看 D11 的橙色數字，再點選亮色井口改變流向。[管網佈局實驗](../experiments/CREW-LAYOUTS.md)
+採用原降雨和零額外等候。返回「**疏通次序**」時恢復先前的降雨和等候設定。
+
 逐場資料只包含公開報告的堵塞井數、各策略採取的行動、檢查次數、殘留堵塞井數
 及積水峰值。案例編號、降雨設定及井口位置只用於建置。
 查看圖表不會重跑本次檢查或改動伺服器策略。開啟選單會暫停自動檢查，
@@ -286,6 +296,7 @@ $env:BBX_TEST_WEB='.work/renderer-preview-async'
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py dispatch-delay.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py spill-map.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py crew-order.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py crew-layouts.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py navigation.mjs
 ```
 
