@@ -21,6 +21,9 @@ Compare reopening together, starting near the outfall and reopening as crews bec
 [管網佈局 / Pipe layouts](CREW-LAYOUTS.md)測試 64 種流向組合、兩種出水管徑和五種疏通成效。
 Redirect upstream pipes, narrow the outlet or vary how much of its lost capacity the crew restores.
 
+[兩個出水口 / Two outfalls](CREW-OUTFALLS.md)比較只等出水口與等候沿途所有下游工程的差別。
+Follow a failed repair through a second network and compare waiting for the outlet with waiting for every job downstream.
+
 ## 分項重播 · Individual replays
 
 | PowerShell | 內容 / Scope | 對照 / Reference |
