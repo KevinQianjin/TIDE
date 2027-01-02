@@ -149,6 +149,41 @@ def test_empty_reports_count_and_overlapping_harm_is_counted_once(monkeypatch):
     assert r["multiDeltaMm"] == 1
 
 
+def test_moderate_outlets_can_increase_spill_in_every_noise_stream(cases, monkeypatch):
+    """Post-hoc check using the two actual outlet losses from the earlier plan 39."""
+    outlets = [case for case in cases if case[2] == (9, 10)]
+    assert len(outlets) == 12
+    original = next(r for r in source if r["id"] == "39")
+    before = w.tr.lab.storm((original, original)).before
+    losses = tuple(int(round(100 * (1 - before[i]))) for i in (9, 10))
+    assert losses == (33, 27)
+
+    def moderate(jobs, pair):
+        for left, right in (losses, losses[::-1]):
+            factors = np.ones(w.h.N)
+            factors[list(jobs)] = .70
+            factors[list(pair)] = 1 - np.array([left, right]) / 100
+            yield right, factors
+
+    monkeypatch.setattr(study, "variants", moderate)
+    monkeypatch.setattr(study, "FIRST_KEY", 200000)
+    monkeypatch.setattr(study, "LOADS", {"uniform": w.h.CLEAR})
+    monkeypatch.setattr(study, "LOSSES", (27, 33))
+    results = [result for case in outlets for result in study.run_case(case)]
+    rows = {r["loss"]: r for r in study.report(results)
+            if r["rule"] == "single" and r["remaining"] == 35 and r["capS"] == "none"}
+    for loss, changes, harms, lo, hi, delta in (
+        (27, 71, 71, 13, 24, .001596672),
+        (33, 19442, 6549, 1616, 1674, .089449853),
+    ):
+        r = rows[loss]
+        assert r["trials"] == r["multi"] == 196608
+        assert r["changed"] == changes and r["moreSpill"] == r["eitherHigher"] == harms
+        assert (r["minPerStream"], r["maxPerStream"]) == (lo, hi)
+        assert r["lessSpill"] == r["lowerPeak"] == r["higherPeak"] == 0
+        assert r["allDeltaM3"] == delta and r["maxDelayS"] == 75
+
+
 def test_preview_reads_exact_aggregates_and_rejects_duplicate_settings(tmp_path, monkeypatch):
     rows = study.published()
     assert study.priority.render_csv(rows) == study.SNAPSHOT.read_text(encoding="utf-8")

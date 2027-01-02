@@ -43,6 +43,7 @@ td button[aria-pressed=true]{background:var(--ink);color:white;border-color:var(
 [aria-pressed=true] .track{background:#49656b}
 [aria-pressed=true] i{background:var(--accent,#ffb185)}
 .note,details,footer{font-size:14px;color:var(--soft)}
+#contrast{border-left:3px solid #d3673d;padding-left:12px;margin:18px 0 0;font-size:14px}
 details{margin-top:18px}
 summary{cursor:pointer;color:var(--teal);font-weight:650}
 details p{margin-top:8px}
@@ -94,6 +95,7 @@ footer{margin-top:20px}
 <tbody id="grid"></tbody>
 </table>
 <p class="note" id="scale"></p>
+<p id="contrast" data-t="contrast"></p>
 <details><summary data-t="how"></summary>
 <p data-t="rules"></p><p data-t="limit"></p><p data-t="pairing"></p>
 </details>
@@ -137,6 +139,7 @@ const words={
  changed:"Queue changed",bothLower:"Both lower",moreSpill:"More spill",higherPeak:"Higher peak",
  means:"Mean change across all draws. Negative values mean less water.",
  spill:"Spill volume",peak:"Peak depth",delay:"Longest added delay",
+ contrast:"When both pipes are moderately blocked, the selective rule can increase spill. A separate test with 27% loss at D10 and 33% at D11 found more spill in 6,549 of 196,608 draws under uniform heavy rain, 35% assumed capacity and no delay limit.",
  caution:"Synthetic stress test. Repeated draws share work orders and weather. These percentages describe this experiment only."
  },
  zh:{
@@ -154,6 +157,7 @@ const words={
  changed:"隊列改動",bothLower:"兩項均下降",moreSpill:"溢流量增加",higherPeak:"最高水深上升",
  means:"所有抽樣的平均變化。負值表示水量或水深減少。",
  spill:"溢流量",peak:"最高水深",delay:"最長額外延遲",
+ contrast:"兩條管道均中度堵塞時，單一強警報也可能增加溢流量。另一測試把 D10 及 D11 的損失分別設為 27% 及 33%。在全區強降雨、假設剩餘排水能力為 35% 及不設延遲上限下，196,608 次抽樣中有 6,549 次溢流量增加。",
  caution:"此為合成壓力測試。重複抽樣共用派工單及降雨，百分比只適用於此實驗。"
  }}
 let lang='en',loss=15,rule='single',metric='eitherHigher'

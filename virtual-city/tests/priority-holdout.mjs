@@ -42,6 +42,8 @@ try{
       if(await page.locator('html').getAttribute('lang')!==lang)await page.locator('#language').click()
       checked+=await page.evaluate(({rows,lang})=>{
         const el=id=>document.getElementById(id)
+        const caution=el('contrast').innerText
+        if(!caution.includes('6,549')||!caution.includes('196,608'))throw Error('Missing separate outlet check')
         const input=(id,value)=>{
           el(id).value=value
           el(id).dispatchEvent(new Event('change'))

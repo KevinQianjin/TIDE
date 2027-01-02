@@ -45,6 +45,38 @@ does not establish safety or change live dispatch.
 這次固定一條管道損失 60%，可能較容易與輕微堵塞分辨。這組合成
 測試無法證明規則安全，也沒有改動實際派工。
 
+## Separate check with two moderate restrictions / 兩處中度堵塞的獨立檢查
+
+After seeing the zeros above, we tested a different case using the
+outlet losses from plan 39. We reused the 12 unseen D10–D11 work orders,
+set assigned pipes to 30% loss and used fresh noise keys starting at
+200000. We used **One strong alarm**, uniform heavy rain, 35% assumed
+remaining capacity and no delay limit for this comparison. The two
+orientations share noise. Results below are separate from the CSV grid.
+
+看到上表的零次上升後，我們採用方案 39 的出水口損失另作測試。
+沿用 12 份新的 D10–D11 工單，已派工程的管道損失設為 30%，
+雜訊識別碼由 200000 開始。使用單一強警報、全區強降雨、假設剩餘
+排水能力為 35%，不設延遲上限。互換位置前後共用雜訊。下表的
+獨立測試並未納入 CSV 表格。
+
+| D10 loss | D11 loss | Draws / 抽樣 | Changed / 改動 | More spill / 溢流增加 | Per stream / 每組次數 | Mean Δ m³ |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 33% | 27% | 196,608 | 71 | 71 | 13–24 | +0.001596672 |
+| 27% | 33% | 196,608 | 19,442 | 6,549 | 1,616–1,674 | +0.089449853 |
+
+Spill increased in every stream in both orientations. Peak depth never
+changed. The largest added delay was 75 s. The [regression test](../tests/test_priority_holdout.py)
+recomputes both rows. Run the following command from `virtual-city`.
+
+互換前後，每組雜訊都有溢流增加的情況。最高水深一直不變，
+最長額外延遲為 75 秒。在 `virtual-city` 執行以下[回歸測試](../tests/test_priority_holdout.py)
+可重算兩列結果。
+
+```powershell
+.\runtime\python\python.exe -I -B -X utf8 -m pytest -q -p no:cacheprovider tests\test_priority_holdout.py -k moderate_outlets
+```
+
 ## Reproduce / 重播
 
 Run from `virtual-city`. The quick preview reads [public results](priority-holdout.csv)
