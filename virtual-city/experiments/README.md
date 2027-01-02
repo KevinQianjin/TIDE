@@ -15,6 +15,9 @@ For the default `pulsed` policy, follow the [four replay commands](../docs/VALID
 [派工時間實驗 / Repair timing experiment](DISPATCH-DELAY.md)重播限額檢查選擇等待的 15 場暴雨，比較派工時間和其後的降雨如何影響積水峰值與溢流量。
 This separate experiment replays the 15 waits with different dispatch delays, rain durations and intensities while keeping the published scores intact.
 
+[疏通次序 / Crew order](CREW-ORDER.md)沿用相同目標和最後完工時間，測試提早開放下游管道能否減少溢流。
+Compare reopening together, starting near the outfall and reopening as crews become ready. See how a lower citywide average can hide a larger increase at one inlet.
+
 ## 分項重播 · Individual replays
 
 | PowerShell | 內容 / Scope | 對照 / Reference |

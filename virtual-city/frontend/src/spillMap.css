@@ -1,12 +1,13 @@
-.delayNav [data-toggle-spill]{
+.delayNav [data-toggle-order]{margin-left:auto}
+.delayNav :is([data-toggle-spill],[data-toggle-order]){
  background:var(--glass-inset);border:1px solid var(--glass-line);border-radius:13px;
  min-height:36px;padding:0 12px;color:var(--glass-key)
 }
-.delayNav [data-toggle-spill]:hover{background:var(--glass-over);text-decoration:none}
-.delayStudy[data-mapped] .delayAdjust{margin:10px 0}
-.delayStudy[data-mapped] .delayAdjust span{flex:1;text-align:center;font-size:13px}
-.delayStudy[data-mapped] .delayAdjust b{display:inline-block;min-width:46px;font-size:16px}
-.delayStudy[data-mapped] input[type=range]{
+.delayNav :is([data-toggle-spill],[data-toggle-order]):hover{background:var(--glass-over);text-decoration:none}
+.delayStudy:is([data-mapped],[data-crew]) .delayAdjust{margin:10px 0}
+.delayStudy:is([data-mapped],[data-crew]) .delayAdjust span{flex:1;text-align:center;font-size:13px}
+.delayStudy:is([data-mapped],[data-crew]) .delayAdjust b{display:inline-block;min-width:46px;font-size:16px}
+.delayStudy:is([data-mapped],[data-crew]) input[type=range]{
  display:block;width:100%;height:21px;accent-color:var(--glass-key);cursor:ew-resize;touch-action:pan-y;margin:0
 }
 .spillMap{--more:#ffbe7f;--less:#69f4d8;--signal:var(--more)}
@@ -50,6 +51,9 @@
 .spillVolumes span:first-child{text-align:left}
 .spillVolumes b{display:block;white-space:nowrap;font-size:15px;color:white}
 @media(max-width:480px){
+ .delayNav{gap:6px}
+ .delayNav .studyLink{font-size:12px;gap:3px}
+ .delayNav :is([data-toggle-spill],[data-toggle-order]){padding:0 7px}
  .spillPlot{height:260px}
  .spillPlot button{flex-direction:column;gap:1px;border-radius:10px;padding:2px}
  .spillPlot button span{font-size:11px}
@@ -61,6 +65,8 @@
  .spillVolumes b{font-size:13px}
 }
 @media(max-width:360px){
+ .delayNav .studyLink{font-size:11px}
+ .delayNav :is([data-toggle-spill],[data-toggle-order]) svg{display:none}
  .spillMode .studyMetrics button,.spillCounts,.spillVolumes{font-size:11px}
  .spillMode button svg{flex-shrink:0}
  .spillCounts strong{font-size:16px}
