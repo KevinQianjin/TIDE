@@ -1,9 +1,11 @@
-import {useMemo,useState} from 'react'
-import {ChevronDown,ArrowRight,ChevronLeft,CloudRain,LocateFixed,Wrench} from 'lucide-react'
+import {useLayoutEffect,useMemo,useRef,useState} from 'react'
+import {ChevronDown,ArrowRight,ChevronLeft,CloudRain,LocateFixed,Timer,Wrench} from 'lucide-react'
 import type {Txt} from './model'
 import {light} from '../../reports/economy-holdout.json'
 import {wilson95} from './studyRanges'
 import {StormOutcomes} from './StormOutcomes'
+import {DispatchDelay} from './DispatchDelay'
+import {service} from './StormSample'
 import './drainStrategies.css'
 
 // Only the three launchable policies, all scored on the same synthetic cases.
@@ -11,18 +13,22 @@ import './drainStrategies.css'
 const policies=['pulsed','limited','previous'] as const
 const metrics=['visits','exact','abstain'] as const
 const repairMetrics=['complete','visits','peak'] as const
-declare const __DRAIN_REPAIRS__:ReturnType<typeof import('../repairStudy').repairStudy>
-const service=__DRAIN_REPAIRS__
 type Group=keyof typeof light.pulsed.count
 const groups=Object.keys(light.pulsed.count) as Group[]
 const maxVisits=Math.max(...policies.map(id=>light[id].max))
 const number=(n:number)=>n.toLocaleString('en-US')
 const percent=(ratio:number)=>number(100*ratio)+'%'
 
-type Study='locations'|'repairs'|'storms'
+type Study='locations'|'repairs'|'storms'|'delay'
 export function DrainStrategies({t,start,verifiedCount,back}:{t:Txt;start:Study;verifiedCount?:number;back?:()=>void}){
  const [count,setCount]=useState<Group|'all'>(()=>groups.find(key=>key===`${verifiedCount}-${verifiedCount}`)??'all')
  const [study,openStudy]=useState(start)
+ const delayLink=useRef<HTMLButtonElement>(null)
+ const lastStudy=useRef(study)
+ useLayoutEffect(()=>{
+   if(lastStudy.current==='delay')delayLink.current?.focus()
+   lastStudy.current=study
+ },[study])
  const [waitsOnly,showWaits]=useState(true)
  const [rank,selectStorm]=useState(0)
  const repairs=study!=='locations'
@@ -60,6 +66,9 @@ export function DrainStrategies({t,start,verifiedCount,back}:{t:Txt;start:Study;
  const scale=metric==='visits'?maxVisits:metric==='peak'?depthMax:1
  const axis=metric==='visits'?[0,maxVisits/3,2*maxVisits/3,maxVisits]:
    metric==='peak'?[0,depthMax/2,depthMax].map(n=>n+' cm'):['0%','25%','50%','75%','100%']
+ if(study==='delay')return <section className="drainStudy" data-strategy-study>
+   <DispatchDelay t={t} back={()=>openStudy('storms')}/>
+ </section>
  return <section className="drainStudy" data-strategy-study>
    {back&&<button className="studyLink" data-study-back onClick={back}>
     <ChevronLeft size={16}/>{t('返回複查結果','Back to verification')}
@@ -96,7 +105,12 @@ export function DrainStrategies({t,start,verifiedCount,back}:{t:Txt;start:Study;
      </span>
     </label>
    </div>
-   {study==='storms'?<StormOutcomes t={t} names={names} storms={shown} index={rank} select={selectStorm}/>:<>
+   {study==='storms'?<>
+   <StormOutcomes t={t} names={names} storms={shown} index={rank} select={selectStorm}/>
+   <button ref={delayLink} className="studyLink delayLink" data-open-delay onClick={()=>openStudy('delay')}>
+     <Timer size={17}/>{t('試算延遲派工的影響','Explore repair timing')}<ArrowRight size={16}/>
+   </button>
+   </>:<>
    <div className="studyMetrics" role="group" aria-label={t('比較指標','Comparison metric')}>
     {repairs?repairMetrics.map(id=><button key={id} data-metric={id} onClick={()=>measureRepair(id)} aria-pressed={metric===id}>{labels[id]}</button>):
       metrics.map(id=><button key={id} data-metric={id} onClick={()=>measure(id)} aria-pressed={metric===id}>{labels[id]}</button>)}

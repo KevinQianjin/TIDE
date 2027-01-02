@@ -1,0 +1,86 @@
+.drainStudy .delayLink{width:100%;gap:7px;border-top:1px solid var(--glass-line);padding-top:5px}
+.delayLink svg:last-child{margin-left:auto}
+.delayStudy{--benefit:#6af3db;--baseline:#ffd08c}
+.delayNav,.delayReadout,.delayTimes,.delayAdjust,.delayGraph{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.delayNav{margin-top:-8px}
+.delayNav span,.delayTimes,.delayStudy thead{font-size:12px;font-weight:600;color:var(--glass-soft)}
+.drainStudy .delayStudy h3{font-size:21px;font-weight:720;line-height:1.2;margin:4px 0 8px;color:white}
+.drainStudy .delayStudy p{font-size:14px;line-height:1.45;margin:0;color:var(--glass-soft)}
+.drainStudy .delayStudy .stormSample,.drainStudy .delayStudy .delayAssumption,.drainStudy .delayStudy .delayMagnitude{
+ font-size:12px;line-height:1.4;margin:6px 0
+}
+.stormSample b{color:#e1f4ff}
+.drainStudy .delayStudy .delayMagnitude{color:#c0f7eb}
+.delayRain{display:grid;grid-template-columns:1.2fr 1fr auto;align-items:end;gap:8px;margin-top:10px}
+.delayRain label{font-size:12px;color:var(--glass-soft);font-weight:620;min-width:0}
+.delayRain .studySelect{display:block;margin-top:4px}
+.delayRain select{width:100%;min-width:0}
+.delayRain button{
+ display:flex;align-items:center;justify-content:center;gap:5px;min-height:40px;
+ padding:0 7px;font-size:13px;color:var(--glass-key);font-weight:650
+}
+.delayRain button:disabled{color:var(--glass-soft);opacity:.75}
+.delayRain button:hover:enabled{text-decoration:underline}
+.delayReadout{font-size:12px;font-weight:620;margin:12px 0 14px}
+.delayReadout .studyMetrics{grid-template-columns:1fr 1fr;margin:0;flex:1;min-width:0}
+.delayReadout>span{text-align:right;max-width:45%;color:var(--glass-soft)}
+.delayReadout strong{display:block;font-size:22px;color:var(--benefit);white-space:nowrap;letter-spacing:-.03em}
+.delayGraph{align-items:stretch;margin:0 16px 32px 0}
+.delayScale,.delayTicks{display:flex;justify-content:space-between;font-size:11px;line-height:1;color:var(--glass-soft);font-weight:620}
+.delayScale{flex-direction:column;margin:-5px 0;text-align:right}
+.delayArea{
+ flex:1;height:116px;position:relative;border-block:1px solid var(--glass-line);
+ background:linear-gradient(transparent calc(50% - .5px),var(--glass-line) 50%,transparent calc(50% + .5px)),
+   repeating-linear-gradient(to right,var(--glass-line) 0 1px,transparent 1px 25%)
+}
+.delayArea svg{width:100%;height:100%;overflow:visible}
+.delayCursor{position:absolute;inset-block:0;border-left:1px dashed white;pointer-events:none}
+.delayCursor i{
+ position:absolute;display:block;left:-.5px;width:13px;height:13px;transform:translate(-50%,-50%);
+ background:var(--benefit);border:3px solid white;border-radius:50%;box-shadow:0 0 0 4px #6af3db36,0 2px 5px #03162d99
+}
+.delayArea input[type=range]{
+ position:absolute;inset:-5px -1px;margin:0;padding:0;opacity:0;cursor:ew-resize;
+ height:calc(100% + 10px);width:calc(100% + 2px);appearance:none;touch-action:pan-y
+}
+.delayArea input::-webkit-slider-thumb{appearance:none;width:2px;height:36px}
+.delayArea input::-moz-range-thumb{width:2px;height:36px;border:none}
+.delayArea:has(:focus-visible){outline:2px solid var(--glass-key);outline-offset:5px}
+.delayTicks{position:absolute;top:calc(100% + 10px);left:0;right:0}
+.delayTicks span{width:0;display:flex;justify-content:center;white-space:nowrap}
+.delayAdjust{border-radius:15px;background:#01162585;padding:4px;font-size:14px;font-weight:620}
+.delayAdjust button{display:grid;place-items:center;background:var(--glass-inset);color:var(--glass-key);width:42px;height:40px;border-radius:12px}
+.delayAdjust button:hover:enabled{background:var(--glass-over)}
+.delayAdjust button:disabled{opacity:.42;cursor:default}
+.delayAdjust b{font-size:18px;color:var(--glass-key);margin-left:6px}
+.delayTimes{margin:10px 1px 15px;flex-wrap:wrap}
+.delayTimes b{color:white}
+.delayStudy table{width:100%;border-collapse:collapse;text-align:right;margin:5px 0}
+.delayStudy th,.delayStudy td{padding:7px 0 7px 5px;vertical-align:middle;text-align:right}
+.delayStudy th:first-child{padding-left:0;text-align:left}
+.delayStudy tbody tr{border-top:1px solid var(--glass-line);font-size:14px}
+.delayStudy td{font-weight:680;color:var(--baseline);white-space:nowrap}
+.delayStudy td:last-child{color:var(--benefit)}
+.drainStudy .delayStudy p.delayNote{color:#f5fbff;border-radius:14px;padding:10px 13px;border:1px solid var(--glass-line);background:#d8f6ff0f;margin:6px 0}
+.drainStudy .delayStudy details p{margin:0 0 9px}
+@media(max-width:480px){
+ .delayRain{gap:6px}
+ .delayRain label{font-size:11px}
+ .delayRain button{flex-direction:column;gap:2px;font-size:11px;padding:0 2px}
+ .delayRain select{font-size:14px;padding-left:8px}
+ .delayNav span,.delayTimes,.delayStudy thead{font-size:11px}
+ .delayReadout{margin-top:9px;font-size:11px}
+ .delayReadout .studyMetrics button{font-size:12px;line-height:1.2}
+ .delayReadout>span{max-width:38%}
+ .delayReadout strong{font-size:18px}
+ .delayArea{height:90px}
+ .delayTimes{margin-bottom:8px}
+ .drainStudy .delayStudy h3{font-size:19px}
+ .delayStudy tbody tr,.drainStudy .delayStudy p{font-size:13px}
+}
+@media(max-width:360px){
+ .delayRain label{font-size:10.5px}
+ .delayStudy tbody tr{font-size:12px}
+ .delayStudy th,.delayStudy td{padding-block:5px}
+ .delayTimes{gap:4px}
+}

@@ -12,6 +12,9 @@ Run commands from `virtual-city` in PowerShell. Use `.\START-EN.bat` for the cit
 
 For the default `pulsed` policy, follow the [four replay commands](../docs/VALIDATION.md). The [localisation runs](../reports/economy-holdout.csv) and [end-to-end checks](../reports/economy-service.json) measure different tasks.
 
+[派工時間實驗 / Repair timing experiment](DISPATCH-DELAY.md)重播限額檢查選擇等待的 15 場暴雨，比較派工時間和其後的降雨如何影響積水峰值與溢流量。
+This separate experiment replays the 15 waits with different dispatch delays, rain durations and intensities while keeping the published scores intact.
+
 ## 分項重播 · Individual replays
 
 | PowerShell | 內容 / Scope | 對照 / Reference |
