@@ -80,6 +80,72 @@ last column counts distinct plans with any increase across those jobs.
 仍最低。上表以相同方案及同一項失敗任務配對，每場測試每項指標只計
 一次。最後一欄把有任何增幅的方案去重，同一方案可涉及多項失敗測試。
 
+## When two jobs fail / 同時有兩項疏通失敗
+
+**A single failure can hide a spill increase.** In plan 87 under stress,
+Capacity beats Together on total spill when either outlet job fails on
+its own. When both fail, the change flips sign. Each row uses a fresh
+Together control with exactly the same restrictions left in place.
+
+| Failed jobs / 失敗任務 | Together (m³) | Capacity (m³) | Difference / 差額 (m³) |
+| --- | ---: | ---: | ---: |
+| None / 無 | 169.243 | 159.387 | −9.856 |
+| D10 | 210.615 | 210.439 | −0.177 |
+| D11 | 193.297 | 183.974 | −9.323 |
+| D10 + D11 | 234.670 | 235.026 | +0.356 |
+
+The two pipe basins export independently. In this example the change
+with both failures equals the two single-failure changes added together
+minus the no-failure change, before rounding. The signs can flip even
+when there is no transfer between pipe basins. Street water shares a
+surface, so the same arithmetic need not hold for peak depth.
+
+在壓力測試的方案 87 中，若只有 D10 或 D11 疏通失敗，按容量重開的總溢流量
+均低於同步方案。兩項同時失敗時，反而增加 0.356 m³。每列均與相同失敗
+情況下的同步方案配對。兩區管網獨立排水。此例在四捨五入前，雙重失敗的
+差額等於兩個單項失敗差額之和減去全部成功的差額。即使兩區管道之間沒有
+水流交換，差額仍可由負轉正。路面水可以跨區流動，積水峰值未必遵循這個關係。
+
+We tested each unordered pair once per plan. Of 240 plans, 176 have
+at least two jobs. They contribute 1,380 pairs per load. A plan with
+many jobs contributes more pairs. The recorded load produced no increases
+above the study thresholds. The table below counts **stress pairs**.
+The last column counts higher totals where neither single failure on its
+own exceeded its matched control.
+
+| Rule / 規則 | Early success / 有提早成功任務 | Higher peak / 峰值增加 | ≥1 mm higher / 增幅至少 1 mm | More spill / 總量增加 | Local rise / 單井增加 | More spill only as pair / 僅雙重失敗時總量增加 |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Capacity | 1,217 | 149 | 144 | 19 | 466 | 12 |
+| Basin | 1,176 | 3 | 1 | 0 | 63 | 0 |
+| Path | 1,165 | 0 | 0 | 0 | 0 | 0 |
+
+Path had a successful early job in 1,165 pairs. In the remaining 215,
+no early release could change the flow. Under stress, Path reduced mean
+spill by 3.123 m³ per pair versus 6.247 m³ for Capacity. All 12 new total
+increases occurred under Capacity. Four came from 388 pairs along one
+flow path, none from 244 pairs on separate branches of the same basin,
+and eight from 748 pairs in different basins. No higher peak appeared
+only in a pair.
+
+Uniform stress can make different records identical. Counting each
+dispatch time, target set and failed pair once leaves 1,233 trials.
+All 12 new total increases remain. The [aggregate](crew-outfalls.json)
+keeps this sensitivity check under `pairs.uniqueStress`. The main
+comparison weights each recorded pair equally.
+
+240 個方案中有 176 個至少包含兩項任務。每個方案內，每對任務只測一次，
+每組負荷共 1,380 對。任務越多，配對越多。原有負荷下，各項增幅均未超過
+門檻。上表為壓力測試結果，最後一欄只計兩項各自失敗均沒有令總溢流量
+增加、但同時失敗卻令總量增加的配對。沿途等候有 1,165 對仍有提早重開
+且成功的任務，餘下 215 對提早重開無法改變流量。相對同步重開，沿途等候
+平均減少 3.123 m³，按容量則減少 6.247 m³。
+
+12 對新增總量增幅均來自按容量。其中同一路徑有 4 對（共 388 對），
+同一出水口不同支線有 0 對（共 244 對），不同出水口有 8 對（共 748 對）。
+沒有只在雙重失敗才出現的峰值增幅。統一負荷後，部分記錄的條件完全相同。
+按派工時間、目標集合及失敗任務配對去重後剩下 1,233 對，仍有上述 12 對。
+統計檔的 `pairs.uniqueStress` 保留去重結果，主要比較仍以每個記錄配對等權計算。
+
 ## Scope / 範圍
 
 - Redirect D10 south to a new outfall at (−35, 109) with the same depth
@@ -94,14 +160,15 @@ last column counts distinct plans with any increase across those jobs.
   targeted job in turn, leaving its original restriction in place.
   There are 108 outlet failures from 88 plans and 612 upstream failures
   from 235 plans. A plan can appear in both groups. We weight each failed
-  job equally, so plans with more jobs contribute more trials.
+  job equally in the single-failure comparison. The two-failure comparison
+  replays every pair separately, keeping all other repairs successful.
 - Start dry. Score the 30 minutes after dispatch including existing street
   water and excluding earlier spill. Use the same thresholds as [Pipe
   layouts](CREW-LAYOUTS.md). Peak and total increases must exceed
   0.0000001 cm and 0.00000001 m³. A local increase starts at 0.01 m³.
 
 These repeats on one synthetic grid provide no real-world failure rates.
-The test assumes all clogs are targeted and at most one job fails. It
+The test assumes all clogs are targeted and at most two jobs fail. It
 does not establish that waiting along the path will always prevent harm.
 
 D10 向南改接至座標 (−35, 109) 的新出水口，深度與原有出水口同為
@@ -116,7 +183,8 @@ D10 向南改接至座標 (−35, 109) 的新出水口，深度與原有出水�
 的方案佔比較大。從乾燥狀態起算，評估派工後 30 分鐘，計入原有街道
 積水但不計此前溢流。峰值和總量增幅須超過 0.0000001 厘米及
 0.00000001 m³，單井增幅至少 0.01 m³。所有堵塞均有派工，每次最多
-一項失敗。這些合成測試不能推算現實失敗率，亦不保證沿途等候必定有效。
+兩項失敗，其餘任務均成功。這些合成測試不能推算現實失敗率，亦不保證
+沿途等候必定有效。
 
 ## Replay / 重播
 

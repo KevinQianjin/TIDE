@@ -3,6 +3,7 @@ import argparse
 from concurrent.futures import ProcessPoolExecutor
 from dataclasses import dataclass, replace
 from hashlib import sha256
+from itertools import combinations
 import json
 from pathlib import Path
 import sys
@@ -108,22 +109,30 @@ def simulate(g, storm):
 
 
 def trials(g, storm):
-    """Pair each single failed job with Together under that exact same failure."""
+    """Run success, each failed job, then all unordered failure pairs."""
     plans = releases(g, storm)
     jobs = np.flatnonzero(plans[0] < len(storm.rain))
     if not np.array_equal(jobs, np.flatnonzero(storm.before < 1)) or not np.all(storm.after == 1):
         raise ValueError("Expected a complete repair plan with one job per clog")
     # Simulate identical schedules once, then expand back to the full paired sample.
     unique, inverse = np.unique(plans, axis=0, return_inverse=True)
-    outcome = np.tile(storm.after, (len(jobs) + 1, 1))
-    outcome[np.arange(1, len(outcome)), jobs] = storm.before[jobs]
-    batch = replace(storm, release=np.tile(unique, (len(outcome), 1)),
-                    after=np.repeat(outcome, len(unique), axis=0))
-    pipes, street = simulate(g, batch)
-    spill = pipes.spill[storm.at + 1:].sum(axis=0)
-    peak = street.series[storm.at // DT:].max(axis=0) * 100
-    ix = np.arange(len(outcome))[:, None] * len(unique) + inverse.reshape(1, -1)
-    return jobs, np.any(plans != plans[0], axis=1), spill[ix], peak[ix]
+    failures = [()] + [(i,) for i in jobs]
+    failures.extend(combinations(jobs, 2))
+    outcome = np.tile(storm.after, (len(failures), 1))
+    for i, sites in enumerate(failures):
+        outcome[i, list(sites)] = storm.before[list(sites)]
+    # Bound the trajectory allocation by the size of the original single-job
+    # replay. Crew times stay fixed across all failures and batch boundaries.
+    spill, peak = [], []
+    for start in range(0, len(outcome), h.N + 1):
+        block = outcome[start:start + h.N + 1]
+        batch = replace(storm, release=np.tile(unique, (len(block), 1)),
+                        after=np.repeat(block, len(unique), axis=0))
+        pipes, street = simulate(g, batch)
+        ix = np.arange(len(block))[:, None] * len(unique) + inverse.reshape(1, -1)
+        spill.append(pipes.spill[storm.at + 1:].sum(axis=0)[ix])
+        peak.append(street.series[storm.at // DT:].max(axis=0)[ix] * 100)
+    return jobs, plans < plans[0], np.concatenate(spill), np.concatenate(peak)
 
 
 def run_case(row):
@@ -132,37 +141,84 @@ def run_case(row):
     return trials(g, original), trials(g, stress(original))
 
 
-def summarize(cases):
-    """Weight each job once in the failure rows and report distinct plans too."""
-    failed = np.concatenate([np.r_[-1, jobs] for jobs, *_ in cases])
-    case = np.repeat(np.arange(len(cases)), [1 + len(jobs) for jobs, *_ in cases])
-    changes = np.stack([record[1] for record in cases])
-    spill = np.concatenate([record[2] for record in cases])
-    peak = np.concatenate([record[3] for record in cases])
+def pair_group(a, b):
+    """Two sites on one flow path, separate branches, or separate outlets."""
+    first, second = downstream(a), downstream(b)
+    if a in second or b in first:
+        return "inSeries"
+    if (first or [a])[-1] == (second or [b])[-1]:
+        return "sameOutletBranches"
+    return "differentOutlets"
+
+
+def summarize(cases, *, pairs=False):
+    """Count each failure set once. A single plan can contribute many sets."""
+    groups = {}
+    for plan, (jobs, early, spill, peak) in enumerate(cases):
+        if pairs:
+            first = 1 + len(jobs)
+            indices = list(combinations(range(len(jobs)), 2))
+            if len(spill) != first + len(indices) or len(peak) != len(spill):
+                raise ValueError("Missing failure pair")
+            for n, (i, j) in enumerate(indices, first):
+                label = pair_group(jobs[i], jobs[j])
+                # Count trials where at least one early repair still succeeds.
+                # This is a diagnostic. It never feeds back into the schedule.
+                remaining = early.copy()
+                remaining[:, [jobs[i], jobs[j]]] = False
+                # Each individual failure has its own Together control.
+                single = [i + 1, j + 1]
+                total = spill[single].sum(axis=2)
+                depth = peak[single]
+                groups.setdefault(label, []).append((
+                    plan, spill[n], peak[n], remaining.any(axis=1),
+                    (total - total[:, :1]).max(axis=0), (depth - depth[:, :1]).max(axis=0)))
+        else:
+            labels = ["success"] + ["failedOutlet" if i in OUTLETS else "failedUpstream" for i in jobs]
+            for n, label in enumerate(labels):
+                groups.setdefault(label, []).append((plan, spill[n], peak[n], early.any(axis=1)))
+    order = (("inSeries", "sameOutletBranches", "differentOutlets") if pairs else
+             ("success", "failedOutlet", "failedUpstream"))
+    return {name: score_group(groups[name]) for name in order if name in groups}
+
+
+def score_group(items):
+    plans, spill, peak, early, *singles = map(np.asarray, zip(*items))
     total = spill.sum(axis=2)
-    result = {}
-    outlet = np.isin(failed, OUTLETS)
-    for label, mask in (("success", failed == -1), ("failedOutlet", outlet),
-                        ("failedUpstream", (failed != -1) & ~outlet)):
-        if not mask.any():
-            continue
-        ids = np.unique(case[mask])
-        row = dict(trials=int(mask.sum()), plans=len(ids))
-        for k, plan in enumerate(PLANS):
-            delta = total[mask, k] - total[mask, 0]
-            depth = peak[mask, k] - peak[mask, 0]
-            local = (spill[mask, k] - spill[mask, 0]).max(axis=1)
-            higher = delta > lab.crew.spill_map.TOTAL_TOLERANCE
-            deeper = depth > lab.crew.PEAK_TOLERANCE
-            rise = local >= lab.EVENT_M3
-            row[plan] = dict(changedPlans=int(changes[ids, k].sum()),
-                             meanSpillM3=round(float(total[mask, k].mean()), 6),
-                             meanPeakCm=round(float(peak[mask, k].mean()), 6),
-                             higherTotals=int(higher.sum()), higherPeaks=int(deeper.sum()),
-                             higherInlets=int(rise.sum()), worstLocalM3=round(float(local.max(initial=0)), 6),
-                             plansWithRise=len(np.unique(case[mask][higher | deeper | rise])))
-        result[label] = row
-    return result
+    tol = lab.crew.spill_map.TOTAL_TOLERANCE
+    row = dict(trials=len(items), plans=len(np.unique(plans)))
+    for k, rule in enumerate(PLANS):
+        delta = total[:, k] - total[:, 0]
+        depth = peak[:, k] - peak[:, 0]
+        local = (spill[:, k] - spill[:, 0]).max(axis=1)
+        higher = delta > tol
+        deeper = depth > lab.crew.PEAK_TOLERANCE
+        rise = local >= lab.EVENT_M3
+        stats = dict(meanSpillM3=round(float(total[:, k].mean()), 6),
+                     meanPeakCm=round(float(peak[:, k].mean()), 6),
+                     higherTotals=int(higher.sum()), higherPeaks=int(deeper.sum()),
+                     higherInlets=int(rise.sum()), worstLocalM3=round(float(local.max(initial=0)), 6),
+                     plansWithRise=len(np.unique(plans[higher | deeper | rise])))
+        if singles:
+            single_total, single_depth = singles
+            stats.update(earlySuccessTrials=int(early[:, k].sum()),
+                         higherTotalOnlyAsPair=int((higher & (single_total[:, k] <= tol)).sum()),
+                         higherPeakOnlyAsPair=int((deeper & (single_depth[:, k] <= lab.crew.PEAK_TOLERANCE)).sum()),
+                         higherByOneMm=int((depth >= .1).sum()))
+        else:
+            stats = dict(changedPlans=len(np.unique(plans[early[:, k]])), **stats)
+        row[rule] = stats
+    return row
+
+
+def unique_stress(rows, stressed):
+    """Uniform rain and losses leave only dispatch time and job set variable."""
+    seen = set()
+    for row, case in zip(rows, stressed, strict=True):
+        key = int(row["visits"]), tuple(case[0])
+        if key not in seen:
+            seen.add(key)
+            yield case
 
 
 def inputs():
@@ -182,7 +238,9 @@ def experiment():
     rows = list(lab.crew.other_jets(lab.timing.SOURCE.read_bytes()))
     with ProcessPoolExecutor(max_workers=2) as pool:
         recorded, stressed = zip(*pool.map(run_case, rows))
-    return dict(inputs=identity, recorded=summarize(recorded), stress=summarize(stressed))
+    return dict(inputs=identity, recorded=summarize(recorded), stress=summarize(stressed),
+                pairs=dict(recorded=summarize(recorded, pairs=True), stress=summarize(stressed, pairs=True),
+                           uniqueStress=summarize(unique_stress(rows, stressed), pairs=True)))
 
 
 def main():
@@ -204,7 +262,8 @@ def main():
     else:
         counts = actual["recorded"]
         failures = counts["failedOutlet"]["trials"] + counts["failedUpstream"]["trials"]
-        print(f"PASS {counts['success']['plans']} plans, {failures} single failures per cohort, "
+        pairs = sum(row["trials"] for row in actual["pairs"]["recorded"].values())
+        print(f"PASS {counts['success']['plans']} plans, {failures} single failures, {pairs} pairs per cohort, "
               "recorded and stress, both basin and street balances")
 
 
