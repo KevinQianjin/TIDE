@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDE · Repair priority</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#183346;--deep:#102e42;--teal:#00685c;--muted:#496371;--red:#a43811;--edge:#d1dfe3}
+body{margin:0;background:#f2f6f5;color:var(--ink);font:15px/1.48 "Segoe UI",system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+nav{background:var(--deep);color:white}
+nav>div,main{width:min(1140px,94%);margin:auto}
+nav>div,.line{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+nav>div{min-height:58px}
+nav b{letter-spacing:.14em;margin-right:14px;font-size:19px}
+nav span{color:#c0e6ef;font-size:13px}
+button,select{font:inherit;font-weight:600;color:inherit;background:white;border-radius:9px;border:1px solid #adc5cd;cursor:pointer;min-height:40px;padding:8px 12px}
+button:hover,select:hover{border-color:var(--teal)}
+:focus-visible{outline:3px solid #db7a10;outline-offset:3px}
+#lang{color:white;background:transparent;font-size:13px}
+main{padding-bottom:32px}
+h1,h2,p,h3{margin:0}
+h1{font-size:clamp(28px,3.1vw,40px);line-height:1.13;letter-spacing:-.035em;margin:22px 0 7px}
+h2{font-size:19px;line-height:1.25}
+h3{font-size:15px}
+p,footer,small{color:var(--muted)}
+p,footer{font-size:14px}
+section{background:white;border:1px solid var(--edge);border-radius:16px;padding:18px 21px;margin-top:14px;min-width:0}
+.controls{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;background:#e2f1ed;border-color:#c3e1d7;padding:13px 17px}
+label{display:block;font-size:13px;font-weight:600;min-width:0}
+select{display:block;width:100%;margin-top:4px}
+#scope{margin:6px 0 13px}
+#choices{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+#choices button{min-width:0;text-align:left;position:relative;padding:13px 15px;border-radius:12px}
+#choices button[aria-pressed=true]{box-shadow:inset 0 0 0 1px var(--teal);border-color:var(--teal);background:#ecf8f4}
+#choices button[aria-pressed=true]::after{content:'✓';color:var(--teal);position:absolute;right:12px;top:10px}
+#choices button>b{display:block;margin-right:17px}
+#choices small{font-size:12px;display:block;font-weight:500}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+#choices .pair{margin:9px 0}
+.pair strong{font-size:clamp(18px,2.05vw,27px);display:block;line-height:1.23;letter-spacing:-.035em}
+.pair strong.tiny{font-size:17px}
+.good{color:var(--teal)}.bad{color:var(--red)}
+#ruleText{margin-top:12px}
+#effects{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 8px}
+#effects>div{background:#f2f6f7;padding:10px 12px;border-radius:10px}
+#effects b{display:block;font-size:21px}
+#effects small{font-size:12px}
+#overall{font-size:13px}
+#trace{background:var(--deep);color:white}
+#trace label{width:min(100%,410px)}
+#example{color:var(--deep)}
+#trace p,#trace small{color:#c5e0eb}
+#caseNote{margin:10px 0 15px}
+#traceBody{display:grid;grid-template-columns:1.5fr 1fr;gap:24px;align-items:center}
+#legend{display:flex;gap:15px;flex-wrap:wrap;font-size:13px;margin:0 0 9px}
+#legend span:before{content:'';display:inline-block;width:10px;height:10px;background:#a6bfd5;border-radius:3px;margin-right:6px}
+#legend span:last-child:before{background:#5ee0bd}
+#timeline>div{display:grid;grid-template-columns:44px 1fr 58px;gap:4px 10px;align-items:center;margin:10px 0}
+#timeline b{grid-row:span 2}
+.track{background:#23445c;border-radius:5px;overflow:hidden}
+.track i{display:block;height:10px;background:#a6bfd5;border-radius:5px}
+.track.new i{background:#5ee0bd}
+#timeline span{font-size:13px;text-align:right}
+#event{background:#183e53;border:1px solid #416477;padding:15px;border-radius:14px}
+#event .pair{margin-top:10px}
+#event strong{font-size:20px}
+#event h3{color:#ffdb91}
+#schedule{font-size:13px;margin-top:8px}
+details{margin:16px 0}
+summary{cursor:pointer;font-weight:600;color:var(--teal)}
+details p{margin:8px 0}
+footer{font-size:13px}
+@media(max-width:890px){
+ .controls,#effects{grid-template-columns:1fr 1fr}
+ #choices{grid-template-columns:1fr}
+ #choices button{display:grid;grid-template-columns:1fr 1.15fr;gap:4px;align-items:center}
+ #choices button>b{grid-column:1}
+ #choices .pair{grid-column:2;grid-row:1/3;margin:0 15px 0 0}
+ #traceBody{grid-template-columns:1fr;gap:10px}
+}
+@media(max-width:540px){
+ section{padding:14px}
+ .controls{gap:8px}
+ nav b{font-size:16px;margin-right:7px}nav span{font-size:11px}
+ #choices button{display:block;padding:10px 12px}
+ #choices .pair{margin:7px 0}
+ #choices small{font-size:12px}
+ select{padding:7px;font-size:12px}
+ #trace label{width:100%}
+ #effects>div{padding:10px}
+ #effects small{font-size:11px}
+ #timeline>div{grid-template-columns:35px 1fr 50px}
+ #event strong{font-size:17px}
+}
+@media(max-width:420px){.controls{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav><div><div><b>TIDE</b><span id="lab"></span></div><button id="lang"></button></div></nav>
+<main>
+<h1 id="title"></h1>
+<p id="intro"></p>
+<section class="controls">
+ <label><span id="ordersTitle"></span><select id="orders"></select></label>
+ <label><span id="stormTitle"></span><select id="storm"></select></label>
+ <label><span id="capacityTitle"></span><select id="capacity"></select></label>
+ <label><span id="limitTitle"></span><select id="limit"></select></label>
+</section>
+<section>
+ <h2 id="comparison"></h2>
+ <p id="scope"></p>
+ <div id="choices" role="group" aria-labelledby="comparison"></div>
+ <div aria-live="polite">
+  <p id="ruleText"></p>
+  <div id="effects"></div>
+  <p id="overall"></p>
+ </div>
+</section>
+<section id="trace">
+ <div class="line"><h2 id="caseTitle"></h2><label><span id="pick"></span><select id="example"></select></label></div>
+ <p id="caseNote"></p>
+ <div id="traceBody">
+  <div>
+   <div id="legend"><span id="before"></span><span id="after"></span></div>
+   <div id="timeline"></div>
+   <p id="schedule"></p>
+  </div>
+  <div id="event" aria-live="polite">
+   <h3 id="status"></h3>
+   <div class="pair"><div><small id="vol"></small><strong id="volume"></strong></div>
+    <div><small id="dep"></small><strong id="depth"></strong></div></div>
+  </div>
+ </div>
+</section>
+<details><summary id="method"></summary><p id="timing"></p><p id="scoring"></p></details>
+<footer id="note"></footer>
+</main>
+<script id="data" type="application/json">__PRIORITY_DATA__</script>
+<script>
+const el=id=>document.getElementById(id)
+const data=JSON.parse(el('data').textContent)
+let zh=false,rule='single',cases=[]
+const t=(en,cn)=>zh?cn:en
+const num=n=>n.toLocaleString(zh?'zh-Hant':'en')
+const put=(id,text)=>el(id).textContent=text
+const pipe=i=>'D'+String(i+1).padStart(2,'0')
+const sites=ids=>ids.map(pipe).join(' / ')
+const delta=(x,d=3)=>x===0?'0':(x<0?'−':'+')+Math.abs(x).toFixed(d)
+const tone=x=>x<0?'good':x>0?'bad':''
+const labels={
+ lab:['Virtual City · Dispatch lab','虛擬城市 · 派工實驗'],
+ title:['Which alarm gets the first crew?','多處同時警報，先處理哪一處？'],
+ intro:['The usual queue starts near the outfall. Try a different priority when several inspections raise alarms together. The original crews still open their gates on schedule.',
+ '原有隊列優先處理靠近出水口的警報。多處同時發出警報時，試試不同的優先次序。原有隊伍仍按原定時間開閘。'],
+ ordersTitle:['Work orders','派工單'],stormTitle:['Storm and blockage','暴雨及堵塞'],
+ capacityTitle:['Assumed remaining capacity','假設剩餘排水能力'],limitTitle:['Max extra delay per alarm','各警報容許額外延遲'],
+ comparison:['Change from outfall first','相對出水口優先的變化'],
+ caseTitle:['Trace one report','追蹤一次報告'],pick:['Plan and alarm sites','方案及警報位置'],
+ before:['Outfall first','出水口優先'],vol:['Spill (m³)','溢流量 (m³)'],dep:['Peak depth (mm)','最高水深 (mm)'],
+ method:['How crews and alarms are matched','隊伍分配及警報判定']
+}
+const names={
+ feeder:['Follow the flow','沿水流方向'],signal:['Strongest alarm','最強警報'],single:['One strong alarm','單一強警報']
+}
+const configs={
+ orders:{original:['Original orders','原有派工單'],pair:['Two missing repairs','漏派兩項工程']},
+ storm:{west:['West storm','西側暴雨'],east:['East storm','東側暴雨'],recorded:['Original conditions','原有條件'],
+ rainOnly:['Heavy rain','強降雨'],lossOnly:['Higher loss','排水損失增加'],stress:['Combined stress','雙重壓力']},
+ capacity:Object.fromEntries(data.remaining.map(c=>[c,[c+'%',c+'%']])),
+ limit:Object.fromEntries(data.caps.map(c=>[c??'none',c===null?['No limit','不限']:[c+' s',c+' 秒']]))
+}
+for(const [id,options] of Object.entries(configs)){
+ for(const key of Object.keys(options))el(id).append(new Option('',key))
+ el(id).onchange=()=>render(id!=='limit')
+}
+el('limit').value='none'
+for(const key of Object.keys(names)){
+ const b=document.createElement('button')
+ b.dataset.rule=key
+ b.onclick=()=>{rule=key;render(false)}
+ el('choices').append(b)
+}
+el('lang').onclick=()=>{zh=!zh;render(false)}
+el('example').onchange=trace
+function trace(){
+ const item=cases[+el('example').value]
+ const k=data.rules.indexOf(rule),cap=el('limit').value
+ const diff=Math.max(0,...item.hits.map(i=>item.clocks[k][i]-item.clocks[0][i]))
+ const blocked=cap!=='none'&&diff>+cap
+ const j=blocked?0:k
+ const count=num(item.count)
+ const baseline=item.clocks[0],chosen=item.clocks[j]
+ const seconds=n=>n+t(' s',' 秒')
+ const alarmSites=sites(item.hits)
+ const truth=item.missed.length?sites(item.missed):t('none','無')
+ put('caseNote',t('Alarms at '+alarmSites+' · '+item.strong+' strong · '+count+' matching draws. Missing repairs revealed after dispatch — '+truth+'.',
+  '警報位置 '+alarmSites+' · 強警報 '+item.strong+' 個 · 相同情況 '+count+' 次。派工後揭曉漏派位置為 '+truth+'。'))
+ put('after',t(...names[rule]))
+ const max=Math.max(...item.hits.flatMap(i=>[baseline[i],chosen[i]]))
+ const bar=(s,cls)=>'<div class="track '+cls+'"><i style="width:'+100*s/max+'%"></i></div><span>'+seconds(s)+'</span>'
+ el('timeline').innerHTML=item.hits.map(i=>'<div data-site="'+pipe(i)+'"><b>'+pipe(i)+'</b>'+
+   bar(baseline[i],'old')+bar(chosen[i],'new')+'</div>').join('')
+ const trip=n=>item.direct[n]===-1?t('depot','經基地'):pipe(item.carrier)+' → '+pipe(item.direct[n])
+ put('schedule',t('Completion after dispatch. Direct trip with outfall priority — '+trip(0)+'. Selected route — '+trip(j)+'.',
+  '時間從派工起計。出水口優先路線為 '+trip(0)+'，所選路線為 '+trip(j)+'。'))
+ put('status',blocked?t('Original queue kept. Proposed delay of '+seconds(diff)+' exceeds the limit.',
+  '原有隊列保留。建議延遲 '+seconds(diff)+' 超出上限。'):
+  t('First in queue · '+pipe(item.leads[j])+' · Max extra delay '+seconds(diff),
+   '優先處理 '+pipe(item.leads[j])+' · 最長額外延遲 '+seconds(diff)))
+ const change=a=>a[0].toFixed(3)+' → '+a[j].toFixed(3)
+ put('volume',change(item.volume))
+ put('depth',change(item.peak))
+}
+function examples(reset){
+ const pick=el('example'),last=+pick.value
+ const load=el('storm').value,paired=el('orders').value==='pair'
+ cases=data.cases[load].filter(c=>c.percent===+el('capacity').value&&(c.group==='pair')===paired)
+ const initial=cases.findIndex(c=>c.plan===47&&c.carrier===4&&c.hits.includes(10)&&c.hits.includes(8))
+ const k=data.rules.indexOf(rule)
+ const largest=cases.reduce((best,c,i)=>Math.abs(c.volume[k]-c.volume[0])>
+   Math.abs(cases[best].volume[k]-cases[best].volume[0])?i:best,0)
+ pick.replaceChildren()
+ for(const [i,c] of cases.entries()){
+  const text=(i+1)+t(' · Plan ',' · 方案 ')+c.plan+' · '+sites(c.hits)
+  pick.append(new Option(text,String(i)))
+ }
+ pick.value=String(reset?(initial>=0?initial:largest):last)
+ trace()
+}
+function render(reset){
+ document.documentElement.lang=zh?'zh-Hant':'en'
+ for(const [key,pair] of Object.entries(labels))put(key,t(...pair))
+ document.title='TIDE · '+el('title').textContent
+ put('lang',t('繁體中文','English'))
+ for(const [id,options] of Object.entries(configs)){
+  for(const o of el(id).options)o.textContent=t(...options[o.value])
+ }
+ const rows=data.rows.filter(r=>r.load===el('storm').value&&r.remaining===+el('capacity').value&&
+   r.cohort===el('orders').value&&String(r.capS)===el('limit').value)
+ const active=rows.find(r=>r.rule===rule)
+ const n=num(active.multi),total=num(active.trials)
+ put('scope',t('Means below cover the '+n+' reports with multiple alarms out of '+total+' paired draws. Negative means less spill or a lower peak. Select a rule to inspect it.',
+  '共 '+total+' 次配對抽樣，下列平均值只計同時有多個警報的 '+n+' 次。負值表示溢流量減少或最高水深下降。選取規則以查看詳情。'))
+ for(const b of el('choices').children){
+  const row=rows.find(r=>r.rule===b.dataset.rule)
+  b.setAttribute('aria-pressed',rule===row.rule)
+  const metric=(x,label)=>{
+   const tiny=x!==0&&Math.abs(x)<.001
+   return '<div><small>'+label+'</small><strong class="'+tone(x)+(tiny?' tiny':'')+'">'+delta(x,tiny?6:3)+'</strong></div>'
+  }
+  b.innerHTML='<b>'+t(...names[row.rule])+'</b><div class="pair">'+
+   metric(row.multiDeltaM3,t('Spill Δ (m³)','溢流量變化 (m³)'))+metric(row.multiDeltaMm,t('Peak Δ (mm)','水深變化 (mm)'))+'</div><small>'+
+   num(row.changed)+t(' schedules changed',' 次調整時間表')+'</small>'
+ }
+ const descriptions={
+  feeder:['Follow the earliest opening gate with an alarm downstream. Give its nearest downstream alarm priority.',
+   '從最早開通且下游有警報的閘門開始，優先處理其下游最近的警報。'],
+  signal:['Put the largest measured alarm score first, even if several readings are strong.',
+   '優先處理量測分數最高的警報，即使同時有多個強警報。'],
+  single:['Move an alarm to the front only if exactly one reaches twice the detection threshold. Otherwise use outfall priority.',
+   '只有一個警報達到偵測門檻兩倍時才優先處理該警報，其他情況沿用出水口優先。']
+ }
+ put('ruleText',t(...descriptions[rule]))
+ const effects=[
+  [t('Both measures lower','兩項同降'),num(active.bothLower),'good'],
+  [t('Both measures higher','兩項同升'),num(active.bothHigher),'bad'],
+  [t('Reports with a later repair','有工程延遲的報告'),num(active.later),''],
+  [t('Longest added delay','最長額外延遲'),active.maxDelayS+t(' s',' 秒'),'']
+ ]
+ el('effects').innerHTML=effects.map(([name,value,cls])=>'<div><small>'+name+'</small><b class="'+cls+'">'+value+'</b></div>').join('')
+ const avg=delta(active.allDeltaM3,8)+' m³ / '+delta(active.allDeltaMm,8)+' mm'
+ const fallback=active.fallback?t(' The delay limit kept the original schedule in '+num(active.fallback)+' draws.',
+   '延遲上限使 '+num(active.fallback)+' 次抽樣保留原時間表。'):''
+ put('overall',t('Draws with more spill · '+num(active.moreSpill)+' · Higher peak · '+num(active.higherPeak)+
+   '. Across all '+active.orders+' checked orders, the mean changes are '+avg+'.',
+  '溢流量增加 '+num(active.moreSpill)+' 次，最高水深上升 '+num(active.higherPeak)+' 次。全部 '+active.orders+' 張複查派工單的平均變化為 '+avg+'。')+fallback)
+ put('timing',t('Crews are chosen with local gauges assuming a 10 s load. Actual loading takes 5 s. A direct trip must beat its own queue’s depot time without delaying another repair against that queue. The limit compares every alarm with the original outfall-first schedule and rejects the entire change if any delay is too long.',
+  '依區域雨量與假設裝載 10 秒選擇隊伍，實際裝載 5 秒。直達必須比該隊列經基地更快，且不延誤同隊列的其他工程。各警報均與原有出水口優先時間表比較，任一額外延遲超出上限即取消整項改動。'))
+ put('scoring',t('Scores use the measured drop in water level relative to a clean pipe. Alarm threshold 3.5, exploratory strong threshold 7. Original orders omit at most one repair. The second group omits two repairs. Each order has '+num(data.repeats)+' repeated sensor draws. The example starts with plan 47 where available, otherwise the largest absolute spill change before applying the limit.',
+  '分數來自量測水位下降幅度與暢通管道的差異。警報門檻為 3.5，探索性強警報門檻為 7。原有派工單最多漏派一項，另一組漏派兩項。每張派工單重複抽樣 '+num(data.repeats)+' 次。範例優先顯示方案 47，否則選用延遲限制前溢流量絕對變化最大的報告。'))
+ put('note',t('Synthetic replay · Repeated orders share storms and sensor noise. These counts do not estimate field frequencies.',
+  '合成模擬 · 重複派工單共用暴雨及感測雜訊。這些次數不能估計現場發生頻率。'))
+ examples(reset)
+}
+render(true)
+</script>
+</body>
+</html>

@@ -36,6 +36,9 @@ Pick a crew on the offline map and see how a late report changes the trip, spill
 [雨量與派工 / Rain and dispatch](CREW-WEATHER.md)固定估計總徑流量，比較區域雨量與全城平均的派工結果。
 Move a storm between outfalls, change the planner's capacity assumption and see when lower average spill hides more frequent losses.
 
+[警報優先次序 / Repair priority](CREW-PRIORITY.md)比較同時收到多個警報時的派工次序，查看提早疏通一處會令另一處延遲多久。
+Change the repair queue when alarms arrive together. Compare one missing repair with two and limit the delay to other crews.
+
 ## 分項重播 · Individual replays
 
 | PowerShell | 內容 / Scope | 對照 / Reference |
