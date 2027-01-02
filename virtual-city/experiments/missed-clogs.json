@@ -1,0 +1,449 @@
+{
+  "inputs": {
+    "serviceSha256": "7b3e03495d8a4b854f293e47efc81f4152c4269f20ad00fefe0867519dd8d571",
+    "model": {
+      "sourceSha256": {
+        "hydro.py": "37c0a90421fb0f1db8632bad58fcbbdb97f01a824ebe40bf5709bf6dc14b1995",
+        "terrain.py": "e9abf89ff2e3e009d5d27792ae8059aa78ff363b003da900dc1c1cb3ba7bd3b0",
+        "network.json": "97b597709fb240b57eb8a8c43082c0aaf7e4bb51ffdda178c162e8893d0b9f66"
+      },
+      "tableSha256": {
+        "A": "08249f43a1832f06f017992013b78e3c8994701ed23bc0f935d8b8c6546e5e58",
+        "FULL": "88fbbba8cb20beb07b36a74d4b1a20af8c89deb92c1220998f6dd48a68b62288",
+        "MAXIMUM": "50145cd37c4734abad44a0def3d09cc0db17d77231f9e1e6e6fdbc426844e895",
+        "VOL": "174d11a023aea7b7d4e6bf950cd2f34c22949ee57703abbe0e62c93c1348728f",
+        "RATE": "868d0bdbc43a6c0e884f3f3b7db8f98243f079a185317ac6c10ce0034188e8df",
+        "ROUTE": "87c06c8944da603a98b0c5f5feead1dfdffa062e5535b7c683f0493385c4c56b"
+      }
+    },
+    "geometrySha256": {
+      "routes": "a439ef8991341782ceb23dceb13e47f9f16d161a12ae6a0eaab576d2fb0f2813",
+      "maximum": "5f1e1abbb6b3ef1bda772eae0a85e87320f06baeb4fe5a7539de26f6e53376e7",
+      "offset": "56e781b3ed9dbb613398466a71f0e6a59e85790b0d9e4bd75150d642e8c7141a",
+      "volume": "b01f51a5469e576bfe98e2d65c0dea7167b3f67ec60bf2acc1aaebe6d2883780",
+      "rate": "2a3393f5a060816bfcf62cc769b6cf4293135e5793a024258785b2cead01ec99",
+      "full": "ba25a6da18582acd83d9483a0fc1d21dc88152ba6825ad7f21b0f743c2a80f8e"
+    },
+    "destinations": [
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      9,
+      12,
+      12,
+      10
+    ],
+    "diametersM": [
+      0.32,
+      0.32,
+      0.32,
+      0.32,
+      0.41,
+      0.41,
+      0.41,
+      0.41,
+      0.6,
+      0.65,
+      0.87,
+      0.6
+    ],
+    "maxRainMmH": 180,
+    "stressLossPct": 60
+  },
+  "noCrew": 64,
+  "plans": 176,
+  "omissions": 656,
+  "earlierFinish": 172,
+  "actions": {
+    "together": {
+      "early": 0,
+      "earlyFeeder": 0,
+      "earlyAboveMiss": 0
+    },
+    "path": {
+      "early": 482,
+      "earlyFeeder": 306,
+      "earlyAboveMiss": 79
+    },
+    "missingScan": {
+      "early": 298,
+      "earlyFeeder": 17,
+      "earlyAboveMiss": 0
+    },
+    "falseClear": {
+      "early": 315,
+      "earlyFeeder": 65,
+      "earlyAboveMiss": 49
+    },
+    "outletsOnly": {
+      "early": 293,
+      "earlyFeeder": 0,
+      "earlyAboveMiss": 0
+    }
+  },
+  "loads": {
+    "recorded": {
+      "together": {
+        "meanSpillM3": 29.646312,
+        "meanPeakCm": 5.564629,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      },
+      "path": {
+        "meanSpillM3": 29.523049,
+        "meanPeakCm": 5.554861,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      },
+      "missingScan": {
+        "meanSpillM3": 29.640112,
+        "meanPeakCm": 5.564629,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      },
+      "falseClear": {
+        "meanSpillM3": 29.618222,
+        "meanPeakCm": 5.563579,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      },
+      "outletsOnly": {
+        "meanSpillM3": 29.644738,
+        "meanPeakCm": 5.564629,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      }
+    },
+    "rainOnly": {
+      "together": {
+        "meanSpillM3": 155.879894,
+        "meanPeakCm": 12.57007,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      },
+      "path": {
+        "meanSpillM3": 155.599147,
+        "meanPeakCm": 12.558827,
+        "higherTotals": 3,
+        "higherPeaks": 0,
+        "higherInlets": 13,
+        "higherByOneMm": 0,
+        "worstLocalM3": 4.14253,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 13,
+        "unchangedFinishRise": 13,
+        "outsideRouteRise": 0,
+        "plansWithRise": 13
+      },
+      "missingScan": {
+        "meanSpillM3": 155.839271,
+        "meanPeakCm": 12.56963,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      },
+      "falseClear": {
+        "meanSpillM3": 155.800015,
+        "meanPeakCm": 12.566426,
+        "higherTotals": 3,
+        "higherPeaks": 0,
+        "higherInlets": 6,
+        "higherByOneMm": 0,
+        "worstLocalM3": 4.14253,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 6,
+        "unchangedFinishRise": 6,
+        "outsideRouteRise": 0,
+        "plansWithRise": 6
+      },
+      "outletsOnly": {
+        "meanSpillM3": 155.852601,
+        "meanPeakCm": 12.57007,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      }
+    },
+    "lossOnly": {
+      "together": {
+        "meanSpillM3": 44.77531,
+        "meanPeakCm": 8.489442,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      },
+      "path": {
+        "meanSpillM3": 44.075215,
+        "meanPeakCm": 8.454738,
+        "higherTotals": 7,
+        "higherPeaks": 9,
+        "higherInlets": 28,
+        "higherByOneMm": 9,
+        "worstLocalM3": 8.116036,
+        "worstPeakRiseMm": 11.49085,
+        "anyRise": 28,
+        "unchangedFinishRise": 28,
+        "outsideRouteRise": 0,
+        "plansWithRise": 26
+      },
+      "missingScan": {
+        "meanSpillM3": 44.64168,
+        "meanPeakCm": 8.481136,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      },
+      "falseClear": {
+        "meanSpillM3": 44.590917,
+        "meanPeakCm": 8.479049,
+        "higherTotals": 6,
+        "higherPeaks": 5,
+        "higherInlets": 13,
+        "higherByOneMm": 5,
+        "worstLocalM3": 8.116036,
+        "worstPeakRiseMm": 11.49085,
+        "anyRise": 13,
+        "unchangedFinishRise": 13,
+        "outsideRouteRise": 0,
+        "plansWithRise": 12
+      },
+      "outletsOnly": {
+        "meanSpillM3": 44.677076,
+        "meanPeakCm": 8.481136,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      }
+    },
+    "stress": {
+      "together": {
+        "meanSpillM3": 194.165451,
+        "meanPeakCm": 17.434311,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      },
+      "path": {
+        "meanSpillM3": 191.351329,
+        "meanPeakCm": 17.322882,
+        "higherTotals": 12,
+        "higherPeaks": 38,
+        "higherInlets": 79,
+        "higherByOneMm": 31,
+        "worstLocalM3": 12.108212,
+        "worstPeakRiseMm": 20.106377,
+        "anyRise": 79,
+        "unchangedFinishRise": 79,
+        "outsideRouteRise": 0,
+        "plansWithRise": 56
+      },
+      "missingScan": {
+        "meanSpillM3": 192.707077,
+        "meanPeakCm": 17.339308,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      },
+      "falseClear": {
+        "meanSpillM3": 192.70483,
+        "meanPeakCm": 17.350925,
+        "higherTotals": 14,
+        "higherPeaks": 24,
+        "higherInlets": 49,
+        "higherByOneMm": 20,
+        "worstLocalM3": 12.108212,
+        "worstPeakRiseMm": 20.106377,
+        "anyRise": 49,
+        "unchangedFinishRise": 49,
+        "outsideRouteRise": 0,
+        "plansWithRise": 35
+      },
+      "outletsOnly": {
+        "meanSpillM3": 192.839085,
+        "meanPeakCm": 17.339308,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0,
+        "plansWithRise": 0
+      }
+    }
+  },
+  "uniqueStress": {
+    "trials": 566,
+    "scores": {
+      "together": {
+        "meanSpillM3": 193.836222,
+        "meanPeakCm": 17.410663,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0
+      },
+      "path": {
+        "meanSpillM3": 190.797286,
+        "meanPeakCm": 17.294271,
+        "higherTotals": 11,
+        "higherPeaks": 33,
+        "higherInlets": 72,
+        "higherByOneMm": 26,
+        "worstLocalM3": 12.108212,
+        "worstPeakRiseMm": 20.106377,
+        "anyRise": 72,
+        "unchangedFinishRise": 72,
+        "outsideRouteRise": 0
+      },
+      "missingScan": {
+        "meanSpillM3": 192.301091,
+        "meanPeakCm": 17.315925,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0
+      },
+      "falseClear": {
+        "meanSpillM3": 192.298507,
+        "meanPeakCm": 17.328567,
+        "higherTotals": 13,
+        "higherPeaks": 22,
+        "higherInlets": 45,
+        "higherByOneMm": 18,
+        "worstLocalM3": 12.108212,
+        "worstPeakRiseMm": 20.106377,
+        "anyRise": 45,
+        "unchangedFinishRise": 45,
+        "outsideRouteRise": 0
+      },
+      "outletsOnly": {
+        "meanSpillM3": 192.454091,
+        "meanPeakCm": 17.315925,
+        "higherTotals": 0,
+        "higherPeaks": 0,
+        "higherInlets": 0,
+        "higherByOneMm": 0,
+        "worstLocalM3": 0.0,
+        "worstPeakRiseMm": 0.0,
+        "anyRise": 0,
+        "unchangedFinishRise": 0,
+        "outsideRouteRise": 0
+      }
+    }
+  }
+}

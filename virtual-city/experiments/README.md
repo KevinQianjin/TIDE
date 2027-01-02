@@ -24,6 +24,9 @@ Redirect upstream pipes, narrow the outlet or vary how much of its lost capacity
 [兩個出水口 / Two outfalls](CREW-OUTFALLS.md)比較只等出水口與等候沿途所有下游工程的差別。
 Follow a failed repair through a second network and compare waiting for the outlet with waiting for every job downstream.
 
+[漏派的堵塞 / Missed clogs](MISSED-CLOGS.md)提供離線互動重播，比較缺少巡查紀錄和誤報暢通對街道水深的影響。
+Remove a job from the work order and compare a missing record with a false clearance in the offline viewer.
+
 ## 分項重播 · Individual replays
 
 | PowerShell | 內容 / Scope | 對照 / Reference |
