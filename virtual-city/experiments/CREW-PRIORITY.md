@@ -1,5 +1,9 @@
 # Which alarm gets the first crew? / 多處同時警報，先處理哪一處？
 
+[Check the same rules on unseen work orders](PRIORITY-HOLDOUT.md)
+with new sensor noise and a partially blocked second pipe.
+[用新派工單測試相同規則](PRIORITY-HOLDOUT.md)，更換感測器雜訊並改變另一條管的堵塞程度。
+
 Try **One strong alarm** in the [offline viewer](#replay). The opening
 example is the [west storm reversal](CREW-WEATHER.md) in plan 47.
 Keep the original order and 35% capacity assumption. D05 opens at

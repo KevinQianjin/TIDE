@@ -39,6 +39,9 @@ Move a storm between outfalls, change the planner's capacity assumption and see 
 [警報優先次序 / Repair priority](CREW-PRIORITY.md)比較同時收到多個警報時的派工次序，查看提早疏通一處會令另一處延遲多久。
 Change the repair queue when alarms arrive together. Compare one missing repair with two and limit the delay to other crews.
 
+[新派工單 / Unseen repairs](PRIORITY-HOLDOUT.md)以新的堵塞位置及感測器雜訊，檢查另一條管道部分堵塞時改變次序的影響。
+Vary a second blockage and compare how often each rule increases spill or peak depth. Use `--preview` to open the published results offline.
+
 ## 分項重播 · Individual replays
 
 | PowerShell | 內容 / Scope | 對照 / Reference |
