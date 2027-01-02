@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>TIDE · Missed clogs</title>
+<style>
+:root{--ink:#16363b;--deep:#10363c;--muted:#516d71;--teal:#007263;--rust:#b4401b;--line:#d3dfde;--sea:#def3ec}
+*{box-sizing:border-box}
+body{margin:0;background:#f2f5f2;color:var(--ink);font:15px/1.5 system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+main,nav{max-width:1160px;margin:auto;padding:0 30px}
+header{color:white;background:var(--deep)}
+nav,.row,.brand,.examples,.keys{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+nav,.row{justify-content:space-between}
+nav{height:64px}
+.brand{letter-spacing:.04em;font-weight:650}
+.brand b{font-size:19px;letter-spacing:.17em}
+.brand span{color:#abd3ce;font-size:13px;border-left:1px solid #517073;padding-left:14px}
+button,select{font:inherit;font-weight:600;background:#fff;color:inherit;border:1px solid #bdcecc;border-radius:8px;cursor:pointer;padding:9px 13px;min-height:42px}
+button:hover,select:hover{background:#e5f3ee}
+button:focus-visible,select:focus-visible{outline:3px solid #ec9a4b;outline-offset:2px}
+#lang{color:white;background:transparent;border-color:#68908d;font-size:14px;min-height:36px;padding:5px 13px}
+h1{font-size:clamp(26px,3vw,37px);letter-spacing:-.04em;line-height:1.16;margin:28px 0 10px}
+h2{font-size:18px;letter-spacing:-.01em;margin:0}
+p{margin:0;color:var(--muted)}
+.examples{margin:18px 0 20px;gap:8px}
+.examples button{border-radius:24px;font-size:13px;padding:6px 14px;min-height:38px}
+.examples button[aria-pressed=true]{background:var(--sea);color:#005b50;border-color:#63a999}
+.filters,.pair,.metrics,.modes,.summary{display:grid;gap:14px}
+.filters{grid-template-columns:1fr 1fr 1.5fr;align-items:end;margin-bottom:16px}
+label,.small,.metric p,.summary span{font-size:13px;font-weight:600;color:var(--muted)}
+select{display:block;width:100%;margin-top:5px;font-size:15px;color:var(--ink)}
+.pair{grid-template-columns:.94fr 1.15fr}
+section{background:white;border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}
+#map{display:block;width:100%;max-height:330px;margin:8px auto}
+#map text{font:650 13px system-ui;fill:var(--ink)}
+#map text.sub{font-size:11px;font-weight:550}
+#map .on text{fill:white}
+.keys{font-size:12px;justify-content:center;gap:14px}
+.keys span:before{display:inline-block;content:"";width:.75em;height:.75em;background:var(--teal);border-radius:3px;margin-right:5px}
+.keys span:nth-child(2):before{background:#d2e1df;border:1px solid #769392}
+.keys span:last-child:before{background:var(--rust)}
+.modes{grid-template-columns:1fr 1fr;margin:13px 0;gap:7px}
+.modes button{font-size:14px}
+.modes button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:white}
+#rule{font-size:14px;min-height:43px}
+.metrics{grid-template-columns:1fr 1fr;gap:10px;margin:13px 0}
+.metric{background:#f2f6f5;padding:12px 14px;border-radius:10px}
+.metric b{display:block;font-size:clamp(23px,2vw,29px);line-height:1.45;letter-spacing:-.03em}
+.metric small{font-size:13px}
+.metric strong{display:block;font-size:15px}
+.up{color:var(--rust)}
+.down{color:var(--teal)}
+#effect{background:var(--sea);padding:13px;border-radius:10px;font-size:14px}
+#effect.warn{background:#fff0e5;color:#8d3418}
+#aggregate{margin-top:14px}
+.summary{grid-template-columns:repeat(3,1fr);margin-top:10px}
+.summary b{display:block;font-size:23px}
+.summary small{font-size:14px;font-weight:500;color:var(--muted)}
+.track{background:#e8eeec;border-radius:10px;height:6px;margin-top:7px}
+.track div{height:100%;background:var(--rust);border-radius:10px}
+footer{margin:15px 0 24px;color:var(--muted);font-size:13px}
+@media(max-width:800px){
+  .pair{grid-template-columns:1fr}
+  .pair section:last-child{grid-row:1}
+  nav,main{padding:0 16px}
+  .filters{grid-template-columns:1fr 1fr;gap:10px}
+  .filters label:last-child{grid-column:1/-1}
+  .summary{grid-template-columns:1fr}
+  section{padding:14px}
+  .metric{padding:10px}
+  .examples{gap:5px}
+  .examples button,.modes button{font-size:13px;padding:6px 9px}
+  .brand span{font-size:11px;padding-left:8px}
+  #rule{min-height:0}
+}
+@media(max-width:385px){.brand span{display:none}.metric b{font-size:20px}.metric strong{font-size:13px}}
+</style>
+</head>
+<body>
+<header><nav>
+  <div class="brand"><svg width="31" height="31" viewBox="0 0 32 32" aria-hidden="true">
+    <path d="M2 10Q9 4 16 10T30 10M2 17Q9 11 16 17T30 17M2 24Q9 18 16 24T30 24" fill="none" stroke="#85e6cd" stroke-width="3"/>
+  </svg><b>TIDE</b><span id="lab"></span></div><button id="lang">繁體中文</button>
+</nav></header>
+<main>
+  <h1 id="title"></h1><p id="intro"></p>
+  <div class="examples"><button id="largest"></button><button id="shift"></button><button id="middle"></button></div>
+  <div class="filters">
+    <label><span id="planLabel"></span><select id="plan"></select></label>
+    <label><span id="pipeLabel"></span><select id="pipe"></select></label>
+    <label><span id="loadLabel"></span><select id="load"></select></label>
+  </div>
+  <div class="pair">
+    <section>
+      <div class="row"><h2 id="network"></h2><span id="timing" class="small"></span></div>
+      <svg id="map" viewBox="0 0 400 312" role="img" aria-labelledby="description"></svg>
+      <div class="keys"><span id="early"></span><span id="group"></span><span id="miss"></span></div>
+    </section>
+    <section>
+      <h2 id="choose"></h2>
+      <div class="modes"><button id="missingScan"></button><button id="falseClear"></button>
+        <button id="path"></button><button id="outletsOnly"></button></div>
+      <p id="rule"></p>
+      <div aria-live="polite" aria-atomic="true"><div class="metrics" id="metrics"></div><div id="effect"></div></div>
+    </section>
+  </div>
+  <section id="aggregate">
+    <div class="row"><h2 id="all"></h2><span id="scope" class="small"></span></div>
+    <div class="summary" id="stats"></div>
+  </section>
+  <footer id="limits"></footer>
+</main>
+<script id="data" type="application/json">__REPLAY_DATA__</script>
+<script>
+'use strict'
+const data=JSON.parse(document.getElementById('data').textContent)
+const byId=id=>document.getElementById(id)
+const pipe=i=>'D'+String(i+1).padStart(2,'0')
+const sum=a=>a.reduce((x,y)=>x+y,0)
+const plans=[...new Set(data.plan)].sort((a,b)=>a-b)
+const find=(plan,site)=>data.plan.findIndex((p,i)=>p===plan&&data.missed[i]===site)
+let zh=false,index=find(115,9),load=data.loads.indexOf('stress'),rule='falseClear'
+const t=(en,cn)=>zh?cn:en
+const labels={
+  lab:['Virtual City · Offline lab','虛擬城市 · 離線實驗'],
+  title:['What if a blocked pipe is marked clear?','把堵塞的管道誤當暢通，會怎樣？'],
+  intro:['One blockage stays off the work order. Change what crews know and follow the water downstream.',
+         '派工單漏了一處堵塞。改變隊伍收到的巡查資料，追蹤水流如何影響下游。'],
+  largest:['Largest peak rise','水深升幅最大'],shift:['Same total, deeper water','總量不變，水深增加'],
+  middle:['Missed midstream job','漏派中段工程'],planLabel:['Work order','派工單'],pipeLabel:['Omitted pipe','漏派管道'],
+  loadLabel:['Rain and capacity loss','雨量與排水能力損失'],network:['Reopening times','重開時間'],
+  choose:['Which pipes can reopen early?','哪些管道可以提早重開？'],early:['Early','提早'],group:['With group','同步'],
+  miss:['Still blocked','仍然堵塞'],missingScan:['Missing record','缺少紀錄'],falseClear:['False clearance','誤報暢通'],
+  path:['Use work order only','只看派工單'],outletsOnly:['Outlets only','只提早開出水口'],
+  limits:['All comparisons use the same omitted job and remaining crews reopening together as the baseline. Times start at dispatch. Unmarked pipes have no job. Synthetic replay only. Counts include repeated storms and exclude orders with no crew left.',
+          '各組均與漏派同一處、其餘隊伍同步重開的情況比較。時間由派工起計。沒有標示時間的正常管道無須施工。這是模擬重播，次數包括重複暴雨，剔除了漏派後無工程的方案。']
+}
+const notes={
+  missingScan:['The omitted pipe has no inspection record. Hold a feeder if any downstream pipe lacks a visit or has a scheduled job.',
+               '漏派管道沒有巡查紀錄。下游任何一段未經巡查或有工程，上游就等候同步重開。'],
+  falseClear:['The omitted pipe was wrongly marked clear. The same visit check can now let water reach the blockage sooner.',
+              '漏派管道誤報暢通。同樣的巡查規則現在可能令水更早流到堵塞處。'],
+  path:['Hold feeders above scheduled jobs. Unlisted blockages are invisible to this rule.',
+        '下游有工程就等候同步重開。這項規則無法識別派工單上遺漏的堵塞。'],
+  outletsOnly:['Only outlet crews may reopen early. Every upstream crew waits for the group.',
+               '只容許出水口隊伍提早重開。所有上游隊伍都等候同步重開。']
+}
+const loads={
+  recorded:['Recorded conditions','原有條件'],rainOnly:['Uniform rain · 180 mm/h','均勻降雨 · 180 mm/h'],
+  lossOnly:['60% capacity loss','排水能力損失 60%'],stress:['Combined stress · 180 mm/h + 60% loss','雙重壓力 · 180 mm/h + 損失 60%']
+}
+const examples={largest:[115,9,'falseClear'],shift:[23,9,'falseClear'],middle:[55,8,'path']}
+function options(id,items,value){
+  byId(id).replaceChildren(...items.map(([n,label])=>new Option(label,n,false,n===value)))
+}
+function draw(times,group,miss){
+  const x=i=>50+100*(i%4),y=i=>35+90*Math.floor(i/4)
+  const text=times.map((v,i)=>i===miss?t('Blocked','堵塞'):v<0?'':v+' s')
+  let svg='<title id="description">'+text.map((s,i)=>pipe(i)+' '+s).join(', ')+'</title>'
+  svg+='<rect x="0" y="265" width="400" height="44" rx="9" fill="#e0eff2"/>'
+  svg+='<text x="200" y="293" text-anchor="middle">'+t('Sea','海')+'</text>'
+  data.links.forEach((to,i)=>{
+    const end=to===times.length,dx=end?0:x(to)-x(i),dy=end?68:y(to)-y(i)
+    const color=i===miss?'#b4401b':times[i]>=0&&times[i]<group?'#007263':'#8ea9ab'
+    const d=Math.hypot(dx,dy)-(end?7:dx?35:24)
+    svg+='<g transform="translate('+x(i)+' '+y(i)+') rotate('+Math.atan2(dy,dx)*180/Math.PI+')" fill="'+color+'">'+
+      '<rect y="-2" width="'+(d-4)+'" height="4"/><path d="M'+d+' 0l-9 -6v12z"/></g>'
+  })
+  times.forEach((v,i)=>{
+    const early=v>=0&&v<group,on=early||i===miss
+    const fill=i===miss?'#b4401b':early?'#007263':v>=0?'#d2e1df':'#fff'
+    svg+='<g transform="translate('+x(i)+' '+y(i)+')" text-anchor="middle" class="'+(on?'on':'')+'">'+
+      '<rect x="-32" y="-22" width="64" height="44" rx="10" fill="'+fill+'" stroke="'+(on?fill:'#aec3c3')+'"/>'+
+      '<text y="'+(text[i]?-2:5)+'">'+pipe(i)+'</text><text y="13" class="sub">'+text[i]+'</text></g>'
+  })
+  byId('map').innerHTML=svg
+}
+function metric(name,base,value,unit,digits){
+  const delta=value-base,small=Math.abs(delta)<.5*10**(-digits)
+  const change=small?t('No visible change','顯示數值相若'):(delta>0?'+':'')+delta.toFixed(digits)+' '+unit
+  return '<div class="metric"><p>'+name+'</p><b>'+value.toFixed(digits)+' '+unit+'</b>'+
+    '<strong class="'+(small?'':delta>0?'up':'down')+'">'+change+'</strong>'+
+    '<small>'+t('Together ','同步重開 ')+base.toFixed(digits)+' '+unit+'</small></div>'
+}
+function paint(){
+  const plan=data.plan[index],miss=data.missed[index],j=data.rules.indexOf(rule)
+  const times=data.seconds[index][j],group=Math.max(...data.seconds[index][0])
+  const peaks=data.peakMm[index][load],volume=data.spill[index][load]
+  const deltas=volume[j].map((x,i)=>x-volume[0][i]),high=Math.max(...deltas),low=Math.min(...deltas)
+  const total=sum(volume[j]),base=sum(volume[0])
+  const l=Number(zh)
+  document.documentElement.lang=t('en','zh-Hant')
+  byId('lang').textContent=t('繁體中文','English')
+  for(const [id,words] of Object.entries(labels))byId(id).textContent=words[l]
+  for(const [id,[p,m,r]] of Object.entries(examples))
+    byId(id).setAttribute('aria-pressed',index===find(p,m)&&rule===r&&data.loads[load]==='stress')
+  for(const id in notes)byId(id).setAttribute('aria-pressed',rule===id)
+  options('plan',plans.map(p=>[p,t('Plan ','方案 ')+p]),plan)
+  options('pipe',data.plan.flatMap((p,i)=>p===plan?[[i,pipe(data.missed[i])]]:[]),index)
+  options('load',data.loads.map((n,i)=>[i,loads[n][l]]),load)
+  byId('timing').textContent=t('Group ','同步 ')+(data.finish[index]===group?'':data.finish[index]+' → ')+group+' s'
+  draw(times,group,miss)
+  byId('rule').textContent=notes[rule][l]
+  byId('metrics').innerHTML=metric(t('City spill','全城溢流量'),base,total,'m³',3)+
+    metric(t('Peak street depth','最高街道水深'),peaks[0],peaks[j],'mm',2)
+  const effect=byId('effect'),changes=[]
+  if(high>=.01)changes.push(pipe(deltas.indexOf(high))+' +'+high.toFixed(3)+' m³')
+  if(low<=-.01)changes.push(pipe(deltas.indexOf(low))+' '+low.toFixed(3)+' m³')
+  effect.className=high>=.01||peaks[j]-peaks[0]>1e-6||total-base>1e-8?'warn':''
+  effect.textContent=changes.length?t('Largest inlet changes','各方向最大溢流量變化')+' · '+changes.join(' / '):
+    t('No single inlet changed by 0.01 m³ or more.','沒有任何一處入水口的溢流量變化達 0.01 m³。')
+  byId('all').textContent=t('Across all omissions','全部漏派情況')+' · '+labels[rule][l]
+  byId('scope').textContent=loads[data.loads[load]][l]
+  const row=data.counts[data.loads[load]][rule],n=data.plan.length
+  const fields=[[t('Higher city spill','全城溢流量增加'),row.higherTotals],
+    [t('Any inlet up ≥ 0.01 m³','任一入水口增加 ≥ 0.01 m³'),row.higherInlets],
+    [t('Peak up ≥ 1 mm','最高水深增加 ≥ 1 mm'),row.higherByOneMm]]
+  byId('stats').innerHTML=fields.map(([label,count])=>'<div><span>'+label+'</span><b>'+count+
+    ' <small>/ '+n+'</small></b><div class="track"><div style="width:'+100*count/n+'%"></div></div></div>').join('')
+}
+byId('plan').onchange=e=>{index=data.plan.indexOf(Number(e.target.value));paint()}
+byId('pipe').onchange=e=>{index=Number(e.target.value);paint()}
+byId('load').onchange=e=>{load=Number(e.target.value);paint()}
+byId('lang').onclick=()=>{zh=!zh;paint()}
+for(const name in notes)byId(name).onclick=()=>{rule=name;paint()}
+for(const [id,[p,m,r]] of Object.entries(examples))byId(id).onclick=()=>{
+  index=find(p,m)
+  load=data.loads.indexOf('stress')
+  rule=r
+  paint()
+}
+paint()
+</script>
+</body>
+</html>
