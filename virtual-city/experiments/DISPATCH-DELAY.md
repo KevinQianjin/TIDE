@@ -13,6 +13,29 @@ peak depth and spill volume matched the no-repair runs in this sample.
 
 ## What changes / 比較方式
 
+The chart uses a fixed sample regardless of the selected filter and live
+inspection. Eight storms have 10 clogged inlets, three have 11 and four
+have 12. With the original rain and an extra 75 seconds, seven peaks fall
+but none falls by a full millimetre. The mean reduction across all 15
+storms is 0.214 mm. A 1 mm change is an illustrative comparison. We count
+it using unrounded pairs and retain the 0.0000001 cm numerical tolerance
+for the original lower-peak count.
+
+The earliest plan finishes 190 seconds after the decision to wait. With
+the original pulse, an extra 80 seconds brings it to rain end at 270
+seconds. The chart uses precomputed 5-second steps. The same timing
+relationship can shift or disappear when rain duration changes. No
+operational deadline follows from this experiment.
+
+圖表的固定樣本不受篩選和即時檢查影響。8 場有 10 處堵塞，3 場有 11 處，
+4 場有 12 處。在原降雨下額外等候 75 秒，7 場峰值下降，全部少於 1 mm。
+15 場的平均降幅為 0.214 mm。1 mm 僅供比較，場數按未四捨五入的配對結果計算。
+原有峰值下降場數沿用 0.0000001 cm 的數值容差。
+
+由決定等候起，最早在 190 秒完成疏通。再多等 80 秒，剛好在原降雨於 270 秒
+結束時完成。每 5 秒預先模擬一次。改變降雨時間後，兩者未必重合，不能由此
+推算實際派工時限。
+
 The [published service study](../reports/economy-service.csv) has 256 paired
 synthetic storms with mild clogs. The limited policy waited in 15. This
 separate experiment uses **all 15**, including two with zero peak depth.

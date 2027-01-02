@@ -6,6 +6,11 @@
 .delayNav span,.delayTimes,.delayStudy thead{font-size:12px;font-weight:600;color:var(--glass-soft)}
 .drainStudy .delayStudy h3{font-size:21px;font-weight:720;line-height:1.2;margin:4px 0 8px;color:white}
 .drainStudy .delayStudy p{font-size:14px;line-height:1.45;margin:0;color:var(--glass-soft)}
+.drainStudy .delayStudy .stormSample,.drainStudy .delayStudy .delayAssumption,.drainStudy .delayStudy .delayMagnitude{
+ font-size:12px;line-height:1.4;margin:6px 0
+}
+.stormSample b{color:#e1f4ff}
+.drainStudy .delayStudy .delayMagnitude{color:#c0f7eb}
 .delayRain{display:grid;grid-template-columns:1.2fr 1fr auto;align-items:end;gap:8px;margin-top:10px}
 .delayRain label{font-size:12px;color:var(--glass-soft);font-weight:620;min-width:0}
 .delayRain .studySelect{display:block;margin-top:4px}

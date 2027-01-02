@@ -79,6 +79,7 @@ export function SpillMap({t,state}:{t:Txt;state:ReturnType<typeof useSpillMap>})
      })}
    </div>
    <div className="spillDetail" aria-live="polite" aria-atomic="true">
+     <p data-spill-basis>{t('30 分鐘管道溢流量 · 與不疏通比較','30-minute pipe spill vs no repair')}</p>
      <div className="spillCounts">
        <strong data-site-name>{sites[site].code}</strong>
        <span data-count-more>{t('增加 ','More ')}{more}</span>
@@ -90,6 +91,10 @@ export function SpillMap({t,state}:{t:Txt;state:ReturnType<typeof useSpillMap>})
        <span>{t('不疏通','No repair')}<b data-site-control>{volume(before)}</b></span>
        <span>{t('高壓沖洗','Jet flushing')}<b data-site-jet>{volume(after)}</b></span>
      </div>
+     <p className="spillLimit" data-spill-limit>{t('單場最大增幅 ','Largest single-storm rise ')}
+       <b data-site-max>{volume(row.maxRiseM3[site])}</b>
+       {t(' · 本實驗以 '+map.thresholdM3+' m³（'+map.thresholdM3*1000+' L）為增減計數門檻。',
+         ' · Study cutoff for counts '+map.thresholdM3+' m³ ('+map.thresholdM3*1000+' L).')}</p>
    </div>
    <details className="studySource">
      <summary>{t('如何閱讀井口圖','How to read the map')}</summary>

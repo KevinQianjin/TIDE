@@ -13,6 +13,9 @@
 .spillMap{--more:#ffbe7f;--less:#69f4d8;--signal:var(--more)}
 .spillMap[data-mode=less]{--signal:var(--less)}
 .spillMode,.spillCounts,.spillVolumes{display:flex;align-items:center;gap:10px}
+.drainStudy .spillDetail [data-spill-basis]{font-weight:700;font-size:13px;margin-bottom:5px}
+.drainStudy .spillDetail .spillLimit{font-size:12px;margin-top:5px}
+.spillLimit b{white-space:nowrap;color:var(--baseline)}
 .spillMode{margin:8px 0;color:var(--glass-soft);font-size:13px;font-weight:630}
 .spillMode .studyMetrics{flex:1;grid-template-columns:1fr 1fr;margin:0}
 .spillMode button{display:flex;gap:4px;align-items:center;justify-content:center;line-height:1.15}
