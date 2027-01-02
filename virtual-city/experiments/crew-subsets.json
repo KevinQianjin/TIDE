@@ -1,0 +1,91 @@
+{
+  "sourceSha256": "7b3e03495d8a4b854f293e47efc81f4152c4269f20ad00fefe0867519dd8d571",
+  "cases": 240,
+  "plans": {
+    "together": {
+      "meanSpillM3": 34.464625,
+      "meanPeakCm": 5.276598,
+      "worstIncreaseM3": 9.502216,
+      "localIncreases": 51,
+      "higherPeaks": 0,
+      "higherTotals": 0,
+      "higherInlets": 0,
+      "changedSchedules": 0,
+      "unchanged": {
+        "cases": 240,
+        "together": {
+          "meanSpillM3": 34.464625,
+          "meanPeakCm": 5.276598
+        },
+        "selected": {
+          "meanSpillM3": 34.464625,
+          "meanPeakCm": 5.276598
+        }
+      }
+    },
+    "outlet": {
+      "meanSpillM3": 34.223592,
+      "meanPeakCm": 5.236733,
+      "worstIncreaseM3": 9.502216,
+      "localIncreases": 51,
+      "higherPeaks": 0,
+      "higherTotals": 0,
+      "higherInlets": 0,
+      "changedSchedules": 102,
+      "changed": {
+        "cases": 102,
+        "together": {
+          "meanSpillM3": 30.276665,
+          "meanPeakCm": 5.836893
+        },
+        "selected": {
+          "meanSpillM3": 29.709529,
+          "meanPeakCm": 5.743094
+        }
+      },
+      "unchanged": {
+        "cases": 138,
+        "together": {
+          "meanSpillM3": 37.560073,
+          "meanPeakCm": 4.862467
+        },
+        "selected": {
+          "meanSpillM3": 37.560073,
+          "meanPeakCm": 4.862467
+        }
+      }
+    },
+    "ready": {
+      "meanSpillM3": 33.962475,
+      "meanPeakCm": 5.226003,
+      "worstIncreaseM3": 9.502216,
+      "localIncreases": 51,
+      "higherPeaks": 4,
+      "higherTotals": 4,
+      "higherInlets": 32,
+      "changedSchedules": 175,
+      "changed": {
+        "cases": 175,
+        "together": {
+          "meanSpillM3": 35.072857,
+          "meanPeakCm": 5.602447
+        },
+        "selected": {
+          "meanSpillM3": 34.384195,
+          "meanPeakCm": 5.533059
+        }
+      },
+      "unchanged": {
+        "cases": 65,
+        "together": {
+          "meanSpillM3": 32.827075,
+          "meanPeakCm": 4.399312
+        },
+        "selected": {
+          "meanSpillM3": 32.827075,
+          "meanPeakCm": 4.399312
+        }
+      }
+    }
+  }
+}

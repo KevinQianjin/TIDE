@@ -45,9 +45,31 @@ def test_schedules_preserve_the_recorded_plan_and_last_finish():
     # D10 is ready before D11. Only a recorded D11 target holds it back.
     assert study.schedules((9, 10, 3), 90)["outlet"][9] == 165
     assert study.schedules((9, 3), 90)["outlet"][9] == 155
+    single = study.schedules((10,), 90)
+    assert single["outlet"] == single["ready"] == single["together"] == {10: 165}
+    for targets in ((9, 10, 3), (9, 3), (10,)):
+        variants = study.schedules(targets, 90)
+        assert len({max(plan.values()) for plan in variants.values()}) == 1
     for bad in ((), (0, 0), (N,), (-1,), (True,)):
         with pytest.raises(ValueError):
             study.schedules(bad, 90)
+
+
+def test_descriptive_subsets_partition_recorded_targets_and_reconcile_with_full_means():
+    data = json.loads((ROOT / "experiments" / "crew-subsets.json").read_bytes())
+    assert data["sourceSha256"] == hashlib.sha256(raw).hexdigest()
+    plans = [study.schedules(tuple(map(int, r["targets"].split())), 0) for r in study.other_jets(raw)]
+    assert len(plans) == data["cases"]
+    for name in ("outlet", "ready"):
+        row = data["plans"][name]
+        count = sum(plan[name] != plan["together"] for plan in plans)
+        assert count == row["changedSchedules"] == row["changed"]["cases"]
+        assert row["unchanged"]["cases"] == len(plans) - count
+        assert row["unchanged"]["selected"] == row["unchanged"]["together"]
+        for field in ("meanSpillM3", "meanPeakCm"):
+            for key, ref in (("selected", row), ("together", data["plans"]["together"])):
+                total = sum(row[k][key][field] * row[k]["cases"] for k in ("changed", "unchanged"))
+                assert abs(total / len(plans) - ref[field]) <= 1e-6
 
 
 def test_other_jets_exclude_exploratory_storms_and_start_at_recorded_dispatch():
