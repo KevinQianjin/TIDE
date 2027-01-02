@@ -14,6 +14,7 @@ import math
 from pathlib import Path
 import statistics
 import sys
+from typing import NamedTuple
 
 import numpy as np
 
@@ -120,10 +121,19 @@ def rollout(plant, at, action, *, rain=None):
     return run
 
 
+class Score(NamedTuple):
+    peak_cm: float
+    spill_m3: float
+    clogs_left: int
+    by_inlet: np.ndarray
+
+
 def score(run):
     loss = 100 * (1 - run.pipes.after[0] / FULL)
-    return (float(run.surface.peak[0] * 100), float(run.pipes.spill[1:].sum()),
-            int(np.count_nonzero(loss > .0001)))
+    # Interval zero is the checkpoint. Its spill predates this comparison.
+    spill = run.pipes.spill[1:, 0, :]
+    return Score(float(run.surface.peak[0] * 100), float(spill.sum()),
+                 int(np.count_nonzero(loss > .0001)), spill.sum(axis=0))
 
 
 def replay(early, full, weather=ORIGINAL):
@@ -167,6 +177,10 @@ def replay(early, full, weather=ORIGINAL):
 
 def experiment(raw, weather=ORIGINAL):
     runs = [replay(*pair, weather) for pair in pairs(raw)]
+    return summarize(raw, runs)
+
+
+def summarize(raw, runs):
     if not runs or len({r[2] for r in runs}) != 1:
         raise ValueError("Expected waits with a common rain end")
     controls = [r[3] for r in runs]

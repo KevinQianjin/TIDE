@@ -19,14 +19,14 @@ const maxVisits=Math.max(...policies.map(id=>light[id].max))
 const number=(n:number)=>n.toLocaleString('en-US')
 const percent=(ratio:number)=>number(100*ratio)+'%'
 
-type Study='locations'|'repairs'|'storms'|'delay'
+type Study='locations'|'repairs'|'storms'|'delay'|'spill'
 export function DrainStrategies({t,start,verifiedCount,back}:{t:Txt;start:Study;verifiedCount?:number;back?:()=>void}){
  const [count,setCount]=useState<Group|'all'>(()=>groups.find(key=>key===`${verifiedCount}-${verifiedCount}`)??'all')
  const [study,openStudy]=useState(start)
  const delayLink=useRef<HTMLButtonElement>(null)
  const lastStudy=useRef(study)
  useLayoutEffect(()=>{
-   if(lastStudy.current==='delay')delayLink.current?.focus()
+   if(lastStudy.current==='delay'||lastStudy.current==='spill')delayLink.current?.focus()
    lastStudy.current=study
  },[study])
  const [waitsOnly,showWaits]=useState(true)
@@ -66,8 +66,8 @@ export function DrainStrategies({t,start,verifiedCount,back}:{t:Txt;start:Study;
  const scale=metric==='visits'?maxVisits:metric==='peak'?depthMax:1
  const axis=metric==='visits'?[0,maxVisits/3,2*maxVisits/3,maxVisits]:
    metric==='peak'?[0,depthMax/2,depthMax].map(n=>n+' cm'):['0%','25%','50%','75%','100%']
- if(study==='delay')return <section className="drainStudy" data-strategy-study>
-   <DispatchDelay t={t} back={()=>openStudy('storms')}/>
+ if(study==='delay'||study==='spill')return <section className="drainStudy" data-strategy-study>
+   <DispatchDelay t={t} startMap={study==='spill'} back={()=>openStudy('storms')}/>
  </section>
  return <section className="drainStudy" data-strategy-study>
    {back&&<button className="studyLink" data-study-back onClick={back}>

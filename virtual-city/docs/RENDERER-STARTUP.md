@@ -192,6 +192,11 @@ chart or press the arrow keys to change the extra dispatch delay. Compare
 and try 50% intensity. Switch from **Peak depth** to **Spill volume**.
 **Original rain** resets the weather. **Storms** returns to the same selection.
 
+Choose **Inlet map** or open `?lang=en&study=spill` in the source preview.
+Select **D05** with the original rain and no extra delay. Switch between
+**More spill** and **Less spill** to see how many storms changed at each
+inlet. **Timing chart** keeps your weather and delay settings.
+
 The storm view includes only the clog count and each strategy's action,
 visits, remaining clogs and peak depth from the public reports. Case IDs,
 rain settings and site details stay in the build process. Exploring results
@@ -242,6 +247,10 @@ pauses automatic inspection. Choose **Resume** to continue.
 「**積水峰值**」切換至「**溢流量**」。按「**原降雨**」可還原降雨設定。
 按「**逐場比較**」即可返回先前選取的暴雨。
 
+按「**井口溢流圖**」，或在預覽版使用 `?study=spill`。選用原降雨和零額外等候，
+點選 **D05**。切換「**溢流增加**」和「**溢流減少**」可查看各井口相應的場數。
+返回「**派工時間圖**」時會保留降雨和等候設定。
+
 逐場資料只包含公開報告的堵塞井數、各策略採取的行動、檢查次數、殘留堵塞井數
 及積水峰值。案例編號、降雨設定及井口位置只用於建置。
 查看圖表不會重跑本次檢查或改動伺服器策略。開啟選單會暫停自動檢查，
@@ -264,6 +273,7 @@ $env:BBX_TEST_WEB='.work/renderer-preview-async'
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py drain-strategies.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py storm-outcomes.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py dispatch-delay.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py spill-map.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py navigation.mjs
 ```
 

@@ -1,0 +1,68 @@
+.delayNav [data-toggle-spill]{
+ background:var(--glass-inset);border:1px solid var(--glass-line);border-radius:13px;
+ min-height:36px;padding:0 12px;color:var(--glass-key)
+}
+.delayNav [data-toggle-spill]:hover{background:var(--glass-over);text-decoration:none}
+.delayStudy[data-mapped] .delayAdjust{margin:10px 0}
+.delayStudy[data-mapped] .delayAdjust span{flex:1;text-align:center;font-size:13px}
+.delayStudy[data-mapped] .delayAdjust b{display:inline-block;min-width:46px;font-size:16px}
+.delayStudy[data-mapped] input[type=range]{
+ display:block;width:100%;height:21px;accent-color:var(--glass-key);cursor:ew-resize;touch-action:pan-y;margin:0
+}
+.spillMap{--more:#ffbe7f;--less:#69f4d8;--signal:var(--more)}
+.spillMap[data-mode=less]{--signal:var(--less)}
+.spillMode,.spillCounts,.spillVolumes{display:flex;align-items:center;gap:10px}
+.drainStudy .spillDetail [data-spill-basis]{font-weight:700;font-size:13px;margin-bottom:5px}
+.drainStudy .spillDetail .spillLimit{font-size:12px;margin-top:5px}
+.spillLimit b{white-space:nowrap;color:var(--baseline)}
+.spillMode{margin:8px 0;color:var(--glass-soft);font-size:13px;font-weight:630}
+.spillMode .studyMetrics{flex:1;grid-template-columns:1fr 1fr;margin:0}
+.spillMode button{display:flex;gap:4px;align-items:center;justify-content:center;line-height:1.15}
+.spillMode .studyMetrics button[aria-pressed=true]{background:var(--signal);color:#062339}
+.spillPlot{
+ height:clamp(238px,32vh,288px);position:relative;isolation:isolate;overflow:hidden;
+ background:#0a263a;border-radius:16px;border:1px solid var(--glass-line)
+}
+.spillPlot svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.spillPlot button,.spillOut{position:absolute;transform:translate(-50%,-50%);font-weight:730;line-height:1.15}
+.spillPlot button{
+ width:19%;max-width:82px;min-height:44px;padding:4px;display:flex;align-items:center;
+ justify-content:center;gap:8px;background:#102d41;color:#b7cedd;border-radius:12px;
+ border:1px solid #517185;box-shadow:0 3px 6px #04141f55
+}
+.spillPlot button span{font-size:12px}
+.spillPlot button b{font-size:18px}
+.spillPlot button[data-affected]{color:white;background:#0c2434;border-color:var(--signal)}
+.spillPlot button[data-affected] b,.spillPlot button[aria-pressed=true] b{color:var(--signal)}
+.spillPlot button[aria-pressed=true]{box-shadow:0 0 0 2px #092537,0 0 0 4px white;color:white}
+.spillPlot button:hover{background:#244b64}
+.spillPlot button:focus-visible{outline:3px solid var(--glass-key);outline-offset:4px}
+.spillOut{font-size:11px;letter-spacing:.1em;padding:3px 8px;border-radius:7px;color:#b3eeff;background:#092b40}
+.spillDetail{padding:10px 0 4px}
+.spillCounts{justify-content:space-between;min-height:30px;font-size:13px;font-weight:660;color:var(--glass-soft)}
+.spillCounts strong{font-size:18px;color:white}
+.spillCounts [data-count-more]{color:var(--more)}
+.spillCounts [data-count-less]{color:var(--less)}
+.spillVolumes{
+ justify-content:space-between;line-height:1.45;font-size:12px;font-weight:580;color:var(--glass-soft);
+ margin-top:6px;padding-top:7px;border-top:1px solid var(--glass-line);text-align:right
+}
+.spillVolumes span:first-child{text-align:left}
+.spillVolumes b{display:block;white-space:nowrap;font-size:15px;color:white}
+@media(max-width:480px){
+ .spillPlot{height:260px}
+ .spillPlot button{flex-direction:column;gap:1px;border-radius:10px;padding:2px}
+ .spillPlot button span{font-size:11px}
+ .spillPlot button b{font-size:16px}
+ .spillMode{font-size:12px;gap:6px}
+ .spillMode .studyMetrics button{font-size:12px;gap:1px}
+ .spillMode span{max-width:22%}
+ .spillCounts,.spillVolumes{gap:4px;font-size:12px}
+ .spillVolumes b{font-size:13px}
+}
+@media(max-width:360px){
+ .spillMode .studyMetrics button,.spillCounts,.spillVolumes{font-size:11px}
+ .spillMode button svg{flex-shrink:0}
+ .spillCounts strong{font-size:16px}
+ .spillVolumes b{font-size:12px}
+}
