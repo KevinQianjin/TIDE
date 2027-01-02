@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TIDE · Rain and dispatch</title>
+<style>
+*{box-sizing:border-box}
+:root{--navy:#102f43;--ink:#173548;--mute:#496371;--teal:#00685c;--edge:#d5e1e5;--rust:#a43811}
+body{margin:0;background:#f3f7f6;color:var(--ink);font:15px/1.45 "Segoe UI",system-ui,"Microsoft JhengHei",sans-serif;font-variant-numeric:tabular-nums}
+nav{color:white;background:var(--navy)}
+nav>div,main{width:min(1140px,94%);margin:auto}
+nav>div,.row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+nav>div{height:58px}
+nav b{letter-spacing:.13em;font-size:19px;margin-right:12px}
+nav span{font-size:13px;color:#c0e6ef}
+button,select{font:inherit;color:inherit;border:1px solid #b5c9cf;border-radius:9px;background:white;cursor:pointer;min-height:39px;padding:8px 12px}
+button{font-size:14px;font-weight:600}
+button:hover{border-color:var(--teal)}
+button[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}
+:focus-visible{outline:3px solid #d4770d;outline-offset:2px}
+#lang{border-color:#668a9d;background:transparent;font-size:13px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(28px,3.15vw,40px);line-height:1.15;letter-spacing:-.035em;margin:22px 0 8px}
+h2{font-size:18px;line-height:1.3}
+h3{font-size:14px;margin-bottom:5px}
+p,footer,small{color:var(--mute)}
+#storms,#capacity{display:flex;gap:6px;flex-wrap:wrap}
+#storms{margin:15px 0 6px}
+#conditions{font-size:14px;margin-bottom:13px}
+#storms button{border-radius:24px}
+.controls{display:flex;justify-content:space-between;gap:14px;align-items:center;flex-wrap:wrap;padding:12px 18px;border-radius:14px;background:#e1f0ec;border:1px solid #c2e0d7}
+label,.label{font-size:13px;font-weight:600}
+select{max-width:100%}
+.pair{display:grid;grid-template-columns:1fr 1.03fr;gap:14px}
+section{background:white;min-width:0;border:1px solid var(--edge);border-radius:16px;padding:19px 21px;margin-top:14px}
+.map{background:var(--navy);color:white;border:0}
+.map small,.map p{color:#c5e0eb}
+.map small{font-size:12px}
+.field{position:relative;margin:16px auto;max-width:490px}
+#grid{display:grid;grid-template-columns:repeat(4,1fr);gap:17px 20px;position:relative}
+#pipes{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#grid button{width:100%;padding:6px 3px;border:2px solid transparent;line-height:1.25;position:relative}
+#grid button[aria-pressed=true]{border-color:#ffc66c;box-shadow:0 0 0 3px #ffc66c40}
+#grid button:before{content:attr(data-site);display:block;font-size:12px;letter-spacing:.04em}
+#grid b{font-size:19px}
+#reading{display:grid;grid-template-columns:1fr 1fr;gap:9px;padding:12px 14px;border:1px solid #426377;background:#163e54;border-radius:10px}
+#reading strong{font-size:18px;color:#c8f6e6;display:block}
+#station{grid-column:1/-1;color:#fff;font-size:14px;font-weight:600}
+#fieldNote,#scope,#foot,#counts,#tableIntro,#explain{font-size:13px;margin-top:10px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:15px 0}
+.metrics>div{border-radius:12px;padding:13px;background:#eef5f4}
+.metrics b{display:block;font-size:clamp(24px,2.8vw,34px);font-weight:650;line-height:1.3;letter-spacing:-.035em}
+.down{color:var(--teal)}.up{color:var(--rust)}
+#split{height:17px;overflow:hidden;border-radius:9px;display:flex;gap:0;margin:12px 0}
+#shares>div{display:flex;align-items:center;gap:8px;border-bottom:1px solid #e4ecee;padding:6px 0;font-size:14px}
+#shares b{margin-left:auto}
+#shares i{width:11px;height:11px;border-radius:3px;flex-shrink:0}
+#shares small{width:56px;text-align:right}
+#counts{background:#f2f6f7;padding:11px;border-radius:10px}
+#sensitivity p{margin-top:8px;font-size:13px}
+table{width:100%;border-collapse:collapse;text-align:right;margin-top:10px;table-layout:fixed}
+th,td{padding:8px 5px;border-bottom:1px solid var(--edge);overflow-wrap:anywhere}
+th:first-child{width:31%;text-align:left}
+thead th{font-size:13px;font-weight:600;color:var(--mute)}
+tbody th{font-weight:500}tbody td{font-weight:600}
+tr.active{background:#e9f5ef}
+details{margin-top:15px;font-size:14px}
+summary{cursor:pointer;color:var(--teal);font-weight:650}
+footer{padding:2px 0 26px}
+@media(max-width:870px){
+ .pair{grid-template-columns:1fr;gap:0}
+ .controls>.row{width:100%}
+ .controls select{min-width:0}
+}
+@media(max-width:560px){
+ section,.controls{padding:14px}
+ #storms button{font-size:12px;padding:6px 9px}
+ #capacity,select{width:100%}#capacity button{flex:1}
+ nav b{font-size:16px;margin-right:6px}nav span{font-size:11px}
+ #grid{gap:17px 8px}#grid b{font-size:16px}#grid button:before{font-size:11px}
+ #reading strong{font-size:16px}
+ .metrics>div{padding:9px}.metrics small{font-size:11px}
+ #shares>div,th,td{font-size:12px;padding:7px 2px}
+ .metrics b{font-size:clamp(18px,5.7vw,24px)}
+ table,tbody{display:block}
+ thead{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+ tbody tr{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--edge);padding:6px 9px}
+ tbody th:first-child{grid-column:1/-1;width:auto;font-weight:700}
+ tbody td,tbody th{text-align:left;border:none;padding:4px 1px}
+ tbody td:before{content:attr(data-label);display:block;color:var(--mute);font-weight:400}
+}
+</style>
+</head>
+<body>
+<nav><div><div><b>TIDE</b><span id="lab"></span></div><button id="lang"></button></div></nav>
+<main>
+<h1 id="title"></h1><p id="intro"></p>
+<div id="storms" role="group"></div>
+<p id="conditions" aria-live="polite"></p>
+<div class="controls">
+ <div class="row"><span class="label" id="assume"></span><div id="capacity" role="group" aria-labelledby="assume"></div></div>
+ <label class="row"><span id="include"></span><select id="orders"></select></label>
+</div>
+<div class="pair">
+ <section class="map">
+  <div class="row"><h2 id="gauges"></h2><small id="units"></small></div>
+  <div class="field"><svg id="pipes" aria-hidden="true"></svg><div id="grid" role="group" aria-labelledby="gauges"></div></div>
+  <div id="reading" aria-live="polite">
+   <div id="station"></div>
+   <div><small id="meanLabel"></small><strong id="meanValue"></strong></div>
+   <div><small id="localLabel"></small><strong id="localValue"></strong></div>
+  </div>
+  <p id="fieldNote"></p>
+ </section>
+ <section aria-live="polite">
+  <h2 id="result"></h2><p id="scope"></p>
+  <div class="metrics">
+   <div><small id="spillLabel"></small><b id="spill"></b></div>
+   <div><small id="peakLabel"></small><b id="peak"></b></div>
+  </div>
+  <h3 id="outcomes"></h3><div id="split" aria-hidden="true"></div>
+  <div id="shares"></div><p id="counts"></p>
+  <details id="sensitivity">
+   <summary id="question"></summary>
+   <p id="equal"></p><p id="omit"></p>
+  </details>
+ </section>
+</div>
+<section>
+ <h2 id="comparison"></h2><p id="tableIntro"></p>
+ <table aria-labelledby="comparison">
+  <thead><tr><th id="plan"></th><th id="carry"></th><th id="volume"></th><th id="depth"></th><th id="worse"></th></tr></thead>
+  <tbody id="policies"></tbody>
+ </table>
+ <details><summary id="learn"></summary><p id="explain"></p></details>
+</section>
+<footer id="foot"></footer>
+</main>
+<script id="data" type="application/json">__WEATHER_DATA__</script>
+<script>
+const el=id=>document.getElementById(id)
+const d=JSON.parse(el('data').textContent)
+let zh=false,load='west',capacity=50,group='all',site=9
+const t=(en,cn)=>zh?cn:en
+const pipe=i=>'D'+String(i+1).padStart(2,'0')
+const number=n=>n.toLocaleString(zh?'zh-Hant':'en')
+const storms={
+ west:['West storm','西側暴雨'],east:['East storm','東側暴雨'],recorded:['Recorded','原有條件'],
+ rainOnly:['Heavy rain','強降雨'],lossOnly:['Higher loss','排水損失增加'],stress:['Combined stress','雙重壓力']
+}
+const groups={all:['All checked orders','全部複查派工單'],onRoute:['Missed on route','路線內漏派'],
+ elsewhere:['Missed off route','路線外漏派'],complete:['Complete orders','齊全派工單']}
+const labels={
+ lab:['Virtual City · Rain lab','虛擬城市 · 雨量實驗'],title:['Does local rain change the dispatch?','區域雨量會改變派工決定嗎？'],
+ intro:['Both planners estimate the same total runoff. One uses a citywide average. The other keeps local readings. Each can send one crew with a refill or skip it.',
+ '兩種規劃使用相同的總徑流量，一種採用全城平均雨量，另一種保留各區雨量計讀數。兩者均可派一隊攜帶補給，或不帶補給。'],
+ assume:['Assumed remaining capacity','假設剩餘排水能力'],include:['Orders','派工單'],
+ gauges:['Mean gauge estimates','平均雨量估計'],units:['mm/h · Select a site','毫米/小時 · 選擇位置'],
+ meanLabel:['City average','全城平均'],localLabel:['Local gauges','區域雨量'],
+ result:['Local gauges vs city average','區域雨量與全城平均比較'],
+ question:['Does the mix of plans matter?','方案組合會影響結果嗎？'],
+ spillLabel:['Mean spill change (m³)','平均溢流量變化 (m³)'],peakLabel:['Mean peak change (mm)','平均最高水深變化 (mm)'],
+ outcomes:['Paired outcomes','配對結果'],comparison:['Compared with no refill','與不帶補給比較'],
+ plan:['Assignment','分配方式'],carry:['Carry refill','攜帶補給'],volume:['Spill Δ (m³)','溢流量變化 (m³)'],depth:['Peak Δ (mm)','水深變化 (mm)'],
+ worse:['More spill','溢流量增加'],learn:['How the decision works','派工決策方法']
+}
+
+const put=(id,value)=>el(id).textContent=value
+function describe(){
+ const rain={
+  west:t('Peak rain of 180 mm/h at D10','D10 最高雨量 180 毫米/小時'),
+  east:t('Peak rain of 180 mm/h at D11','D11 最高雨量 180 毫米/小時'),
+  uniform:t('Uniform rain of 180 mm/h','全城降雨 180 毫米/小時'),
+  original:t('Original simulated rain','原始模擬降雨')
+ }
+ const actual=['recorded','rainOnly'].includes(load)?
+   t('Original blockages','原始堵塞情況'):t('Blocked pipes retain 40% capacity','堵塞管道實際剩餘排水能力為 40%')
+ return (rain[load]||(['rainOnly','stress'].includes(load)?rain.uniform:rain.original))+' · '+actual
+}
+const pct=(count,total)=>count===0?'0%':count/total<.001?'<0.1%':(100*count/total).toFixed(1)+'%'
+const sign=x=>x<0?'down':x>0?'up':''
+const delta=x=>x===0?'0':(x<0?'−':'+')+Math.abs(x).toFixed(Math.abs(x)<.0001?6:4)
+function buttons(id,items,attribute,choose){
+ for(const key of items){
+  const b=document.createElement('button')
+  b.dataset[attribute]=key
+  b.onclick=()=>{choose(key);render()}
+  el(id).append(b)
+ }
+}
+buttons('storms',Object.keys(storms),'load',key=>{
+ load=key
+ if(load==='east'||load==='west')site=load==='west'?9:10
+})
+buttons('capacity',d.remaining,'capacity',p=>capacity=p)
+buttons('grid',d.links.map((_,i)=>pipe(i)),'site',key=>site=Number(key.slice(1))-1)
+for(const key of Object.keys(groups))el('orders').append(new Option('',key))
+el('orders').onchange=e=>{group=e.target.value;render()}
+el('lang').onclick=()=>{zh=!zh;render()}
+function paths(){
+ const nodes=Array.from(el('grid').children,b=>[b.offsetLeft+b.offsetWidth/2,b.offsetTop+b.offsetHeight/2])
+ el('pipes').innerHTML=d.links.map((j,i)=>nodes[j]?
+  '<path stroke="#82b6c5" stroke-width="3" d="M'+nodes[i]+' L'+nodes[j]+'"/>':'').join('')
+}
+new ResizeObserver(paths).observe(el('grid'))
+function paint(){
+ const field=d.fields[load]
+ for(const [i,b] of Array.from(el('grid').children).entries()){
+  const rate=field[0][i],value=rate.toFixed(1)
+  b.style.background='hsl(185 55% '+(95-32*rate/180)+'%)'
+  b.style.color='#102f43'
+  b.innerHTML='<b>'+value+'</b>'
+  b.setAttribute('aria-label',pipe(i)+' · '+value+' mm/h')
+  b.setAttribute('aria-pressed',i===site)
+ }
+ put('station',pipe(site)+t(' · Estimated extra flow if cleared',' · 預計疏通後增加流量'))
+ for(const key of ['mean','local']){
+  const index=d.jobs.indexOf(key+capacity)-2
+  put(key+'Value',field[index][site].toFixed(2)+' L/s')
+ }
+ put('fieldNote',t('Map averages all '+d.plans+' plans, regardless of the order filter. Select a pipe to inspect the forecast. Lines show connections.',
+  '地圖顯示全部 '+d.plans+' 個方案的平均值，派工單篩選只影響比較結果。點選管道檢視預測，線段標示連接關係。'))
+ paths()
+}
+function results(){
+ const rows=d.results.filter(r=>r.load===load&&r.group===group)
+ const get=(policy,base='depot')=>rows.find(r=>r.policy===policy&&r.baseline===base)
+ const r=get('local'+capacity,'mean'+capacity),n=r.trials
+ const scope=number(n/d.repeats)+t(' orders · ',' 張派工單 · ')+number(n)+t(' paired draws. Negative means less spill or a lower peak.',' 次配對模擬。負值表示溢流減少或最高水深下降。')
+ put('scope',scope)
+ for(const [id,value] of [['spill',r.meanDeltaM3],['peak',r.meanDeltaMm]]){
+  put(id,delta(value))
+  el(id).className=sign(value)
+ }
+ const outcomes=[
+  [t('Both lower','兩者下降'),r.bothLower,'#008371'],
+  [t('Mixed or tied','一升一降或含平手'),n-r.bothLower-r.bothHigher,'#bccdd3'],
+  [t('Both higher','兩者上升'),r.bothHigher,'#bb4c24']
+ ]
+ el('split').innerHTML=outcomes.map(([,k,color])=>'<div style="width:'+100*k/n+'%;background:'+color+'"></div>').join('')
+ el('shares').innerHTML=outcomes.map(([label,k,color])=>'<div><i style="background:'+color+'"></i>'+label+'<b>'+number(k)+'</b><small>'+pct(k,n)+'</small></div>').join('')
+ put('counts',t('Local readings changed the refill decision in '+number(r.differentCrew)+' draws ('+pct(r.differentCrew,n)+'), including changes in who carried it.',
+  '區域雨量讓 '+number(r.differentCrew)+' 次模擬（'+pct(r.differentCrew,n)+'）改變了是否攜帶補給或由哪一隊攜帶。'))
+ put('equal',t('The averages above count each order equally. Giving each of the '+r.plans+' source plans equal weight changes the estimates to ',
+  '上方平均值以每張派工單等權計算。若改用 '+r.plans+' 個原始方案等權計算，平均溢流量和最高水深變化為 ')+
+  delta(r.equalPlanM3)+' m³ / '+delta(r.equalPlanMm)+' mm.')
+ const range=unit=>delta(r['omitMin'+unit])+t(' to ',' 至 ')+delta(r['omitMax'+unit])
+ put('omit',t('Dropping one plan and all its orders at a time gives a range of ',
+  '每次排除一個方案及其所有派工單，重新計算範圍為 ')+range('M3')+' m³ / '+range('Mm')+' mm.'+
+  t(' This measures sensitivity to individual plans. It is not a confidence interval.',' 這是對單一方案的敏感度，並非信賴區間。'))
+ const policies=[['first',t('First crew','最早開通隊伍')],['wait',t('Use spare time','利用等待時間')],
+   ['mean'+capacity,t(...labels.meanLabel)],['local'+capacity,t(...labels.localLabel)]]
+ el('policies').innerHTML=policies.map(([key,name])=>{
+  const row=get(key)
+  const cell=(label,value,cls='')=>'<td class="'+cls+'" data-label="'+t(...labels[label])+'">'+value+'</td>'
+  const metric=(label,x)=>cell(label,delta(x),sign(x))
+  return '<tr data-key="'+key+'" class="'+(key.startsWith('local')?'active':'')+'"><th scope="row">'+name+
+   '</th>'+cell('carry',pct(row.loaded,n))+metric('volume',row.meanDeltaM3)+metric('depth',row.meanDeltaMm)+cell('worse',pct(row.higherTotals,n))+'</tr>'
+ }).join('')
+ put('tableIntro',t('Loading costs '+d.loading+' seconds even if the refill goes unused. The first crew always packs it. The spare-time rule only packs it if an alarm could be served sooner without delaying planned openings. “More spill” counts draws with higher citywide overflow.',
+ '攜帶補給需時 '+d.loading+' 秒，即使沒有用上也一樣。最早開通的隊伍每次都帶，利用等待時間的策略只在能提早處理警報且不延誤原定工程時攜帶。「溢流量增加」表示全城溢流量上升的比例。'))
+}
+function render(){
+ document.documentElement.lang=zh?'zh-Hant':'en'
+ for(const [id,text] of Object.entries(labels))put(id,t(...text))
+ document.title='TIDE · '+el('title').textContent
+ put('lang',t('繁體中文','English'))
+ put('conditions',describe())
+ el('storms').setAttribute('aria-label',t('Rain and blockage scenario','雨量與堵塞情境'))
+ for(const b of el('storms').children){
+  b.textContent=t(...storms[b.dataset.load])
+  b.setAttribute('aria-pressed',b.dataset.load===load)
+ }
+ for(const b of el('capacity').children){
+  b.textContent=b.dataset.capacity+'%'
+  b.setAttribute('aria-pressed',+b.dataset.capacity===capacity)
+ }
+ for(const o of el('orders').options)o.textContent=t(...groups[o.value])
+ paint()
+ results()
+ put('explain',t('The planners use noisy gauges before alarms arrive. They estimate how much extra water each cleared pipe could pass above the assumed remaining capacity, then multiply that flow by seconds saved. They weight no alarm and each possible single alarm equally. A tie favors no refill. The simulator can produce multiple alarms. Changing the assumption leaves actual blockages and rain fixed.',
+ '規劃時只用警報發出前的含雜訊雨量。先估計疏通後高於假設剩餘排水能力的額外流量，再乘以節省的秒數。無警報及各個單一警報情況均給予相同權重。平手時不帶補給。模擬時可同時出現多個警報。調整假設不會改變實際堵塞程度或雨量。'))
+ put('foot',t('Synthetic replay · '+number(d.repeats)+' repeated sensor draws per order. Shared plans and storms make these draws dependent. Order labels are only used for analysis.',
+ '合成模擬 · 每張派工單重複抽樣 '+number(d.repeats)+' 次。方案及暴雨條件共用，樣本並非互相獨立。派工單分類只用於分析。'))
+}
+render()
+</script>
+</body>
+</html>
