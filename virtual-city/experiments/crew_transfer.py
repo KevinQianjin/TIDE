@@ -22,6 +22,7 @@ h = limits.h
 LAGS = limits.LAGS
 POLICIES = ("first", "uniform", *(f"lag{lag}" for lag in LAGS))
 SNAPSHOT = HERE / "crew-transfer.csv"
+LOADING = HERE / "crew-loading.csv"
 # Change only the travel leg. Preserve the jet setup at the destination.
 XY = h.XZ[:h.N]
 DT = limits.study.DT
@@ -226,9 +227,11 @@ def render_csv(runs):
 
 def demo_html(runs):
     """Export paired outcomes and public geometry. Never include raw sensor draws."""
+    with LOADING.open(encoding="utf-8", newline="") as f:
+        costs = list(csv.DictReader(f))
     data = dict(xy=XY.tolist(), setup=SETUP.tolist(), travel=TRAVEL.tolist(),
                 seconds=checks.blind.SECONDS, repeats=checks.REPEATS, lags=LAGS,
-                policies=POLICIES, summary=list(aggregate(runs)), cases={})
+                policies=POLICIES, summary=list(aggregate(runs)), costs=costs, cases={})
     for load, trials in runs.items():
         cases = data["cases"][load] = {}
         for t in trials:

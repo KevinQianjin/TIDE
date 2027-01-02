@@ -11,6 +11,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "experiments"))
 try:
+    import crew_loading as loading
     import crew_transfer as tr
 finally:
     sys.path.pop(0)
@@ -147,3 +148,48 @@ def test_snapshot_contains_all_delays_groups_and_forecasts():
             assert int(r["fasterTrials"]) == 0
         if r["group"] in ("complete", "elsewhere"):
             assert float(r["meanDeltaM3"]) == float(r["meanDeltaMm"]) == 0
+
+
+def test_loading_cost_applies_without_an_alarm_and_never_switches_carriers():
+    order = tr.prepare(g, (0, 5, 10, 11), (9,))
+    assert order.carriers["first"] == 5
+    # A late D06 holds dependent gates. D11 now opens first, but the
+    # preassigned refill still leaves from D06 even when D10 is flagged.
+    jobs = list(order.jobs)
+    assert loading.schedule(g, order, (), None)[jobs].tolist() == [90, 65, 75, 90]
+    assert loading.schedule(g, order, (), 30)[jobs].tolist() == [95, 95, 75, 95]
+    result = loading.schedule(g, order, (9,), 30)
+    assert result[9] == result[5] + tr.DIRECT[5, 9] == 150
+    with pytest.raises(ValueError, match="Loading time"):
+        loading.schedule(g, order, (), -5)
+    with pytest.raises(ValueError, match="Unexpected alarm"):
+        loading.schedule(g, order, (8,), 5)
+
+
+def test_free_loading_reproduces_depot_and_first_gate_across_all_subsets():
+    for row in rows:
+        for _, jobs, sites in tr.checks.orders_for(g, row):
+            if not sites:
+                continue
+            order = tr.prepare(g, jobs, sites)
+            col = 2 + order.jobs.index(order.carriers["first"])
+            for size in range(len(sites) + 1):
+                for hits in combinations(sites, size):
+                    clocks, _ = tr.schedules(order, hits)
+                    for cost, j in ((None, 1), (0, col)):
+                        assert np.array_equal(loading.schedule(g, order, hits, cost), clocks[0, j])
+
+
+def test_loading_comparison_counts_every_order_including_unused_refills():
+    with loading.SNAPSHOT.open(encoding="utf-8", newline="") as f:
+        records = list(csv.DictReader(f))
+    for delay in loading.PENALTIES:
+        rows_at_delay = [r for r in records if int(r["loadingS"]) == delay]
+        assert len(rows_at_delay) == 4
+        combined = next(r for r in rows_at_delay if r["group"] == "all")
+        groups = [r for r in rows_at_delay if r is not combined]
+        for key in ("trials", "higherTotals", "higherPeaks"):
+            assert int(combined[key]) == sum(int(r[key]) for r in groups)
+        for key in ("meanDeltaM3", "meanDeltaMm"):
+            mean = sum(float(r[key]) * int(r["trials"]) for r in groups) / int(combined["trials"])
+            assert abs(float(combined[key]) - mean) < 1e-6

@@ -119,6 +119,23 @@ try{
    }
  }
  assert.equal(cells,3*records.length)
+ const loading=readFileSync(new URL('../experiments/crew-loading.csv',import.meta.url),'utf8').trim().split(/\r?\n/).slice(1)
+ const selected=await el('journey').innerText()
+ let checked=0
+ for(const seconds of new Set(loading.map(row=>row.split(',')[1]))){
+   await page.locator('[data-cost="'+seconds+'"]').tap()
+   assert.equal(await el('journey').innerText(),selected)
+   for(const row of loading){
+     const [group,delay,trials,volume,peak,higher]=row.split(',')
+     if(delay!==seconds)continue
+     const actual=await page.locator('[data-group="'+group+'"] td').allTextContents()
+     const change=x=>(x>0?'+':'')+(+x).toFixed(3)
+     assert.deepEqual(actual,[change(volume),change(peak),(100*higher/trials).toFixed(1)+'%'])
+     checked++
+   }
+ }
+ assert.equal(checked,loading.length)
+ console.log('PASS',checked,'independent loading scenarios')
  assert.deepEqual(errors,[])
  assert.deepEqual(external,[])
  console.log('PASS',views,'rendered states,',cells,'displayed means, no errors or external requests')

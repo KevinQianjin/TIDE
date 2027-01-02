@@ -102,21 +102,56 @@ separate complete orders, on-route omissions and off-route omissions.
 節省的秒數。`all` 包含全部 405 張複查派工單，其餘分為齊全、路線內漏派及
 路線外漏派。`higherInlets` 統計任何井增加至少 0.01 立方米的次數。
 
+## What if loading takes time? / 裝載補給需時會怎樣？
+
+The map assumes crews leave on time. The [loading experiment](crew-loading.csv)
+changes that assumption under combined stress and immediate reporting.
+Choose the crew scheduled to open first, then delay **its own departure**
+even when no alarm comes. Recompute any dependent gate times. Keep the
+inspection list fixed. The carrier can still go directly to one alarm
+if it beats the depot option under that delay. Compare the whole result
+against dispatching on time with no refill. Try the loading times in the
+last panel of the viewer. Its conditions stay fixed when the map changes.
+
+地圖假設準時出發。[裝載實驗](crew-loading.csv)在雙重壓力、即時送達時
+改動這項假設。先選原定最早開閘的隊伍，即使沒有警報，也要等裝載完成
+才出發。重新計算受影響的開閘時間，保留原複查名單。若比延遲後經基地
+更快，攜帶補給的隊伍仍可直達一處警報。整體結果與準時出發、不帶補給比較。
+可在介面最下方選擇裝載時間，該處的測試條件不隨地圖改變。
+
+| Loading / 裝載 | Mean spill change / 平均溢流量變化 | Mean peak change / 平均最高水深變化 | Draws with more spill / 溢流量增加次數 |
+| --- | ---: | ---: | ---: |
+| 0 s | −1.313 m³ | −1.286 mm | 0 / 1,658,880 |
+| 5 s | −0.577 m³ | −0.848 mm | 1,339,400 / 1,658,880 |
+| 10 s | +0.175 m³ | −0.381 mm | 1,359,874 / 1,658,880 |
+| 15 s | +0.929 m³ | +0.093 mm | 1,429,483 / 1,658,880 |
+
+These means cover **all 405 checked orders**. At 5 s most draws have
+more spill, even though a smaller set of large reductions brings down
+the mean. At 10 s the mean spill rises while the mean peak still falls.
+The sampled delays do not establish an exact break-even point.
+
+表內平均值包括**全部 405 張複查派工單**。裝載 5 秒時，大部分抽樣的
+溢流量增加，但較少數的大幅減少令平均值下降。裝載 10 秒時，平均
+溢流量增加，平均最高水深仍下降。取樣的延遲不足以確定準確分界。
+
 <a id="replay"></a>
 ## Replay / 重播
 
 Run from `virtual-city`. The exporter checks the existing
 [depot controls](crew-limits.csv) and this experiment's aggregate before
 writing `.work/TIDE-crew-transfer.html`. Open the file directly. Omit
-`--demo` for verification only. The last command requires the frontend
+`--demo` for verification only. The second command checks the separate
+loading results embedded in the final panel. The last command requires the frontend
 test dependencies and Chrome or Edge.
 
 在 `virtual-city` 執行。核對[經基地對照](crew-limits.csv)及本實驗統計後，
 直接開啟 `.work/TIDE-crew-transfer.html`。只驗證可省略 `--demo`。
-最後一行需要前端測試依賴及 Chrome 或 Edge。
+第二行核對最下方的裝載實驗結果。最後一行需要前端測試依賴及 Chrome 或 Edge。
 
 ```powershell
 .\runtime\python\python.exe -I -B -X utf8 experiments\crew_transfer.py --demo
+.\runtime\python\python.exe -I -B -X utf8 experiments\crew_loading.py
 .\runtime\python\python.exe -I -B -X utf8 -m pytest -q -p no:cacheprovider tests\test_crew_transfer.py
 node tests/crew-transfer.mjs
 ```

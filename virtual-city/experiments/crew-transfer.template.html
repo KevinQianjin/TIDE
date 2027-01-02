@@ -68,6 +68,16 @@ td:last-child{font-weight:650;color:var(--teal)}
 #matrix thead th:first-child{text-align:left}
 #summary{background:#f2f6f7;padding:15px;border-radius:12px;font-size:14px}
 #summary strong{font-size:22px;display:block;color:var(--ink);margin:4px 0}
+#loading{margin-top:14px}
+#costChoices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
+#costChoices button{flex:1;min-width:60px}
+#assumption{font-size:13px;margin-top:8px}
+#costRows td{font-weight:600;color:var(--teal)}
+#costRows td.rise{color:#a0390f}
+#costRows td:last-child{color:var(--dim)}
+#costRows tr:first-child{background:#edf5f5}
+#costTable{table-layout:fixed}
+#costTable th{overflow-wrap:anywhere}
 footer{padding:2px 0 24px}
 @media(max-width:850px){.pair,#gridWrap{grid-template-columns:1fr}#gridWrap{gap:4px}#filters{grid-template-columns:1fr 1fr}#filters label:last-child{grid-column:1/-1}}
 @media(max-width:570px){
@@ -123,6 +133,15 @@ footer{padding:2px 0 24px}
  <p id="scope"></p>
  <div id="gridWrap"><table id="matrix" aria-labelledby="question"></table><p id="summary" aria-live="polite"></p></div>
 </section>
+<section id="loading">
+ <h2 id="costHeading"></h2>
+ <p id="assumption"></p>
+ <div id="costChoices" role="group" aria-labelledby="costHeading"></div>
+ <table id="costTable" aria-labelledby="costHeading">
+  <thead><tr><th id="groupName"></th><th id="spillChange"></th><th id="peakChange"></th><th id="spillShare"></th></tr></thead>
+  <tbody id="costRows" aria-live="polite"></tbody>
+ </table>
+</section>
 <footer id="limits"></footer>
 </main>
 <script id="data" type="application/json">__TRANSFER_DATA__</script>
@@ -136,7 +155,7 @@ const presets={
  late:['251/9','lag60',60,[9]],quick:['250/9','first',0,[9]],
  double:['126/8','first',0,[8,9]],false:['1/-1','first',0,[9]]
 }
-let zh=false,key='251/9',policy='lag60',lag=60,load='stress',choice=0,metric='meanDeltaM3',pool='matching'
+let zh=false,key='251/9',policy='lag60',lag=60,load='stress',choice=0,metric='meanDeltaM3',pool='matching',loading=10
 const words={
  lab:['Virtual City · Dispatch lab','虛擬城市 · 派工實驗'],
  heading:['Which crew should carry the refill?','哪一隊應該攜帶備用補給？'],
@@ -151,6 +170,11 @@ const words={
  crewKey:['Original crew','原有隊伍'],kitKey:['Refill carrier','補給隊伍'],alarmKey:['Alarm','警報'],
  question:['What if the forecast is wrong?','預計延遲有誤時會怎樣？'],metricLabel:['Show mean','顯示平均值'],
  poolLabel:['Include','包括'],
+ costHeading:['What if loading delays departure?','裝載補給會延遲出發嗎？'],
+ assumption:['Separate test with fixed conditions. The first crew to open loads the refill before leaving, even if it goes unused. Reports arrive immediately under combined stress. Positive changes mean more water than leaving on time with no refill.',
+ '獨立測試，條件固定。原定最早開閘的隊伍須裝載補給才出發，即使最後沒有使用。雙重壓力下即時收到報告，正數表示比準時出發、不帶補給時水量或水深增加。'],
+ groupName:['Orders','派工單'],spillChange:['Mean spill change (m³)','平均溢流量變化 (m³)'],
+ peakChange:['Mean peak change (mm)','平均最高水深變化 (mm)'],spillShare:['Trials with more spill','溢流量增加比例'],
  limits:['Synthetic experiment. The refill has no modeled loading cost or speed penalty. Travel follows straight lines. Original openings stay fixed. Every alarm must be served by its depot deadline. The dispatcher sees the planned checks and their alarms. The missing pipe is shown for evaluation only.',
  '合成實驗。假設備用補給不增加裝載時間或減慢速度，沿直線行駛。原定開閘時間不變，所有警報工程均須在經基地的期限內完成。派工只用計劃複查點及警報，漏派位置僅供評估。']
 }
@@ -230,6 +254,22 @@ function matrix(order){
     t('Manual assignment applies to this order only. Choose a cell to compare a rule across orders.',
       '手動分配只適用於這張派工單。選格可比較多張派工單的分配規則。')
 }
+function costs(){
+ const names={all:t('All checked','全部複查'),complete:t('Complete','齊全'),
+   elsewhere:t('Missed off route','路線外漏派'),onRoute:t('Missed on route','路線內漏派')}
+ const values=[...new Set(d.costs.map(r=>+r.loadingS))]
+ el('costChoices').innerHTML=values.map(n=>'<button data-cost="'+n+'" aria-pressed="'+(loading===n)+'">'+n+' s</button>').join('')
+ const cell=v=>'<td class="'+(v>0?'rise':'')+'">'+(v>0?'+':'')+(+v).toFixed(3)+'</td>'
+ el('costRows').innerHTML=d.costs.filter(r=>+r.loadingS===loading).map(r=>
+  '<tr data-group="'+r.group+'"><th scope="row">'+names[r.group]+'</th>'+cell(r.meanDeltaM3)+cell(r.meanDeltaMm)+
+  '<td>'+(100*r.higherTotals/r.trials).toFixed(1)+'%</td></tr>').join('')
+}
+el('costChoices').onclick=e=>{
+ if(e.target.dataset.cost===undefined)return
+ loading=+e.target.dataset.cost
+ costs()
+ el('costChoices').querySelector('[aria-pressed=true]').focus({preventScroll:true})
+}
 function line(name,a,b,digits){
  const delta=+(b-a).toFixed(digits)
  return '<tr><th scope="row">'+name+'</th><td>'+a.toFixed(digits)+'</td><td>'+b.toFixed(digits)+'</td><td>'+
@@ -278,6 +318,7 @@ function render(){
   (falseHits.length?t('. Unnecessary repairs still use crew time at ', '。誤報仍佔用隊伍時間 ')+falseHits.map(pipe).join(', '):'')
   +t('. A dash means no change at the precision shown.','。破折號表示在顯示精度下沒有變化。')
  matrix(order)
+ costs()
 }
 for(const [id,[v,p,s,flags]] of Object.entries(presets))el(id).onclick=()=>{
  key=v;policy=p;lag=s;load='stress'
