@@ -1,6 +1,7 @@
 """Cost of loading one refill before dispatch. Combined stress and prompt reports only."""
 import argparse
 import csv
+from dataclasses import dataclass
 import io
 import json
 from pathlib import Path
@@ -20,14 +21,17 @@ PENALTIES = (0, 5, 10, 15, 20, 30)
 SNAPSHOT = tr.LOADING
 
 
-def schedule(g, order, hits, penalty):
+def schedule(g, order, hits, penalty, *, carrier=None):
     """Use None for no refill. Even an unused refill delays its carrier."""
-    if penalty is not None and (penalty < 0 or penalty % tr.DT):
+    if penalty is not None and (type(penalty) is not int or penalty < 0 or penalty % tr.DT):
         raise ValueError("Loading time must be a nonnegative street step")
     if len(set(hits)) != len(hits) or not set(hits) <= set(order.sites):
         raise ValueError("Unexpected alarm")
     # Freeze the carrier and inspection route before delaying any jobs.
-    carrier = order.carriers["first"]
+    if carrier is None:
+        carrier = order.carriers["first"]
+    elif carrier not in order.jobs or penalty is None:
+        raise ValueError("Expected an original crew with a refill")
     ready = tr.lab.crew.schedules(order.jobs, 0)["ready"]
     if penalty is not None:
         ready[carrier] += penalty
@@ -42,20 +46,51 @@ def schedule(g, order, hits, penalty):
     return base
 
 
+@dataclass(frozen=True)
+class Outcome:
+    key: tuple
+    group: str
+    count: int
+    packed: tuple
+    faster: tuple
+    volume: np.ndarray
+    peak: np.ndarray
+
+
+def paired(g, order, hits, carriers):
+    """Recompute every dispatch, including the loading penalty on unused kits."""
+    depot = schedule(g, order, hits, None)
+    always = [schedule(g, order, hits, p) for p in PENALTIES]
+    selective = []
+    for p, j in zip(PENALTIES, carriers, strict=True):
+        selected = depot if j is None else schedule(g, order, hits, p, carrier=j)
+        if np.any(selected > depot) or any(selected[i] != t for i, t in order.gates.items()):
+            raise ValueError("Selective assignment changed a gate or delayed an alarm")
+        selective.append(selected)
+    return np.stack([depot, *always, *selective])
+
+
 def evaluate(g, row):
     orders = [q for q in checks.orders_for(g, row) if q[2]]
     if not orders:
         return []
+    prepared = {}
+    for missed, jobs, sites in orders:
+        order = tr.prepare(g, jobs, sites)
+        prepared[missed] = order, tuple(tr.select_carrier(g, order, p) for p in PENALTIES)
     storm = limits.study.stress(tr.lab.storm((row, row)))
     readings = checks.measurements(g, storm.before, int(row["id"]))
     cases = []
-    for missed, jobs, sites, hits, count in checks.alarm_sets(orders, readings):
-        order = tr.prepare(g, jobs, sites)
-        clocks = [schedule(g, order, hits, p) for p in (None, *PENALTIES)]
+    for missed, _, sites, hits, count in checks.alarm_sets(orders, readings):
+        order, carriers = prepared[missed]
+        clocks = paired(g, order, hits, carriers)
         group = "complete" if missed < 0 else "onRoute" if missed in sites else "elsewhere"
-        cases.append((count, group, clocks))
-    spill, peak = limits.replay(g, storm, np.array([a for _, _, a in cases]))
-    return [(n, group, v.sum(axis=1), p * 10) for (n, group, _), v, p in zip(cases, spill, peak, strict=True)]
+        packed = tuple(j is not None for j in carriers)
+        faster = tuple((clocks[-len(PENALTIES):] < clocks[0]).any(axis=1))
+        cases.append(((int(row["id"]), missed), group, count, packed, faster, clocks))
+    spill, peak = limits.replay(g, storm, np.stack([a[-1] for a in cases]))
+    return [Outcome(*case[:-1], v.sum(axis=1), p * 10)
+            for case, v, p in zip(cases, spill, peak, strict=True)]
 
 
 def aggregate(data):
@@ -63,10 +98,13 @@ def aggregate(data):
         reference = {r["group"]: r for r in csv.DictReader(f) if
                      (r["load"], r["lagS"], r["carrier"]) == ("stress", "0", "first")}
     for group in ("all", "complete", "elsewhere", "onRoute"):
-        subset = [r for r in data if r[1] == group or group == "all"]
-        weights = np.array([n for n, *_ in subset])
-        volume = np.array([v for _, _, v, _ in subset])
-        peak = np.array([p for _, _, _, p in subset])
+        subset = [r for r in data if r.group == group or group == "all"]
+        weights = np.array([r.count for r in subset])
+        volume = np.stack([r.volume for r in subset])
+        peak = np.stack([r.peak for r in subset])
+        orders = len({r.key for r in subset})
+        if weights.sum() != orders * checks.REPEATS:
+            raise ValueError("Incomplete alarm bank")
         for k, delay in enumerate(PENALTIES, 1):
             dv = volume[:, k] - volume[:, 0]
             dp = peak[:, k] - peak[:, 0]
@@ -77,7 +115,16 @@ def aggregate(data):
                          higherPeaks=int(weights[dp > 10 * tr.lab.crew.PEAK_TOLERANCE].sum()))
             if delay == 0 and any(str(value) != reference[group][key] for key, value in stats.items()):
                 raise ValueError(f"Zero loading delay differs from crew-transfer.csv for {group}")
-            yield dict(group=group, loadingS=delay, **stats)
+            alternative = k + len(PENALTIES)
+            dv = volume[:, alternative] - volume[:, 0]
+            dp = peak[:, alternative] - peak[:, 0]
+            packed = {r.key for r in subset if r.packed[k-1]}
+            yield dict(group=group, loadingS=delay, **stats, orders=orders, packedOrders=len(packed),
+                       fasterTrials=sum(r.count for r in subset if r.faster[k-1]),
+                       selectiveDeltaM3=round(float(np.average(dv, weights=weights)), 6),
+                       selectiveDeltaMm=round(float(np.average(dp, weights=weights)), 6),
+                       selectiveHigherTotals=int(weights[dv > tr.lab.crew.spill_map.TOTAL_TOLERANCE].sum()),
+                       selectiveHigherPeaks=int(weights[dp > 10 * tr.lab.crew.PEAK_TOLERANCE].sum()))
 
 
 def experiment():

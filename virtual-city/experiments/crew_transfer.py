@@ -94,6 +94,35 @@ def prepare(g, jobs, sites):
     return Order(tuple(gates), gates, tuple(sites), placements(gates, sites))
 
 
+def select_carrier(g, order, loading):
+    """Pack only if every original opening stands and some single alarm benefits.
+
+    Choose before readings, assuming prompt reporting. Returning None means
+    dispatch without a refill, including when the kit would save no time.
+    """
+    if type(loading) is not int or loading < 0 or loading % DT:
+        raise ValueError("Loading time must be a nonnegative street step")
+    ready = lab.crew.schedules(order.jobs, 0)["ready"]
+    report = len(order.sites) * checks.blind.SECONDS
+    scores = {}
+    for j, opening in order.gates.items():
+        if ready[j] + loading > opening:
+            continue
+        delayed = ready.copy()
+        delayed[j] += loading
+        revised = checks.path(g, delayed)
+        if any(revised[i] != at for i, at in order.gates.items()):
+            continue
+        saved = 0
+        for i in order.sites:
+            depot = limits.mobilize(order.gates, (i,), report, "reuse")
+            result, _ = transfer(order.gates, (i,), report, j, depot)
+            saved += depot[i] - result[i]
+        if saved:
+            scores[j] = (-saved, opening, j)
+    return min(scores, key=scores.get, default=None)
+
+
 def schedules(order, hits):
     """Columns are no recheck, depot only, then one for each possible carrier."""
     if not set(hits) <= set(order.sites) or len(set(hits)) != len(hits):
@@ -229,6 +258,9 @@ def demo_html(runs):
     """Export paired outcomes and public geometry. Never include raw sensor draws."""
     with LOADING.open(encoding="utf-8", newline="") as f:
         costs = list(csv.DictReader(f))
+    g = limits.study.geometry()
+    delays = sorted({int(row["loadingS"]) for row in costs})
+    plans = {}
     data = dict(xy=XY.tolist(), setup=SETUP.tolist(), travel=TRAVEL.tolist(),
                 seconds=checks.blind.SECONDS, repeats=checks.REPEATS, lags=LAGS,
                 policies=POLICIES, summary=list(aggregate(runs)), costs=costs, cases={})
@@ -237,7 +269,10 @@ def demo_html(runs):
         for t in trials:
             key = f"{t.plan}/{t.missed}"
             if key not in cases:
+                if key not in plans:
+                    plans[key] = {delay: select_carrier(g, t.order, delay) for delay in delays}
                 cases[key] = dict(gates=t.order.gates, jobs=t.order.jobs, sites=t.checks,
+                                  selective=plans[key], ready=lab.crew.schedules(t.order.jobs, 0)["ready"],
                                   carriers=t.order.carriers, group=checks.group(t), outcomes=[])
             # Each original job keeps its opening. Only store times at flagged sites.
             cases[key]["outcomes"].append(dict(

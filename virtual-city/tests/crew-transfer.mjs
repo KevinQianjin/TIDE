@@ -136,6 +136,82 @@ try{
  }
  assert.equal(checked,loading.length)
  console.log('PASS',checked,'independent loading scenarios')
+ // Recover each selective aggregate from the map's individual routes.
+ // The carrier must be frozen across all storm and alarm outcomes.
+ await page.evaluate(lines=>{
+   const data=JSON.parse(document.getElementById('data').textContent)
+   for(const line of lines){
+     const [group,delay,total,,,,,orders,packed,faster,volume,peak,higher,deeper]=line.split(',')
+     let n=0,loaded=0,count=0,early=0,dv=0,dp=0,up=0,deep=0
+     for(const [key,o] of Object.entries(data.cases.stress)){
+       if(group!=='all'&&o.group!==group)continue
+       n++
+       const j=o.selective[delay]
+       for(const cases of Object.values(data.cases)){
+         if(cases[key].selective[delay]!==j)throw Error('Changed carrier after seeing storm')
+       }
+       if(j!==null){
+         if(!o.jobs.includes(j)||o.ready[j]+Number(delay)>o.gates[j])throw Error('Late opening')
+         loaded++
+       }
+       const col=o.jobs.indexOf(j)+1
+       for(const r of o.outcomes){
+         count+=r.draws
+         if(r.times[0][col].some((s,i)=>s<r.times[0][0][i]))early+=r.draws
+         const v=r.spill[0][col]-r.spill[0][0],p=r.peak[0][col]-r.peak[0][0]
+         dv+=v*r.draws
+         dp+=p*r.draws
+         if(v>1e-8)up+=r.draws
+         if(p>1e-6)deep+=r.draws
+       }
+     }
+     if(n!==+orders||loaded!==+packed||count!==+total||early!==+faster||up!==+higher||deep!==+deeper||
+        Math.abs(dv/count-volume)>1e-6||Math.abs(dp/count-peak)>1e-6)throw Error(line)
+   }
+ },loading)
+ await el('spare').tap()
+ assert.equal(await el('policy').inputValue(),'wait10')
+ assert.match(await el('dispatch').innerText(),/65 s.*10 s.*75 s.*90 s/)
+ assert.match(await el('journey').innerText(),/D06 → D11 · 150 s/)
+ assert.equal(await el('loadingMode').inputValue(),'selective')
+ await el('policy').selectOption('wait30')
+ assert.equal(await page.locator('[data-cost="30"]').getAttribute('aria-pressed'),'true')
+ assert.match(await el('journey').innerText(),/No refill packed/)
+ assert.equal(await page.locator('#map [aria-pressed=true]').count(),0)
+ assert.deepEqual(await page.locator('#paired td:last-child').allTextContents(),['—','—','—'])
+ for(const seconds of new Set(loading.map(row=>row.split(',')[1]))){
+   await page.locator('[data-cost="'+seconds+'"]').tap()
+   for(const row of loading){
+     const [group,delay,total,,,,,orders,packed,faster,volume,peak,higher]=row.split(',')
+     if(delay!==seconds)continue
+     const actual=await page.locator('[data-group="'+group+'"] td').allTextContents()
+     const change=x=>(x>0?'+':'')+(+x).toFixed(3)
+     assert.deepEqual(actual,[change(volume),change(peak),(100*higher/total).toFixed(1)+'%'])
+     if(group==='all'){
+       const text=(await el('packed').innerText()).replaceAll(',','')
+       assert.ok(text.includes(packed+' / '+orders)&&text.includes(faster+' / '+total))
+     }
+   }
+ }
+ for(const width of [320,375,1240]){
+   await page.setViewportSize({width,height:900})
+   for(const zh of [true,false]){
+     await el('lang').tap()
+     for(const delay of ['wait10','wait30']){
+       await el('policy').selectOption(delay)
+       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth))
+       assert.equal(await page.locator('#map [aria-pressed=true]').count(),delay==='wait10'?1:0)
+       assert.equal(await page.locator('html').getAttribute('lang'),zh?'zh-Hant':'en')
+       views++
+     }
+   }
+ }
+ console.log('PASS',loading.length,'selective scenarios against map outcomes')
+ await page.goto('about:blank')
+ await page.goto(pathToFileURL(file).href+'#spare')
+ assert.equal(await el('spare').getAttribute('aria-pressed'),'true')
+ assert.equal(await el('loadingMode').inputValue(),'selective')
+ assert.match(await el('journey').innerText(),/D06 → D11 · 150 s/)
  assert.deepEqual(errors,[])
  assert.deepEqual(external,[])
  console.log('PASS',views,'rendered states,',cells,'displayed means, no errors or external requests')

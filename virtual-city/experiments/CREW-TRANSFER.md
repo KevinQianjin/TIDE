@@ -80,14 +80,14 @@ With recorded conditions and immediate reporting, the first-gate rule
 sped up a repair in 230,115 on-route draws without changing mean spill or
 peak depth. Across the sampled settings no city spill or peak increase
 was measured against depot return. Earlier completion alone does not
-guarantee that result on another network. The model assumes no loading
+guarantee that result on another network. The forecast grid assumes no loading
 delay, extra cost or speed penalty for carrying supplies. Noise draws
 share storms and orders. They are not independent field observations.
 
 原有條件、即時送達時，最早開閘規則在路線內 230,115 次抽樣中加快工程，
 但平均溢流量及最高水深均不變。所有測試設定均未錄得全城溢流量或
 最高水深高於經基地的情況。在其他管網提早完成未必有相同效果。
-假設攜帶補給不增加裝載時間或費用，車速不變。雜訊抽樣沿用相同暴雨
+預計延遲表假設攜帶補給不增加裝載時間或費用，車速不變。雜訊抽樣沿用相同暴雨
 及派工單，並非獨立實地觀測。
 
 The [CSV](crew-transfer.csv) reports **signed changes** (refill minus
@@ -104,8 +104,8 @@ separate complete orders, on-route omissions and off-route omissions.
 
 ## What if loading takes time? / 裝載補給需時會怎樣？
 
-The map assumes crews leave on time. The [loading experiment](crew-loading.csv)
-changes that assumption under combined stress and immediate reporting.
+The [loading experiment](crew-loading.csv) uses combined stress and
+immediate reporting. Start with **Always pack** in the last panel.
 Choose the crew scheduled to open first, then delay **its own departure**
 even when no alarm comes. Recompute any dependent gate times. Keep the
 inspection list fixed. The carrier can still go directly to one alarm
@@ -113,8 +113,8 @@ if it beats the depot option under that delay. Compare the whole result
 against dispatching on time with no refill. Try the loading times in the
 last panel of the viewer. Its conditions stay fixed when the map changes.
 
-地圖假設準時出發。[裝載實驗](crew-loading.csv)在雙重壓力、即時送達時
-改動這項假設。先選原定最早開閘的隊伍，即使沒有警報，也要等裝載完成
+[裝載實驗](crew-loading.csv)固定在雙重壓力下即時收到報告。在最下方選
+「最早開閘隊伍必定裝載」。先選原定最早開閘的隊伍，即使沒有警報，也要等裝載完成
 才出發。重新計算受影響的開閘時間，保留原複查名單。若比延遲後經基地
 更快，攜帶補給的隊伍仍可直達一處警報。整體結果與準時出發、不帶補給比較。
 可在介面最下方選擇裝載時間，該處的測試條件不隨地圖改變。
@@ -134,6 +134,56 @@ The sampled delays do not establish an exact break-even point.
 表內平均值包括**全部 405 張複查派工單**。裝載 5 秒時，大部分抽樣的
 溢流量增加，但較少數的大幅減少令平均值下降。裝載 10 秒時，平均
 溢流量增加，平均最高水深仍下降。取樣的延遲不足以確定準確分界。
+
+## Can crews use a scheduled wait? / 可以利用原定等候時間嗎？
+
+Select **Use scheduled waits** or open the viewer with `#spare`. In
+plan 191 the D06 crew normally finishes at 65 s and waits to open at
+90 s. Loading for 10 s before leaving puts it on site and ready at
+75 s. It still opens at 90 s and can reopen D11 at 150 s instead of
+165 s. Set loading to 30 s in the assignment menu. No useful trip fits
+the unchanged schedule, so the refill stays at the depot.
+
+The dispatcher checks all crews **before seeing alarms**. A candidate
+must finish its original job by the scheduled opening. Recomputing the
+full order must also leave every opening unchanged. Assume prompt reporting
+and score each possible single alarm equally. Pick the crew with the largest
+sum of seconds saved, breaking ties by earliest opening and then pipe ID.
+Skip the refill if no candidate saves time. The actual report can contain
+several alarms or arrive late. The crew choice then stays fixed.
+
+選「利用等候時間」，或於重播網址末加上 `#spare`。方案 191 的 D06 隊伍
+原定於第 65 秒完工，等到第 90 秒才開閘。出發前裝載 10 秒，則於第 75 秒
+完工，仍能準時開閘，並於第 150 秒重開 D11，原需等到第 165 秒。在分配
+選單把裝載時間改為 30 秒，便沒有隊伍能在原定時間內加快工程，補給留在基地。
+
+派工時**尚未收到警報**。隊伍須能在原定開閘前或同時完工，而且重算後所有
+開閘時間均須維持不變。假設即時收到報告，將每個複查點分別當作唯一警報，
+取合計節省最多秒數的隊伍，同分取較早開閘者，再取編號較小者。沒有隊伍
+能節省時間便不帶補給。實際報告即使延遲或有多個警報，也不重新選隊伍。
+
+With 10 s loading, this rule packed a refill on 52 of 405 orders.
+The table compares both rules to the same no-refill baseline, including
+all skipped orders and unused refills. The improvement in mean spill was
+small. Mean peak depth was unchanged with selective loading.
+
+裝載 10 秒時，利用等候時間的規則在 405 張派工單中有 52 張攜帶補給。
+下表兩種規則均與不帶補給比較，計入沒有攜帶及沒有使用補給的情況。
+利用等候時間的規則令平均溢流量略減，平均最高水深不變。
+
+| Rule / 規則 | Mean spill change / 平均溢流量變化 | Mean peak change / 平均最高水深變化 | Draws with more spill / 溢流量增加次數 |
+| --- | ---: | ---: | ---: |
+| Always pack / 必定裝載 | +0.175 m³ | −0.381 mm | 1,359,874 / 1,658,880 |
+| Use scheduled waits / 利用等候時間 | −0.060 m³ | 0.000 mm | 0 / 1,658,880 |
+
+In the loading CSV, `packedOrders` counts distinct work orders under
+selective loading. `fasterTrials` counts draws with any earlier alarm
+repair. The `selective` columns measure water changes for that rule.
+The other water columns retain the always-pack comparison.
+
+裝載統計表的 `packedOrders` 計算利用等候時間時攜帶補給的派工單數量，
+`fasterTrials` 計算有警報工程提早完成的抽樣次數。`selective` 開頭的欄位
+顯示該規則的水量及水深變化，其餘水量及水深欄位沿用必定裝載的比較。
 
 <a id="replay"></a>
 ## Replay / 重播

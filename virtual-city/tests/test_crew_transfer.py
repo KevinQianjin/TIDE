@@ -188,8 +188,62 @@ def test_loading_comparison_counts_every_order_including_unused_refills():
         assert len(rows_at_delay) == 4
         combined = next(r for r in rows_at_delay if r["group"] == "all")
         groups = [r for r in rows_at_delay if r is not combined]
-        for key in ("trials", "higherTotals", "higherPeaks"):
+        for key in ("trials", "higherTotals", "higherPeaks", "orders", "packedOrders",
+                    "fasterTrials", "selectiveHigherTotals", "selectiveHigherPeaks"):
             assert int(combined[key]) == sum(int(r[key]) for r in groups)
-        for key in ("meanDeltaM3", "meanDeltaMm"):
+        for key in ("meanDeltaM3", "meanDeltaMm", "selectiveDeltaM3", "selectiveDeltaMm"):
             mean = sum(float(r[key]) * int(r["trials"]) for r in groups) / int(combined["trials"])
             assert abs(float(combined[key]) - mean) < 1e-6
+        assert int(combined["fasterTrials"]) <= int(combined["packedOrders"]) * tr.checks.REPEATS
+        if delay == 0:
+            assert combined["packedOrders"] == combined["orders"]
+            assert combined["selectiveDeltaM3"] == combined["meanDeltaM3"]
+            assert combined["selectiveDeltaMm"] == combined["meanDeltaMm"]
+
+
+def test_scheduled_wait_can_absorb_loading_before_the_crew_leaves():
+    # Plan 191 with a D11 inspection. D06 is ready at 65 s but held to 90 s.
+    order = tr.prepare(g, (0, 1, 2, 4, 5, 6, 9, 11), (10,))
+    assert order.carriers["first"] == 9
+    assert tr.select_carrier(g, order, 25) == 5
+    assert tr.select_carrier(g, order, 30) is None
+    assert tr.select_carrier(g, tr.prepare(g, (0, 8), (9,)), 5) is None
+    depot = loading.schedule(g, order, (10,), None)
+    direct = loading.schedule(g, order, (10,), 25, carrier=5)
+    assert direct[10] == 150 and depot[10] == 165
+    assert direct[5] == depot[5] == 90
+    with pytest.raises(ValueError, match="Loading time"):
+        tr.select_carrier(g, order, -5)
+
+
+def test_selective_assignment_uses_only_prior_waits_and_keeps_every_deadline():
+    for row in rows:
+        for _, jobs, sites in tr.checks.orders_for(g, row):
+            if not sites:
+                continue
+            order = tr.prepare(g, jobs, sites)
+            carriers = [tr.select_carrier(g, order, p) for p in loading.PENALTIES]
+            # Independent enumeration over single alarms. Maximize seconds
+            # saved among crews that can still meet the entire original order.
+            ready = tr.lab.crew.schedules(jobs, 0)["ready"]
+            gains = np.zeros(len(order.jobs), dtype=int)
+            for i in sites:
+                clocks, _ = tr.schedules(order, (i,))
+                gains += clocks[0, 1, i] - clocks[0, 2:, i]
+            for delay, selected in zip(loading.PENALTIES, carriers, strict=True):
+                feasible = []
+                for j, gain in zip(order.jobs, gains, strict=True):
+                    actual = tr.checks.path(g, ready | {j: ready[j] + delay})
+                    if gain and all(actual[i] == order.gates[i] for i in jobs):
+                        feasible.append((-gain, order.gates[j], j))
+                assert selected == (min(feasible)[2] if feasible else None)
+            for size in range(len(sites) + 1):
+                for hits in combinations(sites, size):
+                    paired = loading.paired(g, order, hits, carriers)
+                    clocks, _ = tr.schedules(order, hits)
+                    for j, actual in zip(carriers, paired[-len(carriers):], strict=True):
+                        col = 1 if j is None else 2 + order.jobs.index(j)
+                        np.testing.assert_array_equal(actual, clocks[0, col])
+                        assert np.all(actual <= paired[0])
+                        if not hits:
+                            np.testing.assert_array_equal(actual, paired[0])

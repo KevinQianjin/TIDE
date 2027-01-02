@@ -71,7 +71,8 @@ td:last-child{font-weight:650;color:var(--teal)}
 #loading{margin-top:14px}
 #costChoices{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0}
 #costChoices button{flex:1;min-width:60px}
-#assumption{font-size:13px;margin-top:8px}
+#assumption,#packed{font-size:13px;margin-top:8px}
+#packed{padding:10px 12px;border-radius:10px;background:#edf6f3;color:#115449}
 #costRows td{font-weight:600;color:var(--teal)}
 #costRows td.rise{color:#a0390f}
 #costRows td:last-child{color:var(--dim)}
@@ -96,7 +97,7 @@ footer{padding:2px 0 24px}
 <main>
 <h1 id="heading"></h1>
 <p id="intro"></p>
-<div id="presets"><button id="late"></button><button id="quick"></button><button id="double"></button><button id="false"></button></div>
+<div id="presets"><button id="late"></button><button id="spare"></button><button id="quick"></button><button id="double"></button><button id="false"></button></div>
 <div id="filters">
  <label><span id="orderLabel"></span><select id="order"></select></label>
  <label><span id="rainLabel"></span><select id="load"></select></label>
@@ -134,9 +135,12 @@ footer{padding:2px 0 24px}
  <div id="gridWrap"><table id="matrix" aria-labelledby="question"></table><p id="summary" aria-live="polite"></p></div>
 </section>
 <section id="loading">
- <h2 id="costHeading"></h2>
+ <div class="row"><h2 id="costHeading"></h2>
+  <label><span id="ruleLabel"></span><select id="loadingMode"></select></label>
+ </div>
  <p id="assumption"></p>
  <div id="costChoices" role="group" aria-labelledby="costHeading"></div>
+ <p id="packed" aria-live="polite"></p>
  <table id="costTable" aria-labelledby="costHeading">
   <thead><tr><th id="groupName"></th><th id="spillChange"></th><th id="peakChange"></th><th id="spillShare"></th></tr></thead>
   <tbody id="costRows" aria-live="polite"></tbody>
@@ -152,6 +156,7 @@ const t=(en,cn)=>zh?cn:en
 const pipe=i=>'D'+String(i+1).padStart(2,'0')
 const options=(id,values,v)=>el(id).replaceChildren(...values.map(([key,s])=>new Option(s,key,false,v===key)))
 const presets={
+ spare:['191/10','wait10',0,[10]],
  late:['251/9','lag60',60,[9]],quick:['250/9','first',0,[9]],
  double:['126/8','first',0,[8,9]],false:['1/-1','first',0,[9]]
 }
@@ -159,8 +164,9 @@ let zh=false,key='251/9',policy='lag60',lag=60,load='stress',choice=0,metric='me
 const words={
  lab:['Virtual City · Dispatch lab','虛擬城市 · 派工實驗'],
  heading:['Which crew should carry the refill?','哪一隊應該攜帶備用補給？'],
- intro:['Pack one extra jet refill before dispatch. If the report arrives in time, the crew can go straight to an alarm after opening its gate.',
- '派工前只多帶一份沖洗補給。若報告在開閘前送達，攜帶補給的隊伍可在開閘後直接前往警報地點。'],
+ intro:['Decide who carries a jet refill before dispatch. If the report arrives in time, that crew can go straight to an alarm after opening its gate.',
+ '派工前決定是否攜帶一份沖洗補給及由哪一隊攜帶。若報告在開閘前送達，攜帶補給的隊伍可在開閘後直接前往警報地點。'],
+ spare:['Use scheduled waits','利用等候時間'],ruleLabel:['Loading rule','裝載規則'],
  late:['Late report','報告延遲'],quick:['Short trip','短途增援'],double:['Two alarms','兩處警報'],false:['False alarm','誤報'],
  orderLabel:['Plan · omitted pipe','方案 · 漏派管道'],rainLabel:['Storm conditions','暴雨條件'],
  alarmsLabel:['Alarms · draws out of '+d.repeats,'警報 · 共 '+d.repeats+' 次抽樣'],
@@ -171,12 +177,12 @@ const words={
  question:['What if the forecast is wrong?','預計延遲有誤時會怎樣？'],metricLabel:['Show mean','顯示平均值'],
  poolLabel:['Include','包括'],
  costHeading:['What if loading delays departure?','裝載補給會延遲出發嗎？'],
- assumption:['Separate test with fixed conditions. The first crew to open loads the refill before leaving, even if it goes unused. Reports arrive immediately under combined stress. Positive changes mean more water than leaving on time with no refill.',
- '獨立測試，條件固定。原定最早開閘的隊伍須裝載補給才出發，即使最後沒有使用。雙重壓力下即時收到報告，正數表示比準時出發、不帶補給時水量或水深增加。'],
+ assumption:['Separate comparison under combined stress with prompt reporting. Loading takes time before departure even if the refill goes unused. Positive changes mean more water than leaving on time with no refill.',
+ '獨立比較，固定在雙重壓力下即時收到報告。裝載須在出發前完成，即使最後沒有使用。正數表示比準時出發、不帶補給時水量或水深增加。'],
  groupName:['Orders','派工單'],spillChange:['Mean spill change (m³)','平均溢流量變化 (m³)'],
  peakChange:['Mean peak change (mm)','平均最高水深變化 (mm)'],spillShare:['Trials with more spill','溢流量增加比例'],
- limits:['Synthetic experiment. The refill has no modeled loading cost or speed penalty. Travel follows straight lines. Original openings stay fixed. Every alarm must be served by its depot deadline. The dispatcher sees the planned checks and their alarms. The missing pipe is shown for evaluation only.',
- '合成實驗。假設備用補給不增加裝載時間或減慢速度，沿直線行駛。原定開閘時間不變，所有警報工程均須在經基地的期限內完成。派工只用計劃複查點及警報，漏派位置僅供評估。']
+ limits:['Synthetic experiment. The map keeps original openings fixed. Only the scheduled-wait options on the map charge loading time. Travel follows straight lines at unchanged speed. The dispatcher sees planned checks and their alarms. The missing pipe is shown for evaluation only.',
+ '合成實驗。地圖保持原定開閘時間，只有利用等候時間的地圖選項計入裝載時間。沿直線行駛，速度不變。派工只用計劃複查點及警報，漏派位置僅供評估。']
 }
 const weather={recorded:['Recorded','原有條件'],rainOnly:['180 mm/h rain','降雨 180 mm/h'],lossOnly:['60% loss','損失 60%'],stress:['180 mm/h + 60% loss','180 mm/h + 損失 60%']}
 function policyName(p){
@@ -251,19 +257,29 @@ function matrix(order){
    policyName(policy)+' · '+t('Actual ','實際延遲 ')+lag+' s<strong>'+fmt(c.fasterTrials)+' / '+fmt(c.trials)+'</strong>'+
     t('trials with an earlier alarm repair. ',' 次模擬中有警報工程提早完成。')+fmt(c.higherTotals)+
     t(' had more spill and ',' 次總溢流量增加，')+fmt(c.higherPeaks)+t(' had a higher peak. Trials repeat sensor noise on the same orders.',' 次最高水深增加。模擬沿用相同派工單，重複抽取感測雜訊。'):
+    policy.startsWith('wait')?t('This grid assumes the refill is ready at dispatch. Compare loading times in the next panel.',
+      '此表假設補給在派工時已備妥。下方可比較裝載時間。'):
     t('Manual assignment applies to this order only. Choose a cell to compare a rule across orders.',
       '手動分配只適用於這張派工單。選格可比較多張派工單的分配規則。')
 }
 function costs(){
+ const selective=el('loadingMode').value==='selective'
+ options('loadingMode',[['always',t('Always pack · first gate','最早開閘隊伍必定裝載')],['selective',t('Use scheduled waits','利用等候時間')]],selective?'selective':'always')
  const names={all:t('All checked','全部複查'),complete:t('Complete','齊全'),
    elsewhere:t('Missed off route','路線外漏派'),onRoute:t('Missed on route','路線內漏派')}
  const values=[...new Set(d.costs.map(r=>+r.loadingS))]
  el('costChoices').innerHTML=values.map(n=>'<button data-cost="'+n+'" aria-pressed="'+(loading===n)+'">'+n+' s</button>').join('')
  const cell=v=>'<td class="'+(v>0?'rise':'')+'">'+(v>0?'+':'')+(+v).toFixed(3)+'</td>'
- el('costRows').innerHTML=d.costs.filter(r=>+r.loadingS===loading).map(r=>
-  '<tr data-group="'+r.group+'"><th scope="row">'+names[r.group]+'</th>'+cell(r.meanDeltaM3)+cell(r.meanDeltaMm)+
-  '<td>'+(100*r.higherTotals/r.trials).toFixed(1)+'%</td></tr>').join('')
+ const selected=d.costs.filter(r=>+r.loadingS===loading),all=selected.find(r=>r.group==='all')
+ el('packed').textContent=selective?
+  t('Pack only when loading preserves every opening and could shorten a trip. ','只在不影響原定開閘且有機會提早完成工程時裝載。')+
+  all.packedOrders+' / '+all.orders+t(' orders carry a refill. Earlier repairs in ',' 張派工單攜帶補給。提早完成工程的抽樣為 ')+fmt(+all.fasterTrials)+' / '+fmt(+all.trials)+'.':
+  t('The crew originally due to open first loads a refill on all ','原定最早開閘的隊伍在全部 ')+all.orders+t(' orders. Dependent gates can also open later.',' 張派工單均裝載補給。其他開閘時間也可能受影響。')
+ el('costRows').innerHTML=selected.map(r=>
+  '<tr data-group="'+r.group+'"><th scope="row">'+names[r.group]+'</th>'+cell(selective?r.selectiveDeltaM3:r.meanDeltaM3)+
+  cell(selective?r.selectiveDeltaMm:r.meanDeltaMm)+'<td>'+(100*(selective?r.selectiveHigherTotals:r.higherTotals)/r.trials).toFixed(1)+'%</td></tr>').join('')
 }
+el('loadingMode').onchange=costs
 el('costChoices').onclick=e=>{
  if(e.target.dataset.cost===undefined)return
  loading=+e.target.dataset.cost
@@ -280,8 +296,9 @@ function render(){
  el('lang').textContent=t('繁體中文','English')
  for(const [id,labels] of Object.entries(words))el(id).textContent=labels[+zh]
  const cases=d.cases[load],order=cases[key],rows=outcomes(order),r=rows[choice]
- const source=order.carriers[policy]??Number(policy.slice(4))
- const k=d.lags.indexOf(lag),col=order.jobs.indexOf(source)+1,dest=r.direct[k][col-1]
+ const wait=policy.startsWith('wait'),delay=Number(policy.slice(4))
+ const source=wait?order.selective[delay]:order.carriers[policy]??Number(policy.slice(4))
+ const k=d.lags.indexOf(lag),col=order.jobs.indexOf(source)+1,dest=col?r.direct[k][col-1]:-1
  const report=order.sites.length*d.seconds+lag
  for(const [id,[v,p,s,flags]] of Object.entries(presets))
   el(id).setAttribute('aria-pressed',load==='stress'&&key===v&&p===policy&&lag===s&&String(flags)===String(r.flags))
@@ -292,14 +309,25 @@ function render(){
  options('load',Object.keys(weather).map(key=>[key,weather[key][+zh]]),load)
  options('alarms',rows.map((r,i)=>[i,(r.flags.map(pipe).join(' + ')||t('None','沒有'))+' · '+fmt(r.draws)]),choice)
  options('policy',[...d.policies.map(p=>[p,policyName(p)+' · '+pipe(order.carriers[p])]),
+      ...Object.entries(order.selective).map(([s,j])=>['wait'+s,t('Use wait · load ','利用等候 · 裝載 ')+s+' s · '+(j===null?t('Skip','不帶補給'):pipe(j))]),
       ...order.jobs.map(j=>['crew'+j,t('Manual · ','手動 · ')+pipe(j)])],policy)
  options('metric',[['meanDeltaM3',t('Spill avoided','減少溢流量')+' (m³)'],['meanDeltaMm',t('Peak reduction','降低最高水深')+' (mm)'],
       ['meanJobSecondsSaved',t('Job time saved','工程合計節省時間')+' (s)']],metric)
  el('delays').innerHTML=d.lags.map(s=>'<button data-delay="'+s+'" aria-pressed="'+(s===lag)+'">'+s+' s</button>').join('')
  el('report').textContent=t('Report at ','報告送達 ')+report+' s'
  draw(order,r,source,dest)
+ if(wait){
+  el('dispatch').textContent=source===null?
+   t('No crew can save time on a planned check while preserving every opening. The refill stays at the depot.',
+     '沒有隊伍能在保留全部開閘時間下加快預計複查點的工程。補給留在基地。'):
+   pipe(source)+t(' would be ready at ',' 原可於 ')+order.ready[source]+t(' s. Loading adds ',' 秒準備好。裝載需時 ')+delay+
+    t(' s. Ready at ',' 秒，改於 ')+(order.ready[source]+delay)+t(' s, still opening at ',' 秒準備好，仍於 ')+order.gates[source]+t(' s.',' 秒開閘。')
+ }
  el('journey').className=dest>=0?'':'idle'
- if(dest>=0){
+ if(source===null){
+  el('kit').textContent=t('Skip refill','不帶補給')
+  el('journey').innerHTML='<strong>'+t('No refill packed','不攜帶補給')+'</strong>'+t('Keep the depot schedule.','維持經基地的原有安排。')
+ }else if(dest>=0){
   const end=r.times[k][col][r.flags.indexOf(dest)]
   el('journey').innerHTML='<strong>'+pipe(source)+' → '+pipe(dest)+' · '+end+' s</strong>'+
     t('Gate opens at ','開閘 ')+order.gates[source]+t(' s + travel ',' 秒 + 行程 ')+d.travel[source][dest]+
@@ -322,6 +350,7 @@ function render(){
 }
 for(const [id,[v,p,s,flags]] of Object.entries(presets))el(id).onclick=()=>{
  key=v;policy=p;lag=s;load='stress'
+ if(id==='spare'){loading=10;el('loadingMode').value='selective'}
  choice=outcomes(d.cases[load][key]).findIndex(r=>String(r.flags)===String(flags))
  render()
 }
@@ -329,7 +358,11 @@ el('lang').onclick=()=>{zh=!zh;render()}
 el('order').onchange=e=>{key=e.target.value;choice=0;if(policy.startsWith('crew'))policy='first';render()}
 el('load').onchange=e=>{load=e.target.value;choice=0;render()}
 el('alarms').onchange=e=>{choice=+e.target.value;render()}
-el('policy').onchange=e=>{policy=e.target.value;render()}
+el('policy').onchange=e=>{
+ policy=e.target.value
+ if(policy.startsWith('wait')){loading=Number(policy.slice(4));el('loadingMode').value='selective'}
+ render()
+}
 el('metric').onchange=e=>{metric=e.target.value;render()}
 el('pool').onchange=e=>{pool=e.target.value;render()}
 el('delays').onclick=e=>{
@@ -346,6 +379,7 @@ el('matrix').onclick=e=>{
  el('matrix').querySelector('[aria-pressed=true]').focus({preventScroll:true})
 }
 render()
+if(location.hash==='#spare')el('spare').click()
 </script>
 </body>
 </html>
