@@ -1,0 +1,32 @@
+.crewOrder .studyMetrics{grid-template-columns:1fr 1fr;margin:0 0 8px}
+.drainStudy .crewOrder p{font-size:13px}
+.drainStudy .crewOrder p.crewGuide{font-size:12px;margin:2px 0 10px}
+.crewPlot{margin:10px 0 5px;font-weight:630;color:var(--glass-soft);font-size:12px}
+.crewPlot figcaption,.crewTicks{display:flex;justify-content:space-between;align-items:center;gap:4px}
+.crewPlot figcaption span:last-child{color:var(--benefit)}
+.crewChart{
+ position:relative;height:75px;border-block:1px solid var(--glass-line);margin:10px 13px 7px 32px;
+ background:linear-gradient(transparent calc(50% - .5px),var(--glass-line) 50%,transparent calc(50% + .5px)),
+            repeating-linear-gradient(to right,var(--glass-line) 0 1px,transparent 1px 25%)
+}
+.crewChart svg{width:100%;height:100%;overflow:visible}
+.crewChart path{fill:none;stroke-width:2.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.crewChart span{position:absolute;right:calc(100% + 7px);font-size:11px}
+.crewChart span:first-child{top:-7px}
+.crewChart span:nth-child(2){bottom:-7px}
+.crewTicks{margin:0 13px 0 32px;font-size:11px}
+.crewTicks span{display:flex;justify-content:center;width:0;white-space:nowrap}
+.crewOrder th:nth-child(2){color:var(--baseline)}
+.crewOrder th:nth-child(3){color:var(--benefit)}
+.delayStudy .crewOrder th,.delayStudy .crewOrder td{padding-block:5px}
+@media(max-width:480px){
+ .crewPlot{font-size:11.5px}
+ .crewChart{height:66px}
+ .drainStudy .crewOrder p{font-size:12px}
+ .crewOrder .studyMetrics button{font-size:13px}
+ .delayStudy .crewOrder tbody tr{font-size:12px}
+}
+@media(max-width:360px){
+ .crewPlot{font-size:11px}
+ .delayStudy .crewOrder tbody tr{font-size:11px}
+}

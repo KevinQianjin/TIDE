@@ -27,7 +27,7 @@ const supplyProgress=(s:State):Progress=>({
  phase:s.phase??(s.result?'verified':s.recommended?'checking':'located')
 })
 const emptySupply:InitialSupply={sites:[],severity:1,load:1,levels:{},editing:null}
-type Panel='more'|'time'|'details'|'help'|'inside'|'strategies'|'repairs'|'storms'|'delay'|'spill'|'verifiedStrategies'|null
+type Panel='more'|'time'|'details'|'help'|'inside'|'strategies'|'repairs'|'storms'|'delay'|'spill'|'crews'|'verifiedStrategies'|null
 
 export function Console({net,state:s,send,busy,error,clear}:Room){
  const {cn,language,t}=useLocale()
@@ -36,7 +36,7 @@ export function Console({net,state:s,send,busy,error,clear}:Room){
  const [flat,setFlat]=useState(()=>new URLSearchParams(location.search).get('view')==='map')
  const [panel,popup]=useState<Panel>(()=>{
    const study=new URLSearchParams(location.search).get('study')
-   return study==='storms'||study==='repairs'||study==='delay'||study==='spill'?study:study==='drains'?'strategies':null
+   return study==='storms'||study==='repairs'||study==='delay'||study==='spill'||study==='crews'?study:study==='drains'?'strategies':null
  })
  const [motion,play]=useState(!matchMedia('(prefers-reduced-motion: reduce)').matches)
  const [flow,animate]=useState(true)
@@ -298,7 +298,7 @@ export function Console({net,state:s,send,busy,error,clear}:Room){
    </div>}
    {panel==='more'&&<MoreMenu {...{t,close,motion,flow,full}} network={!city} play={()=>play(!motion)} animate={()=>animate(!flow)}
       openMap={flat?undefined:switchView} reset={flat?undefined:overview} fullscreen={fullScreen} help={()=>popup('help')} strategies={()=>popup('strategies')}/>}
-    {(panel==='strategies'||panel==='repairs'||panel==='storms'||panel==='delay'||panel==='spill'||panel==='verifiedStrategies')&&<Sheet t={t} title={t('雨水渠檢查策略','Drain strategies')} close={close}>
+    {(panel==='strategies'||panel==='repairs'||panel==='storms'||panel==='delay'||panel==='spill'||panel==='crews'||panel==='verifiedStrategies')&&<Sheet t={t} title={t('雨水渠檢查策略','Drain strategies')} close={close}>
       <DrainStrategies t={t} start={panel==='verifiedStrategies'||panel==='strategies'?'locations':panel} verifiedCount={panel==='verifiedStrategies'?f.state?.validation?.points?.length:undefined}
         back={panel==='verifiedStrategies'?()=>popup('details'):undefined}/>
     </Sheet>}
