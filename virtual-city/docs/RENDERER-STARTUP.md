@@ -203,6 +203,24 @@ and the largest local rise, then try **80 s**. The [crew experiment](../experime
 keeps the same targets and finish times. The timing chart and inlet map
 always show **Together**, including when you return from the crew view.
 
+Choose **Try a different pipe layout** or open `?lang=en&study=layouts`.
+Switch the D11 outlet to **650 mm** and look for the orange count at D11.
+Select a bright inlet to redirect its pipe. The [layout experiment](../experiments/CREW-LAYOUTS.md)
+uses the original rain and zero extra delay. **Crew order** restores your
+previous weather and delay.
+
+Choose **Capacity** on the layout map or open
+`?lang=en&study=layouts&plan=capacity&outlet=650`. The bars compare D11's
+rating with an upper bound on inflow. Green rings mark sites that opened
+early in at least one replay. Switch to **870 mm** and redirect D06 to see
+how a change upstream lets D09 open early.
+
+Open `?lang=en&study=layouts&outlet=650&recovery=0` with **Outlet first**.
+Compare the **0%** and **100%** bars. The mean spill difference changes
+sign. At **0%**, switch to **Capacity** to see why its results match
+**Together**. The percentage is the share of D11's lost capacity restored.
+The layout results load locally when you open the experiment.
+
 The storm view includes only the clog count and each strategy's action,
 visits, remaining clogs and peak depth from the public reports. Case IDs,
 rain settings and site details stay in the build process. Exploring results
@@ -262,6 +280,19 @@ pauses automatic inspection. Choose **Resume** to continue.
 再試 **80 秒**。[疏通次序實驗](../experiments/CREW-ORDER.md)保留疏通目標及最後完工時間。
 返回派工時間圖或井口溢流圖時，圖表仍顯示「**同步疏通**」的結果。
 
+按「**試改管網佈局**」或開啟 `?study=layouts`。把 D11 出水管徑改為 **650 mm**，
+查看 D11 的橙色數字，再點選亮色井口改變流向。[管網佈局實驗](../experiments/CREW-LAYOUTS.md)
+採用原降雨和零額外等候。返回「**疏通次序**」時恢復先前的降雨和等候設定。
+
+在佈局圖選「**按容量**」或開啟 `?study=layouts&plan=capacity&outlet=650`。
+圖條比較 D11 的設計容量及流入量上限。綠圈標示至少一場曾提早疏通的井口。
+改用 **870 mm** 出水管並改接 D06，觀察 D09 何時可提早開放。
+
+以「**下游優先**」開啟 `?study=layouts&outlet=650&recovery=0`，比較 **0%**
+和 **100%** 的圖柱。平均溢流量之差由正變負。選 **0%** 再切換至「**按容量**」，
+查看結果為何與「**同步疏通**」相同。百分比表示 D11 損失容量的恢復比例。
+開啟實驗時才會從本機載入佈局數據。
+
 逐場資料只包含公開報告的堵塞井數、各策略採取的行動、檢查次數、殘留堵塞井數
 及積水峰值。案例編號、降雨設定及井口位置只用於建置。
 查看圖表不會重跑本次檢查或改動伺服器策略。開啟選單會暫停自動檢查，
@@ -286,6 +317,7 @@ $env:BBX_TEST_WEB='.work/renderer-preview-async'
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py dispatch-delay.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py spill-map.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py crew-order.mjs
+.\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py crew-layouts.mjs
 .\runtime\python\python.exe -I -B -X utf8 -u tests\run_ui.py navigation.mjs
 ```
 

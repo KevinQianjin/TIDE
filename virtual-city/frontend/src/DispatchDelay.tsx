@@ -1,5 +1,6 @@
-import {useState} from 'react'
-import {ChartLine,ChevronDown,ChevronLeft,Map as MapIcon,Minus,Plus,RotateCcw,Users} from 'lucide-react'
+import {useLayoutEffect,useRef,useState} from 'react'
+import {ChartLine,ChevronDown,ChevronLeft,ChevronRight,Map as MapIcon,Minus,Plus,RotateCcw,Users} from 'lucide-react'
+import {CrewLayouts} from './CrewLayouts'
 import {SpillFinding,SpillMap,useSpillMap} from './SpillMap'
 import {CrewOrder} from './CrewOrder'
 import type {Txt} from './model'
@@ -25,8 +26,14 @@ const scales={meanPeakCm:ceiling('meanPeakCm',.2),meanSpillM3:ceiling('meanSpill
 const x=(s:number)=>100*s/last
 const clock=(s:number)=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0')
 
-export function DispatchDelay({t,start,back}:{t:Txt;start:'delay'|'spill'|'crews';back:()=>void}){
+export function DispatchDelay({t,start,back}:{t:Txt;start:'delay'|'spill'|'crews'|'layouts';back:()=>void}){
  const [view,open]=useState(start)
+ const layoutLink=useRef<HTMLButtonElement>(null)
+ const lastView=useRef(view)
+ useLayoutEffect(()=>{
+   if(lastView.current==='layouts')layoutLink.current?.focus()
+   lastView.current=view
+ },[view])
  const mapped=view==='spill',crews=view==='crews',chart=view==='delay'
  const [extra,choose]=useState(start==='delay'?60:0)
  const [plan,compare]=useState<'outlet'|'ready'>('outlet')
@@ -34,6 +41,7 @@ export function DispatchDelay({t,start,back}:{t:Txt;start:'delay'|'spill'|'crews
  const [rainEndSeconds,setEnd]=useState(original.rainEndSeconds)
  const [intensity,setIntensity]=useState(original.intensityPercent)
  const spill=useSpillMap(rainEndSeconds,intensity,extra)
+ if(view==='layouts')return <CrewLayouts t={t} plan={plan} compare={compare} back={()=>open('crews')}/>
  const selected=settings.find(v=>v.rainEndSeconds===rainEndSeconds&&v.intensityPercent===intensity)!
  const {delays,noRepair}=selected
  const top=scales[metric]
@@ -78,6 +86,9 @@ export function DispatchDelay({t,start,back}:{t:Txt;start:'delay'|'spill'|'crews
      mapped?<SpillFinding t={t} moved={spill.row.lessTotalWithIncrease}/>:
      <p>{t('從限額檢查決定等待的時刻起，改變 '+cases+' 場模擬的餘下降雨。各場的疏通計劃維持不變。',
        'Change the rain after the limited policy decides to wait. All '+cases+' simulated storms keep their original repair plans.')}</p>}
+   {crews&&<button className="studyLink" data-open-layouts ref={layoutLink} onClick={()=>open('layouts')}>
+     {t('試改管網佈局','Try a different pipe layout')}<ChevronRight size={16}/>
+   </button>}
    <StormSample t={t}/>
    <div className="delayRain">
      <label>{t('餘下降雨時間','Rain left (min:sec)')}

@@ -138,12 +138,12 @@ differ, so use the full comparison to compare rules. The
 The means include unchanged schedules. **Outlet first** avoided increases
 relative to **Together** in this check. All schedules still had 51 storms
 with a local rise relative to **no repair**. These additional cases share
-the same simulated network. Testing another network would help establish
-whether the pattern depends on its layout.
+the same simulated network. The [pipe layout experiment](CREW-LAYOUTS.md)
+tests how a narrower outfall can reverse the result for peak street depth.
 
 平均值包含時間不變的案例。這次「**下游優先**」與「**同步疏通**」相比沒有
 增加，但各方案與**不疏通**相比仍有 51 場個別井口溢流增加。這批案例沿用
-同一模擬管網，仍須另取管網檢驗結果是否取決於管道佈局。
+同一模擬管網。[管網佈局實驗](CREW-LAYOUTS.md)顯示較窄的出水管可令積水峰值的比較結果逆轉。
 
 ## Reproduce / 重播
 
