@@ -1,0 +1,984 @@
+{
+  "inputs": {
+    "outfalls": {
+      "serviceSha256": "7b3e03495d8a4b854f293e47efc81f4152c4269f20ad00fefe0867519dd8d571",
+      "model": {
+        "sourceSha256": {
+          "hydro.py": "37c0a90421fb0f1db8632bad58fcbbdb97f01a824ebe40bf5709bf6dc14b1995",
+          "terrain.py": "e9abf89ff2e3e009d5d27792ae8059aa78ff363b003da900dc1c1cb3ba7bd3b0",
+          "network.json": "97b597709fb240b57eb8a8c43082c0aaf7e4bb51ffdda178c162e8893d0b9f66"
+        },
+        "tableSha256": {
+          "A": "08249f43a1832f06f017992013b78e3c8994701ed23bc0f935d8b8c6546e5e58",
+          "FULL": "88fbbba8cb20beb07b36a74d4b1a20af8c89deb92c1220998f6dd48a68b62288",
+          "MAXIMUM": "50145cd37c4734abad44a0def3d09cc0db17d77231f9e1e6e6fdbc426844e895",
+          "VOL": "174d11a023aea7b7d4e6bf950cd2f34c22949ee57703abbe0e62c93c1348728f",
+          "RATE": "868d0bdbc43a6c0e884f3f3b7db8f98243f079a185317ac6c10ce0034188e8df",
+          "ROUTE": "87c06c8944da603a98b0c5f5feead1dfdffa062e5535b7c683f0493385c4c56b"
+        }
+      },
+      "geometrySha256": {
+        "routes": "a439ef8991341782ceb23dceb13e47f9f16d161a12ae6a0eaab576d2fb0f2813",
+        "maximum": "5f1e1abbb6b3ef1bda772eae0a85e87320f06baeb4fe5a7539de26f6e53376e7",
+        "offset": "56e781b3ed9dbb613398466a71f0e6a59e85790b0d9e4bd75150d642e8c7141a",
+        "volume": "b01f51a5469e576bfe98e2d65c0dea7167b3f67ec60bf2acc1aaebe6d2883780",
+        "rate": "2a3393f5a060816bfcf62cc769b6cf4293135e5793a024258785b2cead01ec99",
+        "full": "ba25a6da18582acd83d9483a0fc1d21dc88152ba6825ad7f21b0f743c2a80f8e"
+      },
+      "destinations": [
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        9,
+        12,
+        12,
+        10
+      ],
+      "diametersM": [
+        0.32,
+        0.32,
+        0.32,
+        0.32,
+        0.41,
+        0.41,
+        0.41,
+        0.41,
+        0.6,
+        0.65,
+        0.87,
+        0.6
+      ],
+      "maxRainMmH": 180,
+      "stressLossPct": 60
+    },
+    "seed": 2027,
+    "repeats": 4096,
+    "threshold": 3.5,
+    "seconds": 10,
+    "localCost": 3.4,
+    "credits": 51.2,
+    "jetCost": 2
+  },
+  "noChecks": {
+    "complete": 141,
+    "omitted": 350
+  },
+  "noCrew": 64,
+  "orders": 405,
+  "checks": 570,
+  "loads": {
+    "recorded": {
+      "complete": {
+        "trials": 405504,
+        "recovered": 0,
+        "unnecessaryJobs": 124,
+        "together": {
+          "meanDeltaM3": 0.279295,
+          "meanDeltaMm": 0.282315,
+          "lowerTotals": 0,
+          "higherTotals": 163840,
+          "higherPeaks": 65536,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 28672,
+          "higherInlets": 163840
+        },
+        "delayOnly": {
+          "meanDeltaM3": 0.366877,
+          "meanDeltaMm": 0.360953,
+          "lowerTotals": 4096,
+          "higherTotals": 217088,
+          "higherPeaks": 147456,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 45056,
+          "higherInlets": 233472
+        },
+        "serial": {
+          "meanDeltaM3": 0.36698,
+          "meanDeltaMm": 0.361141,
+          "lowerTotals": 4096,
+          "higherTotals": 217088,
+          "higherPeaks": 147456,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 45067,
+          "higherInlets": 233472
+        },
+        "overlap": {
+          "meanDeltaM3": 0.000121,
+          "meanDeltaMm": 0.000207,
+          "lowerTotals": 2,
+          "higherTotals": 58,
+          "higherPeaks": 31,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 21,
+          "higherInlets": 59
+        },
+        "addOnly": {
+          "meanDeltaM3": 0.0,
+          "meanDeltaMm": 0.0,
+          "lowerTotals": 0,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -0.279295,
+          "meanDeltaMm": -0.282315,
+          "lowerTotals": 163840,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 28672,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -0.000121,
+          "meanDeltaMm": -0.000207,
+          "lowerTotals": 58,
+          "higherTotals": 2,
+          "higherPeaks": 2,
+          "lowerByOneMm": 21,
+          "higherByOneMm": 0,
+          "higherInlets": 7
+        }
+      },
+      "elsewhere": {
+        "trials": 929792,
+        "recovered": 0,
+        "unnecessaryJobs": 280,
+        "together": {
+          "meanDeltaM3": 0.216767,
+          "meanDeltaMm": 0.18304,
+          "lowerTotals": 0,
+          "higherTotals": 331776,
+          "higherPeaks": 73728,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 45056,
+          "higherInlets": 331776
+        },
+        "delayOnly": {
+          "meanDeltaM3": 0.293486,
+          "meanDeltaMm": 0.22725,
+          "lowerTotals": 32768,
+          "higherTotals": 512000,
+          "higherPeaks": 282624,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 65536,
+          "higherInlets": 561152
+        },
+        "serial": {
+          "meanDeltaM3": 0.293552,
+          "meanDeltaMm": 0.22736,
+          "lowerTotals": 32768,
+          "higherTotals": 512000,
+          "higherPeaks": 282624,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 65536,
+          "higherInlets": 561152
+        },
+        "overlap": {
+          "meanDeltaM3": 7.2e-05,
+          "meanDeltaMm": 0.000118,
+          "lowerTotals": 6,
+          "higherTotals": 105,
+          "higherPeaks": 39,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 28,
+          "higherInlets": 106
+        },
+        "addOnly": {
+          "meanDeltaM3": 0.0,
+          "meanDeltaMm": 0.0,
+          "lowerTotals": 0,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -0.216767,
+          "meanDeltaMm": -0.18304,
+          "lowerTotals": 331776,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 45056,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -7.2e-05,
+          "meanDeltaMm": -0.000118,
+          "lowerTotals": 105,
+          "higherTotals": 6,
+          "higherPeaks": 4,
+          "lowerByOneMm": 28,
+          "higherByOneMm": 0,
+          "higherInlets": 10
+        }
+      },
+      "onRoute": {
+        "trials": 323584,
+        "recovered": 230102,
+        "unnecessaryJobs": 64,
+        "together": {
+          "meanDeltaM3": 0.38762,
+          "meanDeltaMm": 0.285092,
+          "lowerTotals": 0,
+          "higherTotals": 147456,
+          "higherPeaks": 49152,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 32768,
+          "higherInlets": 143360
+        },
+        "delayOnly": {
+          "meanDeltaM3": 0.56335,
+          "meanDeltaMm": 0.51808,
+          "lowerTotals": 16384,
+          "higherTotals": 192512,
+          "higherPeaks": 163840,
+          "lowerByOneMm": 12288,
+          "higherByOneMm": 81920,
+          "higherInlets": 212992
+        },
+        "serial": {
+          "meanDeltaM3": 0.813711,
+          "meanDeltaMm": 0.660192,
+          "lowerTotals": 16384,
+          "higherTotals": 192512,
+          "higherPeaks": 167936,
+          "lowerByOneMm": 12288,
+          "higherByOneMm": 91249,
+          "higherInlets": 212992
+        },
+        "overlap": {
+          "meanDeltaM3": 0.292433,
+          "meanDeltaMm": 0.107891,
+          "lowerTotals": 0,
+          "higherTotals": 118887,
+          "higherPeaks": 42253,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 17334,
+          "higherInlets": 114797
+        },
+        "addOnly": {
+          "meanDeltaM3": 0.0,
+          "meanDeltaMm": 0.0,
+          "lowerTotals": 0,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -0.38762,
+          "meanDeltaMm": -0.285092,
+          "lowerTotals": 147456,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 32768,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -0.292433,
+          "meanDeltaMm": -0.107891,
+          "lowerTotals": 118887,
+          "higherTotals": 0,
+          "higherPeaks": 4097,
+          "lowerByOneMm": 17334,
+          "higherByOneMm": 0,
+          "higherInlets": 12290
+        }
+      }
+    },
+    "rainOnly": {
+      "complete": {
+        "trials": 405504,
+        "recovered": 0,
+        "unnecessaryJobs": 124,
+        "together": {
+          "meanDeltaM3": 0.575147,
+          "meanDeltaMm": 0.210362,
+          "lowerTotals": 0,
+          "higherTotals": 311296,
+          "higherPeaks": 114688,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 24576,
+          "higherInlets": 311296
+        },
+        "delayOnly": {
+          "meanDeltaM3": 0.649112,
+          "meanDeltaMm": 0.297786,
+          "lowerTotals": 0,
+          "higherTotals": 360448,
+          "higherPeaks": 172032,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 28672,
+          "higherInlets": 385024
+        },
+        "serial": {
+          "meanDeltaM3": 0.649283,
+          "meanDeltaMm": 0.297934,
+          "lowerTotals": 0,
+          "higherTotals": 360448,
+          "higherPeaks": 172035,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 28686,
+          "higherInlets": 385024
+        },
+        "overlap": {
+          "meanDeltaM3": 0.0002,
+          "meanDeltaMm": 7.6e-05,
+          "lowerTotals": 0,
+          "higherTotals": 103,
+          "higherPeaks": 23,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 10,
+          "higherInlets": 104
+        },
+        "addOnly": {
+          "meanDeltaM3": 0.0,
+          "meanDeltaMm": 0.0,
+          "lowerTotals": 0,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -0.575147,
+          "meanDeltaMm": -0.210362,
+          "lowerTotals": 311296,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 24576,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -0.0002,
+          "meanDeltaMm": -7.6e-05,
+          "lowerTotals": 103,
+          "higherTotals": 0,
+          "higherPeaks": 8,
+          "lowerByOneMm": 10,
+          "higherByOneMm": 0,
+          "higherInlets": 26
+        }
+      },
+      "elsewhere": {
+        "trials": 929792,
+        "recovered": 0,
+        "unnecessaryJobs": 280,
+        "together": {
+          "meanDeltaM3": 0.479909,
+          "meanDeltaMm": 0.193406,
+          "lowerTotals": 0,
+          "higherTotals": 684032,
+          "higherPeaks": 184320,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 45056,
+          "higherInlets": 684032
+        },
+        "delayOnly": {
+          "meanDeltaM3": 0.576177,
+          "meanDeltaMm": 0.259997,
+          "lowerTotals": 0,
+          "higherTotals": 851968,
+          "higherPeaks": 356352,
+          "lowerByOneMm": 4096,
+          "higherByOneMm": 49152,
+          "higherInlets": 901120
+        },
+        "serial": {
+          "meanDeltaM3": 0.576311,
+          "meanDeltaMm": 0.260065,
+          "lowerTotals": 0,
+          "higherTotals": 851968,
+          "higherPeaks": 356356,
+          "lowerByOneMm": 4096,
+          "higherByOneMm": 49168,
+          "higherInlets": 901120
+        },
+        "overlap": {
+          "meanDeltaM3": 0.000156,
+          "meanDeltaMm": 5e-05,
+          "lowerTotals": 0,
+          "higherTotals": 225,
+          "higherPeaks": 33,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 13,
+          "higherInlets": 225
+        },
+        "addOnly": {
+          "meanDeltaM3": 0.0,
+          "meanDeltaMm": 0.0,
+          "lowerTotals": 0,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -0.479909,
+          "meanDeltaMm": -0.193406,
+          "lowerTotals": 684032,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 45056,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -0.000156,
+          "meanDeltaMm": -5e-05,
+          "lowerTotals": 225,
+          "higherTotals": 0,
+          "higherPeaks": 26,
+          "lowerByOneMm": 13,
+          "higherByOneMm": 0,
+          "higherInlets": 47
+        }
+      },
+      "onRoute": {
+        "trials": 323584,
+        "recovered": 230102,
+        "unnecessaryJobs": 64,
+        "together": {
+          "meanDeltaM3": 0.740791,
+          "meanDeltaMm": 0.37789,
+          "lowerTotals": 12288,
+          "higherTotals": 266240,
+          "higherPeaks": 81920,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 28672,
+          "higherInlets": 286720
+        },
+        "delayOnly": {
+          "meanDeltaM3": 1.099081,
+          "meanDeltaMm": 0.771836,
+          "lowerTotals": 4096,
+          "higherTotals": 311296,
+          "higherPeaks": 200704,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 86016,
+          "higherInlets": 323584
+        },
+        "serial": {
+          "meanDeltaM3": 0.067869,
+          "meanDeltaMm": 1.102683,
+          "lowerTotals": 45056,
+          "higherTotals": 270336,
+          "higherPeaks": 210045,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 119902,
+          "higherInlets": 323584
+        },
+        "overlap": {
+          "meanDeltaM3": -1.045784,
+          "meanDeltaMm": 0.29015,
+          "lowerTotals": 49149,
+          "higherTotals": 155078,
+          "higherPeaks": 66381,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 24544,
+          "higherInlets": 199419
+        },
+        "addOnly": {
+          "meanDeltaM3": -1.551925,
+          "meanDeltaMm": 0.0,
+          "lowerTotals": 53248,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -2.292716,
+          "meanDeltaMm": -0.37789,
+          "lowerTotals": 294912,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 28672,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -0.506142,
+          "meanDeltaMm": -0.29015,
+          "lowerTotals": 200131,
+          "higherTotals": 4096,
+          "higherPeaks": 7,
+          "lowerByOneMm": 24544,
+          "higherByOneMm": 0,
+          "higherInlets": 56473
+        }
+      }
+    },
+    "lossOnly": {
+      "complete": {
+        "trials": 405504,
+        "recovered": 0,
+        "unnecessaryJobs": 124,
+        "together": {
+          "meanDeltaM3": 1.807666,
+          "meanDeltaMm": 1.67655,
+          "lowerTotals": 0,
+          "higherTotals": 253952,
+          "higherPeaks": 126976,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 118784,
+          "higherInlets": 253952
+        },
+        "delayOnly": {
+          "meanDeltaM3": 1.85501,
+          "meanDeltaMm": 1.990357,
+          "lowerTotals": 0,
+          "higherTotals": 323584,
+          "higherPeaks": 278528,
+          "lowerByOneMm": 8192,
+          "higherByOneMm": 278528,
+          "higherInlets": 331776
+        },
+        "serial": {
+          "meanDeltaM3": 1.855438,
+          "meanDeltaMm": 1.99082,
+          "lowerTotals": 0,
+          "higherTotals": 323584,
+          "higherPeaks": 278528,
+          "lowerByOneMm": 8192,
+          "higherByOneMm": 278528,
+          "higherInlets": 331776
+        },
+        "overlap": {
+          "meanDeltaM3": 0.000483,
+          "meanDeltaMm": 0.000572,
+          "lowerTotals": 2,
+          "higherTotals": 82,
+          "higherPeaks": 44,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 44,
+          "higherInlets": 84
+        },
+        "addOnly": {
+          "meanDeltaM3": 0.0,
+          "meanDeltaMm": 0.0,
+          "lowerTotals": 0,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -1.807666,
+          "meanDeltaMm": -1.67655,
+          "lowerTotals": 253952,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 118784,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -0.000483,
+          "meanDeltaMm": -0.000572,
+          "lowerTotals": 82,
+          "higherTotals": 2,
+          "higherPeaks": 0,
+          "lowerByOneMm": 44,
+          "higherByOneMm": 0,
+          "higherInlets": 9
+        }
+      },
+      "elsewhere": {
+        "trials": 929792,
+        "recovered": 0,
+        "unnecessaryJobs": 280,
+        "together": {
+          "meanDeltaM3": 1.481485,
+          "meanDeltaMm": 0.558694,
+          "lowerTotals": 0,
+          "higherTotals": 561152,
+          "higherPeaks": 139264,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 122880,
+          "higherInlets": 561152
+        },
+        "delayOnly": {
+          "meanDeltaM3": 1.625962,
+          "meanDeltaMm": 1.052875,
+          "lowerTotals": 12288,
+          "higherTotals": 749568,
+          "higherPeaks": 446464,
+          "lowerByOneMm": 28672,
+          "higherByOneMm": 434176,
+          "higherInlets": 765952
+        },
+        "serial": {
+          "meanDeltaM3": 1.626297,
+          "meanDeltaMm": 1.053077,
+          "lowerTotals": 12288,
+          "higherTotals": 749568,
+          "higherPeaks": 446464,
+          "lowerByOneMm": 28672,
+          "higherByOneMm": 434176,
+          "higherInlets": 765952
+        },
+        "overlap": {
+          "meanDeltaM3": 0.000369,
+          "meanDeltaMm": 0.000248,
+          "lowerTotals": 6,
+          "higherTotals": 165,
+          "higherPeaks": 55,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 55,
+          "higherInlets": 171
+        },
+        "addOnly": {
+          "meanDeltaM3": 0.0,
+          "meanDeltaMm": 0.0,
+          "lowerTotals": 0,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -1.481485,
+          "meanDeltaMm": -0.558694,
+          "lowerTotals": 561152,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 122880,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -0.000369,
+          "meanDeltaMm": -0.000248,
+          "lowerTotals": 165,
+          "higherTotals": 6,
+          "higherPeaks": 3,
+          "lowerByOneMm": 55,
+          "higherByOneMm": 0,
+          "higherInlets": 15
+        }
+      },
+      "onRoute": {
+        "trials": 323584,
+        "recovered": 323584,
+        "unnecessaryJobs": 64,
+        "together": {
+          "meanDeltaM3": 0.934248,
+          "meanDeltaMm": 0.726911,
+          "lowerTotals": 28672,
+          "higherTotals": 192512,
+          "higherPeaks": 98304,
+          "lowerByOneMm": 36864,
+          "higherByOneMm": 90112,
+          "higherInlets": 233472
+        },
+        "delayOnly": {
+          "meanDeltaM3": 2.094328,
+          "meanDeltaMm": 1.294107,
+          "lowerTotals": 12288,
+          "higherTotals": 266240,
+          "higherPeaks": 229376,
+          "lowerByOneMm": 36864,
+          "higherByOneMm": 221184,
+          "higherInlets": 282624
+        },
+        "serial": {
+          "meanDeltaM3": -2.331674,
+          "meanDeltaMm": -2.329537,
+          "lowerTotals": 94208,
+          "higherTotals": 188416,
+          "higherPeaks": 221184,
+          "lowerByOneMm": 49152,
+          "higherByOneMm": 221184,
+          "higherInlets": 282624
+        },
+        "overlap": {
+          "meanDeltaM3": -4.880645,
+          "meanDeltaMm": -4.198633,
+          "lowerTotals": 122879,
+          "higherTotals": 106502,
+          "higherPeaks": 90121,
+          "lowerByOneMm": 53248,
+          "higherByOneMm": 73738,
+          "higherInlets": 217093
+        },
+        "addOnly": {
+          "meanDeltaM3": -6.206359,
+          "meanDeltaMm": -5.297111,
+          "lowerTotals": 131072,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 53248,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -7.140608,
+          "meanDeltaMm": -6.024022,
+          "lowerTotals": 233472,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 122880,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -1.325714,
+          "meanDeltaMm": -1.098478,
+          "lowerTotals": 212997,
+          "higherTotals": 4096,
+          "higherPeaks": 4096,
+          "lowerByOneMm": 86029,
+          "higherByOneMm": 4096,
+          "higherInlets": 57342
+        }
+      }
+    },
+    "stress": {
+      "complete": {
+        "trials": 405504,
+        "recovered": 0,
+        "unnecessaryJobs": 124,
+        "together": {
+          "meanDeltaM3": 4.902884,
+          "meanDeltaMm": 3.513035,
+          "lowerTotals": 0,
+          "higherTotals": 405504,
+          "higherPeaks": 225280,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 221184,
+          "higherInlets": 405504
+        },
+        "delayOnly": {
+          "meanDeltaM3": 3.80484,
+          "meanDeltaMm": 3.204775,
+          "lowerTotals": 0,
+          "higherTotals": 405504,
+          "higherPeaks": 380928,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 376832,
+          "higherInlets": 405504
+        },
+        "serial": {
+          "meanDeltaM3": 3.805754,
+          "meanDeltaMm": 3.205446,
+          "lowerTotals": 0,
+          "higherTotals": 405504,
+          "higherPeaks": 380929,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 376833,
+          "higherInlets": 405504
+        },
+        "overlap": {
+          "meanDeltaM3": 0.001061,
+          "meanDeltaMm": 0.000832,
+          "lowerTotals": 0,
+          "higherTotals": 124,
+          "higherPeaks": 63,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 58,
+          "higherInlets": 124
+        },
+        "addOnly": {
+          "meanDeltaM3": 0.0,
+          "meanDeltaMm": 0.0,
+          "lowerTotals": 0,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -4.902884,
+          "meanDeltaMm": -3.513035,
+          "lowerTotals": 405504,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 221184,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -0.001061,
+          "meanDeltaMm": -0.000832,
+          "lowerTotals": 124,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 58,
+          "higherByOneMm": 0,
+          "higherInlets": 26
+        }
+      },
+      "elsewhere": {
+        "trials": 929792,
+        "recovered": 0,
+        "unnecessaryJobs": 280,
+        "together": {
+          "meanDeltaM3": 4.790159,
+          "meanDeltaMm": 1.472076,
+          "lowerTotals": 0,
+          "higherTotals": 929792,
+          "higherPeaks": 204800,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 204800,
+          "higherInlets": 929792
+        },
+        "delayOnly": {
+          "meanDeltaM3": 3.543587,
+          "meanDeltaMm": 1.137105,
+          "lowerTotals": 0,
+          "higherTotals": 929792,
+          "higherPeaks": 380928,
+          "lowerByOneMm": 61440,
+          "higherByOneMm": 360448,
+          "higherInlets": 929792
+        },
+        "serial": {
+          "meanDeltaM3": 3.54447,
+          "meanDeltaMm": 1.137387,
+          "lowerTotals": 0,
+          "higherTotals": 929792,
+          "higherPeaks": 380933,
+          "lowerByOneMm": 61440,
+          "higherByOneMm": 360452,
+          "higherInlets": 929792
+        },
+        "overlap": {
+          "meanDeltaM3": 0.001029,
+          "meanDeltaMm": 0.000276,
+          "lowerTotals": 0,
+          "higherTotals": 280,
+          "higherPeaks": 50,
+          "lowerByOneMm": 8,
+          "higherByOneMm": 44,
+          "higherInlets": 280
+        },
+        "addOnly": {
+          "meanDeltaM3": 0.0,
+          "meanDeltaMm": 0.0,
+          "lowerTotals": 0,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 0,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -4.790159,
+          "meanDeltaMm": -1.472076,
+          "lowerTotals": 929792,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 204800,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -0.001029,
+          "meanDeltaMm": -0.000276,
+          "lowerTotals": 280,
+          "higherTotals": 0,
+          "higherPeaks": 14,
+          "lowerByOneMm": 44,
+          "higherByOneMm": 8,
+          "higherInlets": 47
+        }
+      },
+      "onRoute": {
+        "trials": 323584,
+        "recovered": 323584,
+        "unnecessaryJobs": 64,
+        "together": {
+          "meanDeltaM3": 1.876136,
+          "meanDeltaMm": -0.272285,
+          "lowerTotals": 49152,
+          "higherTotals": 212992,
+          "higherPeaks": 118784,
+          "lowerByOneMm": 126976,
+          "higherByOneMm": 114688,
+          "higherInlets": 323584
+        },
+        "delayOnly": {
+          "meanDeltaM3": 3.271992,
+          "meanDeltaMm": 0.348879,
+          "lowerTotals": 20480,
+          "higherTotals": 286720,
+          "higherPeaks": 163840,
+          "lowerByOneMm": 155648,
+          "higherByOneMm": 163840,
+          "higherInlets": 323584
+        },
+        "serial": {
+          "meanDeltaM3": -25.503293,
+          "meanDeltaMm": -34.509203,
+          "lowerTotals": 307198,
+          "higherTotals": 16386,
+          "higherPeaks": 163840,
+          "lowerByOneMm": 155648,
+          "higherByOneMm": 163840,
+          "higherInlets": 323584
+        },
+        "overlap": {
+          "meanDeltaM3": -30.84779,
+          "meanDeltaMm": -37.056797,
+          "lowerTotals": 323584,
+          "higherTotals": 0,
+          "higherPeaks": 90125,
+          "lowerByOneMm": 155648,
+          "higherByOneMm": 77838,
+          "higherInlets": 323584
+        },
+        "addOnly": {
+          "meanDeltaM3": -32.391065,
+          "meanDeltaMm": -34.648945,
+          "lowerTotals": 323584,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 155648,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsTogether": {
+          "meanDeltaM3": -34.267201,
+          "meanDeltaMm": -34.37666,
+          "lowerTotals": 323584,
+          "higherTotals": 0,
+          "higherPeaks": 0,
+          "lowerByOneMm": 262144,
+          "higherByOneMm": 0,
+          "higherInlets": 0
+        },
+        "addOnlyVsOverlap": {
+          "meanDeltaM3": -1.543275,
+          "meanDeltaMm": 2.407852,
+          "lowerTotals": 258051,
+          "higherTotals": 45056,
+          "higherPeaks": 86016,
+          "lowerByOneMm": 102414,
+          "higherByOneMm": 86016,
+          "higherInlets": 233463
+        }
+      }
+    }
+  }
+}

@@ -27,6 +27,9 @@ Follow a failed repair through a second network and compare waiting for the outl
 [漏派的堵塞 / Missed clogs](MISSED-CLOGS.md)提供離線互動重播，比較缺少巡查紀錄和誤報暢通對街道水深的影響。
 Remove a job from the work order and compare a missing record with a false clearance in the offline viewer.
 
+[下游複查 / Downstream rechecks](CREW-RECHECKS.md)比較先複查再派工、途中複查及保留原有重開時間。
+Use the offline timeline to compare checking before dispatch and during travel, including missed alarms and unnecessary repairs.
+
 ## 分項重播 · Individual replays
 
 | PowerShell | 內容 / Scope | 對照 / Reference |
