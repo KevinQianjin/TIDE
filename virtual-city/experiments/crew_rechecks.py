@@ -71,6 +71,16 @@ def choose(g, jobs, visits):
     return sites
 
 
+def path(g, times):
+    """Apply the Path rule to public crew readiness times."""
+    capacity = lab.capacity_schedule(g, times)
+    clock = np.full(h.N, h.HORIZON + 1)
+    for i in times:
+        hold = any(j in times for j in study.downstream(i))
+        clock[i] = max(times.values()) if hold else capacity[i]
+    return clock
+
+
 def dispatch(g, jobs, checks, flagged):
     """Release clocks relative to the original order. All checks finish as one batch."""
     if not set(flagged) <= set(checks) or set(checks) & set(jobs):
@@ -82,15 +92,7 @@ def dispatch(g, jobs, checks, flagged):
     combined = (*jobs, *flagged)
     extra = lab.crew.schedules(combined, delay)["ready"]
 
-    def path(times):
-        capacity = lab.capacity_schedule(g, times)
-        clock = np.full(h.N, h.HORIZON + 1)
-        for i in times:
-            hold = any(j in times for j in study.downstream(i))
-            clock[i] = max(times.values()) if hold else capacity[i]
-        return clock
-
-    base = path(ready)
+    base = path(g, ready)
     together = np.where(base <= h.HORIZON, max(ready.values()), base)
     delayed = np.where(base <= h.HORIZON, base + delay, base)
     # During an overlapping inspection the original crews keep their start.
@@ -100,7 +102,7 @@ def dispatch(g, jobs, checks, flagged):
     added = base.copy()
     for i in flagged:
         added[i] = extra[i]
-    return np.stack((base, together, delayed, path(extra), path(extra | ready), added))
+    return np.stack((base, together, delayed, path(g, extra), path(g, extra | ready), added))
 
 
 @dataclass(frozen=True)
@@ -115,16 +117,18 @@ class Trial:
     peak: np.ndarray
 
 
-def outcomes(g, storm, plan, orders, flags):
-    # Simulate each distinct decision once. A reading outside the chosen sites
-    # can neither dispatch a crew nor change the timing.
-    decisions = []
+def alarm_sets(orders, flags):
+    """Group repeated readings using only the paid sites for each order."""
     for missed, jobs, checks in orders:
         masks, counts = np.unique(flags[:, checks], axis=0, return_counts=True)
         for mask, count in zip(masks, counts, strict=True):
             flagged = tuple(i for i, hit in zip(checks, mask, strict=True) if hit)
-            clocks = dispatch(g, jobs, checks, flagged)
-            decisions.append((plan, missed, checks, flagged, int(count), clocks))
+            yield missed, jobs, checks, flagged, int(count)
+
+
+def outcomes(g, storm, plan, orders, flags):
+    decisions = [(plan, missed, checks, flagged, count, dispatch(g, jobs, checks, flagged))
+                 for missed, jobs, checks, flagged, count in alarm_sets(orders, flags)]
     release = np.stack([d[-1] for d in decisions]) + storm.at
     spill, peak = miss.replay(g, storm, release)
     return [Trial(*d, s, p) for d, s, p in zip(decisions, spill, peak, strict=True)]
@@ -236,17 +240,26 @@ def summarize(runs):
     return output
 
 
-def demo_html(runs, summary):
+def demo_html(runs, summary, *, settings=None):
     """Include local paired trials only in the generated offline file."""
     data = dict(rules=RULES, inputs=summary["inputs"], cases={})
+    if settings is not None:
+        data["settings"] = settings
     for load, trials in runs.items():
         choices = data["cases"][load] = {}
         for t in trials:
             key = f"{t.plan}/{t.missed}"
             item = choices.setdefault(key, dict(checks=t.checks, outcomes=[]))
-            item["outcomes"].append(dict(
-                count=t.repeats, flags=t.flagged, peak=(t.peak * 10).tolist(),
-                spill=t.spill.tolist(), seconds=np.where(t.clocks <= h.HORIZON, t.clocks, -1).tolist()))
+            fields = dict(count=t.repeats, flags=t.flagged)
+            clocks, spill, peak = t.clocks, t.spill, t.peak
+            if settings is not None:
+                # Store repeated timetables only once within a storm and alarm set.
+                clocks, first, inverse = np.unique(clocks.reshape(-1, h.N), axis=0,
+                                                   return_index=True, return_inverse=True)
+                fields["index"] = inverse.reshape(len(settings), len(RULES)).tolist()
+                spill, peak = spill.reshape(-1, h.N)[first], peak.ravel()[first]
+            item["outcomes"].append(dict(**fields, peak=(peak * 10).tolist(), spill=spill.tolist(),
+                                         seconds=np.where(clocks <= h.HORIZON, clocks, -1).tolist()))
     template = (HERE / "crew-rechecks.template.html").read_text(encoding="utf-8")
     payload = json.dumps(data, allow_nan=False, separators=(",", ":")).replace("<", r"\u003c")
     return template.replace("__RECHECKS__", payload)

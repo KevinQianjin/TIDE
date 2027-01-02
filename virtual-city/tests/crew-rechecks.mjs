@@ -1,16 +1,17 @@
-/** Run after crew_rechecks.py --demo. Check the offline timeline and repeated alarms. */
+/** Run after crew_rechecks.py --demo or use --limits after crew_limits.py --demo. */
 import {launch,root} from './browser.mjs'
 import {pathToFileURL} from 'node:url'
 import path from 'node:path'
 import {readFileSync} from 'node:fs'
 import assert from 'node:assert/strict'
-const file=path.join(root,'.work','TIDE-rechecks.html')
+const limits=process.argv.includes('--limits')
+const file=path.join(root,'.work',limits?'TIDE-crew-limits.html':'TIDE-rechecks.html')
 const expected=JSON.parse(readFileSync(new URL('../experiments/crew-rechecks.json',import.meta.url),'utf8'))
 const {context,page,errors,external}=await launch(1280,960,{hasTouch:true})
 try{
  await context.setOffline(true)
  await page.goto(pathToFileURL(file).href)
- await page.locator('tr.active').waitFor()
+ await page.locator('#values tr.active').waitFor()
  const count=await page.evaluate(ref=>{
    const d=JSON.parse(document.getElementById('data').textContent)
    window.replayData=d
@@ -27,9 +28,9 @@ try{
          totals[group]+=t.count
          if(t.flags.includes(site))recovered[group]+=t.count
          unnecessary[group]+=t.flags.filter(i=>i!==site).length*t.count
-         for(const j of d.rules.keys()){
+         for(const indices of t.index??[Array.from(d.rules.keys())])for(const j of indices){
            if(t.spill[j].length!==12||!t.spill[j].every(Number.isFinite)||!Number.isFinite(t.peak[j]))throw Error('invalid metrics')
-           if(t.seconds[j].some((s,i)=>s>=0&&t.seconds[0][i]<0&&!t.flags.includes(i)))throw Error('unrequested job')
+           if(t.seconds[j].some((s,i)=>s>=0&&t.seconds[indices[0]][i]<0&&!t.flags.includes(i)))throw Error('unrequested job')
            n++
          }
        }
@@ -42,14 +43,49 @@ try{
    return n
  },expected)
  const el=id=>page.locator('#'+id)
+ assert.equal(await el('constraints').isVisible(),limits)
  assert.match(await el('lines').innerText(),/55 → 100 s/)
  await page.locator('[data-rule="addOnly"]').tap()
  assert.equal(await el('focus').inputValue(),'addOnly')
  assert.match(await el('bill').innerText(),/6.8 \+ extra jet cost 2/)
  assert.match(await el('lines').innerText(),/New → 70 s/)
- assert.match(await page.locator('tr.active').innerText(),/173.249/)
+ assert.match(await page.locator('#values tr.active').innerText(),/173.249/)
  await el('reverse').tap()
- assert.match(await page.locator('tr.active').innerText(),/180.97/)
+ assert.match(await page.locator('#values tr.active').innerText(),/180.97/)
+ if(limits){
+   await el('staff').selectOption('reuse')
+   assert.match(await el('lines').innerText(),/New → 125 s/)
+   await el('lag').selectOption('60')
+   await el('focus').selectOption('overlap')
+   assert.match(await el('arrival').innerText(),/Report at 70 s/)
+   assert.match(await el('lines').innerText(),/New → 135 s/)
+   assert.equal(await page.locator('.time').count(),1)
+   await page.locator('[data-lag="120"]').tap()
+   assert.equal(await el('lag').inputValue(),'120')
+   // Check the displayed averages against the independently calculated CSV.
+   const csv=readFileSync(new URL('../experiments/crew-limits.csv',import.meta.url),'utf8').trim().split(/\r?\n/)
+   const fields=csv.shift().split(',')
+   const records=csv.map(line=>Object.fromEntries(line.split(',').map((value,i)=>[fields[i],value])))
+   let checked=0
+   for(const [group,order] of [['complete','23/-1'],['elsewhere','23/2'],['onRoute','250/9']]){
+     await el('order').selectOption(order)
+     for(const load of Object.keys(expected.loads))for(const staff of ['reuse','reserve']){
+       await el('load').selectOption(load)
+       await el('staff').selectOption(staff)
+       const cells=await page.locator('#sensitivity tr').evaluateAll(rows=>rows.flatMap(row=>
+         [...row.querySelectorAll('td')].map((td,j)=>({lag:row.querySelector('button').dataset.lag,
+           rule:['overlap','addOnly'][j],...td.dataset}))))
+       for(const cell of cells){
+         const s=records.find(r=>r.load===load&&r.crews===staff&&r.group===group&&r.reportLagS===cell.lag&&r.rule===cell.rule)
+         assert.ok(Math.abs(Number(s.meanDeltaMm)-Number(cell.peak))<1e-6)
+         assert.ok(Math.abs(Number(s.meanDeltaM3)-Number(cell.spill))<1e-6)
+         checked++
+       }
+     }
+   }
+   assert.equal(checked,records.filter(r=>['overlap','addOnly'].includes(r.rule)).length)
+   console.log('PASS',checked,'paired means against CSV')
+ }
  await el('shift').tap()
  let states=0
  for(const width of [1280,375,320]){
@@ -62,13 +98,22 @@ try{
          await el('load').selectOption(load)
          const n=await page.locator('#outcome option').count()
          await el('outcome').selectOption(String(n-1))
+         if(limits){
+           const index=Object.keys(expected.loads).indexOf(load)
+           await el('lag').selectOption(String([0,30,60,120][index]))
+           await el('staff').selectOption(zh?'reuse':'reserve')
+         }
          for(const focus of ['together','delayOnly','serial','overlap','addOnly']){
            await el('focus').selectOption(focus)
            const ok=await page.evaluate(({zh,focus,load})=>{
              const d=window.replayData,key=document.getElementById('order').value
              const t=[...d.cases[load][key].outcomes].sort((a,b)=>b.count-a.count).at(-1)
-             const j=d.rules.indexOf(focus),text=document.querySelector('tr.active').innerText
-             const changed=t.seconds[j].filter((v,i)=>v!==t.seconds[0][i]).length
+             const lag=Number(document.getElementById('lag').value)
+             const staff=document.getElementById('staff').value
+             const setting=d.settings?.findIndex(([s,p])=>s===lag&&p===staff)
+             const indices=t.index?t.index[setting]:Array.from(d.rules.keys())
+             const j=indices[d.rules.indexOf(focus)],text=document.querySelector('tr.active').innerText
+             const changed=t.seconds[j].filter((v,i)=>v!==t.seconds[indices[0]][i]).length
              return document.documentElement.scrollWidth<=innerWidth&&document.documentElement.lang===(zh?'zh-Hant':'en')&&
                document.querySelectorAll('.time').length===changed&&text.includes(t.peak[j].toFixed(2))&&
                text.includes(t.spill[j].reduce((a,b)=>a+b,0).toFixed(3))

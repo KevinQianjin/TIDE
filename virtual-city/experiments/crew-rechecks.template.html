@@ -44,6 +44,17 @@ tr:last-child>*{border-bottom:0}
 #note.warn{color:#8d3418;background:#fff0e5}
 #bill,.muted,footer{color:var(--muted);font-size:13px}
 #bill{font-weight:600}
+#constraints:not([hidden]){display:grid;grid-template-columns:1fr 1fr 1.15fr;align-items:center;gap:14px;padding:14px 16px;border-radius:12px;background:#def0e9}
+#arrival b{display:block;color:var(--ink)}
+#arrival{font-size:13px}
+#cohort p{margin:6px 0 10px}
+#cohort td{font-weight:600}
+#cohort button{min-height:32px}
+@media(max-width:720px){
+ #constraints:not([hidden]){grid-template-columns:1fr 1fr;padding:11px;gap:9px}
+ #arrival{grid-column:1/-1}
+ #constraints select{font-size:13px;padding:6px}
+}
 #method{margin-top:12px}
 #lines{margin-top:12px}
 .track{height:7px;background:#e5eeeb;border-radius:8px;position:relative;margin:15px 0}
@@ -76,6 +87,11 @@ footer{margin-bottom:24px}
 <label><span id="loadLabel"></span><select id="load"></select></label>
 <label><span id="resultLabel"></span><select id="outcome"></select></label>
 </div>
+<div id="constraints" hidden>
+  <label><span id="lagLabel"></span><select id="lag"></select></label>
+  <label><span id="staffLabel"></span><select id="staff"></select></label>
+  <p id="arrival" aria-live="polite"></p>
+</div>
 <section>
   <div class="row"><h2 id="compare"></h2><span id="bill"></span></div>
   <table aria-labelledby="compare">
@@ -89,6 +105,13 @@ footer{margin-bottom:24px}
   <p id="method" class="muted"></p><div id="lines"></div>
   <p class="muted" id="legend"></p>
 </section>
+<section id="cohort" hidden>
+  <h2 id="average"></h2><p class="muted" id="scope"></p>
+  <table aria-labelledby="average">
+    <thead><tr><th id="wait"></th><th id="revise"></th><th id="keep"></th></tr></thead>
+    <tbody id="sensitivity"></tbody>
+  </table>
+</section>
 <footer id="limits"></footer>
 </main>
 <script type="application/json" id="data">__RECHECKS__</script>
@@ -99,6 +122,7 @@ const el=id=>document.getElementById(id)
 const pipe=i=>'D'+String(i+1).padStart(2,'0')
 const sum=arr=>arr.reduce((a,b)=>a+b,0)
 let zh=false,key='126/8',load='stress',choice=0,rule='overlap'
+let lag=0,staff='reserve'
 const t=(en,cn)=>zh?cn:en
 const text={
  lab:['Virtual City · Offline lab','虛擬城市 · 離線實驗'],
@@ -122,9 +146,9 @@ const names={path:['No recheck','不複查'],together:['Reopen together','同步
 const methods={
  together:['No inspection. Reopen all listed jobs when the last crew is ready.','不複查。等最後一隊準備好，所有工程同步重開。'],
  delayOnly:['Wait as long as the checks would take. Dispatch the original order unchanged.','等候相當於複查的時間，再按原派工單出發。'],
- serial:['Wait for every reading, add the flagged jobs, then dispatch all crews.','等候全部讀數，加入有警報的工程，再派出所有隊伍。'],
- overlap:['Start travel now. Dispatch extra crews after the checks. Hold upstream jobs above listed repairs until the revised group finish.','原有隊伍立即出發，複查後派出額外隊伍。下游有工程的上游管道等至更新後的完工時間。'],
- addOnly:['Start travel now. Keep existing reopening times and add a crew for each alarm after the checks.','原有隊伍立即出發，保留重開時間。複查後按警報增派隊伍，準備好便重開。']
+ serial:['Wait for the report before sending anyone. Add the flagged jobs to the work order.','收到報告後才派工，加入有警報的工程。'],
+ overlap:['Send the original crews now. On receiving the report, hold pending upstream openings above listed repairs until the revised group finish.','原有隊伍立即出發。收到報告後，若下游有工程，尚未重開的上游管道等至更新後的完工時間。'],
+ addOnly:['Send the original crews now. Keep their reopening times. Open each additional site as soon as the repair finishes.','原有隊伍立即出發，保留重開時間。額外工程完工便重開。']
 }
 const examples={shift:['126/8','overlap'],reverse:['250/9','addOnly'],outlet:['115/9','addOnly'],clear:['23/-1','serial']}
 function options(id,values,selected){
@@ -136,16 +160,67 @@ function metric(base,value,digits,reference){
  const color=label.startsWith('+')?'up':label.startsWith('-')?'down':''
  return '<td><strong>'+value.toFixed(digits)+'</strong><small class="'+color+'">'+label+'</small></td>'
 }
+function selection(row,checks){
+ if(!d.settings)return row
+ const index=d.settings.findIndex(([s,p])=>s===lag&&p===staff)
+ const trial={...row}
+ for(const name of ['peak','spill','seconds'])trial[name]=row.index[index].map(i=>row[name][i])
+ el('constraints').hidden=false
+ el('lagLabel').textContent=t('Report delay after checks','複查後報告延遲')
+ el('staffLabel').textContent=t('Follow-up crews','後續工程隊伍')
+ options('lag',[...new Set(d.settings.map(([s])=>s))].map(s=>[s,s+' s']),lag)
+ options('staff',[['reserve',t('Reserve crews','後備隊伍')],['reuse',t('Original only','只用原隊伍')]],staff)
+ const at=checks*d.inputs.seconds+lag
+ const opened=trial.seconds[0].filter(s=>s>=0&&s<=at).length
+ el('arrival').innerHTML='<b>'+t('Report at ','報告於 ')+at+t(' s',' 秒送達')+'</b>'+
+   t('Already open if crews start now','立即派工時已重開')+' · '+opened
+ return trial
+}
+function cohort(id,entry){
+ const site=Number(id.split('/')[1])
+ return site<0?'complete':entry.checks.includes(site)?'onRoute':'elsewhere'
+}
+function averages(cases){
+ const group=cohort(key,cases[key])
+ const members=Object.entries(cases).filter(([id,v])=>cohort(id,v)===group)
+ const titles={complete:t('Complete orders','派工單齊全'),onRoute:t('Missed pipe on checked route','漏派處在複查路線上'),
+   elsewhere:t('Missed pipe outside checked route','漏派處在複查路線外')}
+ el('cohort').hidden=false
+ el('average').textContent=t('Mean changes','平均變化')+' · '+titles[group]+' ('+members.length+')'
+ el('scope').textContent=conditions[load][Number(zh)]+' · '+el('staff').selectedOptions[0].textContent+
+   t(' · All alarm outcomes. Each cell shows spill (m³) / peak depth (mm) relative to no recheck. Negative values mean a reduction.',
+     ' · 計入所有警報結果。各格顯示相對於不複查的溢流量變化（立方米）及最高水深變化（毫米），負數代表減少。')
+ el('wait').textContent=t('Report delay','報告延遲')
+ el('revise').textContent=t('Revise times','重新排程')
+ el('keep').textContent=t('Keep times','保留原時間')
+ const fmt=v=>Math.abs(v)<.0005?'≈0':(v>0?'+':'')+v.toFixed(3)
+ el('sensitivity').innerHTML=d.settings.map(([s,p],k)=>{
+   if(p!==staff)return ''
+   let html='<tr class="'+(s===lag?'active':'')+'"><th scope="row"><button data-lag="'+s+'" aria-pressed="'+(s===lag)+'">'+s+' s</button></th>'
+   for(const name of ['overlap','addOnly']){
+     const i=d.rules.indexOf(name)
+     let volume=0,peak=0,n=0
+     for(const [,v] of members)for(const r of v.outcomes){
+       const base=r.index[k][0],j=r.index[k][i]
+       volume+=r.count*(sum(r.spill[j])-sum(r.spill[base]))
+       peak+=r.count*(r.peak[j]-r.peak[base])
+       n+=r.count
+     }
+     html+='<td data-spill="'+volume/n+'" data-peak="'+peak/n+'">'+fmt(volume/n)+' / '+fmt(peak/n)+'</td>'
+   }
+   return html+'</tr>'
+ }).join('')
+}
 function paint(){
  document.documentElement.lang=t('en','zh-Hant')
  const l=Number(zh)
  el('lang').textContent=t('繁體中文','English')
  for(const [id,labels] of Object.entries(text))el(id).textContent=labels[l]
  for(const [id,[k,r]] of Object.entries(examples))
-   el(id).setAttribute('aria-pressed',key===k&&rule===r&&load==='stress'&&!choice)
+   el(id).setAttribute('aria-pressed',key===k&&rule===r&&load==='stress'&&!choice&&!lag&&staff==='reserve')
  const cases=d.cases[load],current=cases[key]
  const rows=[...current.outcomes].sort((a,b)=>b.count-a.count)
- const trial=rows[choice],start=trial.seconds[0],j=d.rules.indexOf(rule),end=trial.seconds[j]
+ const trial=selection(rows[choice],current.checks.length),start=trial.seconds[0],j=d.rules.indexOf(rule),end=trial.seconds[j]
  const seconds=current.checks.length*d.inputs.seconds
  const checked=current.checks.map(pipe).join(', ')
  const bill=(current.checks.length*d.inputs.localCost).toFixed(1)
@@ -157,6 +232,7 @@ function paint(){
  options('load',Object.keys(d.cases).map(k=>[k,conditions[k][l]]),load)
  options('outcome',rows.map((r,i)=>[i,(r.flags.map(pipe).join(' + ')||t('None','沒有'))+' · '+r.count]),choice)
  options('focus',d.rules.slice(1).map(k=>[k,names[k][l]]),rule)
+ if(d.settings)averages(cases)
  el('bill').textContent=checked+' · '+seconds+' s · '+t('Inspection cost ','複查費用 ')+bill+t(' + extra jet cost ',' + 額外沖洗費用 ')+extra
  el('values').innerHTML=d.rules.map((name,i)=>{
    const label=i===0?names[name][l]:'<button data-rule="'+name+'" aria-pressed="'+(i===j)+'">'+names[name][l]+'</button>'
@@ -171,6 +247,11 @@ function paint(){
  el('note').textContent=names[rule][l]+' · '+(parts.length?t('Largest inlet changes','各方向最大溢流量變化')+' · '+parts.join(' / '):
    t('No inlet changes by 0.01 m³ or more.','各井的溢流量變化均少於 0.01 立方米。'))
  el('method').textContent=methods[rule][l]
+ if(d.settings){
+   el('method').textContent=rule==='delayOnly'?t('Wait until the report arrives, then send the original order unchanged.','等候報告送達，再按原有派工單出發。'):methods[rule][l]
+   if(['serial','overlap','addOnly'].includes(rule)&&staff==='reuse')
+     el('method').textContent+=t(' Original crews return to the depot before taking another job.',' 原有隊伍須先返回基地才可接下一項工程。')
+ }
  const limit=Math.max(...trial.seconds.flat())+5
  const pct=v=>100*v/limit+'%'
  const lines=end.flatMap((v,i)=>{
@@ -188,6 +269,14 @@ el('order').onchange=e=>{key=e.target.value;choice=0;paint()}
 el('load').onchange=e=>{load=e.target.value;choice=0;paint()}
 el('outcome').onchange=e=>{choice=Number(e.target.value);paint()}
 el('focus').onchange=e=>{rule=e.target.value;paint()}
+el('lag').onchange=e=>{lag=Number(e.target.value);paint()}
+el('staff').onchange=e=>{staff=e.target.value;paint()}
+el('sensitivity').onclick=e=>{
+ if(e.target.dataset.lag===undefined)return
+ lag=Number(e.target.dataset.lag)
+ paint()
+ el('sensitivity').querySelector('tr.active button').focus({preventScroll:true})
+}
 el('values').onclick=e=>{
  if(!e.target.dataset.rule)return
  rule=e.target.dataset.rule
@@ -195,7 +284,9 @@ el('values').onclick=e=>{
  document.querySelector('tr.active button').focus({preventScroll:true})
 }
 el('lang').onclick=()=>{zh=!zh;paint()}
-for(const [id,[k,r]] of Object.entries(examples))el(id).onclick=()=>{key=k;rule=r;load='stress';choice=0;paint()}
+for(const [id,[k,r]] of Object.entries(examples))el(id).onclick=()=>{
+ key=k;rule=r;load='stress';choice=0;lag=0;staff='reserve';paint()
+}
 paint()
 </script>
 </body>

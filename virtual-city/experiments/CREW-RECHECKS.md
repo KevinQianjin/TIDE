@@ -124,6 +124,82 @@ can consume time and credits even when there is nothing to find.
 堵塞測試涵蓋所有原工程位置。假設可增派隊伍且沖洗成功。離線實驗
 不變更實時觀測、求解器和已發佈的基準，亦不能推算實際漏派率。
 
+## Late reports and limited crews / 報告延遲與隊伍限制
+
+The [extended replay](#replay) adds two controls to the same timeline.
+Try **When waiting helps**, choose **Check in transit**, and change the
+report delay from 0 to 60 seconds. In plan 250 the D10 test takes 10 s.
+With a prompt report and a reserve crew, D09 waits until D10 opens at
+75 s. With the delay, D09 has opened at 50 s and D01 at 70 s by the
+time the report arrives. Neither can be closed retroactively. D10 now
+opens at 135 s and the simulated peak rises from 129.03 to 239.13 mm.
+
+在[延伸重播](#replay)選「等候有利」及「途中複查」，將報告延遲由 0 調至
+60 秒。方案 250 的 D10 複查需時 10 秒。如有後備隊伍並即時收到報告，
+D09 會等到 D10 於第 75 秒重開。若延遲 60 秒，收到報告時 D09 已於第
+50 秒重開，D01 也在第 70 秒重開，不能追溯更改。D10 於第 135 秒才重開，
+模擬最高水深由 129.03 增至 239.13 毫米。
+
+### Which schedule reduces the peak? / 哪種安排能降低最高水深？
+
+Mean changes from **No recheck** for the 79 on-route omissions under
+combined stress. Each cell shows city spill in m³ / peak depth in mm.
+Both policies send the original crews immediately.
+
+雙重壓力下，79 次漏派處在複查路線上的個案，兩組均立即派出原有隊伍。
+各格為相對不複查的全城溢流量（立方米）及最高水深（毫米）平均變化。
+
+| Report lag after checks / 複查後延遲 | Reserve, revise / 後備改期 | Reserve, keep / 後備保留 | Original crews, revise / 原隊改期 | Original crews, keep / 原隊保留 |
+| --- | ---: | ---: | ---: | ---: |
+| 0 s | −30.848 / −37.057 | −32.391 / −34.649 | −15.357 / −27.739 | −19.740 / −17.662 |
+| 30 s | −23.786 / −32.615 | −26.089 / −24.823 | −15.317 / −27.375 | −19.740 / −17.662 |
+| 60 s | −12.717 / −14.274 | −18.569 / −16.595 | −11.288 / −12.741 | −17.201 / −15.517 |
+| 120 s | −5.458 / −4.424 | −5.458 / −4.424 | −5.366 / −4.351 | −5.366 / −4.351 |
+
+At 30 s, revising the schedule lowers the mean peak more. At 60 s, keeping
+the original times does. This is a comparison at sampled delays. It does
+not locate a universal threshold. At 120 s, all original jobs have opened.
+The rounded means conceal small differences in new jobs when a second
+alarm holds a newly assigned feeder. With reserve crews this changed total
+spill in 14 of 323,584 on-route draws under combined stress.
+
+報告延遲 30 秒時，重新排程較能減低平均最高水深。延遲 60 秒時則以保留
+原時間較佳。這是指定延遲的比較，不能推算通用界線。延遲 120 秒時，所有
+原工程已重開，但第二個警報仍可延遲新增的上游工程。表內平均值經取整後
+相同，雙重壓力及有後備隊伍下，323,584 次路線內抽樣中仍有 14 次總量不同。
+
+### Replay rules / 重播規則
+
+- The inspector takes exactly the same readings. Add communication time
+  **after** the last check. An opening due on or before that tick stands.
+  Delay only and Check first wait for the full report time.
+- **Reserve crews** can leave the west entrance as soon as the report
+  arrives. **Original only** keeps one crew per original job and supplies
+  no spare crews. They return to the entrance after their own physical
+  work is ready. Gates can stay closed remotely. Return travel uses
+  the original straight-line speed of 5 m/s, rounded up to 5 s. Each
+  new job then incurs the full jet travel and setup time.
+- For multiple alarms, assign the site with fewer downstream links first,
+  then lower pipe ID. Use the earliest available crew and include the
+  return trip before assigning it again. An unnecessary job takes real
+  crew time even when its pipe is already clear.
+- The [aggregate CSV](crew-limits.csv) uses one row per load, delay,
+  staffing assumption, work-order group and comparison. All changes
+  are relative to Path without checks except `addOnlyVsOverlap`, which
+  compares keeping with revising times. Trial counts include repeat noise
+  draws. The original order is fixed. This test varies staffing for
+  follow-up work only.
+
+複查讀數保持不變，最後一次複查後才加入通訊延遲。報告送達時或之前重開
+的管道維持原安排。「只延遲」和「先複查」等到收到報告才派工。後備隊伍
+可即時從西面入口出發。只用原隊伍時，原工程各有一隊，沒有後備。隊伍
+完成實體工作後，以每秒 5 米沿直線返回入口，需時向上取至 5 秒，閘門可
+遙控保持關閉。每項新增工程均計入完整行程及準備時間。多個警報先處理
+下游段數最少者，同等則按管道編號由小至大，派最早可用的隊伍。誤報也
+佔用隊伍。[統計表](crew-limits.csv)按負荷、延遲、隊伍、派工組別及比較
+方式分列，次數包括重複雜訊抽樣。除 `addOnlyVsOverlap` 比較保留與
+重新排程外，均與不複查比較。隊伍限制只適用於後續工作。
+
 <a id="replay"></a>
 ## Replay / 重播
 
@@ -143,3 +219,17 @@ without writing a viewer. Keep generated trials local.
 With frontend test dependencies and Chrome or Edge, run `node tests/crew-rechecks.mjs`
 to check the viewer offline. 已安裝前端測試依賴及 Chrome 或 Edge 時，
 可用同一指令離線檢查介面。
+
+For the extended viewer, run the following from the same directory.
+The first command also checks the immediate-report results against the
+original aggregate. Open `.work/TIDE-crew-limits.html` directly.
+The browser check is optional.
+
+在同一目錄執行以下指令以建立延伸重播。第一行亦會核對原有即時報告
+結果。直接開啟 `.work/TIDE-crew-limits.html`。瀏覽器檢查可按需要執行。
+
+```powershell
+.\runtime\python\python.exe -I -B -X utf8 experiments\crew_limits.py --demo
+.\runtime\python\python.exe -I -B -X utf8 -m pytest -q -p no:cacheprovider tests\test_crew_limits.py
+node tests/crew-rechecks.mjs --limits
+```
