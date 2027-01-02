@@ -30,6 +30,9 @@ Remove a job from the work order and compare a missing record with a false clear
 [下游複查 / Downstream rechecks](CREW-RECHECKS.md)比較先複查再派工、途中複查及保留原有重開時間。
 Use the offline timeline to compare checking before dispatch and during travel, including missed alarms and unnecessary repairs.
 
+[一份備用補給 / One refill](CREW-TRANSFER.md)在派工前選擇攜帶補給的隊伍，並比較預計與實際報告延遲。
+Pick a crew on the offline map and see how a late report changes the trip, spill and peak street depth.
+
 ## 分項重播 · Individual replays
 
 | PowerShell | 內容 / Scope | 對照 / Reference |
