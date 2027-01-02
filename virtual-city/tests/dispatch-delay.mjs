@@ -14,6 +14,28 @@ const duration=el('[data-rain-duration]'),intensity=el('[data-rain-intensity]'),
 const posts=[]
 page.on('request',r=>{if(r.method()==='POST')posts.push(r.url())})
 const clock=s=>new Date(s*1000).toISOString().slice(15,19)
+async function verifySample(cn){
+ const sample=el('[data-storm-sample]')
+ assert.ok(await sample.isVisible())
+ const description=await sample.innerText()
+ assert.match(description,cn?/固定樣本.*篩選和即時檢查/:/Fixed sample.*Filters and the live inspection/)
+ assert.deepEqual(description.match(/\d+/g).map(Number),cn?[256,15,8,10,3,11,4,12]:[15,256,8,10,3,11,4,12])
+ return description
+}
+async function checkFilters(cn){
+ const sample=await verifySample(cn)
+ for(const key of ['1-1','11-11']){
+   await el('[data-delay-back]').click()
+   await el('[data-cohort]').selectOption(key)
+   await el('[data-open-delay]').click()
+   await slider.waitFor()
+   assert.equal(await verifySample(cn),sample)
+   await el('[data-delay-back]').click()
+   assert.equal(await el('[data-cohort]').inputValue(),key)
+   await el('[data-open-delay]').click()
+   await slider.waitFor()
+ }
+}
 async function fits(){
  assert.ok(await el('.sheetBody').evaluate(body=>{
    const r=body.getBoundingClientRect()
@@ -32,6 +54,16 @@ async function check(i,cn=false,scenario=result){
    noRepair.meanSpillM3.toFixed(2)+' m³',row.meanSpillM3.toFixed(2)+' m³',
    String(noRepair.clogsLeft),String(row.clogsLeft)])
  const note=await el('[data-effect]').textContent()
+ const magnitude=await el('[data-magnitude]').innerText()
+ assert.ok(magnitude.includes((drop*10).toFixed(3)+' mm'))
+ assert.ok(magnitude.includes(cn?'有 '+row.lowerByOneMm+' 場下降至少 1 mm':row.lowerByOneMm+' of '+result.cases+' fell by at least 1 mm'))
+ const timing=await el('[data-timing]').innerText()
+ assert.match(timing,cn?/預先模擬.*實際派工時限/:/precomputed.*real dispatch deadline/)
+ const edge=scenario.rainEndSeconds-result.firstFinishSeconds
+ const expected=[delays[1].extraSeconds,result.firstFinishSeconds]
+ if(delays.some(r=>r.extraSeconds===edge))expected.push(edge)
+ expected.push(scenario.rainEndSeconds)
+ assert.deepEqual(timing.match(/\d+/g).map(Number),expected)
  if(!row.lowerPeaks){
    assert.ok(note.includes(cn?'沒有一場':'None of these storms'))
    assert.equal(note.includes(cn?'雨停時或之後':'at or after the rain ended'),result.firstFinishSeconds+s>=scenario.rainEndSeconds)
@@ -73,6 +105,7 @@ try{
  await page.goto(origin+'/?lang=en&study=delay')
  await slider.waitFor()
  await el('canvas.city[data-city-ready]').waitFor({timeout:75000})
+ await checkFilters(false)
  await check(12)
  assert.equal(await duration.inputValue(),String(result.rainEndSeconds))
  assert.equal(await intensity.inputValue(),'100')
@@ -137,7 +170,10 @@ try{
  await page.setViewportSize({width:375,height:812})
  await page.goto(origin+'/?view=map&study=delay')
  await slider.waitFor()
+ await checkFilters(true)
+ console.log('PASS fixed cohort, both filters and restored selection in English and Chinese')
  await check(12,true)
+ await slider.scrollIntoViewIfNeeded()
  const touch=await slider.boundingBox()
  await page.touchscreen.tap(touch.x+touch.width*.625,touch.y+touch.height/2)
  await check(15,true)
@@ -149,6 +185,8 @@ try{
  await intensity.selectOption('50')
  await duration.selectOption('330')
  await check(16,true,lighter)
+ assert.equal(lighter.delays[16].meanPeakCm,lighter.noRepair.meanPeakCm)
+ assert.ok(lighter.delays[16].meanSpillM3<lighter.noRepair.meanSpillM3)
  await checkSpill(lighter,16)
  await snap('light-phone')
  await reset.tap()

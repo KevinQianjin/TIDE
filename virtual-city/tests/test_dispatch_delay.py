@@ -44,6 +44,8 @@ def test_reported_transition_matches_the_timing_of_this_rain_pulse():
     rows = {r["extraSeconds"]: r for r in data["delays"]}
     edge = data["rainEndSeconds"] - data["firstFinishSeconds"]
     assert edge == 80
+    assert [rows[s]["lowerByOneMm"] for s in (0, 60, 75, 80)] == [12, 9, 0, 0]
+    assert all(0 <= r["lowerByOneMm"] <= r["lowerPeaks"] for r in rows.values())
     assert rows[edge - DT]["lowerPeaks"] == 7
     assert rows[edge - DT]["meanSpillM3"] < data["noRepair"]["meanSpillM3"]
     for extra, row in rows.items():
