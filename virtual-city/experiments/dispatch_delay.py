@@ -182,7 +182,10 @@ def experiment(raw, weather=ORIGINAL):
         changes = [s[0] - c[0] for s, c in zip(scores, controls, strict=True)]
         lower = sum(d < -1e-7 for d in changes)
         higher = sum(d > 1e-7 for d in changes)
-        row = dict(extraSeconds=extra, lowerPeaks=lower, **summary(scores))
+        # An illustrative 1 mm difference is separate from the numerical
+        # tolerance. Count paired, unrounded peaks while both are available.
+        row = dict(extraSeconds=extra, lowerPeaks=lower,
+                   lowerByOneMm=sum(d <= -.1 for d in changes), **summary(scores))
         if higher:  # Omit zero counts to keep the original aggregate byte-for-byte.
             row["higherPeaks"] = higher
         delays.append(row)

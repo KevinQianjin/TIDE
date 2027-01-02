@@ -1,6 +1,7 @@
 import {useState} from 'react'
 import {ChevronDown,ChevronLeft,Minus,Plus,RotateCcw} from 'lucide-react'
 import type {Txt} from './model'
+import {StormSample} from './StormSample'
 import result from '../../experiments/dispatch-delay.json'
 import rain from '../../experiments/dispatch-rain.json'
 import './dispatchDelay.css'
@@ -37,6 +38,9 @@ export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
  const drop=noRepair[metric]-row[metric]
  const seconds=t(extra+' 秒',extra+' s')
  const finish=clock(firstFinishSeconds+extra)+'–'+clock(lastFinishSeconds+extra)
+ const edge=rainEndSeconds-firstFinishSeconds
+ const crossover=delays.some(r=>r.extraSeconds===edge)
+ const meanMm=((noRepair.meanPeakCm-row.meanPeakCm)*10).toFixed(3)
  const headline=metric==='meanPeakCm'?drop.toFixed(3)+' cm':drop.toFixed(2)+' m³'
  const metrics=[
    [t('平均峰值','Mean peak'),noRepair.meanPeakCm.toFixed(3)+' cm',row.meanPeakCm.toFixed(3)+' cm'],
@@ -53,6 +57,7 @@ export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
    <h3>{t('如果延遲派工會怎樣？','What if crews leave later?')}</h3>
    <p>{t('從限額檢查決定等待的時刻起，改變餘下的降雨。各場的疏通計劃維持不變。',
      'Change the rain after the limited policy decides to wait. Each storm keeps its original repair plan.')}</p>
+   <StormSample t={t}/>
    <div className="delayRain">
      <label>{t('餘下降雨時間','Rain left (min:sec)')}
        <span className="studySelect">
@@ -73,6 +78,14 @@ export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
        <RotateCcw size={15} aria-hidden="true"/>{t('原降雨','Original rain')}
      </button>
    </div>
+   <p className="delayAssumption" data-timing>
+     {t('固定派工方案，每 '+step+' 秒預先模擬一次。最早在 '+firstFinishSeconds+' 秒完成。'+
+       (crossover?'多等 '+edge+' 秒，剛好在 '+rainEndSeconds+' 秒雨停時完成。':'雨停時間為 '+rainEndSeconds+' 秒。')+
+       '這是模擬條件，並非實際派工時限。',
+       'Fixed plan, precomputed in '+step+' s steps. Earliest clearance is '+firstFinishSeconds+' s. '+
+       (crossover?'At +'+edge+' s it coincides with rain ending at '+rainEndSeconds+' s. ':'Rain ends at '+rainEndSeconds+' s. ')+
+       'This simulation sets no real dispatch deadline.')}
+   </p>
    <div className="delayReadout">
      <div className="studyMetrics" role="group" aria-label={t('比較指標','Chart metric')}>
        <button data-peak-curve aria-pressed={metric==='meanPeakCm'} onClick={()=>setMetric('meanPeakCm')}>
@@ -140,6 +153,10 @@ export function DispatchDelay({t,back}:{t:Txt;back:()=>void}){
        'All clogs cleared, but crews finished at or after the rain ended. None of these storms had a lower peak.'):
      t('沒有一場的積水峰值下降，但平均溢流量減少了 '+(noRepair.meanSpillM3-row.meanSpillM3).toFixed(2)+' m³。',
        'None of these storms had a lower peak. Mean spill fell by '+(noRepair.meanSpillM3-row.meanSpillM3).toFixed(2)+' m³.')}</p>
+   <p className="delayMagnitude" data-magnitude>
+     {t('平均峰值減少 '+meanMm+' mm。'+cases+' 場中有 '+row.lowerByOneMm+' 場下降至少 1 mm。1 mm 僅供比較。',
+       'Mean peak reduction '+meanMm+' mm. '+row.lowerByOneMm+' of '+cases+' fell by at least 1 mm. This cutoff is illustrative.')}
+   </p>
    <details className="studySource">
      <summary>{t('時間和比較基準','How the timing works')}</summary>
      <p>{t('原降雨會再持續 '+clock(original.rainEndSeconds)+'（分:秒）。雨強按各場原本的雨強計算。兩組從相同水位開始，使用相同的餘下降雨，並沿用原定檢查和疏通地點。',
