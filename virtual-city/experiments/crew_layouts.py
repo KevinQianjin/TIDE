@@ -1,10 +1,11 @@
 """Offline test of crew reopening order on alternative gravity layouts."""
 import argparse
 from concurrent.futures import ProcessPoolExecutor
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from hashlib import sha256
 from itertools import product, repeat
 import json
+from math import gcd
 from pathlib import Path
 import sys
 
@@ -23,6 +24,8 @@ from harbour.flood.terrain import DT, streets
 SNAPSHOT = HERE / "crew-layouts.json"
 TERMINAL = 10  # D11 remains the only export, as in the model's water ledger.
 WIDTHS = (870, 650)  # Original bore and the narrower size used at D10, in mm.
+PLANS = (*crew.PLANS, "capacity")
+MAX_RAIN = 180  # Upper endpoint of the public Pulse input range, mm/h.
 
 
 def choices(i):
@@ -84,6 +87,31 @@ def geometry(links, width):
     return Geometry(np.eye(h.N + 1)[dest, :h.N], maximum, offset, volume, rate, full)
 
 
+def inflow_bound(g):
+    """All immediate feeders at their ratings plus maximum local runoff, m³/s."""
+    return g.full @ g.routes + MAX_RAIN * h.A
+
+
+def capacity_schedule(g, ready):
+    """Use only public design data and scheduled readiness of recorded targets."""
+    finish = max(ready.values())
+    bound = inflow_bound(g)
+    # Process from the outfall back up the strictly downhill graph. Each pipe
+    # passes upstream the time at which a feeder may reopen. Even an untargeted
+    # pipe can restrict the route. A bottleneck can itself drain early.
+    allow = np.zeros(h.N, dtype=int)
+    result = {}
+    for node in np.argsort(-h.Z[:h.N]):
+        i = int(node)
+        downstream = np.flatnonzero(g.routes[i])
+        earliest = int(allow[downstream[0]]) if len(downstream) else 0
+        if i in ready:
+            earliest = max(earliest, ready[i])
+            result[i] = earliest
+        allow[i] = earliest if g.full[i] >= bound[i] else finish
+    return result
+
+
 @dataclass(frozen=True)
 class Storm:
     at: int
@@ -117,6 +145,20 @@ def storm(pair):
                  before, after, release)
 
 
+def with_capacity(g, s):
+    """Append the geometry-dependent schedule without altering the controls."""
+    times = s.release[crew.PLANS.index("ready")]
+    targets = {i: int(t) for i, t in enumerate(times) if t < len(s.rain)}
+    plan = capacity_schedule(g, targets)
+    release = times.copy()
+    for i, t in plan.items():
+        release[i] = t
+    if (plan.keys() != targets.keys() or max(plan.values()) != max(targets.values())
+            or np.any(release < times) or np.any(release > s.release[0])):
+        raise ValueError("Changed targets, crew readiness or final completion")
+    return replace(s, release=np.vstack([s.release, release]))
+
+
 def replay(g, s):
     """Run all schedules side by side from a dry city. No flow changes at t itself."""
     storage = np.zeros((len(s.rain), *s.release.shape))
@@ -137,7 +179,8 @@ def replay(g, s):
                     np.broadcast_to(s.before * g.full, s.release.shape),
                     np.broadcast_to(s.after * g.full, s.release.shape),
                     int(s.release.min()), s.catchment)
-    surface = streets(pipes, sample=SAMPLE)
+    # The other jet decisions occur at different offsets on the street grid.
+    surface = streets(pipes, sample=gcd(SAMPLE, len(s.rain) - 1))
     errors = [pipes.budget_error()[1], surface.relative, joint_error(pipes, surface)[1]]
     if not all(np.isfinite(v) and v < 1e-8 for v in errors):
         raise ValueError("Water balance failed")
@@ -148,7 +191,7 @@ def compare(volumes, peaks):
     """Use simultaneous release in this layout as the paired control."""
     total = volumes.sum(axis=2)
     results = {}
-    for k, key in enumerate(crew.PLANS):
+    for k, key in enumerate(PLANS):
         row = dict(meanSpillM3=round(float(total[:, k].mean()), 6),
                    meanPeakCm=round(float(peaks[:, k].mean()), 6))
         if key != "together":
@@ -165,16 +208,26 @@ def compare(volumes, peaks):
     return results
 
 
-def evaluate(spec, storms):
+def evaluate(spec, storms, recorded_peaks=None):
     links, width = spec
     g = geometry(links, width)
     volumes, peaks = [], []
-    for s in storms:
+    early = np.zeros(h.N, dtype=int)
+    for base in storms:
+        s = with_capacity(g, base)
+        early += s.release[-1] < s.release[0]
         pipes, surface = replay(g, s)
         # Exclude the decision instant's spill, include the existing street depth.
         volumes.append(pipes.spill[s.at + 1:].sum(axis=0))
         peaks.append(surface.series[s.at // DT:].max(axis=0) * 100)
-    return dict(to=list(links), outletMm=width, **compare(np.array(volumes), np.array(peaks)))
+    if recorded_peaks is not None and not np.allclose(
+            np.array(peaks)[:, 0], recorded_peaks, rtol=0, atol=crew.PEAK_TOLERANCE):
+        raise ValueError("Mismatch with recorded service peaks")
+    results = compare(np.array(volumes), np.array(peaks))
+    results["capacity"].update(earlyByInlet=early.tolist(),
+                               outletCapacityM3s=round(float(g.full[TERMINAL]), 6),
+                               outletBoundM3s=round(float(inflow_bound(g)[TERMINAL]), 6))
+    return dict(to=list(links), outletMm=width, **results)
 
 
 def experiment():
@@ -191,14 +244,34 @@ def experiment():
         if any(recorded[plan][key] != value for key, value in rows[0][plan].items()
                if key in recorded[plan]):
             raise ValueError("Changed original crew comparison")
-    return dict(synthetic=True, sourceSha256=ref["sourceSha256"], cases=len(storms),
+    return dict(synthetic=True, sourceSha256=ref["sourceSha256"], cases=len(storms), maxRainMmH=MAX_RAIN,
                 thresholdM3=EVENT_M3, options=list(map(list, OPTIONS)), layouts=rows)
+
+
+def other_jets():
+    """Use the remaining jet decisions at their own dispatch times on the original links."""
+    raw = timing.SOURCE.read_bytes()
+    if sha256(raw).hexdigest() != json.loads(crew.SNAPSHOT.read_bytes())["sourceSha256"]:
+        raise ValueError("Unexpected service sample")
+    rows = list(crew.other_jets(raw))
+    # Inspections are already complete at dispatch, so no extra visits remain.
+    storms = [storm((row, row)) for row in rows]
+    recorded = [float(row["afterCm"]) for row in rows]
+    specs = [(h.DEST.tolist(), width) for width in WIDTHS]
+    with ProcessPoolExecutor(max_workers=len(specs)) as pool:
+        results = list(pool.map(evaluate, specs, repeat(storms), [recorded, None]))
+    return dict(cases=len(storms), layouts=results)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--json", action="store_true", help="Print the aggregate")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--json", action="store_true", help="Print the aggregate")
+    modes.add_argument("--other-jets", action="store_true", help="Check remaining jet plans at both diameters")
     args = parser.parse_args()
+    if args.other_jets:
+        print(json.dumps(other_jets(), allow_nan=False, indent=2))
+        return
     data = experiment()
     if args.json:
         print(json.dumps(data, allow_nan=False))
@@ -206,7 +279,7 @@ def main():
         raise SystemExit("Layout results differ from the preview")
     else:
         print(f"PASS {len(data['layouts'])} configurations, {data['cases']} storms, "
-              f"{len(crew.PLANS)} schedules, original control and water balances")
+              f"{len(PLANS)} schedules, original control and water balances")
 
 
 if __name__ == "__main__":

@@ -21,6 +21,11 @@ async function check(row,plan,cn=false){
    return {
      plan:node.querySelector('[data-layout-plan][aria-pressed=true]').dataset.layoutPlan,
      width:node.querySelector('[data-outlet-mm][aria-pressed=true]').dataset.outletMm,
+     early:all('[data-early]').map(b=>[b.firstChild.textContent,Number(b.dataset.early)]),
+     gauges:all('.layoutCapacity strong').map(n=>n.textContent),
+     limited:node.querySelector('.layoutCapacity')?.dataset.insufficient,
+     tradeoff:node.querySelector('[data-tradeoff]')?.textContent,
+     earlyList:node.querySelector('[data-early-list] b')?.textContent,
      links:all('[data-layout-pipe]').map(g=>g.dataset.layoutPipe),
      counts:all('[data-rise-at]').map(b=>[b.dataset.riseAt,Number(b.textContent)]),
      cells:all('td').map(td=>td.textContent),
@@ -29,7 +34,21 @@ async function check(row,plan,cn=false){
    }
  })
  const base=row.together,result=row[plan]
+ const cheaper=plan==='capacity'&&(row.outlet.meanPeakCm<result.meanPeakCm||row.outlet.meanSpillM3<result.meanSpillM3)
+ assert.equal(!!state.tradeoff,cheaper)
+ if(cheaper)assert.equal(Number(state.tradeoff.match(/\d+/)[0]),row.outlet.higherInlets)
  assert.equal(state.plan,plan)
+ if(plan==='capacity'){
+   assert.deepEqual(state.gauges,[result.outletCapacityM3s,result.outletBoundM3s].map(v=>v.toFixed(3)+' m³/s'))
+   assert.equal(state.limited,String(result.outletCapacityM3s<result.outletBoundM3s))
+   const early=result.earlyByInlet.flatMap((v,i)=>v?[[code(i),v]]:[])
+   assert.deepEqual(state.early,early)
+   assert.equal(state.earlyList,early.map(([label])=>label).join(' · '))
+ }else{
+   assert.deepEqual(state.early,[])
+   assert.deepEqual(state.gauges,[])
+   assert.equal(state.earlyList,undefined)
+ }
  assert.equal(state.width,String(row.outletMm))
  assert.deepEqual(state.links,row.to.map((j,i)=>code(i)+'-'+code(j)))
  assert.deepEqual(state.cells,[base.meanSpillM3.toFixed(2)+' m³',result.meanSpillM3.toFixed(2)+' m³',
@@ -77,6 +96,14 @@ try{
  await width(narrow.outletMm).press('Space')
  await check(narrow,'outlet')
  await snap('narrow')
+ await choose('capacity').click()
+ await check(narrow,'capacity')
+ await fits()
+ await snap('capacity')
+ await reset.click()
+ await check(original,'capacity')
+ await redirect(5).press('Enter')
+ await snap('redirected')
  await reset.click()
  const editable=data.options.flatMap((opts,i)=>opts.length===2?[i]:[])
  assert.deepEqual(await el('[data-redirect]').evaluateAll(bs=>bs.map(b=>b.dataset.redirect)),editable.map(code))
@@ -94,17 +121,19 @@ try{
      const row=data.layouts.find(r=>r.outletMm===mm&&r.to.every((j,k)=>j===to[k]))
      assert.ok(row)
      visited.add(row)
-     for(const plan of ['outlet','ready']){
+     for(const plan of ['outlet','capacity','ready']){
        await choose(plan).press('Enter')
        await check(row,plan)
      }
    }
  }
  assert.equal(visited.size,data.layouts.length)
- console.log('PASS',visited.size,'configurations and',visited.size*2,'paired outcomes, all links and local rises')
+ console.log('PASS',visited.size,'configurations and',visited.size*3,'paired outcomes, capacity, early openings, all links and local rises')
  await reset.click()
  await check(original,'ready')
+ await choose('capacity').click()
  await el('[data-layout-back]').click()
+ assert.equal(await el('[data-crew-plan=ready]').getAttribute('aria-pressed'),'true')
  assert.ok(await el('[data-open-layouts]').evaluate(n=>n===document.activeElement))
  await el('[data-rain-duration]').selectOption('330')
  await el('[data-rain-intensity]').selectOption('50')
@@ -121,9 +150,11 @@ try{
  assert.ok(await el('[data-open-delay]').evaluate(n=>n===document.activeElement))
  console.log('PASS return focus, repair order, independent rain and delay')
  await page.setViewportSize({width:375,height:812})
- await page.goto(origin+'/?view=map&study=layouts')
+ await page.goto(origin+'/?view=map&study=layouts&plan=capacity&outlet=650')
  await grid.waitFor()
- await width(650).tap()
+ await check(narrow,'capacity',true)
+ await fits()
+ await snap('capacity-phone')
  await redirect(0).tap()
  await choose('ready').tap()
  await check(data.layouts.find(r=>r.outletMm===650&&r.to[0]===1),'ready',true)
@@ -133,6 +164,10 @@ try{
  await fits()
  await reset.tap()
  await check(original,'ready',true)
+ await choose('capacity').tap()
+ await redirect(5).tap()
+ await check(data.layouts.find(r=>r.outletMm===870&&r.to[5]===6&&r.to.every((j,i)=>i===5||j===original.to[i])),'capacity',true)
+ await fits()
  await page.setViewportSize({width:640,height:360})
  await fits()
  await el('[data-close]').tap()

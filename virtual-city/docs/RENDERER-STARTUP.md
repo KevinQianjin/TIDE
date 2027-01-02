@@ -209,6 +209,12 @@ Select a bright inlet to redirect its pipe. The [layout experiment](../experimen
 uses the original rain and zero extra delay. **Crew order** restores your
 previous weather and delay.
 
+Choose **Capacity** on the layout map or open
+`?lang=en&study=layouts&plan=capacity&outlet=650`. The bars compare D11's
+rating with an upper bound on inflow. Green rings mark sites that opened
+early in at least one replay. Switch to **870 mm** and redirect D06 to see
+how a change upstream lets D09 open early.
+
 The storm view includes only the clog count and each strategy's action,
 visits, remaining clogs and peak depth from the public reports. Case IDs,
 rain settings and site details stay in the build process. Exploring results
@@ -271,6 +277,10 @@ pauses automatic inspection. Choose **Resume** to continue.
 按「**試改管網佈局**」或開啟 `?study=layouts`。把 D11 出水管徑改為 **650 mm**，
 查看 D11 的橙色數字，再點選亮色井口改變流向。[管網佈局實驗](../experiments/CREW-LAYOUTS.md)
 採用原降雨和零額外等候。返回「**疏通次序**」時恢復先前的降雨和等候設定。
+
+在佈局圖選「**按容量**」或開啟 `?study=layouts&plan=capacity&outlet=650`。
+圖條比較 D11 的設計容量及流入量上限。綠圈標示至少一場曾提早疏通的井口。
+改用 **870 mm** 出水管並改接 D06，觀察 D09 何時可提早開放。
 
 逐場資料只包含公開報告的堵塞井數、各策略採取的行動、檢查次數、殘留堵塞井數
 及積水峰值。案例編號、降雨設定及井口位置只用於建置。

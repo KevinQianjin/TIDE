@@ -15,8 +15,10 @@ pipes first. The mean peak street depth now rises.
 | --- | --- | ---: | ---: |
 | 870 mm | Together / 同步疏通 | 57.81 | 7.388 |
 | 870 mm | Outlet first / 下游優先 | 56.73 | 7.308 |
+| 870 mm | Capacity / 按容量 | 56.73 | 7.308 |
 | 650 mm | Together / 同步疏通 | 134.88 | 23.370 |
 | 650 mm | Outlet first / 下游優先 | 134.25 | 23.397 |
+| 650 mm | Capacity / 按容量 | 134.14 | 23.209 |
 
 With the narrower pipe, **5 of 15** storms have less total spill but more
 spill at D11. Orange numbers count affected storms by inlet. Select the
@@ -41,6 +43,8 @@ got worse on that measure. Compare each plan with **Together** on the
 | --- | --- | ---: | ---: | ---: |
 | 870 mm | Outlet first / 下游優先 | 0 | 0 | 0 |
 | 650 mm | Outlet first / 下游優先 | 32 | 5 | 64 |
+| 870 mm | Capacity / 按容量 | 0 | 0 | 0 |
+| 650 mm | Capacity / 按容量 | 0 | 0 | 0 |
 | 870 mm | As ready / 就緒即開 | 59 | 28 | 64 |
 | 650 mm | As ready / 就緒即開 | 64 | 60 | 64 |
 
@@ -50,6 +54,81 @@ With the smaller pipe, the only inlet where it increased spill by at least
 
 「**下游優先**」在兩種管徑的所有佈局均降低平均溢流量。使用較窄的出水管時，
 此方案只有 D11 出現至少 0.01 m³ 的溢流增幅。只看全市平均值會忽略這項代價。
+
+## Try the capacity check / 試用容量檢查
+
+Choose **Capacity** with the 650 mm outlet, or use
+`?lang=en&study=layouts&plan=capacity&outlet=650`. Only D11 reopens early
+in this configuration. The bars compare the pipe's design rating with an
+upper bound on incoming flow. The bound adds each immediate feeder's full
+rating and local runoff at the simulator's maximum rain of 180 mm/h.
+It describes how much could arrive at once. Actual flow varies over time.
+
+A crew can reopen early if **every pipe downstream** can carry its own
+inflow bound and any targeted downstream crews are ready. Otherwise it
+waits for the group. A bottleneck can itself reopen early to drain stored
+water. The rule uses the public network and planned crew times. It does
+not read the storm, hidden losses, water levels or replay outcomes.
+
+Try the 870 mm outlet, then redirect D06 to D07. This relieves D10 of an
+incoming branch. D09 can now reopen early when targeted. Green rings mark
+sites that reopened early in at least one storm.
+
+**The comparison changes with the baseline.** Capacity lowers mean spill
+against Together on every layout at both diameters. With the narrow outlet,
+Outlet first still has a lower mean peak than Capacity on 43 of 64 layouts
+and lower mean spill on 32. In the original layout, change only D06 to feed
+D07 with the 650 mm outlet. Outlet first now has both lower averages but
+increases local spill in two storms relative to Together. Capacity avoids
+those increases here. We developed this rule after examining these storms.
+
+使用 650 mm 出水管，選「**按容量**」，或開啟
+`?study=layouts&plan=capacity&outlet=650`。此時只有 D11 提早開放。
+圖條比較設計排水能力和流入量上限。把各條直接支管的滿流量加上模擬器
+最高雨強每小時 180 毫米的本地徑流量，得出可能同時到達的水量上限。
+實際流量隨時間變化。
+
+只有當**沿途每段下游管道**均可承受各自的流入量上限，且下游目標的
+疏通隊伍已就緒，才會提早開放，否則等候同步疏通。瓶頸管道本身仍可
+提早開放以排走蓄水。規則只讀取公開管網及隊伍的預定時間，無須讀取
+暴雨、隱藏堵塞程度、水位或重播結果。
+
+切換至 870 mm 出水管，再把 D06 改接至 D07。D10 少了一條支管來水，
+此時若 D09 是疏通目標，便可提早開放。綠圈標示至少一場曾提早疏通的井口。
+
+**比較基準影響結論。**「按容量」在兩種管徑的所有佈局均比「同步疏通」
+有較低的平均溢流量。但使用較窄的出水管時，64 種佈局中仍有 43 種採用
+「下游優先」的平均峰值較「按容量」低，32 種的平均溢流量較低。
+試以 650 mm 出水管配合原佈局，僅把 D06 改接至 D07。「下游優先」的
+兩項平均值均較低，但有兩場個別井口的溢流量比「同步疏通」多。
+「按容量」在這裏避免了這些增幅。此規則是觀察這批模擬結果後設計的。
+
+## Check on the other jet plans / 其餘高壓沖洗方案的核對
+
+We also applied the same rule on the original connections to the remaining
+240 recorded jet plans. We excluded the 15 storms above and the pump case.
+Each comparison starts at the recorded dispatch time. We checked the
+original 870 mm simultaneous peak against the published value in every case.
+
+在原有佈局下，對餘下 240 個高壓沖洗方案採用相同規則，排除上述
+15 場暴雨和抽水泵案例。每場從已記錄的派工時間開始比較，並逐場核對
+870 mm 同步疏通方案的原有峰值是否符合已發佈數值。
+
+| D11 | Schedule / 次序 | Mean spill / 平均溢流量 (m³) | Mean peak / 平均峰值 (cm) | Higher peak / 峰值增加場數 | Higher total / 總量增加場數 | Higher at an inlet / 單井增加場數 |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| 870 mm | Together / 同步疏通 | 34.465 | 5.277 | — | — | — |
+| 870 mm | Outlet first / 下游優先 | 34.224 | 5.237 | 0 | 0 | 0 |
+| 870 mm | Capacity / 按容量 | 34.224 | 5.237 | 0 | 0 | 0 |
+| 650 mm | Together / 同步疏通 | 105.149 | 22.009 | — | — | — |
+| 650 mm | Outlet first / 下游優先 | 104.782 | 21.953 | 23 | 21 | 24 |
+| 650 mm | Capacity / 按容量 | 104.780 | 21.934 | 0 | 0 | 0 |
+
+The comparison is against **Together** at the same diameter. The rule
+assumes full design capacity after the recorded repairs. It does not
+guarantee a reduction under incomplete repairs, backwater or other networks.
+
+各方案均與相同管徑下的「**同步疏通**」比較。規則假設完成原定疏通後可恢復設計容量。
+若疏通未完全奏效、出現回水或改用其他管網，未必有相同結果。
 
 ## What stays fixed / 固定條件
 
@@ -90,11 +169,15 @@ the live simulation, policies or published scores.
 
 ## Reproduce / 重播
 
-Run from `virtual-city` in PowerShell. Add `--json` to the last command to
-print a fresh aggregate. 在 `virtual-city` 的 PowerShell 執行。最後一行可加上
-`--json` 輸出重新計算的統計結果。
+Run from `virtual-city` in PowerShell. The default replay checks the
+preview. Use `--json` to print the aggregate or `--other-jets` for the
+separate check on the remaining jet plans.
+
+在 `virtual-city` 的 PowerShell 執行。預設重播會核對預覽版數據。
+加上 `--json` 可輸出統計結果，`--other-jets` 則另行核對餘下的高壓沖洗方案。
 
 ```powershell
 .\runtime\python\python.exe -I -B -X utf8 -m pytest -q -p no:cacheprovider tests\test_crew_layouts.py
 .\runtime\python\python.exe -I -B -X utf8 experiments\crew_layouts.py
+.\runtime\python\python.exe -I -B -X utf8 experiments\crew_layouts.py --other-jets
 ```

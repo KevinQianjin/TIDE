@@ -5,19 +5,32 @@ import {inlets} from './storm'
 import study from '../../experiments/crew-layouts.json'
 import './crewLayouts.css'
 
-type Plan='outlet'|'ready'
-type Props={t:Txt;plan:Plan;compare:(k:Plan)=>void;back:()=>void}
+type CrewPlan='outlet'|'ready'
+type Props={t:Txt;plan:CrewPlan;compare:(k:CrewPlan)=>void;back:()=>void}
 const {cases,layouts,options,thresholdM3}=study
 const original=layouts[0]
 const widths=[...new Set(layouts.map(l=>l.outletMm))]
+const scale=Math.max(...layouts.flatMap(({capacity:c})=>[c.outletCapacityM3s,c.outletBoundM3s]))
+const bar=(rate:number)=>({width:100*rate/scale+'%'})
 const outfall=inlets.at(-1)!
 const position=({x,z}:{x:number;z:number})=>({left:(x+140)/2.8+'%',top:(z+96)/2.24+'%'})
 
-export function CrewLayouts({t,plan,compare,back}:Props){
- const [layout,setLayout]=useState(original)
+export function CrewLayouts({t,plan:crewPlan,compare,back}:Props){
+ const [layout,setLayout]=useState(()=>{
+   const width=Number(new URLSearchParams(location.search).get('outlet'))
+   return layouts.find(l=>l.outletMm===width)??original
+ })
+ // The capacity rule belongs to this fixed-rain experiment only. Leave the
+ // last timing study selection intact when returning from this comparison.
+ const [useCapacity,setCapacity]=useState(()=>new URLSearchParams(location.search).get('plan')==='capacity')
+ const plan=useCapacity?'capacity':crewPlan
  const {to,outletMm,together}=layout
  const test=layout[plan]
- const label=plan==='outlet'?t('下游優先','Outlet first'):t('就緒即開','As ready')
+ const lowerPeak=layout.outlet.meanPeakCm<test.meanPeakCm
+ const lowerSpill=layout.outlet.meanSpillM3<test.meanSpillM3
+ const {earlyByInlet,outletCapacityM3s:limit,outletBoundM3s:bound}=layout.capacity
+ const early=earlyByInlet.flatMap((count,i)=>count?[inlets[i].code]:[])
+ const labels={outlet:t('下游優先','Outlet first'),capacity:t('按容量','Capacity'),ready:t('就緒即開','As ready')}
  function choose(links:number[],width:number){
    setLayout(layouts.find(l=>l.outletMm===width&&links.every((j,i)=>j===l.to[i]))!)
  }
@@ -67,25 +80,40 @@ export function CrewLayouts({t,plan,compare,back}:Props){
        const a=inlets[i],changed=to[i]!==original.to[i]
        const rises=test.byInlet[i]
        const badge=rises>0?<b data-rise-at={a.code}>{rises}</b>:null
-       if(choices.length===1)return <span key={i} style={position(a)}>{a.code}{badge}</span>
+       const opened=useCapacity&&earlyByInlet[i]>0?earlyByInlet[i]:undefined
+       if(choices.length===1)return <span key={i} data-early={opened} style={position(a)}>{a.code}{badge}</span>
        const next=choices.find(j=>j!==to[i])!
-       return <button type="button" key={i} style={position(a)} data-redirect={a.code} aria-pressed={changed}
+       return <button type="button" key={i} style={position(a)} data-redirect={a.code} data-early={opened} aria-pressed={changed}
          aria-label={a.code+' → '+inlets[to[i]].code+t('，改往 ',' · Redirect to ')+inlets[next].code+
            t('，溢流增加場數 ',' · Storms with more spill ')+rises}
          onClick={()=>choose(to.map((j,k)=>k===i?next:j),outletMm)}>{a.code}{badge}</button>
      })}
      <span className="pipeOut" style={position(outfall)}>{outfall.code}</span>
    </div>
-   <p className="layoutKey">{t('橙色數字代表該井口比同步疏通溢流更多的場數。',
-     'Orange numbers count storms with more spill at that inlet than with Together.')}</p>
-   <div className="studyMetrics" role="group" aria-label={t('與同步疏通比較','Compare with reopening together')}>
-     <button data-layout-plan="outlet" aria-pressed={plan==='outlet'} onClick={()=>compare('outlet')}>{t('下游優先','Outlet first')}</button>
-     <button data-layout-plan="ready" aria-pressed={plan==='ready'} onClick={()=>compare('ready')}>{t('就緒即開','As ready')}</button>
+   {useCapacity&&<p className="layoutKey" data-early-list>
+     {t('曾提早疏通的井口','Opened early in at least one storm')} · <b>{early.join(' · ')||t('無','None')}</b>
+   </p>}
+   {(!useCapacity||test.higherInlets>0)&&<p className="layoutKey">{t('橙色數字代表該井口比同步疏通溢流更多的場數。',
+     'Orange numbers count storms with more spill at that inlet than with Together.')}</p>}
+   <div className="studyMetrics layoutPlans" role="group" aria-label={t('與同步疏通比較','Compare with reopening together')}>
+     {(['outlet','capacity','ready'] as const).map(key=><button key={key} data-layout-plan={key}
+       aria-pressed={plan===key} onClick={()=>{
+         setCapacity(key==='capacity')
+         if(key!=='capacity')compare(key)
+       }}>{labels[key]}</button>)}
    </div>
    <div aria-live="polite" aria-atomic="true">
+     {useCapacity&&<div className="layoutCapacity" data-insufficient={limit<bound}>
+       <div>{t('D11 排水能力','D11 capacity')}<i><b style={bar(limit)}/></i>
+         <strong data-capacity>{limit.toFixed(3)} m³/s</strong></div>
+       <div>{t('流入量上限','Max. inflow')}<i><b style={bar(bound)}/></i>
+         <strong data-bound>{bound.toFixed(3)} m³/s</strong></div>
+       <p>{limit<bound?t('流入量可能超過 D11 的容量。上游各隊等到同步疏通。','Inflow could exceed D11’s capacity. Upstream crews wait for the group.'):
+         t('D11 可承受最大流入量。上游各隊仍須核對沿途每段管道。','D11 can handle the maximum inflow. Crews still check every pipe downstream.')}</p>
+     </div>}
      <table>
        <thead><tr><th scope="col">{t('同一管網','Same network')}</th>
-         <th scope="col">{t('同步疏通','Together')}</th><th scope="col">{label}</th></tr></thead>
+         <th scope="col">{t('同步疏通','Together')}</th><th scope="col">{labels[plan]}</th></tr></thead>
        <tbody>
          <tr><th scope="row">{t('平均溢流量','Mean spill')}</th>
            <td>{together.meanSpillM3.toFixed(2)} m³</td><td>{test.meanSpillM3.toFixed(2)} m³</td></tr>
@@ -99,9 +127,17 @@ export function CrewLayouts({t,plan,compare,back}:Props){
        {test.lowerTotalWithRise>0&&t('其中 '+test.lowerTotalWithRise+' 場總量減少，但個別井口溢流增加。',
          ' Total spill fell while local spill rose in '+test.lowerTotalWithRise+(test.lowerTotalWithRise===1?' storm.':' storms.'))}
      </p>
+     {useCapacity&&(lowerPeak||lowerSpill)&&<p className="layoutTradeoff" data-tradeoff>
+       {t('下游優先的'+(lowerPeak&&lowerSpill?'平均峰值和平均溢流量':lowerPeak?'平均峰值':'平均溢流量')+
+         '較低，但有 '+layout.outlet.higherInlets+' 場的個別井口溢流量高於同步疏通。',
+         'Outlet first has '+(lowerPeak&&lowerSpill?'lower mean peak and spill':lowerPeak?'a lower mean peak':'lower mean spill')+
+         ', but '+layout.outlet.higherInlets+' storms have more spill at an inlet than with Together.')}
+     </p>}
    </div>
    <details className="studySource">
      <summary>{t('比較方法和限制','How to read this comparison')}</summary>
+     <p>{t('按容量方案假設各支管滿流，再加上每小時 '+study.maxRainMmH+' 毫米雨量產生的本地徑流，估算流入量上限。只有下游每段管道能承受此上限，且下游疏通隊均已就緒，才可提早開放。這是設計容量的比較，沒有量度實時流量。',
+       'Capacity adds the rated flows of the incoming pipes and local runoff at '+study.maxRainMmH+' mm/h. This gives an upper bound on inflow. Every downstream pipe must have enough rated capacity and any downstream crews must be ready. The rule uses design ratings, with no live flow measurements.')}</p>
      <p>{t('下游優先只容許排水口附近的目標提早開放。就緒即開讓各隊準備好後即時恢復排水。疏通目標及最後完工時間相同。',
        'Outlet first lets only crews near the outfall reopen early. As ready lets each crew reopen independently. Repair targets and final completion times stay fixed.')}</p>
      <p>{t('比較其後 30 分鐘的峰值和溢流量。個別井口增加至少 '+thresholdM3+' m³ 才計入場數。此管網單井最大增幅為 '+test.worstRiseM3.toFixed(3)+' m³。',
