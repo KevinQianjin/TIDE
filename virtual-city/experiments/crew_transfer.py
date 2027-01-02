@@ -51,7 +51,7 @@ def placements(gates, sites):
     return dict(zip(POLICIES, (first, uniform, *forecasts), strict=True))
 
 
-def transfer(gates, hits, report, source, depot):
+def transfer(gates, hits, report, source, depot, *, lead=None):
     """Try one direct leg. Every alarm must keep or beat its depot deadline."""
     if report >= gates[source]:
         return depot, -1
@@ -66,7 +66,7 @@ def transfer(gates, hits, report, source, depot):
         del free[source]
         free[i] = opening
         remaining = tuple(j for j in hits if j != i)
-        candidate = limits.mobilize(free, remaining, report, "reuse")
+        candidate = limits.mobilize(free, remaining, report, "reuse", lead=lead)
         candidate[i] = opening
         if any(candidate[j] > depot[j] for j in hits):
             continue

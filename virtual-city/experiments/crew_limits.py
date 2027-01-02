@@ -31,7 +31,7 @@ RETURN = np.ceil(np.linalg.norm(h.XZ[:h.N] - [-140, 64], axis=1) / 5 / study.DT)
 DURATION = tuple(lab.crew.Method("jet", i).delay for i in range(h.N))
 
 
-def mobilize(ready, flagged, report, staff):
+def mobilize(ready, flagged, report, staff, *, lead=None):
     """Schedule extra work from the report onward. Original jobs are committed."""
     if staff not in ("reserve", "reuse") or set(ready) & set(flagged) or len(set(flagged)) != len(flagged):
         raise ValueError("Invalid follow-up assignment")
@@ -42,7 +42,8 @@ def mobilize(ready, flagged, report, staff):
     free = [t + int(RETURN[i]) for i, t in ready.items()]
     heapify(free)
     result = {}
-    for i in sorted(flagged, key=lambda j: (len(study.downstream(j)), j)):
+    # A priority report may put one site first. The rest retain outfall order.
+    for i in sorted(flagged, key=lambda j: (j != lead, len(study.downstream(j)), j)):
         result[i] = max(report, free[0]) + DURATION[i]
         heapreplace(free, result[i] + int(RETURN[i]))
     return result

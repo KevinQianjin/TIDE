@@ -42,21 +42,29 @@ def drawdowns(g, diameters, factors):
     return np.stack(samples, axis=1) * 1000
 
 
-def alarms(samples, normal, sd):
+def alarm_scores(samples, normal, sd):
     """One-sided service test using only observed levels and clean calibration."""
     direction = normal / sd
     z = (normal - samples) / sd
-    return (z * direction).sum(axis=-1) / np.linalg.norm(direction, axis=-1) >= THRESHOLD
+    return (z * direction).sum(axis=-1) / np.linalg.norm(direction, axis=-1)
 
 
-def measurements(g, before, plan):
+def alarms(samples, normal, sd):
+    return alarm_scores(samples, normal, sd) >= THRESHOLD
+
+
+def meter_scores(g, before, plan):
     normal = drawdowns(g, study.DIAMETERS, np.ones(h.N))
     actual = drawdowns(g, study.DIAMETERS, before)
     sd = np.maximum(1., .032 * normal[:, -1:])
     # Match noise by plan, repeat and site across loads and work-order variants.
     rng = np.random.default_rng([SEED, plan])
     sample = np.round(rng.normal(actual, sd, (REPEATS, *normal.shape)), 1)
-    return alarms(sample, normal, sd)
+    return alarm_scores(sample, normal, sd)
+
+
+def measurements(g, before, plan):
+    return meter_scores(g, before, plan) >= THRESHOLD
 
 
 def choose(g, jobs, visits):
