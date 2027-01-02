@@ -120,6 +120,21 @@ The last three columns count storms with increases relative to **Together**.
 | Outlet first / 下游優先 | 102 | 34.22 | 5.237 | 0 | 0 | 0 |
 | As ready / 就緒即開 | 175 | 33.96 | 5.226 | 4 | 4 | 32 |
 
+**Descriptive subsets.** The primary comparison above includes all 240
+plans. Below, each rule uses the storms where it actually changed an
+opening time. Together is restricted to those same storms. The subsets
+differ, so use the full comparison to compare rules. The
+[aggregate](crew-subsets.json) also gives the unchanged cases.
+
+**描述性子組。** 上表以全部 240 個方案為主要比較。下表只計各規則實際改動
+開放時間的暴雨，同步疏通亦限於相同場次。兩組場次不同，規則之間宜以上表比較。
+[統計檔](crew-subsets.json)亦列出時間不變的場次。
+
+| Rule / 規則 | Changed / 改動 | Unchanged / 不變 | Mean spill, Together → rule / 平均溢流量 (m³) | Mean peak, Together → rule / 平均峰值 (cm) |
+| --- | ---: | ---: | ---: | ---: |
+| Outlet first / 下游優先 | 102 | 138 | 30.277 → 29.710 | 5.837 → 5.743 |
+| As ready / 就緒即開 | 175 | 65 | 35.073 → 34.384 | 5.602 → 5.533 |
+
 The means include unchanged schedules. **Outlet first** avoided increases
 relative to **Together** in this check. All schedules still had 51 storms
 with a local rise relative to **no repair**. These additional cases share

@@ -229,11 +229,23 @@ def check_other_jets(raw):
         results = list(pool.map(other_case, other_jets(raw)))
     control = spill_map.volumes([u for u, _, _ in results])
     scores = {k: [s[k] for _, s, _ in results] for k in PLANS}
-    return dict(cases=len(results), plans={
-        key: dict(changedSchedules=sum(c[key] for _, _, c in results),
-                  **metrics(control, scores[key], scores["together"]))
-        for key in PLANS
-    })
+    plans = {}
+    for key in PLANS:
+        changed = np.array([c[key] for _, _, c in results])
+        row = metrics(control, scores[key], scores["together"])
+        row["changedSchedules"] = int(changed.sum())
+        # Descriptive subsets use each rule's own target lists. The paired
+        # Together baseline must be restricted to the very same storms.
+        for name, mask in (("changed", changed), ("unchanged", ~changed)):
+            if not mask.any():
+                continue
+            def means(plan):
+                subset = [scores[plan][i] for i in np.flatnonzero(mask)]
+                return dict(meanSpillM3=round(float(np.mean([s.spill_m3 for s in subset])), 6),
+                            meanPeakCm=round(float(np.mean([s.peak_cm for s in subset])), 6))
+            row[name] = dict(cases=int(mask.sum()), together=means("together"), selected=means(key))
+        plans[key] = row
+    return dict(sourceSha256=sha256(raw).hexdigest(), cases=len(results), plans=plans)
 
 
 def main():

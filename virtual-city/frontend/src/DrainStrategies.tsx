@@ -5,6 +5,7 @@ import {light} from '../../reports/economy-holdout.json'
 import {wilson95} from './studyRanges'
 import {StormOutcomes} from './StormOutcomes'
 import {DispatchDelay} from './DispatchDelay'
+import {service} from './StormSample'
 import './drainStrategies.css'
 
 // Only the three launchable policies, all scored on the same synthetic cases.
@@ -12,8 +13,6 @@ import './drainStrategies.css'
 const policies=['pulsed','limited','previous'] as const
 const metrics=['visits','exact','abstain'] as const
 const repairMetrics=['complete','visits','peak'] as const
-declare const __DRAIN_REPAIRS__:ReturnType<typeof import('../repairStudy').repairStudy>
-const service=__DRAIN_REPAIRS__
 type Group=keyof typeof light.pulsed.count
 const groups=Object.keys(light.pulsed.count) as Group[]
 const maxVisits=Math.max(...policies.map(id=>light[id].max))

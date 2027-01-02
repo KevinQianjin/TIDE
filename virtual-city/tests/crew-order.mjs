@@ -53,6 +53,11 @@ async function curves(key){
  }
 }
 async function fits(){
+ const labels=await el('.crewOrder tbody th').allTextContents()
+ const cn=labels[0].includes('平均')
+ for(const label of labels.slice(-2))assert.ok(label.includes(cn?'相對不疏通':'vs no repair'))
+ assert.ok((await el('[data-crew-reference]').innerText()).includes(cn?'相對同步疏通':'vs Together'))
+ assert.match(await el('[data-crew-assumptions]').innerText(),cn?/獨立.*行程.*完工時間.*有限車隊/:/assigned target.*Travel, setup.*final finish.*fleet/)
  assert.ok(await el('.sheetBody').evaluate(n=>n.scrollWidth<=n.clientWidth+1))
  assert.ok(await el('.delayNav button').evaluateAll(bs=>bs.every(b=>b.scrollWidth<=b.clientWidth+1)))
 }

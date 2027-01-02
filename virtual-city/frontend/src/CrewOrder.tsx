@@ -28,8 +28,8 @@ export function CrewOrder({t,end,intensity,extra,plan,compare}:Props){
  const metrics=[
    [t('平均溢流量','Mean spill'),group.meanSpillM3.toFixed(2)+' m³',selected.meanSpillM3.toFixed(2)+' m³'],
    [t('平均峰值','Mean peak'),group.meanPeakCm.toFixed(3)+' cm',selected.meanPeakCm.toFixed(3)+' cm'],
-   [t('單井最大增幅','Largest local rise'),group.worstIncreaseM3.toFixed(3)+' m³',selected.worstIncreaseM3.toFixed(3)+' m³'],
-   [t('有井口增加的場數','Storms with a rise'),group.localIncreases,selected.localIncreases]
+   [t('單井最大增幅（相對不疏通）','Largest local rise vs no repair'),group.worstIncreaseM3.toFixed(3)+' m³',selected.worstIncreaseM3.toFixed(3)+' m³'],
+   [t('有增幅的場數（相對不疏通）','Storms with a rise vs no repair'),group.localIncreases,selected.localIncreases]
  ]
  const {higherPeaks,higherTotals,higherInlets}=selected
  return <section className="crewOrder" data-crew-study>
@@ -37,6 +37,8 @@ export function CrewOrder({t,end,intensity,extra,plan,compare}:Props){
      {(['outlet','ready'] as const).map(k=><button key={k} data-crew-plan={k}
        aria-pressed={plan===k} onClick={()=>compare(k)}>{names[k]}</button>)}
    </div>
+   <p data-crew-assumptions>{t('各隊獨立處理已分配的井口。行程、準備時間和最後完工時間固定，沒有模擬有限車隊轉場。',
+     'Each crew has an assigned target. Travel, setup and the final finish stay fixed. No fleet moves between jobs.')}</p>
    <p data-crew-rule>{plan==='outlet'?
      t('排水口附近的井口可提早疏通，支管等下游管道就緒才開。其餘井口同步疏通。',
        'Only pipes near the outfall can reopen early. Feeders wait for the outlet crew.'):
@@ -67,7 +69,7 @@ export function CrewOrder({t,end,intensity,extra,plan,compare}:Props){
    </table>
    <p className="crewGuide">{t('增幅以不疏通為基準。單井溢流增加至少 '+thresholdM3+' m³ 的暴雨才計入場數。',
      'Local rises are measured against no repair. A storm counts if any inlet spills at least '+thresholdM3+' m³ more.')}</p>
-   <p className="delayNote" role="status" data-crew-effect>{higherPeaks+higherTotals+higherInlets===0?
+   <p className="delayNote" role="status" data-crew-effect><b data-crew-reference>{names[plan]} {t('相對同步疏通','vs Together')} · </b>{higherPeaks+higherTotals+higherInlets===0?
      t('與同步疏通相比，這 '+cases+' 場的峰值和溢流總量均沒有增加，也沒有井口增加達 '+thresholdM3+' m³。',
        'Compared with reopening together, no storm had a higher peak or total spill. No inlet rose by '+thresholdM3+' m³ or more.'):
      t('與同步疏通相比，'+cases+' 場中有 '+higherInlets+' 場個別井口溢流增加、'+higherTotals+' 場總溢流量增加、'+higherPeaks+' 場峰值上升。',
