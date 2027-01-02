@@ -44,6 +44,7 @@ try{
  },expected)
  const el=id=>page.locator('#'+id)
  assert.equal(await el('constraints').isVisible(),limits)
+ assert.equal(await el('staffed').isVisible(),limits)
  assert.match(await el('lines').innerText(),/55 → 100 s/)
  await page.locator('[data-rule="addOnly"]').tap()
  assert.equal(await el('focus').inputValue(),'addOnly')
@@ -55,7 +56,22 @@ try{
  if(limits){
    await el('staff').selectOption('reuse')
    assert.match(await el('lines').innerText(),/New → 125 s/)
+   await el('focus').selectOption('overlap')
+   assert.equal(await page.locator('.time').count(),3)
+   assert.equal(await el('fallback').isVisible(),false)
+   await el('staffed').tap()
+   assert.equal(await el('staffed').getAttribute('aria-pressed'),'true')
+   assert.equal(await el('staff').inputValue(),'onsite')
+   assert.equal(await page.locator('.time').count(),1)
+   assert.match(await el('lines').innerText(),/New → 125 s/)
+   assert.match(await el('fallback').innerText(),/no crew/)
+   assert.equal(await el('fallback').isVisible(),true)
+   assert.match(await page.locator('#values tr.active').innerText(),/234.46/)
    await el('lag').selectOption('60')
+   assert.equal(await el('staffed').getAttribute('aria-pressed'),'false')
+   assert.equal(await el('fallback').isVisible(),false)
+   await el('focus').selectOption('serial')
+   assert.equal(await el('fallback').isVisible(),true)
    await el('focus').selectOption('overlap')
    assert.match(await el('arrival').innerText(),/Report at 70 s/)
    assert.match(await el('lines').innerText(),/New → 135 s/)
@@ -69,9 +85,17 @@ try{
    let checked=0
    for(const [group,order] of [['complete','23/-1'],['elsewhere','23/2'],['onRoute','250/9']]){
      await el('order').selectOption(order)
-     for(const load of Object.keys(expected.loads))for(const staff of ['reuse','reserve']){
+     for(const load of Object.keys(expected.loads))for(const staff of ['reuse','reserve','onsite']){
        await el('load').selectOption(load)
        await el('staff').selectOption(staff)
+       assert.equal(await el('fallbackCount').isVisible(),staff==='onsite')
+       if(staff==='onsite')for(const lag of ['0','30','60','120']){
+         await el('lag').selectOption(lag)
+         const expectedRow=rule=>records.find(r=>r.load===load&&r.crews===staff&&r.group===group&&r.reportLagS===lag&&r.rule===rule)
+         const serial=expectedRow('serial'),overlap=expectedRow('overlap')
+         const numbers=(await el('fallbackCount').innerText()).replaceAll(',','').match(/\d+/g)
+         assert.deepEqual(numbers,[lag,serial.fallbackTrials,serial.trials,overlap.fallbackTrials])
+       }
        const cells=await page.locator('#sensitivity tr').evaluateAll(rows=>rows.flatMap(row=>
          [...row.querySelectorAll('td')].map((td,j)=>({lag:row.querySelector('button').dataset.lag,
            rule:['overlap','addOnly'][j],...td.dataset}))))
@@ -101,7 +125,7 @@ try{
          if(limits){
            const index=Object.keys(expected.loads).indexOf(load)
            await el('lag').selectOption(String([0,30,60,120][index]))
-           await el('staff').selectOption(zh?'reuse':'reserve')
+           await el('staff').selectOption(width===320?'onsite':zh?'reuse':'reserve')
          }
          for(const focus of ['together','delayOnly','serial','overlap','addOnly']){
            await el('focus').selectOption(focus)
@@ -114,6 +138,7 @@ try{
              const indices=t.index?t.index[setting]:Array.from(d.rules.keys())
              const j=indices[d.rules.indexOf(focus)],text=document.querySelector('tr.active').innerText
              const changed=t.seconds[j].filter((v,i)=>v!==t.seconds[indices[0]][i]).length
+             if(document.getElementById('fallback').hidden===Boolean(t.fallback?.[setting].includes(focus)))return false
              return document.documentElement.scrollWidth<=innerWidth&&document.documentElement.lang===(zh?'zh-Hant':'en')&&
                document.querySelectorAll('.time').length===changed&&text.includes(t.peak[j].toFixed(2))&&
                text.includes(t.spill[j].reduce((a,b)=>a+b,0).toFixed(3))
@@ -127,6 +152,12 @@ try{
      await el('shift').tap()
      if(zh)await el('lang').tap()
    }
+ }
+ if(limits){
+   await page.goto('about:blank')
+   await page.goto(pathToFileURL(file).href+'#staffed')
+   await el('fallback').waitFor()
+   assert.equal(await el('staffed').getAttribute('aria-pressed'),'true')
  }
  assert.deepEqual(errors,[])
  assert.deepEqual(external,[])

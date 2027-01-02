@@ -149,7 +149,7 @@ Both policies send the original crews immediately.
 雙重壓力下，79 次漏派處在複查路線上的個案，兩組均立即派出原有隊伍。
 各格為相對不複查的全城溢流量（立方米）及最高水深（毫米）平均變化。
 
-| Report lag after checks / 複查後延遲 | Reserve, revise / 後備改期 | Reserve, keep / 後備保留 | Original crews, revise / 原隊改期 | Original crews, keep / 原隊保留 |
+| Report lag after checks / 複查後延遲 | Reserve, revise / 後備改期 | Reserve, keep / 後備保留 | Remote gates, revise / 遙控改期 | Remote gates, keep / 遙控保留 |
 | --- | ---: | ---: | ---: | ---: |
 | 0 s | −30.848 / −37.057 | −32.391 / −34.649 | −15.357 / −27.739 | −19.740 / −17.662 |
 | 30 s | −23.786 / −32.615 | −26.089 / −24.823 | −15.317 / −27.375 | −19.740 / −17.662 |
@@ -168,21 +168,54 @@ spill in 14 of 323,584 on-route draws under combined stress.
 原工程已重開，但第二個警報仍可延遲新增的上游工程。表內平均值經取整後
 相同，雙重壓力及有後備隊伍下，323,584 次路線內抽樣中仍有 14 次總量不同。
 
+### Who can leave the gate? / 哪一隊可以離開閘門？
+
+Select **No crew can leave** or open the extended replay with `#staffed`.
+In plan 250, holding D01 and D09 until D10 opens would leave nobody to
+repair D10. With **Staffed gates**, D09 opens at 50 s and D01 at 70 s as
+scheduled. The D09 crew returns to the depot and opens D10 at 125 s.
+Switch to **Remote gates**. Now that crew can leave a closed gate, all
+three pipes open at 125 s and simulated peak depth falls from 234.46 to
+141.69 mm. This comparison assumes identical rain and alarms.
+
+Under combined stress, **Check in transit** with staffed gates kept the
+original schedule to avoid tying up all crews in 57,365 of 323,584
+on-route draws (17.73%) with immediate reports. This happened in 26 of
+79 orders. At 60 s it affected 20,480 draws in 5 orders. Repeated sensor
+draws on the same synthetic orders do not estimate field frequency.
+
+選「無隊伍可離開」，或在延伸重播網址末加上 `#staffed`。方案 250 中，
+若 D01 和 D09 均等 D10 重開，就沒有隊伍能去修復 D10。「留守閘門」下，
+D09 及 D01 按原定時間分別於第 50 及 70 秒重開。D09 隊伍返回基地後出發，
+於第 125 秒重開 D10。改選「遙控閘門」，隊伍可在開閘前離開，三條管道
+均於第 125 秒重開。在相同降雨及警報下，模擬最高水深由 234.46 降至
+141.69 毫米。
+
+在雙重壓力、途中複查、留守閘門並立即收到報告時，路線內 323,584 次抽樣中
+有 57,365 次（17.73%）須保留原定開閘時間，涉及 79 張派工單中的 26 張。
+延遲 60 秒時則有 20,480 次，涉及 5 張派工單。這是同一批合成派工單的
+重複感測抽樣，無法推算實際發生率。
+
 ### Replay rules / 重播規則
 
 - The inspector takes exactly the same readings. Add communication time
   **after** the last check. An opening due on or before that tick stands.
   Delay only and Check first wait for the full report time.
 - **Reserve crews** can leave the west entrance as soon as the report
-  arrives. **Original only** keeps one crew per original job and supplies
-  no spare crews. They return to the entrance after their own physical
-  work is ready. Gates can stay closed remotely. Return travel uses
+  arrives. **Remote gates** (`reuse`) and **Staffed gates** (`onsite`)
+  use only the original crews. A remote crew can leave after finishing
+  its repair. An on-site crew must also open its gate. Return travel uses
   the original straight-line speed of 5 m/s, rounded up to 5 s. Each
   new job then incurs the full jet travel and setup time.
 - For multiple alarms, assign the site with fewer downstream links first,
   then lower pipe ID. Use the earliest available crew and include the
   return trip before assigning it again. An unnecessary job takes real
   crew time even when its pipe is already clear.
+- At report time, check the entire revised order before dispatching extra
+  jobs. If every remaining crew would be waiting for another job to finish,
+  keep the original openings and serve all alarms as crews return. For
+  **Check first**, those openings already include the report delay.
+  `fallbackTrials` counts these cases for `serial` and `overlap` only.
 - The [aggregate CSV](crew-limits.csv) uses one row per load, delay,
   staffing assumption, work-order group and comparison. All changes
   are relative to Path without checks except `addOnlyVsOverlap`, which
@@ -192,11 +225,14 @@ spill in 14 of 323,584 on-route draws under combined stress.
 
 複查讀數保持不變，最後一次複查後才加入通訊延遲。報告送達時或之前重開
 的管道維持原安排。「只延遲」和「先複查」等到收到報告才派工。後備隊伍
-可即時從西面入口出發。只用原隊伍時，原工程各有一隊，沒有後備。隊伍
-完成實體工作後，以每秒 5 米沿直線返回入口，需時向上取至 5 秒，閘門可
-遙控保持關閉。每項新增工程均計入完整行程及準備時間。多個警報先處理
+可即時從西面入口出發。「遙控閘門」及「留守閘門」只用原隊伍，前者
+完工即可離開，後者須先開閘。以每秒 5 米沿直線返回入口，需時向上取至
+5 秒。每項新增工程均計入完整行程及準備時間。多個警報先處理
 下游段數最少者，同等則按管道編號由小至大，派最早可用的隊伍。誤報也
-佔用隊伍。[統計表](crew-limits.csv)按負荷、延遲、隊伍、派工組別及比較
+佔用隊伍。收到報告時先檢查整份新安排。若所有隊伍均須留守等候其他
+工程完成，則按原定時間開閘，隊伍返回後處理所有警報。「先複查」的
+原定時間已計入報告延遲。`fallbackTrials` 只統計 `serial` 及 `overlap`
+因此保留時間的次數。[統計表](crew-limits.csv)按負荷、延遲、隊伍、派工組別及比較
 方式分列，次數包括重複雜訊抽樣。除 `addOnlyVsOverlap` 比較保留與
 重新排程外，均與不複查比較。隊伍限制只適用於後續工作。
 

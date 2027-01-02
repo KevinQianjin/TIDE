@@ -22,7 +22,7 @@ study = checks.study
 lab = checks.lab
 h = checks.h
 LAGS = (0, 30, 60, 120)
-STAFF = ("reserve", "reuse")
+STAFF = ("reserve", "reuse", "onsite")
 SETTINGS = tuple(product(LAGS, STAFF))
 SNAPSHOT = HERE / "crew-limits.csv"
 # The west entrance and speed match forecast.Action.delay. Reused crews
@@ -33,7 +33,7 @@ DURATION = tuple(lab.crew.Method("jet", i).delay for i in range(h.N))
 
 def mobilize(ready, flagged, report, staff):
     """Schedule extra work from the report onward. Original jobs are committed."""
-    if staff not in STAFF or set(ready) & set(flagged) or len(set(flagged)) != len(flagged):
+    if staff not in ("reserve", "reuse") or set(ready) & set(flagged) or len(set(flagged)) != len(flagged):
         raise ValueError("Invalid follow-up assignment")
     if staff == "reserve":
         return {i: report + DURATION[i] for i in flagged}
@@ -46,6 +46,40 @@ def mobilize(ready, flagged, report, staff):
         result[i] = max(report, free[0]) + DURATION[i]
         heapreplace(free, result[i] + int(RETURN[i]))
     return result
+
+
+def attended(g, ready, original, flagged, report):
+    """Assign crews only after they have opened their last gate and returned.
+
+    A gate held until all work finishes cannot supply a crew for unfinished
+    work. If no crew can leave, keep the original timetable for this order.
+    Decide this at report time, before sending any follow-up crews.
+    """
+    fixed = {i: int(original[i]) for i in ready}
+    keep = original.copy()
+    for i, t in mobilize(fixed, flagged, report, "reuse").items():
+        keep[i] = t
+    if not flagged:
+        return keep.copy(), keep, False
+    opened = original <= report
+    active = set(ready)  # last assigned site of each crew
+    times = ready.copy()
+    pending = dict.fromkeys(flagged, h.HORIZON + 1)
+    for i in sorted(flagged, key=lambda j: (len(study.downstream(j)), j)):
+        # The sentinel makes any gate waiting for group completion unavailable.
+        release = checks.path(g, times | pending)
+        release[opened] = original[opened]
+        options = [(int(release[j] + RETURN[j]), j) for j in active if release[j] <= h.HORIZON]
+        if not options:
+            return keep.copy(), keep, True
+        free, previous = min(options)
+        times[i] = max(report, free) + DURATION[i]
+        del pending[i]
+        active.remove(previous)
+        active.add(i)
+    revised = checks.path(g, times)
+    revised[opened] = original[opened]
+    return revised, keep, False
 
 
 def respond(g, ready, original, flagged, report, staff):
@@ -62,22 +96,36 @@ def respond(g, ready, original, flagged, report, staff):
     return revise, keep
 
 
-def schedules(g, jobs, sites, flagged):
+def plan_order(g, jobs, sites, flagged):
     if not set(flagged) <= set(sites) or set(sites) & set(jobs):
         raise ValueError("Only alarms from checked sites can trigger work")
     ready = lab.crew.schedules(jobs, 0)["ready"]
     base = checks.path(g, ready)
     together = np.where(base <= h.HORIZON, max(ready.values()), base)
-    clocks = []
+    clocks, fallbacks = [], []
     for lag, staff in SETTINGS:
         report = len(sites) * checks.blind.SECONDS + lag
         delayed = np.where(base <= h.HORIZON, base + report, base)
         # The serial control starts the entire original order at report time.
         later = {i: t + report for i, t in ready.items()}
-        serial = checks.path(g, later | mobilize(later, flagged, report, staff))
-        revise, keep = respond(g, ready, base, flagged, report, staff)
+        fallback = []
+        if staff == "onsite":
+            serial, _, serial_wait = attended(g, later, delayed, flagged, report)
+            revise, keep, revise_wait = attended(g, ready, base, flagged, report)
+            if serial_wait:
+                fallback.append("serial")
+            if revise_wait:
+                fallback.append("overlap")
+        else:
+            serial = checks.path(g, later | mobilize(later, flagged, report, staff))
+            revise, keep = respond(g, ready, base, flagged, report, staff)
+        fallbacks.append(tuple(fallback))
         clocks.append((base, together, delayed, serial, revise, keep))
-    return np.stack(clocks)
+    return np.stack(clocks), tuple(fallbacks)
+
+
+def schedules(g, jobs, sites, flagged):
+    return plan_order(g, jobs, sites, flagged)[0]
 
 
 def replay(g, storm, clocks):
@@ -102,10 +150,10 @@ def run_case(row):
     result = {}
     for name, storm in zip(checks.miss.LOADS, checks.miss.loads(source), strict=True):
         flags = checks.measurements(g, storm.before, plan)
-        decisions = [(plan, missed, sites, hits, count, schedules(g, jobs, sites, hits))
+        decisions = [(plan, missed, sites, hits, count, *plan_order(g, jobs, sites, hits))
                      for missed, jobs, sites, hits, count in checks.alarm_sets(orders, flags)]
-        spill, peak = replay(g, storm, np.stack([d[-1] for d in decisions]))
-        result[name] = [checks.Trial(*d, s, p) for d, s, p in zip(decisions, spill, peak, strict=True)]
+        spill, peak = replay(g, storm, np.stack([d[-2] for d in decisions]))
+        result[name] = [checks.Trial(*d[:-1], s, p, d[-1]) for d, s, p in zip(decisions, spill, peak, strict=True)]
     return result
 
 
@@ -126,7 +174,8 @@ def experiment(*, progress=False):
 
 
 def at_setting(runs, index):
-    return {load: [replace(t, clocks=t.clocks[index], spill=t.spill[index], peak=t.peak[index])
+    return {load: [replace(t, clocks=t.clocks[index], spill=t.spill[index], peak=t.peak[index],
+                          fallback=t.fallback[index])
                    for t in trials] for load, trials in runs.items()}
 
 
@@ -142,7 +191,8 @@ def aggregate(runs):
                 stats = checks.score(members)
                 for rule in ("delayOnly", "serial", "overlap", "addOnly", "addOnlyVsOverlap"):
                     yield dict(load=load, reportLagS=lag, crews=staff, group=group, rule=rule,
-                               trials=stats["trials"], **stats[rule])
+                               trials=stats["trials"], **stats[rule],
+                               fallbackTrials=sum(t.repeats for t in members if rule in t.fallback))
 
 
 def render_csv(runs):

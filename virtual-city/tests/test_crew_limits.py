@@ -1,6 +1,7 @@
 """Causality and staffing checks for the offline downstream report experiment."""
 import csv
 from dataclasses import replace
+from itertools import combinations
 from pathlib import Path
 import sys
 
@@ -48,6 +49,53 @@ def test_reports_at_or_after_reopening_cannot_rewrite_history():
         limits.mobilize(ready, (0,), 50, "reuse")
     with pytest.raises(ValueError, match="alarms"):
         limits.schedules(g, (0, 8), (9,), (10,))
+
+
+def test_staffed_gates_break_circular_wait_without_dropping_work():
+    # Plan 250. The remote schedule needs both crews at their gates and
+    # a crew at D10 at the same time if the gates need physical attendance.
+    g = study.geometry()
+    clocks, fallback = limits.plan_order(g, (0, 8), (9,), (9,))
+    remote = limits.SETTINGS.index((0, "reuse"))
+    onsite = limits.SETTINGS.index((0, "onsite"))
+    late = limits.SETTINGS.index((60, "onsite"))
+    sites = [0, 8, 9]
+    assert clocks[remote, 4, sites].tolist() == [125, 125, 125]
+    assert clocks[onsite, 4, sites].tolist() == [70, 50, 125]
+    assert clocks[onsite, 3, sites].tolist() == [80, 60, 135]
+    assert clocks[late, 4, sites].tolist() == [70, 50, 135]
+    assert fallback[remote] == ()
+    assert fallback[onsite] == ("serial", "overlap")
+    assert fallback[late] == ("serial",)
+    # At exactly D09's opening the crew can return while D01 stays held.
+    ready = {0: 70, 8: 50}
+    revised, _, used = limits.attended(g, ready, checks.path(g, ready), (9,), 50)
+    assert not used and revised[sites].tolist() == [125, 50, 125]
+
+
+def test_staffed_gate_schedules_have_enough_crews_for_every_alarm_subset():
+    g = study.geometry()
+    for row in rows:
+        for _, jobs, sites in checks.orders_for(g, row):
+            for size in range(1, len(sites) + 1):
+                for flagged in combinations(sites, size):
+                    clocks, fallback = limits.plan_order(g, jobs, sites, flagged)
+                    for (lag, staff), rules, kept in zip(limits.SETTINGS, clocks, fallback, strict=True):
+                        if staff != "onsite":
+                            assert not kept
+                            continue
+                        report = lag + len(sites) * checks.blind.SECONDS
+                        if "overlap" in kept:
+                            np.testing.assert_array_equal(rules[4], rules[5])
+                        if "serial" in kept:
+                            np.testing.assert_array_equal(rules[3, list(jobs)], rules[2, list(jobs)])
+                        for schedule in rules[3:]:
+                            # An independent feasibility check. By each latest possible
+                            # dispatch there must be a depot return for every job due.
+                            deadlines = sorted(schedule[i] - limits.DURATION[i] for i in flagged)
+                            returns = sorted(schedule[i] + limits.RETURN[i] for i in (*jobs, *flagged))
+                            assert deadlines[0] >= report
+                            assert all(returns[k] <= deadline for k, deadline in enumerate(deadlines))
 
 
 def test_all_orders_preserve_original_jobs_and_unconstrained_results():
@@ -106,6 +154,12 @@ def test_full_bank_keeps_the_correct_control_for_each_group():
                     for lag, staff in limits.SETTINGS for group in groups for rule in rules}
     for row in records:
         assert int(row["trials"]) == groups[row["group"]] * checks.REPEATS
+        fallback = int(row["fallbackTrials"])
+        assert 0 <= fallback <= int(row["trials"])
+        if row["crews"] != "onsite" or row["rule"] not in ("overlap", "serial"):
+            assert fallback == 0
+        if row["rule"] == "overlap" and row["reportLagS"] == "120":
+            assert fallback == 0
         assert int(row["higherByOneMm"]) <= int(row["higherPeaks"]) <= int(row["trials"])
         assert int(row["lowerTotals"]) + int(row["higherTotals"]) <= int(row["trials"])
         if row["rule"] == "addOnly" and row["group"] != "onRoute":

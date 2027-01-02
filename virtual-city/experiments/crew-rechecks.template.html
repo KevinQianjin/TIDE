@@ -56,6 +56,7 @@ tr:last-child>*{border-bottom:0}
  #constraints select{font-size:13px;padding:6px}
 }
 #method{margin-top:12px}
+#fallback{margin-top:10px;padding:10px 12px;border-left:3px solid #c66628;background:#fff0e5;color:#803317;font-size:14px}
 #lines{margin-top:12px}
 .track{height:7px;background:#e5eeeb;border-radius:8px;position:relative;margin:15px 0}
 .dot{position:absolute;top:-3px;height:13px;width:13px;border-radius:50%;border:2px solid white;transform:translateX(-50%);background:var(--teal);box-shadow:0 0 0 1px var(--teal)}
@@ -81,7 +82,7 @@ footer{margin-bottom:24px}
 <header><nav><div><b>TIDE</b><span id="lab"></span></div><button id="lang">繁體中文</button></nav></header>
 <main>
 <h1 id="heading"></h1><p id="intro"></p>
-<div class="presets"><button id="shift"></button><button id="reverse"></button><button id="outlet"></button><button id="clear"></button></div>
+<div class="presets"><button id="shift"></button><button id="reverse"></button><button id="staffed" hidden></button><button id="outlet"></button><button id="clear"></button></div>
 <div class="filters">
 <label><span id="orderLabel"></span><select id="order"></select></label>
 <label><span id="loadLabel"></span><select id="load"></select></label>
@@ -102,11 +103,13 @@ footer{margin-bottom:24px}
 </section>
 <section>
   <div class="row"><h2 id="times"></h2><select id="focus" aria-labelledby="times"></select></div>
-  <p id="method" class="muted"></p><div id="lines"></div>
+  <p id="method" class="muted"></p>
+  <p id="fallback" role="status" hidden></p><div id="lines"></div>
   <p class="muted" id="legend"></p>
 </section>
 <section id="cohort" hidden>
   <h2 id="average"></h2><p class="muted" id="scope"></p>
+  <p id="fallbackCount" class="muted" hidden></p>
   <table aria-labelledby="average">
     <thead><tr><th id="wait"></th><th id="revise"></th><th id="keep"></th></tr></thead>
     <tbody id="sensitivity"></tbody>
@@ -130,6 +133,7 @@ const text={
  intro:['Recheck the pipes below an early reopening. See how the same readings affect spill and street depth under different schedules.',
         '複查提早重開位置的下游管道。比較相同讀數下，不同時間表如何影響溢流量及街道水深。'],
  shift:['Less spill, deeper water','總量減少，水深增加'],reverse:['When waiting helps','等候有利'],outlet:['Blocked outlet','出水口堵塞'],clear:['Complete order','派工單齊全'],
+ staffed:['No crew can leave','無隊伍可離開'],
  orderLabel:['Order and omitted pipe','派工單及漏派管道'],loadLabel:['Storm conditions','暴雨條件'],
  resultLabel:['Alarms · draws out of '+d.inputs.repeats,'警報位置 · '+d.inputs.repeats+' 次抽樣中的次數'],
  compare:['Compared with no recheck','與不複查比較'],rule:['Schedule','時間表'],spill:['City spill (m³)','全城溢流量 (m³)'],depth:['Peak depth (mm)','最高水深 (mm)'],
@@ -151,6 +155,10 @@ const methods={
  addOnly:['Send the original crews now. Keep their reopening times. Open each additional site as soon as the repair finishes.','原有隊伍立即出發，保留重開時間。額外工程完工便重開。']
 }
 const examples={shift:['126/8','overlap'],reverse:['250/9','addOnly'],outlet:['115/9','addOnly'],clear:['23/-1','serial']}
+if(d.settings){
+ el('staffed').hidden=false
+ examples.staffed=['250/9','overlap','onsite']
+}
 function options(id,values,selected){
  el(id).replaceChildren(...values.map(([v,label])=>new Option(label,v,false,v===selected)))
 }
@@ -163,13 +171,14 @@ function metric(base,value,digits,reference){
 function selection(row,checks){
  if(!d.settings)return row
  const index=d.settings.findIndex(([s,p])=>s===lag&&p===staff)
- const trial={...row}
+ const trial={...row,fallback:row.fallback[index]}
  for(const name of ['peak','spill','seconds'])trial[name]=row.index[index].map(i=>row[name][i])
  el('constraints').hidden=false
  el('lagLabel').textContent=t('Report delay after checks','複查後報告延遲')
  el('staffLabel').textContent=t('Follow-up crews','後續工程隊伍')
  options('lag',[...new Set(d.settings.map(([s])=>s))].map(s=>[s,s+' s']),lag)
- options('staff',[['reserve',t('Reserve crews','後備隊伍')],['reuse',t('Original only','只用原隊伍')]],staff)
+ options('staff',[['reserve',t('Reserve crews','後備隊伍')],['reuse',t('Remote gates','遙控閘門')],
+   ['onsite',t('Staffed gates','留守閘門')]],staff)
  const at=checks*d.inputs.seconds+lag
  const opened=trial.seconds[0].filter(s=>s>=0&&s<=at).length
  el('arrival').innerHTML='<b>'+t('Report at ','報告於 ')+at+t(' s',' 秒送達')+'</b>'+
@@ -193,6 +202,20 @@ function averages(cases){
  el('wait').textContent=t('Report delay','報告延遲')
  el('revise').textContent=t('Revise times','重新排程')
  el('keep').textContent=t('Keep times','保留原時間')
+ const note=el('fallbackCount')
+ note.hidden=staff!=='onsite'
+ if(!note.hidden){
+   const k=d.settings.findIndex(([s,p])=>s===lag&&p===staff)
+   let serial=0,overlap=0,total=0
+   for(const [,v] of members)for(const r of v.outcomes){
+     total+=r.count
+     if(r.fallback[k].includes('serial'))serial+=r.count
+     if(r.fallback[k].includes('overlap'))overlap+=r.count
+   }
+   const number=n=>n.toLocaleString(zh?'zh-Hant':'en')
+   note.textContent=t(`With a ${lag} s delay, crews had to keep scheduled openings in ${number(serial)} of ${number(total)} trials when checking first and ${number(overlap)} when checking in transit.`,
+     `報告延遲 ${lag} 秒時，共 ${number(total)} 次模擬中，先複查再派工有 ${number(serial)} 次須按原定時間開閘，途中複查則有 ${number(overlap)} 次。`)
+ }
  const fmt=v=>Math.abs(v)<.0005?'≈0':(v>0?'+':'')+v.toFixed(3)
  el('sensitivity').innerHTML=d.settings.map(([s,p],k)=>{
    if(p!==staff)return ''
@@ -216,8 +239,8 @@ function paint(){
  const l=Number(zh)
  el('lang').textContent=t('繁體中文','English')
  for(const [id,labels] of Object.entries(text))el(id).textContent=labels[l]
- for(const [id,[k,r]] of Object.entries(examples))
-   el(id).setAttribute('aria-pressed',key===k&&rule===r&&load==='stress'&&!choice&&!lag&&staff==='reserve')
+ for(const [id,[k,r,p='reserve']] of Object.entries(examples))
+   el(id).setAttribute('aria-pressed',key===k&&rule===r&&load==='stress'&&!choice&&!lag&&staff===p)
  const cases=d.cases[load],current=cases[key]
  const rows=[...current.outcomes].sort((a,b)=>b.count-a.count)
  const trial=selection(rows[choice],current.checks.length),start=trial.seconds[0],j=d.rules.indexOf(rule),end=trial.seconds[j]
@@ -236,7 +259,8 @@ function paint(){
  el('bill').textContent=checked+' · '+seconds+' s · '+t('Inspection cost ','複查費用 ')+bill+t(' + extra jet cost ',' + 額外沖洗費用 ')+extra
  el('values').innerHTML=d.rules.map((name,i)=>{
    const label=i===0?names[name][l]:'<button data-rule="'+name+'" aria-pressed="'+(i===j)+'">'+names[name][l]+'</button>'
-   return '<tr class="'+(i===j?'active':'')+'"><th scope="row">'+label+'</th>'+
+   const kept=trial.fallback?.includes(name)?'<small>'+t('Kept schedule','按原定時間開閘')+'</small>':''
+   return '<tr class="'+(i===j?'active':'')+'"><th scope="row">'+label+kept+'</th>'+
      metric(sum(trial.spill[0]),sum(trial.spill[i]),3,i===0)+metric(trial.peak[0],trial.peak[i],2,i===0)+'</tr>'
  }).join('')
  const change=trial.spill[j].map((x,i)=>x-trial.spill[0][i])
@@ -249,8 +273,13 @@ function paint(){
  el('method').textContent=methods[rule][l]
  if(d.settings){
    el('method').textContent=rule==='delayOnly'?t('Wait until the report arrives, then send the original order unchanged.','等候報告送達，再按原有派工單出發。'):methods[rule][l]
-   if(['serial','overlap','addOnly'].includes(rule)&&staff==='reuse')
-     el('method').textContent+=t(' Original crews return to the depot before taking another job.',' 原有隊伍須先返回基地才可接下一項工程。')
+   if(['serial','overlap','addOnly'].includes(rule)&&staff!=='reserve')
+     el('method').textContent+=staff==='reuse'?
+       t(' Only the original crews work. They can leave a closed gate and return to the depot for another job.',' 只用原有隊伍。閘門可遙控，完工後可在開閘前返回基地再接工程。'):
+       t(' Only the original crews work. They must open their gate and return to the depot before taking another job.',' 只用原有隊伍。須先在現場開閘，再返回基地接下一項工程。')
+   el('fallback').hidden=!trial.fallback.includes(rule)
+   el('fallback').textContent=t('Holding the gates would leave no crew for the remaining work. Crews keep the scheduled openings, then return for the extra jobs.',
+     '延後開閘會令餘下工程無人可做。隊伍按原定時間開閘，返回基地後再接額外工程。')
  }
  const limit=Math.max(...trial.seconds.flat())+5
  const pct=v=>100*v/limit+'%'
@@ -284,10 +313,11 @@ el('values').onclick=e=>{
  document.querySelector('tr.active button').focus({preventScroll:true})
 }
 el('lang').onclick=()=>{zh=!zh;paint()}
-for(const [id,[k,r]] of Object.entries(examples))el(id).onclick=()=>{
- key=k;rule=r;load='stress';choice=0;lag=0;staff='reserve';paint()
+for(const [id,[k,r,p='reserve']] of Object.entries(examples))el(id).onclick=()=>{
+ key=k;rule=r;load='stress';choice=0;lag=0;staff=p;paint()
 }
-paint()
+if(d.settings&&location.hash==='#staffed')el('staffed').click()
+else paint()
 </script>
 </body>
 </html>

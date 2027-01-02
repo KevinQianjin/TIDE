@@ -115,6 +115,7 @@ class Trial:
     clocks: np.ndarray
     spill: np.ndarray
     peak: np.ndarray
+    fallback: tuple = ()
 
 
 def alarm_sets(orders, flags):
@@ -257,6 +258,7 @@ def demo_html(runs, summary, *, settings=None):
                 clocks, first, inverse = np.unique(clocks.reshape(-1, h.N), axis=0,
                                                    return_index=True, return_inverse=True)
                 fields["index"] = inverse.reshape(len(settings), len(RULES)).tolist()
+                fields["fallback"] = t.fallback
                 spill, peak = spill.reshape(-1, h.N)[first], peak.ravel()[first]
             item["outcomes"].append(dict(**fields, peak=(peak * 10).tolist(), spill=spill.tolist(),
                                          seconds=np.where(clocks <= h.HORIZON, clocks, -1).tolist()))
